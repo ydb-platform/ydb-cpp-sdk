@@ -71,7 +71,9 @@ contains the driver, SDK and build recipes needed to relink with changes.
     }
 
     $zip = Join-Path $work "ydb-odbc-$version-windows-x64.zip"
-    Compress-Archive -Path "$stage/*" -DestinationPath $zip
+    cmake -S "$repo/odbc/packaging/cpack" -B "$work/cpack" -G Ninja `
+        "-DYDB_ODBC_PACKAGE_STAGE=$stage" "-DYDB_ODBC_PACKAGE_VERSION=$version"
+    cpack --config "$work/cpack/CPackConfig.cmake" -B $work
     Expand-Archive -LiteralPath $zip -DestinationPath $installed
 
     $smoke = Join-Path $work 'smoke.exe'
