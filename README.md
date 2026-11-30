@@ -143,8 +143,16 @@ find_package(ydb-cpp-sdk REQUIRED COMPONENTS Driver Table Topic)
 target_link_libraries(myapp PRIVATE YDB-CPP-SDK::Driver YDB-CPP-SDK::Table)
 ```
 
-Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` since the packages install
-under the Yandex prefix.
+Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` for the Debian packages.
+
+On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
+2022 x64 toolchain, `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`, and
+`-DCMAKE_PREFIX_PATH="<extracted-sdk>;<vcpkg-static-prefix>"` with
+`openssl:x64-windows-static` and `libiconv:x64-windows-static`.
+
+On Apple Silicon, install the SDK `.pkg`, install the Homebrew prerequisites
+`libidn libidn2 libnghttp2 openssl@3`, and add `/usr/local/ydb-cpp-sdk` and
+the dependency prefixes to `CMAKE_PREFIX_PATH`.
 
 ### Test
 
