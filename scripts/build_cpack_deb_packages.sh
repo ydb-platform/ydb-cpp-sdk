@@ -47,8 +47,10 @@ fi
 google_build="${BUILD_ROOT}/googleapis"
 sdk_build="${BUILD_ROOT}/sdk"
 otel=ON
+odbc=OFF
 if [ "$YDB_DEB_COMPONENTS" = "ydb-odbc" ]; then
     otel=OFF
+    odbc=ON
 fi
 
 cmake -S "${SOURCE_DIR}/scripts/googleapis_deb" -B "$google_build" -G Ninja \
@@ -72,7 +74,7 @@ cmake -S "$SOURCE_DIR" -B "$sdk_build" -G Ninja \
     -DYDB_SDK_TESTS=OFF \
     -DYDB_SDK_ENABLE_OTEL_METRICS="$otel" \
     -DYDB_SDK_ENABLE_OTEL_TRACE="$otel" \
-    -DYDB_SDK_ODBC=ON \
+    -DYDB_SDK_ODBC="$odbc" \
     "${compiler_cache_args[@]}"
 if [ "$YDB_DEB_COMPONENTS" = "ydb-odbc" ]; then
     cmake --build "$sdk_build" --target ydb-odbc --parallel

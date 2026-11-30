@@ -1,10 +1,17 @@
 #pragma once
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include <sql.h>
 #include <sqlext.h>
 
-// iODBC exposes this generic macro from its public headers. It collides with
-// SDK identifiers included by the driver after the ODBC headers.
+#ifdef _WIN32
+#include <util/system/win_undef.h>
+#endif
+
+// ODBC headers expose this generic macro, which collides with SDK identifiers.
 #ifdef EXPORT
 #undef EXPORT
 #endif

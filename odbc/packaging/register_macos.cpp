@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstdio>
+#include <string_view>
 
 namespace {
 
@@ -31,7 +32,21 @@ void PrintInstallerErrors() {
     }
 }
 
+bool SelectSystemConfiguration() {
+    if (SQLSetConfigMode(ODBC_SYSTEM_DSN)) {
+        return true;
+    }
+
+    std::fputs("Failed to select the system iODBC configuration\n", stderr);
+    PrintInstallerErrors();
+    return false;
+}
+
 bool WriteEntry(const TProfileEntry& entry) {
+    // iODBC restores its default configuration mode after each profile call.
+    if (!SelectSystemConfiguration()) {
+        return false;
+    }
     if (SQLWritePrivateProfileString(
             entry.Section, entry.Key, entry.Value, entry.File)) {
         return true;
@@ -51,11 +66,12 @@ int main(int argc, char** argv) {
         return 2;
     }
 
-    if (!SQLSetConfigMode(ODBC_SYSTEM_DSN)) {
-        std::fputs("Failed to select the system iODBC configuration\n", stderr);
-        PrintInstallerErrors();
+    if (!SelectSystemConfiguration()) {
         return 1;
     }
+    char dsnKeys[1024] = {};
+    const bool dsnExists = SQLGetPrivateProfileString(
+        "YDB", nullptr, "", dsnKeys, sizeof(dsnKeys), "odbc.ini") > 0;
 
     const char* driverPath = argv[1];
     const std::array entries = {
@@ -76,6 +92,9 @@ int main(int argc, char** argv) {
     };
 
     for (const auto& entry : entries) {
+        if (dsnExists && std::string_view(entry.File) == "odbc.ini") {
+            continue;
+        }
         if (!WriteEntry(entry)) {
             return 1;
         }

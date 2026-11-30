@@ -1,13 +1,21 @@
 # YDB ODBC driver
 
-Linux uses unixODBC; Ubuntu 24.04 amd64 packages are available as CI artifacts. macOS uses iODBC and a source build matching the client architecture. Windows is not packaged or covered by CI.
+Release assets include an Ubuntu 24.04 amd64 `.deb`, a Windows x64 `.zip`, and a macOS arm64 `.pkg`.
 
 ## Install and build
 
-Install an Ubuntu package; it registers the driver but leaves your DSNs unchanged:
+The Ubuntu package registers the driver with unixODBC.
 
 ```sh
 sudo apt install ./ydb-odbc_*.deb
+```
+
+On Windows, extract the ZIP to its installation directory and run `.\register.ps1` from an elevated x64 PowerShell. Use `Driver={YDB}` in the connection string. Run the script with `-Unregister` before removing the extracted files.
+
+On macOS, the installer registers the driver with iODBC and creates the `YDB` system DSN.
+
+```sh
+sudo installer -pkg ./ydb-odbc-*-macos-arm64.pkg -target /
 ```
 
 For a source build, use CMake 3.22+, Ninja and a C11/C++20 compiler. CPM fetches pinned SDK dependencies. On Ubuntu:
@@ -93,6 +101,8 @@ LuaSQL's [commit-error handler](https://github.com/lunarmodules/luasql/blob/491f
 Independent connections and autocommit statements can run concurrently; calls on one handle and statements in an explicit transaction execute in order. Cross-thread `SQLCancel` stops further attempts and discards pending results, but an in-flight RPC can still finish and writes can commit. Keep bound buffers alive until calls finish.
 
 ## CI coverage
+
+[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. The Linux check runs a query against YDB. The Windows and macOS checks load the installed driver through the platform driver manager and read driver metadata.
 
 [Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 25.2–25.4, 26.1–26.3 and trunk. Authentication runs on 26.3 and trunk.
 

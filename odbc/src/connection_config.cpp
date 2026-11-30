@@ -118,12 +118,17 @@ std::string_view RequireNonEmpty(
 }
 
 std::string ReadDsnValue(std::string_view dsn, std::string_view key) {
+#ifdef _WIN32
+    constexpr const char* profile = "ODBC.INI";
+#else
+    constexpr const char* profile = nullptr;
+#endif
     const std::string dsnName(dsn);
     const std::string attribute(key);
     std::vector<char> buffer(256);
     while (buffer.size() <= 1024 * 1024) {
         const int length = SQLGetPrivateProfileString(
-            dsnName.c_str(), attribute.c_str(), "", buffer.data(), static_cast<int>(buffer.size()), nullptr);
+            dsnName.c_str(), attribute.c_str(), "", buffer.data(), static_cast<int>(buffer.size()), profile);
         if (length < 0) {
             return {};
         }
