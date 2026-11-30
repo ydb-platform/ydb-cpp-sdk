@@ -19,23 +19,31 @@ add_library(ydb-odbc SHARED
   src/descriptor.cpp
 )
 
-get_filename_component(_ydb_odbc_library_dir "${ODBC_LIBRARY}" DIRECTORY)
-get_filename_component(_ydb_odbc_library_name "${ODBC_LIBRARY}" NAME)
 if (WIN32)
-  set(_ydb_odbcinst_names odbccp32)
-elseif (_ydb_odbc_library_name MATCHES "[iI][oO][dD][bB][cC]")
-  set(_ydb_odbcinst_names iodbcinst)
+  set(YDB_ODBCINST_LIBRARY odbccp32 CACHE STRING "Windows ODBC installer library")
+  target_sources(ydb-odbc PRIVATE packaging/ydb-odbc.def)
+  target_compile_definitions(ydb-odbc PRIVATE SQL_NOUNICODEMAP)
+  if (MSVC)
+    # The Windows SDK's ODBC installer library references legacy stdio symbols.
+    target_link_libraries(ydb-odbc PRIVATE legacy_stdio_definitions)
+  endif()
 else()
-  set(_ydb_odbcinst_names odbcinst)
+  get_filename_component(_ydb_odbc_library_dir "${ODBC_LIBRARY}" DIRECTORY)
+  get_filename_component(_ydb_odbc_library_name "${ODBC_LIBRARY}" NAME)
+  if (_ydb_odbc_library_name MATCHES "[iI][oO][dD][bB][cC]")
+    set(_ydb_odbcinst_name iodbcinst)
+  else()
+    set(_ydb_odbcinst_name odbcinst)
+  endif()
+  find_library(YDB_ODBCINST_LIBRARY
+    NAMES ${_ydb_odbcinst_name}
+    HINTS "${_ydb_odbc_library_dir}"
+    REQUIRED
+  )
+  unset(_ydb_odbc_library_dir)
+  unset(_ydb_odbc_library_name)
+  unset(_ydb_odbcinst_name)
 endif()
-find_library(YDB_ODBCINST_LIBRARY
-  NAMES ${_ydb_odbcinst_names}
-  HINTS "${_ydb_odbc_library_dir}"
-  REQUIRED
-)
-unset(_ydb_odbc_library_dir)
-unset(_ydb_odbc_library_name)
-unset(_ydb_odbcinst_names)
 
 target_include_directories(ydb-odbc
   PRIVATE
@@ -145,16 +153,22 @@ set(YDB_ODBC_DEBIAN_CONTROL_EXTRA
   "${CMAKE_CURRENT_BINARY_DIR}/debian/postinst;${CMAKE_CURRENT_BINARY_DIR}/debian/prerm"
   CACHE INTERNAL "Debian control scripts for the ydb-odbc package")
 
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ydb-odbc-odbcinst.ini"
-  DESTINATION "${YDB_ODBC_INSTALL_DATADIR}"
-  RENAME odbcinst.ini
-  COMPONENT ydb-odbc
-)
-
-install(TARGETS ydb-odbc
-  LIBRARY DESTINATION "${YDB_ODBC_INSTALL_LIBDIR}"
-  COMPONENT ydb-odbc
-)
+if (WIN32)
+  install(TARGETS ydb-odbc
+    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+    COMPONENT ydb-odbc
+  )
+else()
+  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ydb-odbc-odbcinst.ini"
+    DESTINATION "${YDB_ODBC_INSTALL_DATADIR}"
+    RENAME odbcinst.ini
+    COMPONENT ydb-odbc
+  )
+  install(TARGETS ydb-odbc
+    LIBRARY DESTINATION "${YDB_ODBC_INSTALL_LIBDIR}"
+    COMPONENT ydb-odbc
+  )
+endif()
 
 if (APPLE)
   install(CODE "

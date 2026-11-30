@@ -1,6 +1,17 @@
 name: Build Windows SDK
 description: Build the SDK, examples, and selected unit tests with clang-cl
 
+inputs:
+  configure-args:
+    description: Additional CMake configure arguments, one per line
+    default: ""
+  build-targets:
+    description: Build targets separated by whitespace
+    default: ""
+  post-build-script:
+    description: PowerShell script to run in the build environment
+    default: ""
+
 runs:
   using: composite
   steps:
@@ -39,8 +50,14 @@ runs:
         CCACHE_BASEDIR: ${{ github.workspace }}
         CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
         CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
+        YDB_CONFIGURE_ARGS: ${{ inputs.configure-args }}
+        YDB_BUILD_TARGETS: ${{ inputs.build-targets }}
+        YDB_POST_BUILD_SCRIPT: ${{ inputs.post-build-script }}
       run: |
         $PSNativeCommandUseErrorActionPreference = $true
+        # The Visual Studio shell reloads environment variables through cmd.
+        $configureArgs = @($env:YDB_CONFIGURE_ARGS -split '\r?\n' | Where-Object { $_ })
+        $buildTargets = @($env:YDB_BUILD_TARGETS -split '\s+' | Where-Object { $_ })
         $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
         $vs = & $vswhere -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
         & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
@@ -59,17 +76,26 @@ runs:
           "-DCMAKE_C_COMPILER=$compiler" -DCMAKE_BUILD_TYPE=Release "-DLIBIDN_SOURCE_DIR=$libidn"
         cmake --build .cache/libidn --parallel
 
-        # Start with unit suites that build and run on Windows.
-        $unitTargets = @(
-          'client-connection_string_ut', 'client-embedding_ut', 'client-params_ut',
-          'client-result_ut', 'client-value_ut', 'operation_id_ut', 'time_ut',
-          'yql-public-decimal_ut', 'yql-public-issue_ut'
-        )
+        if ($buildTargets.Count -eq 0) {
+          $unitTargets = @(
+            'client-connection_string_ut', 'client-embedding_ut', 'client-params_ut',
+            'client-result_ut', 'client-value_ut', 'operation_id_ut', 'time_ut',
+            'yql-public-decimal_ut', 'yql-public-issue_ut'
+          )
+          $configureArgs += '-DYDB_SDK_TESTS=ON', "-DYDB_SDK_TEST_TARGETS=$($unitTargets -join ';')"
+          $buildTargets = @('src/all', 'examples/all') + $unitTargets
+        }
         ccache --zero-stats
-        cmake --preset base -DCMAKE_BUILD_TYPE=Release -DYDB_SDK_TESTS=ON `
+        cmake --preset base -DCMAKE_BUILD_TYPE=Release `
           "-DCMAKE_C_COMPILER=$compiler" "-DCMAKE_CXX_COMPILER=$compiler" `
-          "-DYDB_SDK_TEST_TARGETS=$($unitTargets -join ';')" `
           "-DCMAKE_PREFIX_PATH=$prefix" "-DOPENSSL_ROOT_DIR=$prefix" `
-          "-DIDN_INCLUDE_DIR=$libidn/lib" "-DIDN_LIBRARIES=$workspace/.cache/libidn/idn.lib"
-        cmake --build --preset default --target src/all examples/all @unitTargets --parallel
+          "-DIDN_INCLUDE_DIR=$libidn/lib" "-DIDN_LIBRARIES=$workspace/.cache/libidn/idn.lib" @configureArgs
+        cmake --build --preset default --target @buildTargets --parallel
         ccache --show-stats
+        if ($env:YDB_POST_BUILD_SCRIPT) {
+          $env:YDB_WINDOWS_COMPILER = $compiler
+          $env:YDB_WINDOWS_VCPKG_PREFIX = $prefix
+          $env:YDB_WINDOWS_LIBIDN_INCLUDE_DIR = "$libidn/lib"
+          $env:YDB_WINDOWS_LIBIDN_LIBRARY = "$workspace/.cache/libidn/idn.lib"
+          & $env:YDB_POST_BUILD_SCRIPT
+        }
