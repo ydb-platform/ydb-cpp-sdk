@@ -8,7 +8,7 @@ COMPOSE_FILE="${REPO_ROOT}/examples/otel_tracing/docker-compose.yml"
 IMAGE_NAME="${IMAGE_NAME:-ydb-slo-userver-verify}"
 PRESET="${PRESET:-release-test-clang}"
 CONNECTION_STRING="${CONNECTION_STRING:-grpc://127.0.0.1:2136/?database=/local}"
-YDB_IMAGE="${YDB_IMAGE:-ydbplatform/local-ydb:26.2.1.16}"
+YDB_IMAGE="${YDB_IMAGE:-cr.yandex/yc/yandex-docker-local-ydb:25.2.1}"
 YDB_CONTAINER="${YDB_CONTAINER:-ydb-slo-userver-verify-ydb}"
 
 failures=0

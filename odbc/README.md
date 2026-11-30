@@ -94,7 +94,7 @@ Independent connections and autocommit statements can run concurrently; calls on
 
 ## CI coverage
 
-[Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 26.1, 26.2, 26.3, 26.4 and trunk. Authentication runs on 26.2 and newer images.
+[Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 26.1, 26.2, 26.3 and trunk. Authentication runs on 26.3 and trunk.
 
 [Consumer integration](../.github/workflows/odbc-integration.yaml) installs the same Debian package in isolated jobs against `ydbplatform/local-ydb:trunk`. It runs upstream Qt, PHP ext/odbc, PDO_ODBC, Ruby, LuaSQL and R/DBItest suites in both DSN and connection-string modes, plus `isql` and package installation, reinstallation, removal and replacement checks. Releases currently lack an older ODBC package for CI to use. Pass `--previous-package` to the package harness to check an upgrade from an older `.deb`. Reports retain raw failures and distinguish documented consumer defects and unsupported cases.
 
