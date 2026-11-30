@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ydb-version: ["26.1", "26.2", "26.3", trunk]
+        ydb-version: ["25.2", "25.3", "25.4", "26.1", "26.2", "26.3", trunk]
         compiler: [clang, gcc]
     services:
       ydb:
@@ -130,14 +130,16 @@ jobs:
         tar -C build -xzf "integration-build-${{ matrix.compiler }}.tar.gz"
     - name: Test
       shell: bash
+      env:
+        YDB_VERSION: ${{ matrix.ydb-version }}
       run: |
         IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility|OdbcAuthentication)\.'
         ctest -j2 --preset integration \
           -E "${IAM_REGEX}" --no-tests=error --output-on-failure
 
     - name: Test authentication
-      # The 26.1 and 26.2 aliases lack the IAM fixture's startup settings.
-      if: matrix.ydb-version != '26.1' && matrix.ydb-version != '26.2'
+      # The older series images lack the IAM fixture's startup settings.
+      if: matrix.ydb-version == '26.3' || matrix.ydb-version == 'trunk'
       env:
         IAM_YDB_IMAGE: ydbplatform/local-ydb:${{ matrix.ydb-version }}
       run: ./.github/scripts/run_iam_integration_tests.sh
