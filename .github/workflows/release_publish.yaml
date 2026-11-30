@@ -94,6 +94,7 @@ jobs:
             -DYDB_SDK_EXAMPLES=OFF
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON
             -DYDB_SDK_ENABLE_OTEL_TRACE=ON
+            -DYDB_SDK_PACKAGE_LIBIDN=ON
             -DCURL_USE_PKGCONFIG=OFF
           build-targets: all
           post-build-script: ./scripts/package_sdk_windows.ps1
@@ -149,15 +150,11 @@ jobs:
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
             -DYDB_SDK_ENABLE_OTEL_TRACE=ON
           cmake --build --preset default --parallel 3
-          stage="$RUNNER_TEMP/sdk-stage"
           prefix=/usr/local/ydb-cpp-sdk
-          cmake --install build --prefix "$stage"
-          mkdir -p artifacts "$stage/share/licenses/ydb-cpp-sdk"
-          install -m 644 LICENSE "$stage/share/licenses/ydb-cpp-sdk/LICENSE"
-          package="artifacts/ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64.pkg"
-          pkgbuild --root "$stage" --install-location "$prefix" \
-            --identifier tech.ydb.cpp-sdk --version "$YDB_PACKAGE_VERSION" "$package"
-          sudo installer -pkg "$package" -target /
+          package="ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64"
+          cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$package"
+          sudo installer -pkg "artifacts/$package.pkg" -target /
+          test -f "$prefix/share/licenses/ydb-cpp-sdk/LICENSE"
           lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
           cmake -S tests/deb_package/test_project -B "$RUNNER_TEMP/sdk-consumer" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
