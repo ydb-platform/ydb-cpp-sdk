@@ -28,9 +28,9 @@ try {
 # YDB ODBC driver for Windows x64
 
 Extract the ZIP to a permanent directory. In elevated x64 PowerShell, run
-.egister.ps1. Connect from an x64 ODBC application using
+.\register.ps1. Connect from an x64 ODBC application using
 Driver={YDB};Endpoint=grpcs://host:2135;Database=/database.
-Run .egister.ps1 -Unregister before deleting the extracted directory.
+Run .\register.ps1 -Unregister before deleting the extracted directory.
 
 The driver statically links GNU Libidn and libiconv. Their licenses and
 sources are in third_party. The source archive attached to this release
