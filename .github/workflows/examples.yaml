@@ -15,14 +15,13 @@ concurrency:
 jobs:      
   main:
     name: Examples
-    if: github.base_ref != 'odbc-driver-feature'
     runs-on: ubuntu-24.04
     env:
       CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
     strategy:
       fail-fast: false
       matrix:
-        ydb-version: [25.1, trunk]
+        ydb-version: ["26.1.1.22", "26.2.1.16", "26.3.1.29", "26.4.1.3", trunk]
         compiler: [clang, gcc]
     services:
       ydb:

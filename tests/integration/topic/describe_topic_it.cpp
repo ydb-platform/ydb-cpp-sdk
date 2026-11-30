@@ -120,11 +120,6 @@ TEST_F(Describe, TEST_NAME(Location)) {
 }
 
 TEST_F(Describe, TEST_NAME(MetricsLevel)) {
-    char* ydbVersion = std::getenv("YDB_VERSION");
-    if (ydbVersion != nullptr && std::string(ydbVersion) != "trunk") {
-        GTEST_SKIP() << "Skipping test for YDB version " << ydbVersion;
-    }
-
     TTopicClient client(MakeDriver());
 
     // const std::uint32_t MetricsLevelDisabled = 0;

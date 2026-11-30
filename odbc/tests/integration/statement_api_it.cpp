@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <string_view>
 
 #ifndef SQL_ATTR_METADATA_ID
 #define SQL_ATTR_METADATA_ID 10029
@@ -13,9 +14,10 @@ bool HasLegacyRowCounts(SQLHDBC dbc) {
     SQLCHAR version[64] = {};
     EXPECT_EQ(SQLGetInfo(dbc, SQL_DBMS_VER, version, sizeof(version), nullptr), SQL_SUCCESS)
         << GetOdbcError(dbc, SQL_HANDLE_DBC);
-    // This release predates logical affected-row statistics. Keep exact counts
-    // for every other version so an unsupported new release fails visibly.
-    return std::strcmp(reinterpret_cast<const char*>(version), "26.2.1.14") == 0;
+    // These server builds predate logical affected-row statistics.
+    const std::string_view serverVersion(reinterpret_cast<const char*>(version));
+    return serverVersion == "26.1.1.22" || serverVersion == "26.2.1.14" ||
+        serverVersion == "26.2.1.16" || serverVersion == "26.3.1.29";
 }
 }
 
