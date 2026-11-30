@@ -53,7 +53,7 @@ class HarnessTests(unittest.TestCase):
         def unpinned(data, _):
             data["consumers"][0]["runtime_image"] = "ubuntu:24.04"
         def unpinned_ydb(data, _):
-            data["ydb"]["image"] = "ydbplatform/local-ydb:25.2.1"
+            data["ydb"]["image"] = "ydbplatform/local-ydb:26.1.1.22"
         def changed_source(data, _):
             framework(data)["source"]["sha256"] = "0" * 64
         def add_classification(data, outcome, reason, consumer, pattern):

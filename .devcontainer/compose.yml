@@ -20,7 +20,6 @@ services:
       - ../:/workspaces/ydb-cpp-sdk:cached
 
     environment:
-    - YDB_VERSION=24.3
     - YDB_CONNECTION_STRING=grpc://ydb:2136/local
     - YDB_CONNECTION_STRING_SECURE=grpcs://ydb:2135/local
     - YDB_ANONYMOUS_CREDENTIALS=1
@@ -36,7 +35,7 @@ services:
     # (Adding the "ports" property to this file will not forward from a Codespace.)
 
   ydb:
-    image: ghcr.io/ydb-platform/local-ydb:24.3
+    image: ydbplatform/local-ydb:26.2.1.16
     restart: unless-stopped
     hostname: ydb
     platform: linux/amd64

@@ -1,6 +1,6 @@
 services:
   ydb:
-    image: cr.yandex/yc/yandex-docker-local-ydb:25.2.1
+    image: ydbplatform/local-ydb:26.2.1.16
     platform: linux/amd64
     hostname: localhost
     ports:
