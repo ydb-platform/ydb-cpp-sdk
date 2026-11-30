@@ -96,14 +96,6 @@ done
 idn_version="$(cd "$idn_root" && basename "$(pwd -P)")"
 cp "$(brew --cache --build-from-source libidn)" "$payload/libidn-${idn_version%%_*}-source.tar.gz"
 
-mkdir -p "$stage/scripts"
-cat > "$stage/scripts/postinstall" <<'SH'
-#!/bin/sh
-set -eu
-if [ "$3" = / ]; then
-    /Library/ODBC/YDB/ydb-odbc-register-macos /Library/ODBC/YDB/libydb-odbc.dylib
-fi
-SH
-chmod 755 "$stage/scripts/postinstall"
-pkgbuild --root "$stage/root" --scripts "$stage/scripts" --install-location / \
-    --identifier tech.ydb.odbc --version "$version" "$output_dir/ydb-odbc-$version-macos-arm64.pkg"
+cmake -S "$source_dir/odbc/packaging/cpack" -B "$stage/package" -G Ninja \
+    -DYDB_ODBC_PACKAGE_STAGE="$stage/root" -DYDB_ODBC_PACKAGE_VERSION="$version"
+cpack --config "$stage/package/CPackConfig.cmake" -B "$output_dir"
