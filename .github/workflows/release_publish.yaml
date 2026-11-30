@@ -117,7 +117,8 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.commit }}
           persist-credentials: false
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: cache
         with:
           path: |
             .cache/cpm
@@ -156,6 +157,13 @@ jobs:
             -DCMAKE_PREFIX_PATH="$prefix;$dependencies"
           cmake --build "$RUNNER_TEMP/sdk-consumer" --parallel 3
           "$RUNNER_TEMP/sdk-consumer/test_app"
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.cache.outputs.cache-primary-key != '' }}
+        with:
+          path: |
+            .cache/cpm
+            .cache/ccache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         with:
           name: sdk-release-macos-arm64
