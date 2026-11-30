@@ -16,7 +16,8 @@ bool HasLegacyRowCounts(SQLHDBC dbc) {
         << GetOdbcError(dbc, SQL_HANDLE_DBC);
     // These release series predate logical affected-row statistics.
     const std::string_view serverVersion(reinterpret_cast<const char*>(version));
-    return serverVersion.starts_with("26.1.") || serverVersion.starts_with("26.2.") ||
+    return serverVersion.starts_with("25.") || serverVersion.starts_with("stable-25-") ||
+        serverVersion.starts_with("26.1.") || serverVersion.starts_with("26.2.") ||
         serverVersion.starts_with("26.3.") || serverVersion.starts_with("stable-26-2-");
 }
 }
