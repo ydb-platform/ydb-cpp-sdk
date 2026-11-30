@@ -158,7 +158,7 @@ jobs:
           pkgbuild --root "$stage" --install-location "$prefix" \
             --identifier tech.ydb.cpp-sdk --version "$YDB_PACKAGE_VERSION" "$package"
           sudo installer -pkg "$package" -target /
-          lipo -verify_arch arm64 "$prefix/lib/libydb-cpp.a"
+          lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
           cmake -S tests/deb_package/test_project -B "$RUNNER_TEMP/sdk-consumer" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
             -DCMAKE_PREFIX_PATH="$prefix;$dependencies"
