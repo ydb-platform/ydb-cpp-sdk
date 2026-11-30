@@ -144,7 +144,8 @@ jobs:
           stage="$RUNNER_TEMP/sdk-stage"
           prefix=/usr/local/ydb-cpp-sdk
           cmake --install build --prefix "$stage"
-          mkdir -p artifacts
+          mkdir -p artifacts "$stage/share/licenses/ydb-cpp-sdk"
+          install -m 644 LICENSE "$stage/share/licenses/ydb-cpp-sdk/LICENSE"
           package="artifacts/ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64.pkg"
           pkgbuild --root "$stage" --install-location "$prefix" \
             --identifier tech.ydb.cpp-sdk --version "$YDB_PACKAGE_VERSION" "$package"
