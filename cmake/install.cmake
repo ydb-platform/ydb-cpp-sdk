@@ -57,6 +57,25 @@ function(_ydb_sdk_install_targets)
   )
 endfunction()
 
+function(_ydb_sdk_install_global_archive MainTarget ArchiveTarget Component)
+  # These archives contain static registrars that ordinary archive loading drops.
+  set(archive_dir "${CMAKE_INSTALL_LIBDIR}/ydb-cpp-sdk")
+  set(archive_name "${CMAKE_STATIC_LIBRARY_PREFIX}${ArchiveTarget}${CMAKE_STATIC_LIBRARY_SUFFIX}")
+  install(FILES "$<TARGET_FILE:${ArchiveTarget}>"
+    DESTINATION "${archive_dir}" RENAME "${archive_name}"
+    CONFIGURATIONS RELEASE COMPONENT ${Component})
+
+  set(archive_path "$<INSTALL_PREFIX>/${archive_dir}/${archive_name}")
+  if(MSVC)
+    set(archive_option "/WHOLEARCHIVE:${archive_path}")
+  elseif(APPLE)
+    set(archive_option "LINKER:-force_load,${archive_path}")
+  else()
+    set(archive_option "LINKER:--whole-archive,${archive_path},--no-whole-archive")
+  endif()
+  target_link_options(${MainTarget} INTERFACE "$<INSTALL_INTERFACE:${archive_option}>")
+endfunction()
+
 function(_ydb_sdk_directory_install)
   if (NOT ${YDB_SDK_INSTALL})
     return()
