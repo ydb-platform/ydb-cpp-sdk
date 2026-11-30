@@ -5,10 +5,12 @@ find_package(Python3 REQUIRED)
 function(_ydb_sdk_prepare_imported_libc_compat TargetName)
   if(WIN32)
     set(_libc_root "${YDB_SDK_SOURCE_DIR}/contrib/libs/libc_compat")
-    set(_windows_sources memrchr.c explicit_bzero.c stpcpy.c strlcat.c strlcpy.c
-      strcasestr.c strsep.c reallocarray/reallocarray.c src/windows/sys/uio.c)
-    list(TRANSFORM _windows_sources PREPEND "${_libc_root}/")
-    set_property(TARGET ${TargetName} PROPERTY SOURCES "${_windows_sources}")
+    if (TargetName STREQUAL "contrib-libs-libc_compat")
+      set(_windows_sources memrchr.c explicit_bzero.c stpcpy.c strlcat.c strlcpy.c
+        strcasestr.c strsep.c reallocarray/reallocarray.c src/windows/sys/uio.c)
+      list(TRANSFORM _windows_sources PREPEND "${_libc_root}/")
+      set_property(TARGET ${TargetName} PROPERTY SOURCES "${_windows_sources}")
+    endif()
     target_include_directories(${TargetName} PUBLIC
       $<BUILD_INTERFACE:${_libc_root}/include/windows>
       $<BUILD_INTERFACE:${_libc_root}/queue>)
