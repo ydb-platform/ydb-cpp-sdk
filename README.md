@@ -50,6 +50,17 @@ brew install ccache cmake git libidn libiodbc ninja openssl@3 python ragel yasm
 
 `libiodbc` is only required when configuring with `YDB_SDK_ODBC=ON`.
 
+Windows x64:
+
+Use OpenSSL 3.x, GNU Libidn (the `idna.h` API), and Iconv compatible with the
+MSVC static runtime (`/MT`). Put Python, Ragel, Yasm, Ninja, and any dependency
+DLLs on `PATH`. Run from a Visual Studio 2022 Developer PowerShell:
+
+```powershell
+cmake -S . -B build-clang-cl -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH=C:/deps/msvc
+cmake --build build-clang-cl --parallel
+```
+
 ### Clone the ydb-cpp-sdk repository
 
 ```bash
