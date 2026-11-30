@@ -35,7 +35,7 @@ services:
     # (Adding the "ports" property to this file will not forward from a Codespace.)
 
   ydb:
-    image: ydbplatform/local-ydb:26.2.1.16
+    image: ydbplatform/local-ydb:26.2
     restart: unless-stopped
     hostname: ydb
     platform: linux/amd64

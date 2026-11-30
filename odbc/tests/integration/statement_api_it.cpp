@@ -14,10 +14,10 @@ bool HasLegacyRowCounts(SQLHDBC dbc) {
     SQLCHAR version[64] = {};
     EXPECT_EQ(SQLGetInfo(dbc, SQL_DBMS_VER, version, sizeof(version), nullptr), SQL_SUCCESS)
         << GetOdbcError(dbc, SQL_HANDLE_DBC);
-    // These server builds predate logical affected-row statistics.
+    // These release series predate logical affected-row statistics.
     const std::string_view serverVersion(reinterpret_cast<const char*>(version));
-    return serverVersion == "26.1.1.22" || serverVersion == "26.2.1.14" ||
-        serverVersion == "26.2.1.16" || serverVersion == "26.3.1.29";
+    return serverVersion.starts_with("26.1.") || serverVersion.starts_with("26.2.") ||
+        serverVersion.starts_with("26.3.") || serverVersion.starts_with("stable-26-2-");
 }
 }
 
