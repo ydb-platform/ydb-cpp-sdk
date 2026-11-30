@@ -65,7 +65,10 @@ function(_ydb_sdk_install_global_archive MainTarget ArchiveTarget Component)
     DESTINATION "${archive_dir}" RENAME "${archive_name}"
     CONFIGURATIONS RELEASE COMPONENT ${Component})
 
-  set(archive_path "$<INSTALL_PREFIX>/${archive_dir}/${archive_name}")
+  set(archive_path "${archive_dir}/${archive_name}")
+  if (NOT IS_ABSOLUTE "${archive_dir}")
+    set(archive_path "$<INSTALL_PREFIX>/${archive_path}")
+  endif()
   if(MSVC)
     set(archive_option "/WHOLEARCHIVE:${archive_path}")
   elseif(APPLE)
