@@ -8,6 +8,8 @@ $artifacts = New-Item -ItemType Directory -Force artifacts
 $package = Join-Path $artifacts.FullName "ydb-cpp-sdk-$env:YDB_PACKAGE_VERSION-windows-x64.zip"
 
 cmake --install build --prefix $stage
+New-Item -ItemType Directory -Force "$stage/share/licenses/ydb-cpp-sdk" | Out-Null
+Copy-Item LICENSE "$stage/share/licenses/ydb-cpp-sdk"
 Copy-Item $env:YDB_WINDOWS_LIBIDN_LIBRARY "$stage/lib"
 foreach ($header in @('idna.h', 'idn-int.h')) {
     Copy-Item "$env:YDB_WINDOWS_LIBIDN_INCLUDE_DIR/$header" "$stage/include"
