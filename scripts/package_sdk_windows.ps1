@@ -34,7 +34,7 @@ try {
 
 cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
-    "-DCMAKE_CXX_COMPILER=$env:YDB_WINDOWS_COMPILER" `
+    "-DCMAKE_C_COMPILER=$env:YDB_WINDOWS_COMPILER" "-DCMAKE_CXX_COMPILER=$env:YDB_WINDOWS_COMPILER" `
     "-DCMAKE_PREFIX_PATH=$installed;$env:YDB_WINDOWS_VCPKG_PREFIX" `
     "-DOPENSSL_ROOT_DIR=$env:YDB_WINDOWS_VCPKG_PREFIX"
 cmake --build $consumer --parallel

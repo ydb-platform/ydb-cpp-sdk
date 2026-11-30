@@ -55,6 +55,9 @@ runs:
         YDB_POST_BUILD_SCRIPT: ${{ inputs.post-build-script }}
       run: |
         $PSNativeCommandUseErrorActionPreference = $true
+        # The Visual Studio shell reloads environment variables through cmd.
+        $configureArgs = @($env:YDB_CONFIGURE_ARGS -split '\r?\n' | Where-Object { $_ })
+        $buildTargets = @($env:YDB_BUILD_TARGETS -split '\s+' | Where-Object { $_ })
         $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
         $vs = & $vswhere -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
         & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
@@ -73,8 +76,6 @@ runs:
           "-DCMAKE_C_COMPILER=$compiler" -DCMAKE_BUILD_TYPE=Release "-DLIBIDN_SOURCE_DIR=$libidn"
         cmake --build .cache/libidn --parallel
 
-        $configureArgs = @($env:YDB_CONFIGURE_ARGS -split '\r?\n' | Where-Object { $_ })
-        $buildTargets = @($env:YDB_BUILD_TARGETS -split '\s+' | Where-Object { $_ })
         if ($buildTargets.Count -eq 0) {
           $unitTargets = @(
             'client-connection_string_ut', 'client-embedding_ut', 'client-params_ut',

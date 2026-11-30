@@ -97,6 +97,13 @@ jobs:
             -DCURL_USE_PKGCONFIG=OFF
           build-targets: all
           post-build-script: ./scripts/package_sdk_windows.ps1
+      - uses: actions/cache/save@v4
+        if: failure()
+        with:
+          path: |
+            .cache/ccache
+            .cache/vcpkg
+          key: windows-2022-x64-clang-cl-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: sdk-release-windows-x64
