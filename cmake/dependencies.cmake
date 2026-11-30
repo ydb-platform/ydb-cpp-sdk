@@ -169,8 +169,9 @@ else()
   )
   if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Keep Abseil's architecture flag pairs intact after CMake de-duplication.
-    foreach(_target IN ITEMS absl_random_internal_randen_hwaes
-        absl_random_internal_randen_hwaes_impl)
+    foreach(_alias IN ITEMS absl::random_internal_randen_hwaes
+        absl::random_internal_randen_hwaes_impl)
+      get_target_property(_target ${_alias} ALIASED_TARGET)
       get_target_property(_copts ${_target} COMPILE_OPTIONS)
       list(REMOVE_ITEM _copts
         -Xarch_x86_64 -maes -msse4.1 -Xarch_arm64 -march=armv8-a+crypto)
