@@ -195,3 +195,25 @@ jobs:
             ODBC_CONNECTION_STRING="$connection" timeout 120s /usr/bin/runghc odbc/examples/haskell/main.hs > "$RUNNER_TEMP/actual.txt"
             diff -u odbc/examples/haskell/expected.txt "$RUNNER_TEMP/actual.txt"
           done
+      - name: Run native C++ ODBC examples
+        shell: bash
+        run: |
+          driver=$(dpkg-query -L ydb-odbc | grep -E '/libydb-odbc\.so$')
+          for example in basic scheme; do
+            c++ -std=c++20 "-DODBC_DRIVER_PATH=\"$driver\"" \
+              "odbc/examples/$example/main.cpp" -lodbc -o "$RUNNER_TEMP/odbc-$example"
+          done
+
+          ydb='${{ job.services.ydb.id }}'
+          docker exec "$ydb" /ydb -e grpc://localhost:2136 -d /local --no-discovery sql -s \
+            'CREATE TABLE test_table (id Int64, data Utf8, PRIMARY KEY (id));'
+          docker exec "$ydb" /ydb -e grpc://localhost:2136 -d /local --no-discovery sql -s \
+            'UPSERT INTO test_table (id, data) VALUES (CAST(1 AS Int64), "example data"u);'
+
+          timeout 120s "$RUNNER_TEMP/odbc-basic" | tee "$RUNNER_TEMP/actual.txt"
+          grep -Fxq 'Result column 1: 1' "$RUNNER_TEMP/actual.txt"
+          grep -Fxq 'Result column 2: example data' "$RUNNER_TEMP/actual.txt"
+
+          timeout 120s "$RUNNER_TEMP/odbc-scheme" | tee "$RUNNER_TEMP/actual.txt"
+          grep -Fxq 'Table name: test_table' "$RUNNER_TEMP/actual.txt"
+          grep -Fxq 'Table type: TABLE' "$RUNNER_TEMP/actual.txt"
