@@ -107,17 +107,16 @@ int main() {
         return 1;
     }
 
-    while ((ret = SQLFetch(hstmt)) == SQL_SUCCESS || ret == SQL_SUCCESS_WITH_INFO) {
-        if (ret != SQL_SUCCESS) {
-            std::cerr << "Error fetching result" << std::endl;
-            PrintOdbcError(SQL_HANDLE_STMT, hstmt);
-            return 1;
-        }
-
+    while ((ret = SQLFetch(hstmt)) == SQL_SUCCESS) {
         std::cout << "Result column 1: " << value1 << std::endl;
         std::cout << "Result column 2: " << value2 << std::endl;
 
         std::cout << "--------------------------------" << std::endl;
+    }
+
+    if (ret != SQL_NO_DATA) {
+        std::cerr << "Error fetching result" << std::endl;
+        PrintOdbcError(SQL_HANDLE_STMT, hstmt);
     }
 
     std::cout << "8. Cleaning up" << std::endl;
@@ -128,5 +127,5 @@ int main() {
     SQLFreeHandle(SQL_HANDLE_DBC, hdbc);
     SQLFreeHandle(SQL_HANDLE_ENV, henv);
 
-    return 0;
+    return ret == SQL_NO_DATA ? 0 : 1;
 }

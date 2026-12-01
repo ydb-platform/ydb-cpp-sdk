@@ -211,9 +211,7 @@ jobs:
             'UPSERT INTO test_table (id, data) VALUES (CAST(1 AS Int64), "example data"u);'
 
           timeout 120s "$RUNNER_TEMP/odbc-basic" | tee "$RUNNER_TEMP/actual.txt"
-          grep -Fxq 'Result column 1: 1' "$RUNNER_TEMP/actual.txt"
-          grep -Fxq 'Result column 2: example data' "$RUNNER_TEMP/actual.txt"
+          grep -Fx -A 1 'Result column 1: 1' "$RUNNER_TEMP/actual.txt" | grep -Fxq 'Result column 2: example data'
 
           timeout 120s "$RUNNER_TEMP/odbc-scheme" | tee "$RUNNER_TEMP/actual.txt"
-          grep -Fxq 'Table name: test_table' "$RUNNER_TEMP/actual.txt"
-          grep -Fxq 'Table type: TABLE' "$RUNNER_TEMP/actual.txt"
+          grep -Fx -A 1 'Table name: test_table' "$RUNNER_TEMP/actual.txt" | grep -Fxq 'Table type: TABLE'
