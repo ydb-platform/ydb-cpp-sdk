@@ -57,6 +57,11 @@ def load_classifications(data, consumers):
         require(isinstance(match, str) and match.strip(),
                 f"classification {index}: a diagnostic match is required")
         re.compile(match)
+        followup_match = group.get("followup_match")
+        if followup_match is not None:
+            require(isinstance(followup_match, str) and followup_match.strip(),
+                    f"classification {index}: follow-up diagnostic match must be a non-empty string")
+            re.compile(followup_match)
         allow_pass = group.get("allow_pass", False)
         require(isinstance(allow_pass, bool) and (not allow_pass or outcome == "upstream_failure"),
                 f"classification {index}: only upstream failures may allow intermittent passes")
@@ -78,7 +83,10 @@ def load_classifications(data, consumers):
             for pattern in patterns:
                 require(pattern not in grouped[consumer][outcome],
                         f"duplicate classification: {consumer}: {pattern}")
-                grouped[consumer][outcome][pattern] = {"reason": reason, "match": match, "allow_pass": allow_pass}
+                grouped[consumer][outcome][pattern] = {
+                    "reason": reason, "match": match,
+                    "followup_match": followup_match, "allow_pass": allow_pass,
+                }
     return grouped
 def load_registry(path=REGISTRY):
     data = read_yaml(path); require(isinstance(data, dict) and data.get("schema_version") == 2,
@@ -451,10 +459,17 @@ def expected_result(test, expectations):
         return None
     problems = test.get("problems") or [{"message": test.get("message", ""),
                                         "trace": test.get("trace", "")}]
-    if not all(problem.get("kind", status) in ({"failure", "failed"} if status == "failed" else {"skipped"})
-               and re.search(rule["match"], "\n".join(str(problem.get(key, ""))
-                       for key in ("message", "trace", "location"))) for problem in problems):
-        return None
+    allowed_kinds = {"failure", "failed"} if status == "failed" else {"skipped"}
+    followup_match = rule.get("followup_match")
+    matched_primary = False
+    for problem in problems:
+        if problem.get("kind", status) not in allowed_kinds:
+            return None
+        diagnostic = "\n".join(str(problem.get(key, "")) for key in ("message", "trace", "location"))
+        if re.search(rule["match"], diagnostic):
+            matched_primary = True
+        elif not (matched_primary and followup_match and re.search(followup_match, diagnostic)):
+            return None
     return outcome, rule["reason"]
 
 def validate_classified_results(actual, expectations):

@@ -17,7 +17,7 @@ def main(s):
         result=s.command(['gdb','--batch','-ex','run','-ex','bt','--args',*cmd],
                          f'upstream-{index}',env=env|{'ODBC_TEST_CASE':name},check=False)
         if re.search(r'\breceived signal SIG[A-Z0-9]+\b', result.stdout):
-            s.add(name,'failed',result.stdout,attachments=[s.native/f'upstream-{index}.log'])
+            s.add(name,'broken',result.stdout,attachments=[s.native/f'upstream-{index}.log'])
             continue
         for line in result.stdout.splitlines():
             if line.startswith('@YDB_CASE\t'):

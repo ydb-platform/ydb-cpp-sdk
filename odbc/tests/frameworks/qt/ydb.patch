@@ -2649,17 +2649,16 @@
  
      QSqlTableModel model(0, db);
      model.setTable(tbl);
-@@ -1225,7 +1225,8 @@
-     model.insertRow(1);
-     model.setData(model.index(1,0), 55);
+@@ -1227,7 +1227,7 @@
      model.setData(model.index(1,1), QString("null columns"));
--    model.setData(model.index(1,2), QVariant());
-+    // Preserve the Int32 field type; an invalid QVariant is bound by QODBC as SQL_VARBINARY.
-+    model.setData(model.index(1,2), QVariant(QMetaType(QMetaType::Int)));
+     model.setData(model.index(1,2), QVariant());
  
-     model.submitAll();
+-    model.submitAll();
++    QVERIFY_SQL(model, submitAll());
  
-@@ -1393,8 +1394,8 @@
+     if (model.editStrategy() != QSqlTableModel::OnManualSubmit) {
+         QCOMPARE(model.rowCount(), 4);
+@@ -1393,8 +1393,8 @@
      q.exec("PRAGMA foreign_keys = ON;");
      q.exec("DROP TABLE " + tblB);
      q.exec("DROP TABLE " + tblA);
@@ -2670,7 +2669,7 @@
      QVERIFY_SQL(q, exec("INSERT INTO " + tblA + "(a) VALUES (1)"));
      QVERIFY_SQL(q, exec("INSERT INTO " + tblB + "(b) VALUES (1)"));
      if (q.exec("UPDATE " + tblA + " SET a = -1"))
-@@ -1683,7 +1684,7 @@
+@@ -1683,7 +1683,7 @@
      q.exec("DROP SCHEMA " + qTableName("testschema", __FILE__, db) + " CASCADE");
      QVERIFY_SQL( q, exec("create schema " + qTableName("testschema", __FILE__, db)));
      QString tableName = qTableName("testschema", __FILE__, db) + '.' + qTableName("testtable", __FILE__, db);
@@ -2679,7 +2678,7 @@
      QVERIFY_SQL( q, exec("insert into " + tableName + " values(1)"));
      QVERIFY_SQL( q, exec("insert into " + tableName + " values(2)"));
  
-@@ -1722,7 +1723,7 @@
+@@ -1722,7 +1722,7 @@
      if (dbType == QSqlDriver::PostgreSQL)
          QVERIFY_SQL( q, exec("set client_min_messages='warning'"));
  
@@ -2688,7 +2687,7 @@
  
      QSqlTableModel model(0, db);
      model.setTable(qTableName("foo", __FILE__, db));
-@@ -1799,9 +1800,9 @@
+@@ -1799,9 +1799,9 @@
      const QString bigtable(qTableName("bigtable", __FILE__, db));
  
      bool hasTransactions = db.driver()->hasFeature(QSqlDriver::Transactions);
@@ -2700,7 +2699,7 @@
      QVERIFY_SQL( q, prepare("insert into "+bigtable+"(id, name) values (?, ?)"));
      QElapsedTimer timing;
      timing.start();
-@@ -1921,6 +1922,7 @@
+@@ -1921,6 +1921,7 @@
      QSignalSpy modelResetSpy(&model, SIGNAL(modelReset()));
      QSignalSpy spyRowsInserted(&model, SIGNAL(rowsInserted(QModelIndex,int,int)));
      for (int i = 0; i < 10; i++) {
@@ -2708,7 +2707,7 @@
          QVERIFY(model.insertRecord(model.rowCount(), record));
          QCOMPARE(spyRowsInserted.at(i).at(1).toInt(), i+3); // The table already contains three rows
          QCOMPARE(spyRowsInserted.at(i).at(2).toInt(), i+3);
-@@ -1948,14 +1950,14 @@
+@@ -1948,14 +1949,14 @@
      QVERIFY_SQL(attachedDb, open());
      QSqlQuery q(attachedDb);
      tst_Databases::safeDropTables(attachedDb, QStringList() << "atest" << "atest2");
@@ -2726,7 +2725,7 @@
      QVERIFY_SQL(q2, exec("INSERT INTO atest VALUES(3, 'main')"));
      QVERIFY_SQL(q2, exec("ATTACH DATABASE \""+attachedDb.databaseName()+"\" as adb"));
  
-@@ -2046,6 +2048,13 @@
+@@ -2046,6 +2047,13 @@
      QSqlDatabase db = QSqlDatabase::database(dbName);
      CHECK_DATABASE(db);
      const auto test = qTableName("test1", __FILE__, db);
@@ -2740,7 +2739,7 @@
  
      QSqlTableModel model(0, db);
      model.setTable(test);
-@@ -2077,8 +2086,8 @@
+@@ -2077,8 +2085,8 @@
      const auto test = qTableName("test1", __FILE__, db);
  
      QSqlQuery q(db);
@@ -2751,7 +2750,7 @@
  
      QSqlTableModel model(0, db);
      model.setTable(test);
-@@ -2150,8 +2159,8 @@
+@@ -2150,8 +2158,8 @@
          const auto fieldDot = qTableName("fieldDot", __FILE__, db);
          tst_Databases::safeDropTable(db, fieldDot);
          QSqlQuery qry(db);
@@ -2762,7 +2761,7 @@
          QVERIFY_SQL(qry, exec("insert into " + fieldDot + " values(1, 'Andy')"));
          QSqlTableModel model(0, db);
          model.setTable(fieldDot);
-@@ -2163,8 +2172,8 @@
+@@ -2163,8 +2171,8 @@
      {
          tst_Databases::safeDropTable(db, tableDot);
          QSqlQuery qry(db);

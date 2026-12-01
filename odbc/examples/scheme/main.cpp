@@ -62,7 +62,7 @@ int main() {
 
     std::cout << "6. Getting tables" << std::endl;
 
-    SQLCHAR pattern[] = "/local";
+    SQLCHAR pattern[] = "%";
     SQLCHAR tableType[] = "TABLE";
 
     ret = SQLTables(hstmt, NULL, 0, NULL, 0, pattern, SQL_NTS, tableType, SQL_NTS);
@@ -93,17 +93,16 @@ int main() {
         return 1;
     }
 
-    while ((ret = SQLFetch(hstmt)) == SQL_SUCCESS || ret == SQL_SUCCESS_WITH_INFO) {
-        if (ret != SQL_SUCCESS) {
-            std::cerr << "Error fetching result" << std::endl;
-            PrintOdbcError(SQL_HANDLE_STMT, hstmt);
-            return 1;
-        }
-
+    while ((ret = SQLFetch(hstmt)) == SQL_SUCCESS) {
         std::cout << "Table name: " << value1 << std::endl;
         std::cout << "Table type: " << value2 << std::endl;
 
         std::cout << "--------------------------------" << std::endl;
+    }
+
+    if (ret != SQL_NO_DATA) {
+        std::cerr << "Error fetching result" << std::endl;
+        PrintOdbcError(SQL_HANDLE_STMT, hstmt);
     }
 
     std::cout << "8. Cleaning up" << std::endl;
@@ -112,5 +111,5 @@ int main() {
     SQLFreeHandle(SQL_HANDLE_DBC, hdbc);
     SQLFreeHandle(SQL_HANDLE_ENV, henv);
 
-    return 0;
+    return ret == SQL_NO_DATA ? 0 : 1;
 }

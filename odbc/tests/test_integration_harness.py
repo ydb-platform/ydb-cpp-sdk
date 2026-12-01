@@ -6,16 +6,39 @@ FRAMEWORKS = Path(__file__).resolve().parent / "frameworks"
 sys.path.insert(0, str(FRAMEWORKS))
 import harness  # noqa: E402
 class HarnessTests(unittest.TestCase):
-    def test_lua_crash_classification_preserves_driver_failures(self):
+    def test_lua_assertions_are_classified_but_crashes_are_unexpected(self):
         consumer = next(c for c in harness.load_registry()["consumers"] if c["id"] == "lua")
+        expected = consumer["expected"]
+        assertion = "wrong value (846433875314868224 instead of 0)\nin function 'check_close'"
+        test = {"id": "lua.connection_string.close%20objects", "status": "failed", "message": assertion}
+        self.assertEqual(harness.expected_result(test, expected)[0], "upstream_failure")
+        wrong_value = {"id": "lua.dsn.fetch%20two%20values", "status": "failed",
+                       "message": "wrong value (c instead of b)\nin function 'fetch2'"}
+        self.assertEqual(harness.expected_result(wrong_value, expected)[0], "upstream_failure")
         stack = "\n".join(f"#{i}  0x1234 in ?? ()" for i in range(5))
         stack += "\n#5  0x5678 in lua_pcallk ()"
-        for prefix in ("Program", 'Thread 1 "lua5.4"'):
-            crash = prefix + " received signal SIGSEGV, Segmentation fault.\n" + stack
-            test = {"id": "lua.connection_string.close%20objects", "status": "failed", "message": crash}
-            self.assertEqual(harness.expected_result(test, consumer["expected"])[0], "upstream_failure")
-            test["message"] += "\n#6 in SQLGetData from libydb-odbc.so"
-            self.assertIsNone(harness.expected_result(test, consumer["expected"]))
+        crashes = (f'Thread 1 "lua5.4" received signal SIGSEGV\n{stack}',
+                   "Program received signal SIGABRT\n#0 in free\n#1 in cur_fetch",
+                   "Program received signal SIGSEGV\n#0 in SQLGetData from libydb-odbc.so")
+        for crash in crashes:
+            self.assertIsNone(harness.expected_result(dict(test, message=crash), expected))
+            broken = dict(test, status="broken", message=f"{assertion}\n{crash}")
+            self.assertIsNone(harness.expected_result(broken, expected))
+
+    def test_r_missing_table_requires_a_prior_parser_error(self):
+        consumer = next(c for c in harness.load_registry()["consumers"] if c["id"] == "r")
+        expected = consumer["expected"]
+        parser = {"message": "Error: mismatched input '255' expecting {AS, DEFAULT, NOT, NULL}"}
+        missing = {"message": "Cannot find table '/local/dbitest' because it does not exist"}
+        unrelated = {"message": "Error: unexpected internal data conversion failure"}
+        test = {"id": "r.dsn.append_table_new", "status": "failed"}
+        for problems in ([parser], [parser, missing]):
+            self.assertEqual(harness.expected_result(dict(test, problems=problems), expected)[0], "unsupported")
+        for problems in ([missing], [missing, parser], [parser, unrelated]):
+            self.assertIsNone(harness.expected_result(dict(test, problems=problems), expected))
+        for name in ("data_type_create_table", "roundtrip_field_types"):
+            other_test = dict(test, id=f"r.dsn.{name}", problems=[parser, missing])
+            self.assertIsNone(harness.expected_result(other_test, expected))
 
     def registry(self, change=lambda data, root: None):
         context = tempfile.TemporaryDirectory(); self.addCleanup(context.cleanup)
