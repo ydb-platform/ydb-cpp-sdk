@@ -69,15 +69,23 @@
  	assert2 (true, CONN:commit (), "couldn't commit transaction")
  	assert2 (true, CONN:setautocommit (true), "couldn't enable autocommit")
  	-- check resulting table with no records.
-@@ -622,7 +623,7 @@
- 
- 	-- check cursor integrity after trying to close its connection
- 	local conn = CONN_OK (ENV:connect (datasource, username, password))
+@@ -597 +598 @@
+-	local cur0 = CUR_OK(CONN:execute"select count(*) from t")
++	local cur0 = CUR_OK(CONN:execute"select cast(count(*) as Utf8) from t")
+@@ -625,2 +626,2 @@
 -	assert2 (1, conn:execute"insert into t (f1) values (1)", "could not insert a new record")
+-	local cur = CUR_OK (conn:execute (cmd))
 +	assert2 (1, conn:execute"insert into t (f1) values ('1')", "could not insert a new record")
- 	local cur = CUR_OK (conn:execute (cmd))
- 	local ok, err, msg = pcall (conn.close, conn)
- 	assert2 (true, ok, "couldn´t try to close the connection")
++	local cur = CUR_OK (conn:execute ("select f1 from t"))
+@@ -634 +635 @@
+-	assert (cur:fetch(), "corrupted cursor")
++	assert2 ('1', cur:fetch(), "corrupted cursor")
+@@ -649 +650 @@
+-		local cmd = "select * from t"
++		local cmd = "select f1 from t"
+@@ -653 +654 @@
+-		local cur0 = CUR_OK (CONN:execute ("select count(*) from t"))
++		local cur0 = CUR_OK (CONN:execute ("select cast(count(*) as Utf8) from t"))
 @@ -670,7 +671,7 @@
  -- file (or in a string).
  ---------------------------------------------------------------------

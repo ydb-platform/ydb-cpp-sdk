@@ -435,13 +435,13 @@ classifications:
   - outcome: upstream_failure
     reason: LuaSQL reads SQL_C_SLONG into SQLLEN with uninitialized upper bytes and leaves luaL_Buffer stack slots
       on NULL reads; outcomes are intermittent.
-    match: (?s)wrong value \(-?\d{10,} instead of (?:0|1|10)\).*in function \'(?:fetch2|fetch_new_table|fetch_many|unicode_values|rollback|extensions_test|check_close)\'|wrong
+    match: (?s)wrong value \(-?\d{10,} instead of (?:0|1|10)\).*in function \'(?:fetch2|fetch_new_table|fetch_many|unicode_values|rollback|extensions_test)\'|wrong
       value \(c instead of b\).*in function \'fetch2\'
     reference: https://github.com/lunarmodules/luasql/pull/219
     reproducer: repros/lua-fetch.lua
     tests:
       lua:
-      - lua.*.{fetch%20two%20values,fetch%20new%20table,fetch%20many,unicode%20values,rollback,extensions,close%20objects}
+      - lua.*.{fetch%20two%20values,fetch%20new%20table,fetch%20many,unicode%20values,rollback,extensions}
     allow_pass: true
   - outcome: unsupported
     reason: R generic dbDataType emits BIT, DOUBLE PRECISION and bounded VARCHAR/VARBINARY instead of the native types

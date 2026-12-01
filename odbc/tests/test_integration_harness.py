@@ -9,12 +9,15 @@ class HarnessTests(unittest.TestCase):
     def test_lua_assertions_are_classified_but_crashes_are_unexpected(self):
         consumer = next(c for c in harness.load_registry()["consumers"] if c["id"] == "lua")
         expected = consumer["expected"]
-        assertion = "wrong value (846433875314868224 instead of 0)\nin function 'check_close'"
-        test = {"id": "lua.connection_string.close%20objects", "status": "failed", "message": assertion}
+        assertion = "wrong value (846433875314868224 instead of 0)\nin function 'fetch_new_table'"
+        test = {"id": "lua.connection_string.fetch%20new%20table", "status": "failed", "message": assertion}
         self.assertEqual(harness.expected_result(test, expected)[0], "upstream_failure")
         wrong_value = {"id": "lua.dsn.fetch%20two%20values", "status": "failed",
                        "message": "wrong value (c instead of b)\nin function 'fetch2'"}
         self.assertEqual(harness.expected_result(wrong_value, expected)[0], "upstream_failure")
+        close = dict(test, id="lua.connection_string.close%20objects",
+                     message=assertion.replace("fetch_new_table", "check_close"))
+        self.assertIsNone(harness.expected_result(close, expected))
         stack = "\n".join(f"#{i}  0x1234 in ?? ()" for i in range(5))
         stack += "\n#5  0x5678 in lua_pcallk ()"
         crashes = (f'Thread 1 "lua5.4" received signal SIGSEGV\n{stack}',
