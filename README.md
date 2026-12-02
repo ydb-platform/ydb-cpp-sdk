@@ -150,8 +150,9 @@ On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
 `-DCMAKE_PREFIX_PATH="<extracted-sdk>;<vcpkg-static-prefix>"` with
 `openssl:x64-windows-static` and `libiconv:x64-windows-static`.
 
-On Apple Silicon, install the SDK `.pkg`, install the Homebrew prerequisites
-`libidn libidn2 libnghttp2 openssl@3`, and add `/usr/local/ydb-cpp-sdk` and
+On Apple Silicon with macOS 26.0 or later, extract the SDK `.tar.gz` into a
+directory of your choice. Install the Homebrew prerequisites
+`libidn libidn2 libnghttp2 openssl@3` and add the extraction directory and
 the dependency prefixes to `CMAKE_PREFIX_PATH`.
 
 ### Install with package managers
