@@ -1,0 +1,7 @@
+Register the driver from elevated x64 PowerShell. Set $prefix to your vcpkg
+installation's installed/x64-windows-static directory.
+
+  & "$prefix/share/ydb-odbc/register.ps1" -DriverPath "$prefix/bin/ydb-odbc.dll"
+
+Use Driver={YDB} in the ODBC connection string. Before removing the package,
+run the same command with -Unregister.

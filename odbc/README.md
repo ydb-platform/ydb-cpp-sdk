@@ -18,6 +18,30 @@ On macOS, the installer registers the driver with iODBC and creates the `YDB` sy
 sudo installer -pkg ./ydb-odbc-*-macos-arm64.pkg -target /
 ```
 
+On macOS ARM64, Homebrew can build the driver from `main` and install it for iODBC.
+
+```sh
+brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
+driver="$(brew --prefix ydb-platform/ydb-cpp-sdk/ydb-odbc)/lib/libydb-odbc.dylib"
+"$(brew --prefix libiodbc)/bin/iodbctest" \
+  "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local;AuthMode=Anonymous"
+```
+
+On Windows x64, the vcpkg overlay builds the DLL from the SDK checkout. Use Visual Studio 2022 with the C++ and Clang tools and run these commands from the repository root in elevated x64 PowerShell.
+
+```powershell
+$root = "$PWD/build/vcpkg-odbc"
+vcpkg install ydb-odbc:x64-windows-static --classic `
+  "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
+$prefix = "$root/x64-windows-static"
+& "$prefix/share/ydb-odbc/register.ps1" -DriverPath "$prefix/bin/ydb-odbc.dll"
+```
+
+Run the registration command with `-Unregister` before removing the port. Use a fresh install directory when switching source versions.
+
+For managed Windows deployment, IT can install the ZIP through an [App Control managed installer](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/configure-authorized-apps-deployed-with-a-managed-installer) or create [hash allow rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-path-based-rules) for the extracted DLL and any registration script governed by policy. Regenerate hash rules when the files change.
+
 For a source build, use CMake 3.22+, Ninja and a C11/C++20 compiler. CPM fetches pinned SDK dependencies. On Ubuntu:
 
 ```sh
