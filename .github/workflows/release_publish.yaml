@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       commit: ${{ steps.version.outputs.commit }}
+      native_packages: ${{ steps.version.outputs.native_packages }}
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
     steps:
@@ -41,6 +42,11 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [[ -f scripts/package_sdk_windows.ps1 ]]; then
+            echo "native_packages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "native_packages=false" >> "$GITHUB_OUTPUT"
+          fi
 
   linux:
     name: SDK packages (Ubuntu 24.04 x64)
@@ -79,6 +85,7 @@ jobs:
   windows:
     name: SDK package (Windows x64)
     needs: release
+    if: needs.release.outputs.native_packages == 'true'
     runs-on: windows-2022
     env:
       YDB_PACKAGE_VERSION: ${{ needs.release.outputs.version }}
@@ -114,11 +121,13 @@ jobs:
   macos:
     name: SDK package (macOS arm64)
     needs: release
+    if: needs.release.outputs.native_packages == 'true'
     runs-on: macos-26
     env:
       CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
       CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      MACOS_DEPLOYMENT_TARGET: '26.0'
       YDB_PACKAGE_VERSION: ${{ needs.release.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -138,11 +147,13 @@ jobs:
       - name: Install dependencies
         run: brew install ccache libidn libidn2 libnghttp2 openssl@3 ragel yasm
       - name: Build and test package
+        shell: bash
         run: |
           test "$(uname -m)" = arm64
           dependencies="$(brew --prefix libidn);$(brew --prefix libidn2);$(brew --prefix libnghttp2);$(brew --prefix openssl@3)"
           cmake --preset release-clang \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
             -DCMAKE_PREFIX_PATH="$dependencies" \
             -DCURL_USE_PKGCONFIG=OFF \
             -DYDB_SDK_INSTALL=ON \
@@ -150,14 +161,23 @@ jobs:
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
             -DYDB_SDK_ENABLE_OTEL_TRACE=ON
           cmake --build --preset default --parallel 3
-          prefix=/usr/local/ydb-cpp-sdk
+          prefix="$RUNNER_TEMP/ydb-cpp-sdk"
           package="ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64"
           cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$package"
-          sudo installer -pkg "artifacts/$package.pkg" -target /
+          mkdir -p "$prefix"
+          tar -xzf "artifacts/$package.tar.gz" -C "$prefix"
           test -f "$prefix/share/licenses/ydb-cpp-sdk/LICENSE"
-          lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
+          test -f "$prefix/share/licenses/base64/LICENSE"
+          curl_prefix=$("$prefix/bin/curl-config" --prefix)
+          test "$(cd "$curl_prefix" && pwd -P)" = "$(cd "$prefix" && pwd -P)"
+          xcrun lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
+          xcrun lipo "$prefix/bin/protoc" -verify_arch arm64
+          minimum=$(xcrun otool -l "$prefix/bin/protoc" | awk '$1 == "minos" {print $2}')
+          echo "protoc minimum macOS: $minimum"
+          test "$minimum" = "$MACOS_DEPLOYMENT_TARGET"
           cmake -S tests/deb_package/test_project -B "$RUNNER_TEMP/sdk-consumer" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
             -DCMAKE_PREFIX_PATH="$prefix;$dependencies"
           cmake --build "$RUNNER_TEMP/sdk-consumer" --parallel 3
           "$RUNNER_TEMP/sdk-consumer/test_app"
@@ -171,12 +191,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: sdk-release-macos-arm64
-          path: artifacts/*.pkg
+          path: artifacts/*.tar.gz
           if-no-files-found: error
 
   publish:
-    if: needs.release.outputs.tag != ''
     needs: [release, linux, windows, macos]
+    if: >-
+      ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.tag != '' &&
+          needs.linux.result == 'success' &&
+          ((needs.release.outputs.native_packages == 'false' && needs.windows.result == 'skipped' && needs.macos.result == 'skipped') ||
+           (needs.release.outputs.native_packages == 'true' && needs.windows.result == 'success' && needs.macos.result == 'success')) }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
