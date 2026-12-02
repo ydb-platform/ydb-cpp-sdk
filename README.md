@@ -154,6 +154,30 @@ On Apple Silicon, install the SDK `.pkg`, install the Homebrew prerequisites
 `libidn libidn2 libnghttp2 openssl@3`, and add `/usr/local/ydb-cpp-sdk` and
 the dependency prefixes to `CMAKE_PREFIX_PATH`.
 
+### Install with package managers
+
+On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
+prefix paths for the SDK and its dependencies.
+
+```bash
+brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+```
+
+On Windows x64, install the SDK from this checkout with vcpkg. Use Visual
+Studio 2022 with the C++ and Clang tools.
+
+```powershell
+$root = "$PWD/build/vcpkg-sdk"
+vcpkg install ydb-cpp-sdk:x64-windows-static --classic `
+  "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
+```
+
+Configure your CMake project with the vcpkg toolchain, `VCPKG_INSTALLED_DIR`
+set to `$root`, and `VCPKG_TARGET_TRIPLET=x64-windows-static`. Use clang-cl,
+`CMAKE_BUILD_TYPE=Release`, and `CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`.
+Use a fresh install directory when switching SDK revisions.
+
 ### Test
 
 Specify a level of parallelism by passing the `-j<level>` option into the command below (e.g. `-j$(nproc)`)
