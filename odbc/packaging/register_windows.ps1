@@ -1,7 +1,8 @@
 param(
     [ValidatePattern('^[A-Za-z0-9 ._-]+$')]
     [string] $DriverName = 'YDB',
-    [switch] $Unregister
+    [switch] $Unregister,
+    [string] $DriverPath = (Join-Path $PSScriptRoot 'bin\ydb-odbc.dll')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,7 +13,7 @@ if ([Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne 'X64')
 $driverRoot = 'HKLM:\SOFTWARE\ODBC\ODBCINST.INI'
 $driverKey = Join-Path $driverRoot $DriverName
 $driverList = Join-Path $driverRoot 'ODBC Drivers'
-$dll = Join-Path $PSScriptRoot 'bin\ydb-odbc.dll'
+$dll = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DriverPath)
 
 if ($Unregister) {
     if (Test-Path -LiteralPath $driverKey) {
