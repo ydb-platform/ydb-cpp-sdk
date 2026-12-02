@@ -2,6 +2,8 @@
 
 [![Codecov](https://codecov.io/gh/ydb-platform/ydb-cpp-sdk/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ydb-platform/ydb-cpp-sdk)
 
+See the [ODBC driver guide](odbc/README.md) for packages, build instructions, and examples.
+
 ## Building YDB C++ SDK from sources
 
 ### Prerequisites
