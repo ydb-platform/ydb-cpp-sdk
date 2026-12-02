@@ -13,14 +13,18 @@ set(CPACK_PACKAGE_HOMEPAGE_URL "https://ydb.tech")
 set(CPACK_PACKAGE_CONTACT "YDB Team <info@ydb.tech>")
 set(CPACK_RESOURCE_FILE_LICENSE "${YDB_SDK_SOURCE_DIR}/LICENSE")
 
+install(FILES "${base64_SOURCE_DIR}/LICENSE"
+  DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/base64"
+  COMPONENT libydb-cpp)
+
 if (WIN32 OR APPLE)
+  set(CPACK_MONOLITHIC_INSTALL ON)
+  set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
   install(FILES "${YDB_SDK_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/ydb-cpp-sdk")
 
   if (WIN32)
     set(CPACK_GENERATOR ZIP)
-    set(CPACK_MONOLITHIC_INSTALL ON)
-    set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
     option(YDB_SDK_PACKAGE_LIBIDN "Include the release build of Libidn in the SDK package" OFF)
     if (YDB_SDK_PACKAGE_LIBIDN)
       install(FILES "${IDN_LIBRARIES}" DESTINATION "${CMAKE_INSTALL_LIBDIR}")
@@ -34,17 +38,12 @@ if (WIN32 OR APPLE)
         DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/libidn")
     endif()
   else()
-    set(CPACK_GENERATOR productbuild)
-    set(CPACK_PACKAGING_INSTALL_PREFIX "/usr/local/ydb-cpp-sdk")
-    set(CPACK_PRODUCTBUILD_IDENTIFIER "tech.ydb.cpp-sdk")
-    configure_file("${CPACK_RESOURCE_FILE_LICENSE}" LICENSE.txt COPYONLY)
-    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_BINARY_DIR}/LICENSE.txt")
-    get_cmake_property(sdk_package_components COMPONENTS)
-    foreach(component IN LISTS sdk_package_components)
-      string(TOUPPER "${component}" component_upper)
-      set("CPACK_COMPONENT_${component_upper}_REQUIRED" ON)
-    endforeach()
+    set(CPACK_GENERATOR TGZ)
   endif()
+
+  configure_file("${CMAKE_CURRENT_LIST_DIR}/RelocateSDKHelpers.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/RelocateSDKHelpers.cmake" @ONLY)
+  install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/RelocateSDKHelpers.cmake" COMPONENT libydb-cpp)
 
   include(CPack)
   return()

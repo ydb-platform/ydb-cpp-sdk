@@ -108,8 +108,9 @@ vcpkg_cmake_configure(
 )
 vcpkg_cmake_install()
 
-# These files describe the private dependencies, which are loaded by CMake.
+# The private dependencies are exposed through their CMake configurations.
 file(REMOVE_RECURSE "${sdk_prefix}/lib/pkgconfig" "${sdk_prefix}/share/pkgconfig")
+file(REMOVE "${sdk_prefix}/bin/curl-config")
 file(INSTALL
     "${CURRENT_PORT_DIR}/ydb-cpp-sdk-config.cmake"
     "${CURRENT_PORT_DIR}/ydb-cpp-sdk-config-version.cmake"
