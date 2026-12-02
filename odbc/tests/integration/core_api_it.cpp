@@ -615,10 +615,14 @@ TEST(CoreApi, SQLGroupByCapabilities) {
     AllocEnvAndConnect(&env, &dbc);
     ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_STMT, dbc, &stmt), SQL_SUCCESS);
     ExpectInfo<SQLUSMALLINT>(dbc, SQL_GROUP_BY, SQL_GB_GROUP_BY_CONTAINS_SELECT);
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"DROP TABLE IF EXISTS odbc_group_by", SQL_NTS),
+                  stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"CREATE TABLE odbc_group_by "
+        "(id Int32, category Int32, bucket Int32, PRIMARY KEY (id))", SQL_NTS), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"UPSERT INTO odbc_group_by (id, category, bucket) "
+        "VALUES (1, 1, 10), (2, 1, 10), (3, 2, 20)", SQL_NTS), stmt, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)
-        "SELECT category, COUNT(*) AS count FROM AS_TABLE(AsList("
-        "AsStruct(1 AS category, 10 AS bucket), AsStruct(1 AS category, 10 AS bucket), "
-        "AsStruct(2 AS category, 20 AS bucket))) GROUP BY category, bucket ORDER BY category",
+        "SELECT category, COUNT(*) AS count FROM odbc_group_by GROUP BY category, bucket ORDER BY category",
         SQL_NTS), stmt, SQL_HANDLE_STMT);
     for (SQLINTEGER expected : {1, 2}) {
         ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
@@ -629,6 +633,8 @@ TEST(CoreApi, SQLGroupByCapabilities) {
         EXPECT_EQ(count, expected == 1 ? 2 : 1);
     }
     EXPECT_EQ(SQLFetch(stmt), SQL_NO_DATA);
+    CHECK_ODBC_OK(SQLCloseCursor(stmt), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"DROP TABLE odbc_group_by", SQL_NTS), stmt, SQL_HANDLE_STMT);
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);
     SQLFreeHandle(SQL_HANDLE_DBC, dbc);
