@@ -1,0 +1,5 @@
+set(_ydb_sdk_saved_prefix_path "${CMAKE_PREFIX_PATH}")
+list(PREPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_LIST_DIR}/sdk")
+include("${CMAKE_CURRENT_LIST_DIR}/sdk/lib/cmake/ydb-cpp-sdk/ydb-cpp-sdk-config.cmake")
+set(CMAKE_PREFIX_PATH "${_ydb_sdk_saved_prefix_path}")
+unset(_ydb_sdk_saved_prefix_path)
