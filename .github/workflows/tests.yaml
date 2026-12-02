@@ -8,6 +8,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
+      - odbc-driver-feature
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -110,7 +111,7 @@ jobs:
       run: |
         cmake --preset release-test-clang \
           -DCMAKE_PREFIX_PATH="$(brew --prefix libidn);$(brew --prefix libidn2);$(brew --prefix libnghttp2);$(brew --prefix openssl@3)" \
-          -DCURL_USE_PKGCONFIG=OFF
+          -DCURL_USE_PKGCONFIG=OFF -DYDB_SDK_ODBC=OFF
         cmake --build --preset default --parallel 3
         ccache --show-stats
     - name: Save compiler cache
@@ -143,7 +144,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ydb-version: [24.1, 24.2, 24.3, 24.4, 25.1, trunk]
+        ydb-version: ["25.2", "25.3", "25.4", "26.1", "26.2", "26.3", trunk]
         compiler: [clang, gcc]
     services:
       ydb:
@@ -184,19 +185,22 @@ jobs:
         tar -C build -xzf "integration-build-${{ matrix.compiler }}.tar.gz"
     - name: Test
       shell: bash
+      env:
+        YDB_VERSION: ${{ matrix.ydb-version }}
       run: |
-        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility)\.'
+        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility|OdbcAuthentication)\.'
+        ctest -j2 --preset integration \
+          -E "${IAM_REGEX}" --no-tests=error --output-on-failure
 
-        YDB_VERSION=${{ matrix.ydb-version }} ctest -j2 --preset integration \
-          -E "${IAM_REGEX}" --output-on-failure
-
-        case '${{ matrix.ydb-version }}' in
-          25.1|trunk)
-            ./.github/scripts/run_iam_integration_tests.sh
-            ;;
-        esac
+    - name: Test authentication
+      # The older series images lack the IAM fixture's startup settings.
+      if: matrix.ydb-version == '26.3' || matrix.ydb-version == 'trunk'
+      env:
+        IAM_YDB_IMAGE: ydbplatform/local-ydb:${{ matrix.ydb-version }}
+      run: ./.github/scripts/run_iam_integration_tests.sh
 
   test-install:
+    if: github.event_name != 'pull_request' || github.base_ref == 'main'
     name: "Test CMake Install"
     concurrency:
       group: test-install-${{ github.ref }}-${{ matrix.compiler }}
@@ -315,7 +319,7 @@ jobs:
     timeout-minutes: 90
     services:
       ydb:
-        image: ydbplatform/local-ydb:25.1
+        image: ydbplatform/local-ydb:26.2
         ports:
           - 2136:2136
         env:

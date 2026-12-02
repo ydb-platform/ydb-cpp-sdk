@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.22)
+project(ydb-odbc VERSION "${YDB_ODBC_PACKAGE_VERSION}" LANGUAGES NONE)
+
+set(YDB_ODBC_PACKAGE_STAGE "" CACHE PATH "Staged ODBC package contents")
+if (NOT IS_DIRECTORY "${YDB_ODBC_PACKAGE_STAGE}")
+  message(FATAL_ERROR "Set YDB_ODBC_PACKAGE_STAGE to the staged ODBC package directory")
+endif()
+
+install(DIRECTORY "${YDB_ODBC_PACKAGE_STAGE}/" DESTINATION .
+  USE_SOURCE_PERMISSIONS COMPONENT odbc)
+set(CPACK_PACKAGING_INSTALL_PREFIX "/")
+set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
+
+if (WIN32)
+  set(CPACK_GENERATOR ZIP)
+  set(CPACK_PACKAGE_FILE_NAME "ydb-odbc-${PROJECT_VERSION}-windows-x64")
+else()
+  set(CPACK_GENERATOR productbuild)
+  set(CPACK_PACKAGE_FILE_NAME "ydb-odbc-${PROJECT_VERSION}-macos-arm64")
+  set(CPACK_COMPONENTS_ALL odbc)
+  set(CPACK_PRODUCTBUILD_IDENTIFIER tech.ydb)
+  set(CPACK_POSTFLIGHT_ODBC_SCRIPT "${CMAKE_CURRENT_LIST_DIR}/../postinstall_macos.sh")
+  configure_file("${CMAKE_CURRENT_LIST_DIR}/../../../LICENSE" License.txt COPYONLY)
+  set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_BINARY_DIR}/License.txt")
+endif()
+
+include(CPack)
