@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.22)
 project(test_ydb_cpp_sdk)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -13,7 +13,7 @@ endif()
 
 find_package(
     ydb-cpp-sdk REQUIRED CONFIG
-    COMPONENTS Driver Iam OpenTelemetryMetrics OpenTelemetryTrace
+    COMPONENTS Driver Iam OpenTelemetryMetrics OpenTelemetryTrace Resources
 )
 
 foreach(target IN ITEMS gRPC::grpc++ absl::flat_hash_map)
@@ -30,4 +30,5 @@ target_link_libraries(test_app
     YDB-CPP-SDK::Iam
     YDB-CPP-SDK::OpenTelemetryMetrics
     YDB-CPP-SDK::OpenTelemetryTrace
+    YDB-CPP-SDK::Resources
 )
