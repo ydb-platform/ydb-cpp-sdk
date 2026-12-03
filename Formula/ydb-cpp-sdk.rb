@@ -38,6 +38,8 @@ class YdbCppSdk < Formula
   end
 
   test do
+    # Keep Homebrew's SDK C headers from shadowing the libc++ wrappers.
+    ENV.delete "CPATH"
     system "cmake", "-S", pkgshare/"consumer", "-B", "build", "-G", "Ninja",
            "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=#{sdk_prefix_path}"
     system "cmake", "--build", "build"
