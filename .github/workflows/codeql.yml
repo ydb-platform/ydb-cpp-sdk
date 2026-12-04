@@ -21,7 +21,7 @@ jobs:
   analyze:
     name: CodeQL (${{ matrix.language }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.language == 'c-cpp' && 300 || 90 }}
     permissions:
       contents: read
       security-events: write
@@ -56,6 +56,8 @@ jobs:
           CCACHE_DISABLE: '1'
         run: |
           cmake --preset release-clang \
+            -DCMAKE_C_FLAGS_RELEASE="-O0 -DNDEBUG" \
+            -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG" \
             -DYDB_SDK_TESTS=OFF \
             -DYDB_SDK_EXAMPLES=ON \
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
