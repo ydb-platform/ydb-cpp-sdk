@@ -9,6 +9,7 @@ on:
       - packaging/vcpkg/ports/ydb-cpp-sdk/**
       - cmake/**
       - CMakeLists.txt
+      - '**/CMakeLists.txt'
       - tests/deb_package/test_project/**
   workflow_dispatch:
 

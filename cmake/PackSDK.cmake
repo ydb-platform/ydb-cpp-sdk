@@ -66,6 +66,12 @@ if (WIN32 OR APPLE)
   _ydb_sdk_install_dependency_notices(googletest "${googletest_SOURCE_DIR}" LICENSE)
 
   if (WIN32)
+    # Preserve the notices embedded in the vendored Windows libc sources.
+    _ydb_sdk_install_dependency_notices(libc_compat
+      "${YDB_SDK_SOURCE_DIR}/contrib/libs/libc_compat"
+      memrchr.c explicit_bzero.c stpcpy.c strlcat.c strlcpy.c strcasestr.c
+      strsep.c reallocarray/reallocarray.c)
+
     set(CPACK_GENERATOR ZIP)
     option(YDB_SDK_PACKAGE_LIBIDN "Include the release build of Libidn in the SDK package" OFF)
     if (YDB_SDK_PACKAGE_LIBIDN)
@@ -86,6 +92,9 @@ if (WIN32 OR APPLE)
   configure_file("${CMAKE_CURRENT_LIST_DIR}/RelocateSDKHelpers.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/RelocateSDKHelpers.cmake" @ONLY)
   install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/RelocateSDKHelpers.cmake" COMPONENT libydb-cpp)
+  configure_file("${CMAKE_CURRENT_LIST_DIR}/PrepareSDKArchive.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/PrepareSDKArchive.cmake" @ONLY)
+  list(APPEND CPACK_PRE_BUILD_SCRIPTS "${CMAKE_CURRENT_BINARY_DIR}/PrepareSDKArchive.cmake")
 
   include(CPack)
   return()

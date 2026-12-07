@@ -157,6 +157,9 @@ directory of your choice. Install the Homebrew prerequisites
 `libidn libidn2 libnghttp2 openssl@3` and add the extraction directory and
 the dependency prefixes to `CMAKE_PREFIX_PATH`.
 
+Use the installed CMake package configs for the bundled libraries in the
+Windows and macOS archives. Use the SDK's Abseil targets in the same project.
+
 ### Install with package managers
 
 On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake

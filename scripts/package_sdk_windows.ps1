@@ -21,6 +21,14 @@ foreach ($dependency in 'base64', 'protobuf', 'brotli') {
         throw "The packaged SDK is missing the $dependency license."
     }
 }
+foreach ($source in 'stpcpy.c', 'strsep.c') {
+    if (-not (Test-Path "$installed/share/licenses/libc_compat/$source" -PathType Leaf)) {
+        throw "The packaged SDK is missing the notice for $source."
+    }
+}
+if (Test-Path "$installed/bin/curl-config") {
+    throw 'The packaged SDK still includes curl-config.'
+}
 
 cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
