@@ -13,6 +13,12 @@ namespace NYdb::inline V3::NTopic::NTests {
 const bool EnableDirectRead = !std::string{std::getenv("PQ_EXPERIMENTAL_DIRECT_READ") ? std::getenv("PQ_EXPERIMENTAL_DIRECT_READ") : ""}.empty();
 
 void TTopicTestFixture::SetUp() {
+    char* ydbVersion = std::getenv("YDB_VERSION");
+
+    if (EnableDirectRead && ydbVersion != nullptr && std::string(ydbVersion) != "trunk" && std::string(ydbVersion) <= "25.1") {
+        GTEST_SKIP() << "Skipping test for YDB version " << ydbVersion;
+    }
+
     TTopicClient client(MakeDriver());
 
     const auto& testInfo = testing::UnitTest::GetInstance()->current_test_info();

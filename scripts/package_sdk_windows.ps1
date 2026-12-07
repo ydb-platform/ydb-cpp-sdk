@@ -21,6 +21,9 @@ foreach ($dependency in 'base64', 'protobuf', 'brotli') {
         throw "The packaged SDK is missing the $dependency license."
     }
 }
+if (-not (Test-Path "$installed/share/licenses/nlohmann-json/LICENSE.MIT" -PathType Leaf)) {
+    throw 'The packaged SDK is missing the nlohmann/json license.'
+}
 foreach ($source in 'stpcpy.c', 'strsep.c') {
     if (-not (Test-Path "$installed/share/licenses/libc_compat/$source" -PathType Leaf)) {
         throw "The packaged SDK is missing the notice for $source."

@@ -17,6 +17,15 @@ install(FILES "${base64_SOURCE_DIR}/LICENSE"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/base64"
   COMPONENT libydb-cpp)
 
+# OpenTelemetry's OTLP HTTP exporter compiles the JSON headers into its library.
+include(FetchContent)
+FetchContent_GetProperties(nlohmann_json SOURCE_DIR _ydb_sdk_nlohmann_json_source_dir)
+if(_ydb_sdk_nlohmann_json_source_dir)
+  install(FILES "${_ydb_sdk_nlohmann_json_source_dir}/LICENSE.MIT"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/nlohmann-json"
+    COMPONENT libydb-cpp-otel-metrics)
+endif()
+
 if (WIN32 OR APPLE)
   set(CPACK_MONOLITHIC_INSTALL ON)
   set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)

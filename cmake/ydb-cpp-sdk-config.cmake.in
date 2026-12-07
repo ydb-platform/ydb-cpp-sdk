@@ -1,3 +1,6 @@
+@PACKAGE_INIT@
+
+set(_ydb_sdk_install_prefix "${PACKAGE_PREFIX_DIR}")
 set(YDB-CPP-SDK_AVAILABLE_COMPONENTS @YDB-CPP-SDK_AVAILABLE_COMPONENTS@)
 set(YDB-CPP-SDK_COMPONENT_TARGETS @YDB-CPP-SDK_COMPONENT_TARGETS@)
 
@@ -42,32 +45,62 @@ endforeach()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
-if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
-    EXISTS "${CMAKE_CURRENT_LIST_DIR}/../absl/abslConfig.cmake")
-  function(_ydb_sdk_find_bundled_absl)
-    # Resolve Abseil before Protobuf or gRPC can load another ABI from the host.
-    get_filename_component(absl_DIR "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../absl" REALPATH)
-    find_package(absl CONFIG REQUIRED NO_DEFAULT_PATH)
-    get_target_property(_absl_location absl::base IMPORTED_LOCATION_RELEASE)
-    if (NOT _absl_location)
-      get_target_property(_absl_location absl::base IMPORTED_LOCATION)
-    endif()
-    set(_absl_is_bundled FALSE)
-    if (_absl_location)
-      get_filename_component(_absl_location "${_absl_location}" REALPATH)
-      get_filename_component(_sdk_lib_dir "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../.." REALPATH)
-      cmake_path(IS_PREFIX _sdk_lib_dir "${_absl_location}" NORMALIZE _absl_is_bundled)
-    endif()
-    if (NOT _absl_is_bundled)
-      message(FATAL_ERROR "ydb-cpp-sdk requires its bundled Abseil targets. Another package provided absl::base.")
-    endif()
-  endfunction()
-  _ydb_sdk_find_bundled_absl()
-endif()
-
 find_package(IDN REQUIRED)
 find_package(Iconv REQUIRED)
 find_package(OpenSSL REQUIRED)
+
+if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
+    EXISTS "${CMAKE_CURRENT_LIST_DIR}/../absl/abslConfig.cmake")
+  function(_ydb_sdk_find_bundled_dependency package lib_dir target)
+    if (NOT TARGET "${target}")
+      find_package(${package} CONFIG REQUIRED NO_DEFAULT_PATH)
+    endif()
+    if (NOT TARGET "${target}")
+      message(FATAL_ERROR "ydb-cpp-sdk requires its bundled ${package} targets. ${target} is missing.")
+    endif()
+
+    get_filename_component(_lib_dir "${lib_dir}" REALPATH BASE_DIR "${_ydb_sdk_install_prefix}")
+    foreach(_target IN ITEMS "${target}" ${ARGN})
+      if (NOT TARGET "${_target}")
+        continue()
+      endif()
+      get_target_property(_location "${_target}" IMPORTED_LOCATION_RELEASE)
+      if (NOT _location)
+        get_target_property(_location "${_target}" IMPORTED_LOCATION)
+      endif()
+      set(_is_bundled FALSE)
+      if (_location)
+        get_filename_component(_location "${_location}" REALPATH)
+        cmake_path(IS_PREFIX _lib_dir "${_location}" NORMALIZE _is_bundled)
+      endif()
+      if (NOT _is_bundled)
+        message(FATAL_ERROR "ydb-cpp-sdk requires its bundled ${package} targets. Another package provided ${_target}.")
+      endif()
+    endforeach()
+  endfunction()
+
+  function(_ydb_sdk_find_bundled_dependencies)
+    list(PREPEND CMAKE_PREFIX_PATH "${_ydb_sdk_install_prefix}")
+    get_filename_component(absl_DIR "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../absl" REALPATH)
+    # Resolve Abseil before Protobuf or gRPC can load another ABI from the host.
+    _ydb_sdk_find_bundled_dependency(absl "@CMAKE_INSTALL_LIBDIR@" absl::base)
+    if ("@WIN32@" OR "@APPLE@")
+      # gRPC also looks up Protobuf, so keep both package directories in scope.
+      get_filename_component(Protobuf_DIR "@CMAKE_INSTALL_CMAKEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      get_filename_component(gRPC_DIR "@gRPC_INSTALL_CMAKEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      _ydb_sdk_find_bundled_dependency(Protobuf "@CMAKE_INSTALL_LIBDIR@"
+        protobuf::libprotobuf protobuf::libprotobuf-lite)
+      _ydb_sdk_find_bundled_dependency(gRPC "@gRPC_INSTALL_LIBDIR@" gRPC::grpc++ gRPC::grpc)
+      # OpenTelemetry otherwise repeats dependency discovery in its config.
+      set(Protobuf_FOUND TRUE PARENT_SCOPE)
+      set(gRPC_FOUND TRUE PARENT_SCOPE)
+    endif()
+  endfunction()
+  _ydb_sdk_find_bundled_dependencies()
+endif()
+
 if (NOT TARGET protobuf::libprotobuf)
   find_package(Protobuf CONFIG QUIET)
   if (NOT Protobuf_FOUND)
@@ -150,6 +183,7 @@ foreach(ITEM_COMPONENT IN LISTS _ydb_sdk_find_components)
   _find_ydb_sdk_component(${ITEM_COMPONENT})
 endforeach()
 
-@PACKAGE_INIT@
+set(PACKAGE_PREFIX_DIR "${_ydb_sdk_install_prefix}")
+unset(_ydb_sdk_install_prefix)
 
 check_required_components(${_ydb_sdk_package_name})
