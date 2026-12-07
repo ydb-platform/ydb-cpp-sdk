@@ -947,6 +947,11 @@ namespace {
 class TSettingsValidation : public TTopicTestFixture {};
 
 TEST_F(TSettingsValidation, TEST_NAME(TestDifferentDedupParams)) {
+    char* ydbVersion = std::getenv("YDB_VERSION");
+    if (ydbVersion != nullptr && std::string(ydbVersion) != "trunk" && std::string(ydbVersion) < "24.3") {
+        GTEST_SKIP() << "Skipping test for YDB version " << ydbVersion;
+    }
+
     auto driver = MakeDriver();
 
     TTopicClient client(driver);

@@ -103,6 +103,7 @@ jobs:
             -DYDB_SDK_ENABLE_OTEL_TRACE=ON
             -DYDB_SDK_PACKAGE_LIBIDN=ON
             -DCURL_USE_PKGCONFIG=OFF
+            -DCMAKE_DISABLE_FIND_PACKAGE_nlohmann_json=ON
           build-targets: all
           post-build-script: ./scripts/package_sdk_windows.ps1
       - uses: actions/cache/save@v4
@@ -156,6 +157,7 @@ jobs:
             -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
             -DCMAKE_PREFIX_PATH="$dependencies" \
             -DCURL_USE_PKGCONFIG=OFF \
+            -DCMAKE_DISABLE_FIND_PACKAGE_nlohmann_json=ON \
             -DYDB_SDK_INSTALL=ON \
             -DYDB_SDK_EXAMPLES=OFF \
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
@@ -169,6 +171,7 @@ jobs:
           for dependency in ydb-cpp-sdk base64 protobuf brotli; do
             test -f "$prefix/share/licenses/$dependency/LICENSE"
           done
+          test -f "$prefix/share/licenses/nlohmann-json/LICENSE.MIT"
           test ! -e "$prefix/bin/curl-config"
           xcrun lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
           xcrun lipo "$prefix/bin/protoc" -verify_arch arm64
