@@ -146,8 +146,10 @@ target_link_libraries(myapp PRIVATE YDB-CPP-SDK::Driver YDB-CPP-SDK::Table)
 Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` for the Debian packages.
 
 On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
-2022 x64 toolchain, `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`, and
-`-DCMAKE_PREFIX_PATH="<extracted-sdk>;<vcpkg-static-prefix>"` with
+2022 x64 toolchain and `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`. Build in
+Release mode with `-DCMAKE_BUILD_TYPE=Release` for single-config generators
+or `cmake --build <build-dir> --config Release` for multi-config generators.
+Pass `-DCMAKE_PREFIX_PATH="<extracted-sdk>;<vcpkg-static-prefix>"` with
 `openssl:x64-windows-static` and `libiconv:x64-windows-static`.
 
 On Apple Silicon with macOS 26.0 or later, extract the SDK `.tar.gz` into a
@@ -177,6 +179,7 @@ vcpkg install ydb-cpp-sdk:x64-windows-static --classic `
 Configure your CMake project with the vcpkg toolchain, `VCPKG_INSTALLED_DIR`
 set to `$root`, and `VCPKG_TARGET_TRIPLET=x64-windows-static`. Use clang-cl,
 `CMAKE_BUILD_TYPE=Release`, and `CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`.
+Use the SDK's bundled Protobuf, gRPC, and Abseil targets in the same project.
 Use a fresh install directory when switching SDK revisions.
 
 ### Test

@@ -161,13 +161,14 @@ jobs:
             -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
             -DYDB_SDK_ENABLE_OTEL_TRACE=ON
           cmake --build --preset default --parallel 3
-          prefix="$RUNNER_TEMP/ydb-cpp-sdk"
+          prefix="$RUNNER_TEMP/ydb-cpp-sdk, arm64"
           package="ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64"
           cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$package"
           mkdir -p "$prefix"
           tar -xzf "artifacts/$package.tar.gz" -C "$prefix"
-          test -f "$prefix/share/licenses/ydb-cpp-sdk/LICENSE"
-          test -f "$prefix/share/licenses/base64/LICENSE"
+          for dependency in ydb-cpp-sdk base64 protobuf brotli; do
+            test -f "$prefix/share/licenses/$dependency/LICENSE"
+          done
           curl_prefix=$("$prefix/bin/curl-config" --prefix)
           test "$(cd "$curl_prefix" && pwd -P)" = "$(cd "$prefix" && pwd -P)"
           xcrun lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64

@@ -276,7 +276,8 @@ done
 echo "Patching completed"
 echo "RSync..."
 
-rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' $tmp_dir/ $2
+rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' \
+  --filter '- /Formula/' --filter '- /packaging/' "$tmp_dir/" "$2"
 rm -rf $tmp_dir
 
 echo "RSync completed"
