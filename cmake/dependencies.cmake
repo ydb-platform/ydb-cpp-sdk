@@ -476,6 +476,9 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
   set(OPENTELEMETRY_INSTALL ${YDB_SDK_INSTALL} CACHE BOOL "" FORCE)
 
   string(REPLACE "." "_" _ydb_sdk_curl_tag "${YDB_SDK_CURL_VERSION}")
+  if(WIN32)
+    set(_ydb_sdk_curl_tls_option "CURL_USE_SCHANNEL ON")
+  endif()
   CPMAddPackage(
     NAME curl
     GITHUB_REPOSITORY curl/curl
@@ -492,6 +495,7 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
       "CURL_BROTLI OFF"
       "CURL_ZSTD OFF"
       "HTTP_ONLY ON"
+      ${_ydb_sdk_curl_tls_option}
   )
   _ydb_sdk_cpm_package_stub(CURL
     "set(CURL_FOUND TRUE)\nset(CURL_VERSION ${YDB_SDK_CURL_VERSION})\nset(CURL_VERSION_STRING ${YDB_SDK_CURL_VERSION})")

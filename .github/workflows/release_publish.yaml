@@ -169,8 +169,7 @@ jobs:
           for dependency in ydb-cpp-sdk base64 protobuf brotli; do
             test -f "$prefix/share/licenses/$dependency/LICENSE"
           done
-          curl_prefix=$("$prefix/bin/curl-config" --prefix)
-          test "$(cd "$curl_prefix" && pwd -P)" = "$(cd "$prefix" && pwd -P)"
+          test ! -e "$prefix/bin/curl-config"
           xcrun lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
           xcrun lipo "$prefix/bin/protoc" -verify_arch arm64
           minimum=$(xcrun otool -l "$prefix/bin/protoc" | awk '$1 == "minos" {print $2}')

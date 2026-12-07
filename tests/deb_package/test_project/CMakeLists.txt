@@ -32,3 +32,8 @@ target_link_libraries(test_app
     YDB-CPP-SDK::OpenTelemetryTrace
     YDB-CPP-SDK::Resources
 )
+
+if (WIN32)
+    find_package(CURL CONFIG REQUIRED)
+    target_link_libraries(test_app PRIVATE CURL::libcurl)
+endif()
