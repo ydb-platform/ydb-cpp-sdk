@@ -16,8 +16,10 @@ try {
     Pop-Location
 }
 
-if (-not (Test-Path "$installed/share/licenses/base64/LICENSE" -PathType Leaf)) {
-    throw 'The packaged SDK is missing the base64 license.'
+foreach ($dependency in 'base64', 'protobuf', 'brotli') {
+    if (-not (Test-Path "$installed/share/licenses/$dependency/LICENSE" -PathType Leaf)) {
+        throw "The packaged SDK is missing the $dependency license."
+    }
 }
 
 cmake -S tests/deb_package/test_project -B $consumer -G Ninja `

@@ -62,10 +62,22 @@ jobs:
           & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
           $compiler = (Get-Command clang-cl.exe).Source
           $consumer = "$env:RUNNER_TEMP/sdk-vcpkg-consumer"
-          cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
-            "-DCMAKE_C_COMPILER=$compiler" "-DCMAKE_CXX_COMPILER=$compiler" `
-            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
-            "-DVCPKG_INSTALLED_DIR=$env:RUNNER_TEMP/vcpkg-sdk" -DVCPKG_TARGET_TRIPLET=x64-windows-static
+          $configureArgs = @(
+            '-S', 'tests/deb_package/test_project', '-G', 'Ninja',
+            '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded',
+            "-DCMAKE_C_COMPILER=$compiler", "-DCMAKE_CXX_COMPILER=$compiler",
+            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake",
+            "-DVCPKG_INSTALLED_DIR=$env:RUNNER_TEMP/vcpkg-sdk", '-DVCPKG_TARGET_TRIPLET=x64-windows-static'
+          )
+          cmake @configureArgs -B $consumer
           cmake --build $consumer --parallel
           & "$consumer/test_app.exe"
+
+          $preloaded = "$env:RUNNER_TEMP/preloaded-grpc.cmake"
+          'add_library(gRPC::grpc++ INTERFACE IMPORTED)' | Set-Content -LiteralPath $preloaded
+          $PSNativeCommandUseErrorActionPreference = $false
+          $result = cmake @configureArgs -B "${consumer}-preloaded" "-DCMAKE_PROJECT_INCLUDE=$preloaded" 2>&1
+          if ($LASTEXITCODE -eq 0 -or ($result -join ' ') -notmatch 'ydb-cpp-sdk requires its bundled') {
+              Write-Output $result
+              throw 'The SDK must reject a preloaded gRPC target.'
+          }

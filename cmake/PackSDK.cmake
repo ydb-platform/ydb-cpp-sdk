@@ -23,6 +23,48 @@ if (WIN32 OR APPLE)
   install(FILES "${YDB_SDK_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/ydb-cpp-sdk")
 
+  function(_ydb_sdk_install_dependency_notices dependency source_dir)
+    if(NOT source_dir)
+      return()
+    endif()
+    set(notices "")
+    foreach(notice IN LISTS ARGN)
+      list(APPEND notices "${source_dir}/${notice}")
+    endforeach()
+    install(FILES ${notices}
+      DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/${dependency}"
+      COMPONENT libydb-cpp)
+  endfunction()
+
+  # Dependency install rules do not consistently include redistribution notices.
+  if(YDB_SDK_DEPENDENCY_MODE STREQUAL "CPM")
+    _ydb_sdk_install_dependency_notices(zlib "${ZLIB_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(abseil "${abseil-cpp_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(protobuf "${YDB_SDK_PROTOBUF_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(protobuf/utf8-range "${YDB_SDK_PROTOBUF_SOURCE_DIR}"
+      third_party/utf8_range/LICENSE)
+    _ydb_sdk_install_dependency_notices(c-ares "${c-ares_SOURCE_DIR}" LICENSE.md)
+    _ydb_sdk_install_dependency_notices(re2 "${re2_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(grpc "${gRPC_SOURCE_DIR}" LICENSE NOTICE.txt)
+    _ydb_sdk_install_dependency_notices(grpc/utf8-range "${gRPC_SOURCE_DIR}"
+      third_party/utf8_range/LICENSE)
+    _ydb_sdk_install_dependency_notices(brotli "${Brotli_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(xxhash "${xxHash_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(zstd "${zstd_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(bzip2 "${bzip2_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(lz4 "${lz4_SOURCE_DIR}" lib/LICENSE)
+    _ydb_sdk_install_dependency_notices(snappy "${Snappy_SOURCE_DIR}" COPYING)
+    _ydb_sdk_install_dependency_notices(double-conversion "${double-conversion_SOURCE_DIR}" LICENSE)
+    _ydb_sdk_install_dependency_notices(rapidjson "${RapidJSON_SOURCE_DIR}" license.txt)
+    _ydb_sdk_install_dependency_notices(googleapis "${YDB_SDK_GOOGLEAPIS_SOURCE_DIR}" LICENSE)
+  endif()
+  _ydb_sdk_install_dependency_notices(jwt-cpp "${jwt-cpp_SOURCE_DIR}" LICENSE)
+  _ydb_sdk_install_dependency_notices(fastlz "${YDB_SDK_FASTLZ_SOURCE_DIR}" LICENSE.MIT)
+  _ydb_sdk_install_dependency_notices(curl "${curl_SOURCE_DIR}" COPYING)
+  _ydb_sdk_install_dependency_notices(opentelemetry-cpp "${opentelemetry-cpp_SOURCE_DIR}" LICENSE)
+  _ydb_sdk_install_dependency_notices(opentelemetry-proto "${opentelemetry-proto_SOURCE_DIR}" LICENSE)
+  _ydb_sdk_install_dependency_notices(googletest "${googletest_SOURCE_DIR}" LICENSE)
+
   if (WIN32)
     set(CPACK_GENERATOR ZIP)
     option(YDB_SDK_PACKAGE_LIBIDN "Include the release build of Libidn in the SDK package" OFF)
