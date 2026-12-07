@@ -82,3 +82,4 @@ jobs:
               Write-Output $result
               throw 'The SDK must reject a preloaded gRPC target.'
           }
+          exit 0
