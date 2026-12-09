@@ -49,8 +49,7 @@ find_package(IDN REQUIRED)
 find_package(Iconv REQUIRED)
 find_package(OpenSSL REQUIRED)
 
-if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
-    EXISTS "${CMAKE_CURRENT_LIST_DIR}/../absl/abslConfig.cmake")
+if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM")
   function(_ydb_sdk_find_bundled_dependency package lib_dir target)
     if (NOT TARGET "${target}")
       find_package(${package} CONFIG REQUIRED NO_DEFAULT_PATH)
@@ -98,7 +97,9 @@ if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
       set(gRPC_FOUND TRUE PARENT_SCOPE)
     endif()
   endfunction()
-  _ydb_sdk_find_bundled_dependencies()
+  if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/../absl/abslConfig.cmake")
+    _ydb_sdk_find_bundled_dependencies()
+  endif()
 endif()
 
 if (NOT TARGET protobuf::libprotobuf)
@@ -148,9 +149,25 @@ endif()
 if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
     (@YDB_SDK_ENABLE_OTEL_METRICS@ OR @YDB_SDK_ENABLE_OTEL_TRACE@))
   if (_ydb_sdk_needs_otel_metrics OR _ydb_sdk_needs_otel_tracing)
-    get_filename_component(_ydb_sdk_cmake_lib_dir "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
-    list(APPEND CMAKE_PREFIX_PATH "${_ydb_sdk_cmake_lib_dir}")
-    find_package(opentelemetry-cpp CONFIG REQUIRED)
+    function(_ydb_sdk_find_bundled_otel)
+      set(opentelemetry-cpp_DIR "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../opentelemetry-cpp")
+      list(PREPEND CMAKE_PREFIX_PATH "${_ydb_sdk_install_prefix}")
+      find_package(opentelemetry-cpp CONFIG REQUIRED NO_DEFAULT_PATH)
+      _ydb_sdk_find_bundled_dependency(opentelemetry-cpp "@CMAKE_INSTALL_LIBDIR@"
+        opentelemetry-cpp::trace opentelemetry-cpp::metrics
+        opentelemetry-cpp::common opentelemetry-cpp::resources)
+
+      get_target_property(_otel_include opentelemetry-cpp::api INTERFACE_INCLUDE_DIRECTORIES)
+      get_target_property(_otel_definitions opentelemetry-cpp::api INTERFACE_COMPILE_DEFINITIONS)
+      get_filename_component(_otel_include "${_otel_include}" REALPATH)
+      get_filename_component(_sdk_include "@CMAKE_INSTALL_INCLUDEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      if (NOT _otel_include STREQUAL _sdk_include OR
+          NOT "OPENTELEMETRY_ABI_VERSION_NO=2" IN_LIST _otel_definitions)
+        message(FATAL_ERROR "ydb-cpp-sdk requires its bundled opentelemetry-cpp API target with ABI v2.")
+      endif()
+    endfunction()
+    _ydb_sdk_find_bundled_otel()
   endif()
 endif()
 

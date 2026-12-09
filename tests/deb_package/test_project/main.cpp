@@ -5,6 +5,11 @@
 
 #include <iostream>
 
+#ifdef YDB_TEST_BUNDLED_OTEL
+#include <ydb-cpp-sdk/open_telemetry/trace.h>
+#include <opentelemetry/trace/provider.h>
+#endif
+
 #ifdef _WIN32
 #include <curl/curl.h>
 #include <string_view>
@@ -27,6 +32,15 @@ int main() {
         std::cerr << "The installed SDK has no embedded root certificate." << std::endl;
         return 1;
     }
+
+#ifdef YDB_TEST_BUNDLED_OTEL
+    auto traceProvider = NYdb::NTrace::CreateOtelTraceProvider(
+        opentelemetry::trace::Provider::GetTracerProvider());
+    if (!traceProvider || !traceProvider->GetTracer("sdk-package")) {
+        std::cerr << "The installed SDK failed to create an OpenTelemetry tracer." << std::endl;
+        return 1;
+    }
+#endif
 
     auto config = NYdb::TDriverConfig()
         .SetEndpoint("localhost:2136")

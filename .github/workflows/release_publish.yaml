@@ -168,7 +168,7 @@ jobs:
           cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$package"
           mkdir -p "$prefix"
           tar -xzf "artifacts/$package.tar.gz" -C "$prefix"
-          for dependency in ydb-cpp-sdk base64 protobuf brotli; do
+          for dependency in ydb-cpp-sdk base64 protobuf brotli nayuki-md5; do
             test -f "$prefix/share/licenses/$dependency/LICENSE"
           done
           test -f "$prefix/share/licenses/nlohmann-json/LICENSE.MIT"
@@ -180,6 +180,7 @@ jobs:
           test "$minimum" = "$MACOS_DEPLOYMENT_TARGET"
           cmake -S tests/deb_package/test_project -B "$RUNNER_TEMP/sdk-consumer" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
+            -DYDB_TEST_BUNDLED_OTEL=ON \
             -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
             -DCMAKE_PREFIX_PATH="$prefix;$dependencies"
           cmake --build "$RUNNER_TEMP/sdk-consumer" --parallel 3

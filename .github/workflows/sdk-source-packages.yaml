@@ -66,6 +66,7 @@ jobs:
           $configureArgs = @(
             '-S', 'tests/deb_package/test_project', '-G', 'Ninja',
             '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded',
+            '-DYDB_TEST_BUNDLED_OTEL=ON',
             "-DCMAKE_C_COMPILER=$compiler", "-DCMAKE_CXX_COMPILER=$compiler",
             "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake",
             "-DVCPKG_INSTALLED_DIR=$env:RUNNER_TEMP/vcpkg-sdk", '-DVCPKG_TARGET_TRIPLET=x64-windows-static'
