@@ -55,6 +55,7 @@ configure_components() {
 }
 
 apt-get install -y /deb_packages/libydb-cpp-dev_*.deb
+test -f /usr/share/yandex/share/licenses/nayuki-md5/LICENSE
 test -f /usr/share/yandex/lib/cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-core-targets.cmake
 test ! -e /usr/share/yandex/lib/cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-iam-targets.cmake
 test ! -e /usr/share/yandex/lib/cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-otel-metrics-targets.cmake

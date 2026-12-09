@@ -16,6 +16,9 @@ set(CPACK_RESOURCE_FILE_LICENSE "${YDB_SDK_SOURCE_DIR}/LICENSE")
 install(FILES "${base64_SOURCE_DIR}/LICENSE"
   DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/base64"
   COMPONENT libydb-cpp)
+install(FILES "${YDB_SDK_SOURCE_DIR}/third_party/nayuki_md5/LICENSE"
+  DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/nayuki-md5"
+  COMPONENT libydb-cpp)
 
 # OpenTelemetry's OTLP HTTP exporter compiles the JSON headers into its library.
 include(FetchContent)
@@ -84,7 +87,9 @@ if (WIN32 OR APPLE)
     set(CPACK_GENERATOR ZIP)
     option(YDB_SDK_PACKAGE_LIBIDN "Include the release build of Libidn in the SDK package" OFF)
     if (YDB_SDK_PACKAGE_LIBIDN)
-      install(FILES "${IDN_LIBRARIES}" DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+      set(_libidn_recipe "${YDB_SDK_SOURCE_DIR}/.github/actions/build_windows/libidn")
+      install(FILES "${IDN_LIBRARIES}" "${_libidn_recipe}/idn-source.txt"
+        DESTINATION "${CMAKE_INSTALL_LIBDIR}")
       install(FILES "${IDN_INCLUDE_DIR}/idna.h" "${IDN_INCLUDE_DIR}/idn-int.h"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
       install(FILES
@@ -93,6 +98,10 @@ if (WIN32 OR APPLE)
         "${IDN_INCLUDE_DIR}/../COPYING.LESSERv3"
         "${IDN_INCLUDE_DIR}/../COPYINGv2"
         DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/libidn")
+      install(DIRECTORY "${IDN_INCLUDE_DIR}/../"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/sources/libidn")
+      install(FILES "${_libidn_recipe}/CMakeLists.txt"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/sources/libidn")
     endif()
   else()
     set(CPACK_GENERATOR TGZ)
