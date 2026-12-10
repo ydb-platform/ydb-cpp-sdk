@@ -279,6 +279,16 @@ if ! grep -Fxq '    #include <grpc/event_engine/port.h>' "$grpc_common"; then
 #endif' "$grpc_common"
 fi
 
+# MSVC's string_view iterators cannot be passed to pointer-based base64 APIs.
+base64_header="$tmp_dir/src/library/string_utils/base64/base64.h"
+if ! grep -Fxq '#include <string_view>' "$base64_header"; then
+    sed -i '/^#include <string>$/a\#include <string_view>' "$base64_header"
+fi
+sed -i 's/src.begin(), src.end()/src.data(), src.data() + src.size()/g' "$base64_header"
+sed -i -e 's/s.begin(), s.end()/s.data(), s.data() + s.size()/g' \
+    -e 's/s.end() - tailSize/s.data() + s.size() - tailSize/g' \
+    "$tmp_dir/src/library/string_utils/base64/base64.cpp"
+
 rm -rf $tmp_dir/adapters $tmp_dir/client
 
 SED_INCLUDE='(^\s*#include\s*)(<|\")'
