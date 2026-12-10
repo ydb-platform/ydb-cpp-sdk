@@ -265,6 +265,20 @@ cd -
 echo "Copying completed"
 echo "Patching sources..."
 
+# Keep Windows API macros out of the bundled gRPC headers.
+grpc_common="$tmp_dir/src/library/grpc/client/grpc_common.h"
+if ! grep -Fxq '    #include <grpc/event_engine/port.h>' "$grpc_common"; then
+    sed -i '/^#pragma once$/a\
+\
+#if defined(_WIN32)\
+    #ifndef OPTIONAL\
+        #define OPTIONAL\
+    #endif\
+    #include <grpc/event_engine/port.h>\
+    #include <util/system/win_undef.h>\
+#endif' "$grpc_common"
+fi
+
 rm -rf $tmp_dir/adapters $tmp_dir/client
 
 SED_INCLUDE='(^\s*#include\s*)(<|\")'
