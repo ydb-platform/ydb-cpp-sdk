@@ -73,7 +73,6 @@ target_sources(monlib-encode-spack
   PRIVATE
     spack/spack_v1_decoder.cpp
     spack/spack_v1_encoder.cpp
-    spack/varint.cpp
     spack/compression.cpp
 )
 _ydb_sdk_install_targets(TARGETS monlib-encode-spack)
@@ -104,6 +103,7 @@ target_sources(monlib-encode PRIVATE
   encoder.cpp
   encoder_state.cpp
   format.cpp
+  varint.cpp
 )
 generate_enum_serilization(monlib-encode
   ${YDB_SDK_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state_enum.h

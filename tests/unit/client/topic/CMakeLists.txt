@@ -60,7 +60,13 @@ add_ydb_test(NAME client-topic-producer-endpoint_ut
   LABELS unit
 )
 
-# producer_retry_policy_ut.cpp, read_session_kafka_timestamps_ut.cpp,
+add_ydb_test(NAME client-topic-read-session-event_ut
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/topic/ut/read_session_event_ut.cpp
+  LINK_LIBRARIES YDB-CPP-SDK::Topic
+  LABELS unit
+)
+
+# producer_retry_policy_ut.cpp, reader_metrics_ut.cpp, read_session_kafka_timestamps_ut.cpp,
 # reset_offset_ut.cpp, and write_session_connect_ut.cpp use the upstream
 # TTopicSdkTestSetup and ydb/core server fixtures, which are absent from the
 # standalone SDK repository.

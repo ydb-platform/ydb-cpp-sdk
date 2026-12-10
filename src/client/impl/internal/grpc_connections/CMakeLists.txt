@@ -8,6 +8,7 @@ target_link_libraries(impl-internal-grpc_connections PUBLIC
   impl-internal-plain_status
   impl-internal-rpc_request_settings
   impl-internal-sdk_runtime
+  impl-observability-metric_exporter
   client-impl-ydb_stats
   client-resources
   client-types-exceptions
