@@ -1,0 +1,101 @@
+diff --git a/examples/bulk_upsert_simple/main.cpp b/examples/bulk_upsert_simple/main.cpp
+index f30d16279..7237b14c2 100644
+--- a/examples/bulk_upsert_simple/main.cpp
++++ b/examples/bulk_upsert_simple/main.cpp
+@@ -115,7 +115,7 @@ std::string JoinPath(const std::string& basePath, const std::string& path) {
+     std::filesystem::path prefixPathSplit(basePath);
+     prefixPathSplit /= path;
+ 
+-    return prefixPathSplit;
++    return prefixPathSplit.generic_string();
+ }
+ 
+ int main(int argc, char** argv) {
+diff --git a/examples/pagination/pagination.cpp b/examples/pagination/pagination.cpp
+index 4a1a1300d..a2d85f6a4 100644
+--- a/examples/pagination/pagination.cpp
++++ b/examples/pagination/pagination.cpp
+@@ -19,7 +19,7 @@ static std::string JoinPath(const std::string& basePath, const std::string& path
+     std::filesystem::path prefixPathSplit(basePath);
+     prefixPathSplit /= path;
+ 
+-    return prefixPathSplit;
++    return prefixPathSplit.generic_string();
+ }
+ 
+ //! Creates sample table with CrateTable API.
+diff --git a/examples/secondary_index/secondary_index.cpp b/examples/secondary_index/secondary_index.cpp
+index 01177689e..24ee306c0 100644
+--- a/examples/secondary_index/secondary_index.cpp
++++ b/examples/secondary_index/secondary_index.cpp
+@@ -36,5 +36,5 @@ std::string JoinPath(const std::string& prefix, const std::string& path) {
+     std::filesystem::path prefixPathSplit(prefix);
+     prefixPathSplit /= path;
+ 
+-    return prefixPathSplit;
++    return prefixPathSplit.generic_string();
+ }
+diff --git a/examples/secondary_index_builtin/secondary_index.cpp b/examples/secondary_index_builtin/secondary_index.cpp
+index 54edb10dd..e4867bacc 100644
+--- a/examples/secondary_index_builtin/secondary_index.cpp
++++ b/examples/secondary_index_builtin/secondary_index.cpp
+@@ -29,7 +29,7 @@ std::string JoinPath(const std::string& prefix, const std::string& path) {
+     std::filesystem::path prefixPathSplit(prefix);
+     prefixPathSplit /= path;
+ 
+-    return prefixPathSplit;
++    return prefixPathSplit.generic_string();
+ }
+ 
+ 
+diff --git a/examples/ttl/util.h b/examples/ttl/util.h
+index a2a8bd325..e8e7e19d5 100644
+--- a/examples/ttl/util.h
++++ b/examples/ttl/util.h
+@@ -20,7 +20,7 @@ inline std::string JoinPath(const std::string& basePath, const std::string& path
+     std::filesystem::path prefixPathSplit(basePath);
+     prefixPathSplit /= path;
+ 
+-    return prefixPathSplit;
++    return prefixPathSplit.generic_string();
+ }
+ 
+ }
+diff --git a/include/ydb-cpp-sdk/client/iam/common/generic_provider.h b/include/ydb-cpp-sdk/client/iam/common/generic_provider.h
+index 5eadca8c9..69e2fbadf 100644
+--- a/include/ydb-cpp-sdk/client/iam/common/generic_provider.h
++++ b/include/ydb-cpp-sdk/client/iam/common/generic_provider.h
+@@ -10,7 +10,12 @@
+ #include <util/generic/yexception.h>
+ #include <util/string/builder.h>
+ 
+-#include <grpcpp/grpcpp.h>
++#include <grpcpp/channel.h>
++#include <grpcpp/client_context.h>
++#include <grpcpp/create_channel.h>
++#include <grpcpp/security/credentials.h>
++#include <grpcpp/support/channel_arguments.h>
++#include <grpcpp/support/status.h>
+ 
+ #include <chrono>
+ #include <format>
+diff --git a/src/client/topic/impl/common.h b/src/client/topic/impl/common.h
+index ec20f8ef2..79f89aa08 100644
+--- a/src/client/topic/impl/common.h
++++ b/src/client/topic/impl/common.h
+@@ -20,6 +20,7 @@
+ #include <optional>
+ #include <string>
+ #include <string_view>
++#include <type_traits>
+ #include <utility>
+ #include <variant>
+ #include <vector>
+@@ -461,6 +462,7 @@ struct TBaseEventInfo {
+     }
+ 
+     template <class T>
++        requires std::is_constructible_v<TEvent, T&&>
+     TBaseEventInfo(T&& event)
+         : Event(std::forward<T>(event))
+     {}
