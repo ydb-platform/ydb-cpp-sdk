@@ -302,3 +302,10 @@ add_ydb_test(NAME client-metric_buffer_ut GTEST
   LABELS
     unit
 )
+
+add_ydb_test(NAME client-metric_exporter_ut GTEST
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES observability/metric_exporter_ut.cpp
+  LINK_LIBRARIES impl-observability-metric_exporter
+  LABELS unit
+)
