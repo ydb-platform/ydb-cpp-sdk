@@ -116,6 +116,7 @@ namespace NThreading {
             : Future{future}
         {
         }
+
         TFutureAwaitable(NThreading::TFuture<T>&& future) noexcept
             : Future{std::move(future)}
         {
