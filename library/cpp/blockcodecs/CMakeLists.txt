@@ -134,6 +134,7 @@ target_link_libraries(blockcodecs-codecs-zstd.global
     yutil
     ZSTD::ZSTD
     blockcodecs-core
+    streams-zstd
 )
 target_sources(blockcodecs-codecs-zstd.global
   PRIVATE
