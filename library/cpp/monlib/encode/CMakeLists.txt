@@ -31,6 +31,10 @@ target_sources(monlib-encode-json
     json/json_decoder.cpp
     json/json_encoder.cpp
 )
+# The helper is introduced by an upstream import.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/json/json_decoder_helpers.cpp")
+  target_sources(monlib-encode-json PRIVATE json/json_decoder_helpers.cpp)
+endif()
 _ydb_sdk_install_targets(TARGETS monlib-encode-json)
 
 

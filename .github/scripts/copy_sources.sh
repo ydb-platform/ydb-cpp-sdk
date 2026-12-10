@@ -3,6 +3,13 @@ set -euo pipefail
 
 tmp_dir=$(mktemp -d)
 
+# Standalone uses the RapidJSON package's include directory. Normalize both
+# upstream snapshots before diff3 so this spelling does not cause conflicts.
+read_upstream_file() {
+    git -C "$1" show "$2:$3" |
+        sed -E 's|^([[:space:]]*#[[:space:]]*include[[:space:]]*[<"])contrib/libs/rapidjson/include/rapidjson/|\1rapidjson/|'
+}
+
 sync_upstream_tree() {
     local upstream_repo=$1
     local oss_repo=$2
@@ -62,8 +69,8 @@ sync_upstream_tree() {
                     continue
                 fi
 
-                git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
-                git -C "$upstream_repo" show "$current_commit:$new_path" > "$upstream_file"
+                read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
+                read_upstream_file "$upstream_repo" "$current_commit" "$new_path" > "$upstream_file"
                 mkdir -p "$(dirname "$local_target")"
 
                 if cmp -s "$local_file" "$base_file"; then
@@ -86,9 +93,9 @@ sync_upstream_tree() {
                 fi
                 if [ ! -e "$local_file" ]; then
                     mkdir -p "$(dirname "$local_file")"
-                    git -C "$upstream_repo" show "$current_commit:$path" > "$local_file"
+                    read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$local_file"
                 else
-                    git -C "$upstream_repo" show "$current_commit:$path" > "$upstream_file"
+                    read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$upstream_file"
                     if ! cmp -s "$local_file" "$upstream_file"; then
                         echo "Cannot import added upstream file modified locally: $path" >&2
                         conflicts=$((conflicts + 1))
@@ -97,7 +104,7 @@ sync_upstream_tree() {
                 ;;
             D)
                 if [ -e "$local_file" ]; then
-                    git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
+                    read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
                     if cmp -s "$local_file" "$base_file"; then
                         rm "$local_file"
                     else
@@ -116,8 +123,8 @@ sync_upstream_tree() {
                     continue
                 fi
 
-                git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
-                git -C "$upstream_repo" show "$current_commit:$path" > "$upstream_file"
+                read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
+                read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$upstream_file"
 
                 if cmp -s "$local_file" "$upstream_file"; then
                     continue
@@ -220,6 +227,9 @@ cp $2/AGENTS.md $tmp_dir
 sync_upstream_tree "$1" "$2" "$tmp_dir" util
 sync_upstream_tree "$1" "$2" "$tmp_dir" library/cpp managed
 copy_upstream_component "$1" "$tmp_dir" library/cpp/yt/threading
+if [ -f "$tmp_dir/library/cpp/monlib/encode/json/json_decoder_helpers.cpp" ]; then
+    copy_upstream_component "$1" "$tmp_dir" library/cpp/sse
+fi
 sync_upstream_tree "$1" "$2" "$tmp_dir" contrib/libs/libc_compat managed
 sync_upstream_tree "$1" "$2" "$tmp_dir" contrib/libs/lzmasdk managed
 sync_upstream_tree "$1" "$2" "$tmp_dir" tools/enum_parser managed
