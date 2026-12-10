@@ -1,3 +1,9 @@
+if (YDB_SDK_INSTALL AND (WIN32 OR APPLE))
+  # Record the boundary before the SDK and its dependencies add install rules.
+  install(CODE [[list(LENGTH CMAKE_INSTALL_MANIFEST_FILES _ydb_sdk_install_manifest_start)]]
+    COMPONENT libydb-cpp)
+endif()
+
 function(_ydb_sdk_install_targets)
   if (NOT YDB_SDK_INSTALL)
     return()
@@ -69,8 +75,7 @@ function(_ydb_sdk_install_global_archive MainTarget ArchiveTarget Component)
   if (NOT IS_ABSOLUTE "${archive_dir}")
     set(archive_path "$<INSTALL_PREFIX>/${archive_path}")
   endif()
-  set(build_archive_path "$<BUILD_INTERFACE:$<TARGET_FILE:${ArchiveTarget}>>")
-  set(archive_path "${build_archive_path}$<INSTALL_INTERFACE:${archive_path}>")
+  set(archive_path "$<BUILD_INTERFACE:$<TARGET_FILE:${ArchiveTarget}>>$<INSTALL_INTERFACE:${archive_path}>")
   if(MSVC)
     set(archive_option "/WHOLEARCHIVE:${archive_path}")
   elseif(APPLE)
@@ -79,7 +84,7 @@ function(_ydb_sdk_install_global_archive MainTarget ArchiveTarget Component)
     set(archive_option "SHELL:-Xlinker --whole-archive -Xlinker \"${archive_path}\" -Xlinker --no-whole-archive")
   endif()
   target_link_options(${MainTarget} INTERFACE "${archive_option}")
-  set_property(TARGET ${MainTarget} APPEND PROPERTY INTERFACE_LINK_DEPENDS "${build_archive_path}")
+  set_property(TARGET ${MainTarget} APPEND PROPERTY INTERFACE_LINK_DEPENDS "${archive_path}")
 endfunction()
 
 function(_ydb_sdk_directory_install)
