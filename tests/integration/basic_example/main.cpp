@@ -12,8 +12,7 @@ static void ValidateResultSet(const std::vector<NYdb::TColumn>& columns,
                               const std::vector<std::vector<NYdb::TValue>>& values,
                               const NYdb::TResultSet& rs) {
     Ydb::ResultSet protoResultSet;
-    const auto& actual = NYdb::TProtoAccessor::GetProto(rs);
-    if (actual.format() != Ydb::ResultSet::FORMAT_UNSPECIFIED) {
+    if (auto version = std::getenv("YDB_VERSION"); !version || std::string(version) == "trunk") {
         protoResultSet.set_format(Ydb::ResultSet::FORMAT_VALUE);
     }
 
@@ -32,7 +31,7 @@ static void ValidateResultSet(const std::vector<NYdb::TColumn>& columns,
 
     NYdb::TStringType expected, result;
     google::protobuf::TextFormat::PrintToString(protoResultSet, &expected);
-    google::protobuf::TextFormat::PrintToString(actual, &result);
+    google::protobuf::TextFormat::PrintToString(NYdb::TProtoAccessor::GetProto(rs), &result);
 
     ASSERT_EQ(expected, result);
 }
