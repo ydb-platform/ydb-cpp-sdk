@@ -307,6 +307,12 @@ do
          s/(inline\s*namespace\s*)Dev/\1V3/g;' $f
 done
 
+# Preserve standalone Windows adaptations which are absent from the source tree.
+windows_compat="$tmp_dir/.github/scripts/windows-sdk-compat.patch"
+if ! patch --directory="$tmp_dir" -p1 --reverse --batch --dry-run --silent --fuzz=0 < "$windows_compat" > /dev/null; then
+    patch --directory="$tmp_dir" -p1 --forward --batch --fuzz=0 < "$windows_compat"
+fi
+
 echo "Patching completed"
 echo "RSync..."
 
