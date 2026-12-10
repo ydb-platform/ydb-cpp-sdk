@@ -80,11 +80,16 @@ cmake -S $libidnSource -B $libidnBuild -G Ninja `
     "-DLIBIDN_SOURCE_DIR=$libidnSource"
 cmake --build $libidnBuild --parallel
 
+# A later prefix with zstd.lib must not shadow the SDK's zstd_static.lib.
+$externalZstd = Join-Path $env:RUNNER_TEMP 'external-zstd'
+New-Item -ItemType Directory -Force "$externalZstd/lib" | Out-Null
+Set-Content -LiteralPath "$externalZstd/lib/zstd.lib" -Value 'Unexpected external Zstd library'
+
 cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
     -DYDB_TEST_BUNDLED_OTEL=ON `
     "-DCMAKE_C_COMPILER=$env:YDB_WINDOWS_COMPILER" "-DCMAKE_CXX_COMPILER=$env:YDB_WINDOWS_COMPILER" `
-    "-DCMAKE_PREFIX_PATH=$installed;$env:YDB_WINDOWS_VCPKG_PREFIX" `
+    "-DCMAKE_PREFIX_PATH=$installed;$externalZstd;$env:YDB_WINDOWS_VCPKG_PREFIX" `
     "-DOPENSSL_ROOT_DIR=$env:YDB_WINDOWS_VCPKG_PREFIX"
 cmake --build $consumer --parallel
 & "$consumer/test_app.exe"

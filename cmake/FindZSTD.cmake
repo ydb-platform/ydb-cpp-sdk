@@ -11,6 +11,7 @@ find_path(ZSTD_INCLUDE_DIR
 
 find_library(ZSTD_LIBRARIES
   NAMES zstd zstd_static
+  NAMES_PER_DIR
   HINTS $ENV{ZSTD_ROOT}/lib
 )
 
