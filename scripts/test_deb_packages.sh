@@ -24,6 +24,11 @@ for package in \
     fi
 done
 
+relocation_dir=$(mktemp -d)
+trap 'rm -rf "$relocation_dir"' EXIT
+cmake -S "$TEST_DIR/relocation_test" -B "$relocation_dir" -DCMAKE_INSTALL_PREFIX="$relocation_dir/prefix"
+cmake --install "$relocation_dir" --component libydb-cpp
+
 echo "Building test Docker image..."
 docker build -t ydb-cpp-sdk-deb-test "$TEST_DIR"
 
@@ -83,6 +88,14 @@ cd /test_project/build
 cmake -DCMAKE_PREFIX_PATH=/usr/share/yandex ..
 make -j"$(nproc)"
 ./test_app
+
+touch -r ./test_app before-relink
+touch /usr/share/yandex/lib/ydb-cpp-sdk/libclient-resources.global.a
+cmake --build . --parallel "$(nproc)"
+if [ ! ./test_app -nt before-relink ]; then
+    echo "The SDK consumer was not relinked after the resource archive changed."
+    exit 1
+fi
 
 cmake -S /test_project -B /test_project/build-pkgconfig-grpc \
   -DCMAKE_PREFIX_PATH=/usr/share/yandex \
