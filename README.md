@@ -149,8 +149,8 @@ On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
 2022 x64 toolchain and `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`. Build in
 Release mode with `-DCMAKE_BUILD_TYPE=Release` for single-config generators
 or `cmake --build <build-dir> --config Release` for multi-config generators.
-Pass `-DCMAKE_PREFIX_PATH="<extracted-sdk>;<vcpkg-static-prefix>"` with
-`openssl:x64-windows-static` and `libiconv:x64-windows-static`.
+Pass `-DCMAKE_PREFIX_PATH="<sdk>;<dependency-prefix>"` with compatible
+Windows x64 static Release builds of OpenSSL and GNU libiconv.
 
 On Apple Silicon with macOS 26.0 or later, extract the SDK `.tar.gz` into a
 directory of your choice. Install the Homebrew prerequisites
@@ -168,22 +168,21 @@ prefix paths for the SDK and its dependencies.
 ```bash
 brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
 brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+# To update:
+brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
 ```
 
-On Windows x64, install the SDK from this checkout with vcpkg. Use Visual
-Studio 2022 with the C++ and Clang tools.
+On Windows x64, download the SDK's `.nupkg` from GitHub Releases into a folder.
+Use that folder as a Chocolatey source.
 
 ```powershell
-$root = "$PWD/build/vcpkg-sdk"
-vcpkg install ydb-cpp-sdk:x64-windows-static --classic `
-  "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
+choco install ydb-cpp-sdk --source="$PWD"
+# After downloading a newer .nupkg into the folder:
+choco upgrade ydb-cpp-sdk --source="$PWD"
 ```
 
-Configure your CMake project with the vcpkg toolchain, `VCPKG_INSTALLED_DIR`
-set to `$root`, and `VCPKG_TARGET_TRIPLET=x64-windows-static`. Use clang-cl,
-`CMAKE_BUILD_TYPE=Release`, and `CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`.
-Use the SDK's bundled Protobuf, gRPC, and Abseil targets in the same project.
-Use a fresh install directory when switching SDK revisions.
+Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
+in the Windows CMake instructions above.
 
 ### Test
 

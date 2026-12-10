@@ -1,19 +1,55 @@
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
-$installed = Join-Path $env:RUNNER_TEMP 'sdk-installed'
 $consumer = Join-Path $env:RUNNER_TEMP 'sdk-consumer'
+$artifacts = Join-Path $PWD 'artifacts'
 $packageName = "ydb-cpp-sdk-$env:YDB_PACKAGE_VERSION-windows-x64"
-$package = Join-Path $PWD "artifacts/$packageName.zip"
+$package = Join-Path $artifacts "$packageName.zip"
 
-cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$packageName"
+cpack --config build/CPackConfig.cmake -B $artifacts -D "CPACK_PACKAGE_FILE_NAME=$packageName"
 
-New-Item -ItemType Directory $installed | Out-Null
-Push-Location $installed
-try {
-    cmake -E tar xf $package
-} finally {
-    Pop-Location
+$templates = Join-Path $PWD 'packaging/chocolatey'
+$stage = Join-Path $env:RUNNER_TEMP 'sdk-chocolatey'
+$tools = Join-Path $stage 'tools'
+$nuspec = Join-Path $stage 'ydb-cpp-sdk.nuspec'
+New-Item -ItemType Directory -Force $tools | Out-Null
+Copy-Item "$templates/ydb-cpp-sdk.nuspec" $nuspec
+Copy-Item LICENSE "$tools/LICENSE.txt"
+$installScript = Get-Content "$templates/chocolateyInstall.ps1.in" -Raw
+
+function New-SdkChocolateyPackage($archive, $version, $outputDirectory) {
+    $sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+    Copy-Item -LiteralPath $archive -Destination "$tools/ydb-cpp-sdk.zip" -Force
+    $installScript.Replace('@ARCHIVE_SHA256@', $sha256) |
+        Set-Content -LiteralPath "$tools/chocolateyInstall.ps1"
+    @(
+        "Official ZIP: https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v$version/$(Split-Path -Leaf $archive)"
+        "SHA-256: $sha256"
+        'Use Get-FileHash -Algorithm SHA256 to verify the embedded ZIP against the official download.'
+        'Third-party notices and Libidn sources are included in the ZIP.'
+    ) | Set-Content -LiteralPath "$tools/VERIFICATION.txt"
+    choco pack $nuspec "--version=$version" "--output-directory=$outputDirectory"
+}
+
+# Install a small older package to exercise upgrade and stale-file cleanup.
+$upgradeFeed = Join-Path $env:RUNNER_TEMP 'sdk-upgrade-feed'
+New-Item -ItemType Directory $upgradeFeed | Out-Null
+$obsoleteFile = Join-Path $stage 'obsolete-sdk-file.txt'
+$oldArchive = Join-Path $stage 'older-sdk.zip'
+Set-Content -LiteralPath $obsoleteFile -Value 'obsolete'
+Compress-Archive -LiteralPath $obsoleteFile -DestinationPath $oldArchive
+New-SdkChocolateyPackage $oldArchive '0.0.1' $upgradeFeed
+New-SdkChocolateyPackage $package $env:YDB_PACKAGE_VERSION $artifacts
+
+choco install ydb-cpp-sdk --version=0.0.1 "--source=$upgradeFeed" --yes --no-progress
+$installed = Join-Path $env:ChocolateyInstall 'lib/ydb-cpp-sdk/tools/sdk'
+$obsoleteInstalled = Join-Path $installed 'obsolete-sdk-file.txt'
+if (-not (Test-Path -LiteralPath $obsoleteInstalled -PathType Leaf)) {
+    throw 'The older Chocolatey package did not install.'
+}
+choco upgrade ydb-cpp-sdk "--source=$artifacts" --yes --no-progress
+if (Test-Path -LiteralPath $obsoleteInstalled) {
+    throw 'The Chocolatey upgrade left an obsolete SDK file.'
 }
 
 foreach ($dependency in 'base64', 'protobuf', 'brotli', 'nayuki-md5') {
@@ -52,3 +88,8 @@ cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
     "-DOPENSSL_ROOT_DIR=$env:YDB_WINDOWS_VCPKG_PREFIX"
 cmake --build $consumer --parallel
 & "$consumer/test_app.exe"
+
+choco uninstall ydb-cpp-sdk --yes --no-progress
+if (Test-Path -LiteralPath $installed) {
+    throw 'Chocolatey did not remove the installed SDK.'
+}

@@ -1,0 +1,17 @@
+$ErrorActionPreference = 'Stop'
+$tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
+$archive = Join-Path $tools 'ydb-cpp-sdk.zip'
+$sdk = Join-Path $tools 'sdk'
+
+if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '@ARCHIVE_SHA256@') {
+    throw 'The YDB C++ SDK archive checksum does not match.'
+}
+if (Test-Path -LiteralPath $sdk) {
+    Remove-Item -LiteralPath $sdk -Recurse -Force
+}
+Get-ChocolateyUnzip -FileFullPath $archive -Destination $sdk
+
+# Use the SDK's tools via CMake without adding them to the machine PATH.
+Get-ChildItem -LiteralPath $sdk -Filter '*.exe' -File -Recurse | ForEach-Object {
+    New-Item -ItemType File -Path "$($_.FullName).ignore" -Force | Out-Null
+}
