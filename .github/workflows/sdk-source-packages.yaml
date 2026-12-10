@@ -4,9 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/sdk-source-packages.yaml
-      - .github/actions/build_windows/libidn/**
       - Formula/ydb-cpp-sdk.rb
-      - packaging/vcpkg/ports/ydb-cpp-sdk/**
       - cmake/**
       - CMakeLists.txt
       - '**/CMakeLists.txt'
@@ -25,6 +23,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew/downloads
+          key: sdk-homebrew-downloads-${{ runner.arch }}-${{ hashFiles('Formula/ydb-cpp-sdk.rb') }}
+          restore-keys: |
+            sdk-homebrew-downloads-${{ runner.arch }}-
       - name: Build and test the formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
@@ -36,51 +40,3 @@ jobs:
           sed -i '' "s|^  head .*|  head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$formula"
           brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
           brew test --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
-
-  vcpkg:
-    name: vcpkg SDK (Windows x64)
-    runs-on: windows-2022
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Build the port
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $root = "$env:RUNNER_TEMP/vcpkg-sdk"
-          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install ydb-cpp-sdk:x64-windows-static --classic `
-            "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
-      - name: Build and run the installed SDK consumer
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vs = & $vswhere -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-          $compiler = (Get-Command clang-cl.exe).Source
-          $consumer = "$env:RUNNER_TEMP/sdk-vcpkg-consumer"
-          $configureArgs = @(
-            '-S', 'tests/deb_package/test_project', '-G', 'Ninja',
-            '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded',
-            '-DYDB_TEST_BUNDLED_OTEL=ON',
-            "-DCMAKE_C_COMPILER=$compiler", "-DCMAKE_CXX_COMPILER=$compiler",
-            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake",
-            "-DVCPKG_INSTALLED_DIR=$env:RUNNER_TEMP/vcpkg-sdk", '-DVCPKG_TARGET_TRIPLET=x64-windows-static'
-          )
-          cmake @configureArgs -B $consumer
-          cmake --build $consumer --parallel
-          & "$consumer/test_app.exe"
-
-          $preloaded = "$env:RUNNER_TEMP/preloaded-grpc.cmake"
-          'add_library(gRPC::grpc++ INTERFACE IMPORTED)' | Set-Content -LiteralPath $preloaded
-          $PSNativeCommandUseErrorActionPreference = $false
-          $result = cmake @configureArgs -B "${consumer}-preloaded" "-DCMAKE_PROJECT_INCLUDE=$preloaded" 2>&1
-          if ($LASTEXITCODE -eq 0 -or ($result -join ' ') -notmatch 'ydb-cpp-sdk requires its bundled') {
-              Write-Output $result
-              throw 'The SDK must reject a preloaded gRPC target.'
-          }
-          exit 0

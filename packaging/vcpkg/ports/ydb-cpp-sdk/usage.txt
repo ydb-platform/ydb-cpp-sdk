@@ -1,5 +1,0 @@
-Build the application in Release mode with clang-cl and the static MSVC runtime (/MT).
-Use the vcpkg CMake toolchain and the x64-windows-static triplet.
-
-    find_package(ydb-cpp-sdk CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE YDB-CPP-SDK::Driver)

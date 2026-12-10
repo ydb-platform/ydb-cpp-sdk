@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(Libidn LANGUAGES C)
 
+file(TO_CMAKE_PATH "${LIBIDN_SOURCE_DIR}" LIBIDN_SOURCE_DIR)
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
 set(sources
   gl/basename-lgpl.c
