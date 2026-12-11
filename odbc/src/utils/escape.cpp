@@ -301,7 +301,8 @@ struct TSqlScanner {
 
     bool RewriteConvert(size_t& pos, size_t end, bool parameters) {
         constexpr std::string_view Token = "CONVERT";
-        if (pos + Token.size() > end || !EqualNoCase(Sql_.substr(pos, Token.size()), Token)) {
+        if (pos + Token.size() > end || (pos > 0 && Sql_[pos - 1] == '$')
+            || !StartsWithKeyword(Sql_, pos, Token)) {
             return false;
         }
         size_t open = SkipTrivia(pos + Token.size(), end);
@@ -357,8 +358,16 @@ struct TSqlScanner {
             || !std::isdigit(static_cast<unsigned char>(Sql_[pos + 2]))) {
             return false;
         }
+        size_t digitsEnd = pos + 2;
+        while (digitsEnd < end && std::isdigit(static_cast<unsigned char>(Sql_[digitsEnd]))) {
+            ++digitsEnd;
+        }
+        if (digitsEnd < end && (std::isalnum(static_cast<unsigned char>(Sql_[digitsEnd]))
+            || Sql_[digitsEnd] == '_')) {
+            return false;
+        }
         unsigned value = 0;
-        for (size_t i = pos + 2; i < end && std::isdigit(static_cast<unsigned char>(Sql_[i])); ++i) {
+        for (size_t i = pos + 2; i < digitsEnd; ++i) {
             value = value * 10 + static_cast<unsigned>(Sql_[i] - '0');
             if (value > MaxParameters) {
                 throw std::length_error("Too many parameters (maximum 32767)");
@@ -511,8 +520,15 @@ std::optional<bool> GetDeclaredParamOptionality(
                     && sql[token + param.size()] != '_'))) {
             token = scanner.SkipSqlTrivia(token + param.size(), semicolon);
             if (StartsWithKeyword(sql, token, "AS")) {
-                const std::string_view type = TrimTrailingSqlTrivia(
-                    sql.substr(token + 2, semicolon - token - 2));
+                const size_t start = scanner.SkipSqlTrivia(token + 2, semicolon);
+                const std::string_view type = TrimTrailingSqlTrivia(sql.substr(start, semicolon - start));
+                constexpr std::string_view optional = "Optional";
+                if (StartsWithKeyword(type, 0, optional)) {
+                    const size_t angle = scanner.SkipSqlTrivia(start + optional.size(), semicolon);
+                    if (angle < semicolon && sql[angle] == '<') {
+                        return true;
+                    }
+                }
                 return !type.empty() && type.back() == '?';
             }
         }

@@ -66,7 +66,7 @@ protected:
         }
     }
 
-    void Connect(std::string_view authenticationAttributes) {
+    void Connect(std::string_view authenticationAttributes, bool expectAuthFailure = false) {
         Disconnect();
         ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, Env_, &Dbc_), SQL_SUCCESS);
         std::string connectionString = "Driver=" ODBC_DRIVER_PATH ";Endpoint=" + Endpoint_ +
@@ -74,7 +74,15 @@ protected:
         const SQLRETURN rc = SQLDriverConnect(
             Dbc_, nullptr, reinterpret_cast<SQLCHAR*>(connectionString.data()), SQL_NTS,
             nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
+        if (expectAuthFailure && rc == SQL_ERROR) {
+            const std::string error = GetOdbcError(Dbc_, SQL_HANDLE_DBC);
+            EXPECT_TRUE(SqlStatePrefix(error, "28000")) << error;
+            return;
+        }
         CHECK_ODBC_OK(rc, Dbc_, SQL_HANDLE_DBC);
+        if (expectAuthFailure) {
+            ExpectSelectOneAuthFailure();
+        }
     }
 
     void Disconnect() {
@@ -129,8 +137,7 @@ TEST_F(OdbcAuthentication, TokenAndAccessTokenAlias) {
 }
 
 TEST_F(OdbcAuthentication, Anonymous) {
-    ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=Anonymous;"));
-    ASSERT_NO_FATAL_FAILURE(ExpectSelectOneAuthFailure());
+    ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=Anonymous;", true));
 }
 
 TEST_F(OdbcAuthentication, StaticUserAndPasswordAliases) {
@@ -233,10 +240,9 @@ TEST_F(OdbcAuthentication, OAuth2TokenExchangeFile) {
     TFileOutput(configPath).Write(
         R"({"subject-credentials":{"type":"Fixed","token":"odbc-subject-token","token-type":"urn:ietf:params:oauth:token-type:access_token"}})");
 
-    ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=OAuth2;OAuth2KeyFile=" + std::string(configPath) +
-        ";IamEndpoint=" + server.GetEndpoint() + ";"));
     // The local IAM fixture accepts builtin tokens, not OAuth "Bearer" credentials.
-    ASSERT_NO_FATAL_FAILURE(ExpectSelectOneAuthFailure());
+    ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=OAuth2;OAuth2KeyFile=" + std::string(configPath) +
+        ";IamEndpoint=" + server.GetEndpoint() + ";", true));
     server.CheckExpectations();
 }
 

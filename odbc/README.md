@@ -56,7 +56,7 @@ sudo odbcinst -i -d -f /usr/local/share/ydb-odbc/odbcinst.ini
 
 The build produces `build/odbc/libydb-odbc.so`. Use `release-gcc` for GCC. To build a Debian package instead, run `YDB_DEB_COMPONENTS=ydb-odbc ./scripts/build_cpack_deb_packages.sh` on Ubuntu 24.04; it installs build dependencies and writes packages to `build-deb/packages`.
 
-On macOS, install Xcode command-line tools and the [OpenLink iODBC SDK](https://www.iodbc.org/dataspace/doc/iodbc/wiki/iodbcWiki/Downloads) frameworks in `/Library/Frameworks`. Pin iODBC paths to avoid mixing driver managers, and use static dependencies:
+On macOS, install Xcode command-line tools. Pin Homebrew's iODBC paths to avoid mixing driver managers, and use static dependencies:
 
 ```sh
 brew install cmake ninja pkg-config python ragel yasm libidn libiodbc openssl@3

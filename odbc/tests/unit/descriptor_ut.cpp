@@ -67,6 +67,37 @@ TEST_F(TOdbcDescriptor, FetchUsesLatestColumnBinding) {
     EXPECT_EQ(second, SQL_INTEGER);
 }
 
+TEST_F(TOdbcDescriptor, DescriptorRecordsUseFixedSizeBindings) {
+    SQL_TIMESTAMP_STRUCT timestamps[2] = {};
+    SQL_NUMERIC_STRUCT amounts[2] = {};
+    ASSERT_EQ(Descriptor_.SetDescRec(1, SQL_DATETIME, SQL_CODE_TIMESTAMP, 0, 0, 0,
+        timestamps, nullptr, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(Descriptor_.SetDescRec(2, SQL_C_NUMERIC, 0, 0, 0, 0,
+        amounts, nullptr, nullptr), SQL_SUCCESS);
+    TDescriptorState snapshot;
+    uint64_t generation = 0;
+    Lock_.unlock();
+    Descriptor_.Snapshot(snapshot, generation);
+    ASSERT_TRUE(snapshot.FindRecord(1));
+    ASSERT_TRUE(snapshot.FindRecord(2));
+    EXPECT_EQ(snapshot.FindRecord(1)->Type, SQL_C_TYPE_TIMESTAMP);
+    EXPECT_EQ(snapshot.ResolveBinding(*snapshot.FindRecord(1), 1).Data, &timestamps[1]);
+    EXPECT_EQ(snapshot.ResolveBinding(*snapshot.FindRecord(2), 1).Data, &amounts[1]);
+}
+
+TEST(OdbcDescriptor, CopyErrorBelongsToTarget) {
+    TConnection connection;
+    TDescriptor source(&connection);
+    TDescriptor target(&connection, EDescType::ImpRow);
+    source.AddError("HY000", 0, "Previous source error");
+    EXPECT_EQ(TDescriptor::Copy(&source, &target), SQL_ERROR);
+    SQLCHAR state[6] = {};
+    ASSERT_EQ(target.GetDiagRec(1, state, nullptr, nullptr, 0, nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(reinterpret_cast<char*>(state), "HY016");
+    ASSERT_EQ(source.GetDiagRec(1, state, nullptr, nullptr, 0, nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(reinterpret_cast<char*>(state), "HY000");
+}
+
 TEST(OdbcStatement, NoOpUnbindPreservesDescriptorGenerations) {
     TConnection connection;
     TStatement statement(&connection);
