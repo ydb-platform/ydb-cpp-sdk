@@ -100,7 +100,7 @@ SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func) {
     try {
         SQLRETURN ret = InvokeOdbc(std::forward<Fn>(func), owner);
         if constexpr (Mode == ECallMode::Ordinary && std::is_same_v<Handle, TStatement>) {
-            const bool canceled = owner->FinishExecution();
+            const bool canceled = owner->FinishExecution(SQL_SUCCEEDED(ret));
             executionFinished = true;
             if (canceled && ret == SQL_NEED_DATA) {
                 ret = owner->AddError("HY008", 0, "Operation canceled");

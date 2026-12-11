@@ -90,6 +90,7 @@ std::span<const TSqlTypeSpec> GetSqlTypeSpecs();
 const TSqlTypeSpec* FindSqlTypeSpec(SQLSMALLINT sqlType);
 SQLLEN GetDisplaySize(SQLSMALLINT sqlType, SQLLEN size, bool isUnsigned = false);
 SQLULEN GetCTypeSize(SQLSMALLINT cType, SQLLEN variableLength);
+SQLSMALLINT ResolveCType(SQLSMALLINT cType, SQLSMALLINT sqlType, bool isUnsigned = false);
 std::string MapSqlTypeToken(std::string_view sqlType);
 std::optional<TParamTypeSpec> ResolveParamType(const TBoundParam& param);
 

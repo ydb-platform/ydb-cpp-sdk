@@ -186,7 +186,7 @@ private:
     void RefreshParamBindings();
     void ResetPreparedParamMetadata(SQLSMALLINT paramCount, bool keepExcessBindings);
     void StartExecution();
-    bool FinishExecution() noexcept;
+    bool FinishExecution(bool succeeded = false) noexcept;
     void CheckCancellation() const;
     bool CancelExecuting();
     void CheckExecutionStatus(const TStatus& status);

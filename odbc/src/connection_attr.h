@@ -27,6 +27,7 @@ public:
         return SQL_SUCCESS;
     }
     bool GetAutocommit() const { return Autocommit_; }
+    SQLUINTEGER GetLoginTimeout() const { return LoginTimeout_; }
 
     SQLRETURN SetConnectAttr(
         SQLINTEGER attr,

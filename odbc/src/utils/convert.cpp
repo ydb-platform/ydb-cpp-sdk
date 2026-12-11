@@ -2,6 +2,7 @@
 #include "sql_type_map.h"
 #include "util.h"
 
+#include <src/library/decimal/yql_decimal.h>
 #include <util/charset/wide.h>
 #include <util/datetime/base.h>
 #include <util/string/cast.h>
@@ -74,7 +75,8 @@ std::optional<std::string> ReadBytes(const TBoundParam& param) {
         return std::nullopt;
     }
     const char* data = static_cast<const char*>(param.ParameterValuePtr);
-    SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr : param.BufferLength;
+    SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr
+        : param.ValueType == SQL_C_CHAR ? SQL_NTS : param.BufferLength;
     if (length == SQL_NTS) {
         return std::string(data);
     }
@@ -94,7 +96,7 @@ std::optional<std::string> ReadCharacterText(const TBoundParam& param) {
     if (param.ValueType != SQL_C_WCHAR || !param.ParameterValuePtr) {
         return std::nullopt;
     }
-    const SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr : param.BufferLength;
+    const SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr : SQL_NTS;
     if (length == SQL_NTS) {
         return GetString(static_cast<SQLWCHAR*>(param.ParameterValuePtr), SQL_NTS);
     }
@@ -620,12 +622,23 @@ SQLRETURN ConvertDecimal(TValueParser& parser, SQLSMALLINT type, SQLPOINTER targ
                                   decimal.DecimalType_.Scale);
     }
     if (IsIntegerTarget(type)) {
-        if (IsUnsignedIntegerTarget(type)) {
-            const auto value = ParseDecimalInteger<uint64_t>(text);
+        const auto write = [&]<typename Integer>() -> SQLRETURN {
+            const auto value = ParseDecimalInteger<Integer>(text);
             return value ? WriteInteger(*value, type, target, indicator) : SQL_ERROR;
+        };
+        const SQLRETURN result = IsUnsignedIntegerTarget(type)
+            ? write.template operator()<uint64_t>() : write.template operator()<int64_t>();
+        if (result == SQL_SUCCESS) {
+            if (offset) {
+                *offset = -1;
+            }
+            const size_t point = text.find('.');
+            if (point != std::string::npos && text.find_first_not_of('0', point + 1) != std::string::npos) {
+                LastConvertSqlState = "01S07";
+                return SQL_SUCCESS_WITH_INFO;
+            }
         }
-        const auto value = ParseDecimalInteger<int64_t>(text);
-        return value ? WriteInteger(*value, type, target, indicator) : SQL_ERROR;
+        return result;
     }
     return WriteText(text, type, target, bufferLength, indicator, offset);
 }
@@ -771,6 +784,8 @@ std::optional<TOdbcScalar> PrimitiveScalar(TValueParser& parser, EPrimitiveType 
     }
     switch (type) {
         case EPrimitiveType::Bool: return TOdbcScalar{int64_t(parser.GetBool())};
+        case EPrimitiveType::Interval: return TOdbcScalar{parser.GetInterval()};
+        case EPrimitiveType::Interval64: return TOdbcScalar{parser.GetInterval64().count()};
         case EPrimitiveType::Uuid: return TOdbcScalar{parser.GetUuid().ToString()};
         default: return std::nullopt;
     }
@@ -951,9 +966,21 @@ SQLRETURN ConvertParam(
         if (!text) {
             return SQL_ERROR;
         }
+        if (!std::ranges::all_of(*text, [](unsigned char ch) { return ch <= 127; })
+            || !NDecimal::IsValid(*text)) {
+            return Error("22018");
+        }
         try {
             const TDecimalValue value(*text, static_cast<uint8_t>(type->Precision),
                                       static_cast<uint8_t>(type->Scale));
+            const auto decimal = NDecimal::FromHalfs(value.Low_, value.Hi_);
+            const bool hasDigits = text->find_first_of("0123456789") != std::string::npos;
+            if (hasDigits && NDecimal::IsInf(decimal)) {
+                return Error("22003");
+            }
+            if ((!hasDigits && NDecimal::IsNormal(decimal)) || NDecimal::IsError(decimal)) {
+                return Error("22018");
+            }
             PutParamValue(builder, optional,
                 [&](TParamValueBuilder& item) { item.Decimal(value); });
         } catch (...) {
@@ -1035,6 +1062,20 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
         return SQL_ERROR;
     }
     const EPrimitiveType type = parser.GetPrimitiveType();
+    if (type == EPrimitiveType::Uuid && targetType == SQL_C_GUID) {
+        const std::string uuid = parser.GetUuid().ToString();
+        SQLGUID value{};
+        const auto read = [&](auto& part, size_t start, size_t length) {
+            std::from_chars(uuid.data() + start, uuid.data() + start + length, part, 16);
+        };
+        read(value.Data1, 0, 8);
+        read(value.Data2, 9, 4);
+        read(value.Data3, 14, 4);
+        for (size_t i = 0; i < 8; ++i) {
+            read(value.Data4[i], i < 2 ? 19 + 2 * i : 20 + 2 * i, 2);
+        }
+        return WriteScalar(value, targetValue, strLenOrInd);
+    }
     if (targetType == SQL_C_TYPE_DATE || targetType == SQL_C_DATE
         || targetType == SQL_C_TYPE_TIME || targetType == SQL_C_TIME
         || targetType == SQL_C_TYPE_TIMESTAMP || targetType == SQL_C_TIMESTAMP) {

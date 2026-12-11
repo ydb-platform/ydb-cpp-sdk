@@ -124,10 +124,10 @@ SQLSMALLINT TDescriptorState::GetRecordCount() const noexcept {
 }
 
 TResolvedBinding TDescriptorState::ResolveBinding(
-    const TDescRecord& record, SQLULEN index, bool useOffset) const noexcept {
+    const TDescRecord& record, SQLULEN index, bool useOffset, SQLSMALLINT cType) const noexcept {
     const SQLULEN offset = useOffset && Header_.BindOffsetPtr ? *Header_.BindOffsetPtr : 0;
     const SQLULEN dataStride = Header_.BindType == SQL_BIND_BY_COLUMN
-        ? GetCTypeSize(record.Type, record.OctetLength) : Header_.BindType;
+        ? GetCTypeSize(cType == SQL_C_DEFAULT ? record.Type : cType, record.OctetLength) : Header_.BindType;
     const SQLULEN lengthStride = Header_.BindType == SQL_BIND_BY_COLUMN
         ? sizeof(SQLLEN) : Header_.BindType;
     return {
@@ -306,6 +306,13 @@ SQLRETURN TDescriptor::SetDescRec(SQLSMALLINT recNumber, SQLSMALLINT type, SQLSM
     if (Type_ == EDescType::ImpRow) {
         return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
     }
+    if (type == SQL_DATETIME) {
+        switch (subType) {
+            case SQL_CODE_DATE: type = SQL_TYPE_DATE; break;
+            case SQL_CODE_TIME: type = SQL_TYPE_TIME; break;
+            case SQL_CODE_TIMESTAMP: type = SQL_TYPE_TIMESTAMP; break;
+        }
+    }
     TDescRecord& record = Record(recNumber);
     record.Type = type;
     record.Inferred = false;
@@ -341,19 +348,19 @@ SQLRETURN TDescriptor::Copy(SQLHDESC source, SQLHDESC target) {
     } else {
         sourceLock.lock();
     }
-    src->ClearErrors();
+    dst->ClearErrors();
     try {
         const auto result = src->CopyDesc(*dst);
-        src->SetLastReturnCode(result);
+        dst->SetLastReturnCode(result);
         return result;
     } catch (...) {
-        return RecordCurrentException(*src);
+        return RecordCurrentException(*dst);
     }
 }
 
 SQLRETURN TDescriptor::CopyDesc(TDescriptor& target) {
     if (target.Type_ == EDescType::ImpRow) {
-        return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
+        return target.AddError("HY016", 0, "Cannot modify an implementation row descriptor");
     }
     if (&target == this) return SQL_SUCCESS;
     target.Changed();

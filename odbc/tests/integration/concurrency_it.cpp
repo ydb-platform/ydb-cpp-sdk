@@ -6,6 +6,8 @@
 #include <gtest/gtest.h>
 
 #include <util/generic/scope.h>
+#include <util/network/init.h>
+#include <util/network/sock.h>
 
 #include <barrier>
 #include <array>
@@ -13,6 +15,7 @@
 #include <chrono>
 #include <future>
 #include <thread>
+#include <tuple>
 
 using namespace std::chrono_literals;
 using namespace NYdb::NOdbc;
@@ -80,16 +83,9 @@ std::string SqlState(SQLHANDLE handle, SQLSMALLINT type = SQL_HANDLE_STMT) {
     return reinterpret_cast<char*>(state);
 }
 
-void CancelActiveExecution(SQLHSTMT stmt, std::future<SQLRETURN>& execution) {
-    auto cancellation = std::async(std::launch::async, [&] {
-        auto owner = CheckedHandle<TStatement>(stmt);
-        EXPECT_TRUE(owner->IsExecuting());
-        EXPECT_EQ(execution.wait_for(0s), std::future_status::timeout);
-        const auto result = SQLCancel(stmt);
-        return result;
-    });
-    EXPECT_EQ(cancellation.wait_for(1s), std::future_status::ready);
-    EXPECT_EQ(cancellation.get(), SQL_SUCCESS);
+void CancelActiveExecution(SQLHSTMT stmt) {
+    EXPECT_EQ(SQLCancel(stmt), SQL_SUCCESS);
+    EXPECT_TRUE(CheckedHandle<TStatement>(stmt)->IsCancelRequested());
 }
 
 template<class Predicate>
@@ -109,26 +105,17 @@ void CancelWhileWaitingForDescriptor(SQLHSTMT handle, SQLINTEGER attribute, Call
     SQLHDESC descriptor = SQL_NULL_HDESC;
     ASSERT_EQ(SQLGetStmtAttr(handle, attribute, &descriptor, sizeof(descriptor), nullptr), SQL_SUCCESS);
     auto* statement = CheckedHandle<TStatement>(handle);
-    // Destroy the descriptor lock before the futures on every exit path.
-    std::future<SQLRETURN> execution, cancellation;
+    // Destroy the descriptor lock before the execution future on every exit path.
+    std::future<SQLRETURN> execution;
     auto operation = CheckedHandle<TDescriptor>(descriptor)->LockOperation();
     execution = std::async(std::launch::async, call);
-    EXPECT_TRUE(WaitUntil([&] { return statement->IsExecuting(); }));
-    EXPECT_EQ(execution.wait_for(0s), std::future_status::timeout);
-    cancellation = std::async(std::launch::async, [&] { return SQLCancel(handle); });
-    const auto ready = cancellation.wait_for(1s);
-    EXPECT_EQ(ready, std::future_status::ready);
-    if (ready == std::future_status::ready) {
-        EXPECT_TRUE(statement->IsCancelRequested());
+    while (!statement->IsExecuting()) {
+        std::this_thread::yield();
     }
+    CancelActiveExecution(handle);
     operation.unlock();
-    EXPECT_EQ(cancellation.get(), SQL_SUCCESS);
-    const auto result = execution.get();
-    if (result == SQL_ERROR) {
-        EXPECT_EQ(SqlState(handle), "HY008");
-    } else {
-        EXPECT_EQ(result, SQL_SUCCESS) << SqlState(handle);
-    }
+    EXPECT_EQ(execution.get(), SQL_ERROR);
+    EXPECT_EQ(SqlState(handle), "HY008");
     EXPECT_EQ(SQLFetch(handle), SQL_NO_DATA);
 }
 
@@ -140,12 +127,13 @@ public:
         State_ = EState::Armed;
     }
 
-    bool WaitUntilPaused() {
-        return WaitUntil([&] { return State_ == EState::Paused; });
+    void WaitUntilPaused() {
+        State_.wait(EState::Armed);
     }
 
     void Release() {
         State_ = EState::Idle;
+        State_.notify_one();
     }
 
 protected:
@@ -157,9 +145,8 @@ protected:
         if (State_.compare_exchange_strong(expected, EState::Paused)) {
             EXPECT_TRUE(result.IsSuccess()) << result.GetIssues().ToString();
             // Keep the ODBC call active before processing the real query result.
-            if (!WaitUntil([&] { return State_ == EState::Idle; })) {
-                throw TOdbcException("HY000", 0, "Timed out waiting to release the test query result");
-            }
+            State_.notify_one();
+            State_.wait(EState::Paused);
         }
         return result;
     }
@@ -288,16 +275,17 @@ TEST(Concurrency, AutocommitProgressAndActiveCancel) {
     paused->PauseNextExecution();
     auto execution = std::async(std::launch::async, [&] { return SQLExecute(slow.Handle); });
     Y_DEFER { paused->Release(); };
-    ASSERT_TRUE(paused->WaitUntilPaused());
+    paused->WaitUntilPaused();
     EXPECT_EQ(SQLSetDescField(descriptor, 0, SQL_DESC_COUNT, nullptr, 0), SQL_SUCCESS);
     EXPECT_EQ(Execute(fast.Handle), SQL_SUCCESS);
-    EXPECT_EQ(execution.wait_for(0s), std::future_status::timeout);
     EXPECT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_COMMIT), SQL_SUCCESS);
-    CancelActiveExecution(slow.Handle, execution);
+    CancelActiveExecution(slow.Handle);
     paused->Release();
-    EXPECT_EQ(execution.wait_for(5s), std::future_status::ready);
     EXPECT_EQ(execution.get(), SQL_SUCCESS) << SqlState(slow.Handle);
-    EXPECT_EQ(SQLFetch(slow.Handle), SQL_NO_DATA);
+    ASSERT_EQ(SQLFetch(slow.Handle), SQL_SUCCESS);
+    SQLINTEGER value = 0;
+    EXPECT_EQ(SQLGetData(slow.Handle, 1, SQL_C_DEFAULT, &value, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(value, 42);
     EXPECT_EQ(SQLGetDescField(descriptor, 0, SQL_DESC_COUNT, &count, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(count, 1);
     EXPECT_EQ(SQLFetch(fast.Handle), SQL_SUCCESS);
@@ -305,6 +293,79 @@ TEST(Concurrency, AutocommitProgressAndActiveCancel) {
         EXPECT_EQ(SQLCancel(slow.Handle), SQL_SUCCESS);
         EXPECT_EQ(Execute(fast.Handle), SQL_SUCCESS);
         EXPECT_EQ(Execute(slow.Handle), SQL_SUCCESS);
+    }
+}
+
+TEST(DirectApi, RefusedConnectionDoesNotOpenHandle) {
+    InitNetworkSubSystem();
+    TSockAddrInet address("127.0.0.1", 0);
+    TInetStreamSocket listener;
+    ASSERT_EQ(listener.Bind(&address), 0);
+    ASSERT_NE(address.GetPort(), 0);
+
+    SQLHENV env = SQL_NULL_HENV;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &env), SQL_SUCCESS);
+    Y_DEFER { SQLFreeHandle(SQL_HANDLE_ENV, env); };
+    ASSERT_EQ(SQLSetEnvAttr(env, SQL_ATTR_ODBC_VERSION, reinterpret_cast<SQLPOINTER>(SQL_OV_ODBC3), 0), SQL_SUCCESS);
+    SQLHDBC dbc = SQL_NULL_HDBC;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_SUCCESS);
+    Y_DEFER { SQLFreeHandle(SQL_HANDLE_DBC, dbc); };
+    ASSERT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_LOGIN_TIMEOUT, reinterpret_cast<SQLPOINTER>(1), 0), SQL_SUCCESS);
+    std::string connection = "Server=127.0.0.1:" + std::to_string(address.GetPort()) + ";Database=/local;";
+    EXPECT_EQ(SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(connection.data()),
+                               SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT), SQL_ERROR);
+    EXPECT_FALSE(CheckedHandle<TConnection>(dbc)->IsConnected());
+}
+
+TEST(DirectApi, DataAtExecutionUsesTheBoundCType) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR query[] = "SELECT ?";
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    SQLINTEGER number = 42;
+    SQLWCHAR text[] = {'A', 'B', 0};
+    for (const auto& [cType, sqlType, data, size] : {
+            std::tuple<SQLSMALLINT, SQLSMALLINT, SQLPOINTER, SQLLEN>{SQL_C_DEFAULT, SQL_INTEGER, &number, 0},
+            {SQL_C_WCHAR, SQL_VARCHAR, text, SQL_NTS}}) {
+        SQLLEN indicator = SQL_DATA_AT_EXEC;
+        ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, cType, sqlType,
+                                   8, 0, data, 0, &indicator), SQL_SUCCESS);
+        ASSERT_EQ(SQLExecute(statement.Handle), SQL_NEED_DATA);
+        SQLPOINTER token = nullptr;
+        ASSERT_EQ(SQLParamData(statement.Handle, &token), SQL_NEED_DATA);
+        ASSERT_EQ(SQLPutData(statement.Handle, data, size), SQL_SUCCESS);
+        ASSERT_EQ(SQLParamData(statement.Handle, &token), SQL_SUCCESS) << SqlState(statement.Handle);
+        ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+        char output[8] = {};
+        ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_CHAR, output, sizeof(output), nullptr), SQL_SUCCESS);
+        EXPECT_STREQ(output, sqlType == SQL_INTEGER ? "42" : "AB");
+        ASSERT_EQ(SQLFreeStmt(statement.Handle, SQL_CLOSE), SQL_SUCCESS);
+    }
+}
+
+TEST(DirectApi, OptionalParameterDeclarations) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    for (const char* type : {"Optional<Int32>", "Int32?"}) {
+        std::string query = std::string("DECLARE $p1 AS ") + type + "; SELECT $p1";
+        ASSERT_EQ(SQLPrepare(statement.Handle, reinterpret_cast<SQLCHAR*>(query.data()), SQL_NTS), SQL_SUCCESS);
+        SQLINTEGER input = 42;
+        SQLLEN indicator = 0;
+        ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,
+                                   0, 0, &input, 0, &indicator), SQL_SUCCESS);
+        for (const SQLLEN length : {SQLLEN{0}, SQLLEN{SQL_NULL_DATA}}) {
+            indicator = length;
+            ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+            ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+            SQLINTEGER result = 0;
+            SQLLEN returnedLength = 0;
+            ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_LONG, &result, 0, &returnedLength), SQL_SUCCESS);
+            EXPECT_EQ(returnedLength, length == SQL_NULL_DATA ? SQL_NULL_DATA : static_cast<SQLLEN>(sizeof(result)));
+            if (length != SQL_NULL_DATA) {
+                EXPECT_EQ(result, 42);
+            }
+            ASSERT_EQ(SQLFreeStmt(statement.Handle, SQL_CLOSE), SQL_SUCCESS);
+        }
     }
 }
 
@@ -404,7 +465,9 @@ TEST(Concurrency, FailedTransactionCompletionReleasesSession) {
         tx.AddPrecommitCallback([status] {
             return NThreading::MakeFuture(NYdb::TStatus(status, NYdb::NIssue::TIssues()));
         });
-        EXPECT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_COMMIT), SQL_ERROR);
+        const bool environment = status == NYdb::EStatus::UNDETERMINED;
+        EXPECT_EQ(SQLEndTran(environment ? SQL_HANDLE_ENV : SQL_HANDLE_DBC,
+                             environment ? connection.Env : connection.Dbc, SQL_COMMIT), SQL_ERROR);
         EXPECT_EQ(SqlState(connection.Dbc, SQL_HANDLE_DBC),
                   status == NYdb::EStatus::UNDETERMINED ? "40003" : "HY000");
         ASSERT_TRUE(owner->GetTx());
@@ -430,12 +493,11 @@ TEST(Concurrency, ActiveLocalCancelPreservesTransactionSession) {
         return Execute(statement.Handle);
     });
     Y_DEFER { paused->Release(); };
-    ASSERT_TRUE(paused->WaitUntilPaused());
-    CancelActiveExecution(statement.Handle, execution);
+    paused->WaitUntilPaused();
+    CancelActiveExecution(statement.Handle);
     paused->Release();
-    EXPECT_EQ(execution.wait_for(5s), std::future_status::ready);
     EXPECT_EQ(execution.get(), SQL_SUCCESS) << SqlState(statement.Handle);
-    EXPECT_EQ(SQLFetch(statement.Handle), SQL_NO_DATA);
+    EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
     EXPECT_EQ(owner->GetTx()->GetSession().GetId(), sessionId);
     ASSERT_TRUE(owner->GetTx().has_value());
     EXPECT_EQ(owner->GetTx()->GetId(), transactionId);

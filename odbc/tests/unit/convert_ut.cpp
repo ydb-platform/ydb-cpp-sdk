@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstring>
 #include <tuple>
 
 using namespace NYdb::NOdbc;
@@ -197,6 +198,80 @@ TEST(OdbcConvert, DoubleToYdbDecimalPreservesPrecisionAndScale) {
     ASSERT_EQ(ConvertColumn(parser, SQL_C_CHAR, text, sizeof(text), &textLength), SQL_SUCCESS);
     EXPECT_EQ(textLength, 9);
     EXPECT_STREQ(text, "123.45600");
+}
+
+TEST(OdbcConvert, DecimalConversionDiagnostics) {
+    char text[16] = {};
+    TBoundParam param{1, SQL_C_CHAR, SQL_DECIMAL, 5, 2, text, sizeof(text), nullptr};
+    for (const auto& [input, state] : {std::pair{"1000", "22003"}, {"1000x", "22018"}, {".", "22018"}}) {
+        std::strcpy(text, input);
+        TParamsBuilder builder;
+        EXPECT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_ERROR);
+        EXPECT_STREQ(ConsumeLastConvertSqlState(), state);
+    }
+
+    std::strcpy(text, "12.75");
+    TParamsBuilder builder;
+    ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+    const auto value = builder.Build().GetValue("$p1");
+    ASSERT_TRUE(value);
+    TValueParser parser(*value);
+    SQLINTEGER integer = 0;
+    SQLLEN offset = 0;
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_LONG, &integer, 0, nullptr, &offset), SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(integer, 12);
+    EXPECT_EQ(offset, -1);
+}
+
+TEST(OdbcConvert, UnindicatedCharacterParametersAreNullTerminated) {
+    char narrow[8] = "ok";
+    SQLWCHAR wide[8] = {'o', 'k'};
+    for (const auto& [type, data, size] : {
+            std::tuple<SQLSMALLINT, SQLPOINTER, SQLLEN>{SQL_C_CHAR, narrow, sizeof(narrow)},
+            {SQL_C_WCHAR, wide, sizeof(wide)}}) {
+        TParamsBuilder builder;
+        const TBoundParam param{1, type, SQL_VARCHAR, 8, 0, data, size, nullptr};
+        ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+        const auto value = builder.Build().GetValue("$p1");
+        ASSERT_TRUE(value);
+        EXPECT_EQ(TValueParser(*value).GetUtf8(), "ok");
+    }
+}
+
+TEST(OdbcConvert, GuidAndIntervalBindings) {
+    const auto guid = TValueBuilder()
+        .Uuid(TUuidValue("12345678-9abc-def0-1234-56789abcdef0")).Build();
+    TValueParser guidParser(guid);
+    SQLGUID value{};
+    ASSERT_EQ(ConvertColumn(guidParser, SQL_C_GUID, &value, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(value.Data1, 0x12345678);
+    EXPECT_EQ(value.Data2, 0x9abc);
+    EXPECT_EQ(value.Data3, 0xdef0);
+    EXPECT_EQ(value.Data4[0], 0x12);
+    EXPECT_EQ(value.Data4[2], 0x56);
+    EXPECT_EQ(value.Data4[7], 0xf0);
+
+    for (const auto& interval : {TValueBuilder().Interval(-42).Build(),
+                                TValueBuilder().Interval64(TWideMicroseconds(-42)).Build()}) {
+        TValueParser parser(interval);
+        SQLBIGINT microseconds = 0;
+        EXPECT_EQ(ConvertColumn(parser, SQL_C_SBIGINT, &microseconds, 0, nullptr), SQL_SUCCESS);
+        EXPECT_EQ(microseconds, -42);
+    }
+}
+
+TEST(OdbcConvert, DatetimeMetadataIncludesDate) {
+    const auto datetime = TValueBuilder().Datetime(TInstant::Seconds(3600)).Build();
+    const auto metadata = DescribeYdbType(datetime.GetType());
+    EXPECT_EQ(metadata.SqlType, SQL_TYPE_TIMESTAMP);
+    EXPECT_EQ(metadata.ColumnSize, 19);
+    TValueParser parser(datetime);
+    SQL_TIMESTAMP_STRUCT value{};
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_TYPE_TIMESTAMP, &value, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(value.year, 1970);
+    EXPECT_EQ(value.hour, 1);
+    EXPECT_EQ(value.fraction, 0);
 }
 
 TEST(OdbcConvert, StringToYdbUtf8) {

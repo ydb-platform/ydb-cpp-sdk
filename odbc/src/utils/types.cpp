@@ -20,12 +20,12 @@ constexpr std::array PrimitiveSpecs{
     TPrimitiveSpec{EPrimitiveType::name, sqlType, std::is_integral_v<cppType>, isUnsigned},
     YDB_ODBC_SCALAR_TYPES(ODBC_PRIMITIVE_SPEC)
 #undef ODBC_PRIMITIVE_SPEC
-    TPrimitiveSpec{EPrimitiveType::Interval, SQL_BIGINT},
-    TPrimitiveSpec{EPrimitiveType::Interval64, SQL_BIGINT},
+    TPrimitiveSpec{EPrimitiveType::Interval, SQL_BIGINT, true},
+    TPrimitiveSpec{EPrimitiveType::Interval64, SQL_BIGINT, true},
     TPrimitiveSpec{EPrimitiveType::Date, SQL_TYPE_DATE},
     TPrimitiveSpec{EPrimitiveType::Date32, SQL_TYPE_DATE},
     TPrimitiveSpec{EPrimitiveType::TzDate, SQL_TYPE_DATE},
-    TPrimitiveSpec{EPrimitiveType::Datetime, SQL_TYPE_TIME},
+    TPrimitiveSpec{EPrimitiveType::Datetime, SQL_TYPE_TIMESTAMP},
     TPrimitiveSpec{EPrimitiveType::Timestamp, SQL_TYPE_TIMESTAMP},
     TPrimitiveSpec{EPrimitiveType::Datetime64, SQL_TYPE_TIMESTAMP},
     TPrimitiveSpec{EPrimitiveType::Timestamp64, SQL_TYPE_TIMESTAMP},
@@ -78,6 +78,9 @@ TYdbTypeInfo DescribeYdbType(const TType& type) {
         if (it != PrimitiveSpecs.end()) {
             info.SqlType = it->SqlType;
             info.ColumnSize = type == EPrimitiveType::Uint64 ? 20 : GetColumnSize(info.SqlType);
+            if (type == EPrimitiveType::Datetime) {
+                info.ColumnSize = 19;
+            }
             if (it->Integer) {
                 info.Unsigned = it->Unsigned;
                 info.DecimalDigits = 0;

@@ -81,7 +81,7 @@ public:
     // Test seam for holding transaction ordering without a server-side operation.
     std::unique_lock<std::mutex> LockTransaction() { return std::unique_lock(TransactionMutex_); }
     SQLRETURN Execute(TStatement& statement);
-    void EndTranFromEnvironment(SQLSMALLINT completionType);
+    SQLRETURN EndTranFromEnvironment(SQLSMALLINT completionType);
 
     std::optional<NQuery::TQueryClient> GetClient();
     NQuery::TTransaction& GetOrCreateTx(TStatement& statement);

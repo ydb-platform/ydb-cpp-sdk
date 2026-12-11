@@ -1,8 +1,6 @@
 #include "environment.h"
 #include "connection.h"
 
- #include <exception>
-
 namespace NYdb {
 namespace NOdbc {
 
@@ -68,14 +66,8 @@ SQLRETURN TEnvironment::EndTran(SQLSMALLINT completionType){
     
     for (auto* child : GetChildren()) {
         auto* conn = static_cast<TConnection*>(child);
-        try {
-            conn->EndTranFromEnvironment(completionType);
-        } catch (const std::exception& ex) {
+        if (!SQL_SUCCEEDED(conn->EndTranFromEnvironment(completionType))) {
             ++failedCount;
-            AddError("HY000", 0, ex.what());
-        } catch (...) {
-            ++failedCount;
-            AddError("HY000", 0, "Unknown error during ENV-level transaction completion");
         }
     }
     if (failedCount != 0) {

@@ -1871,7 +1871,9 @@ TEST(StatementApi, CoreBoundTypeConversions) {
     CHECK_ODBC_OK(SQLDescribeCol(stmt, 5, columnName, sizeof(columnName), &nameLength,
                                 &describedType, &columnSize, &decimalDigits, &nullable),
                   stmt, SQL_HANDLE_STMT);
-    EXPECT_EQ(describedType, SQL_TYPE_TIME);
+    EXPECT_EQ(describedType, SQL_TYPE_TIMESTAMP);
+    EXPECT_EQ(columnSize, 19);
+    EXPECT_EQ(decimalDigits, 0);
     CHECK_ODBC_OK(SQLDescribeCol(stmt, 6, columnName, sizeof(columnName), &nameLength,
                                 &describedType, &columnSize, &decimalDigits, &nullable),
                   stmt, SQL_HANDLE_STMT);
@@ -1933,6 +1935,10 @@ TEST(StatementApi, CoreBoundTypeConversions) {
     ASSERT_EQ(SQLGetData(stmt, 7, SQL_C_DOUBLE, &fetchedDecimal, sizeof(fetchedDecimal), &indicator), SQL_SUCCESS);
     EXPECT_EQ(std::memcmp(fetchedBytes, bytes, sizeof(bytes)), 0);
     EXPECT_NEAR(fetchedDecimal, decimal, 1e-9);
+    SQLINTEGER integral = 0;
+    EXPECT_EQ(SQLGetData(stmt, 8, SQL_C_LONG, &integral, sizeof(integral), &indicator), SQL_SUCCESS_WITH_INFO);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "01S07"));
+    EXPECT_EQ(integral, 123);
 
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);
@@ -2155,6 +2161,42 @@ TEST(StatementApi, ExtendedFetchKeepsLegacyRowsetsSeparate) {
     }
     EXPECT_TRUE(rowError);
 
+    SQLFreeHandle(SQL_HANDLE_STMT, stmt);
+    SQLDisconnect(dbc);
+    SQLFreeHandle(SQL_HANDLE_DBC, dbc);
+    SQLFreeHandle(SQL_HANDLE_ENV, env);
+}
+
+TEST(StatementApi, MixedRowsetPreservesResultsAndIndicators) {
+    SQLHENV env;
+    SQLHDBC dbc;
+    SQLHSTMT stmt;
+    AllocEnvAndConnect(&env, &dbc);
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_STMT, dbc, &stmt), SQL_SUCCESS);
+    SQLINTEGER values[2] = {};
+    SQLLEN lengths[] = {-99, -99};
+    SQLSCHAR small[2] = {};
+    SQLUSMALLINT statuses[2] = {};
+    SQLULEN fetched = 0;
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)2, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_ROW_STATUS_PTR, statuses, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_ROWS_FETCHED_PTR, &fetched, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindCol(stmt, 1, SQL_C_DEFAULT, values, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindCol(stmt, 2, SQL_C_CHAR, nullptr, 0, lengths), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindCol(stmt, 3, SQL_C_STINYINT, small, 0, nullptr), SQL_SUCCESS);
+    SQLCHAR query[] = "SELECT n, IF(n = 1, CAST('ok' AS Utf8), NULL) AS text, n AS again "
+                      "FROM AS_TABLE([<|n:1|>, <|n:128|>]) ORDER BY n";
+    ASSERT_EQ(SQLExecDirect(stmt, query, SQL_NTS), SQL_SUCCESS) << GetOdbcError(stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS_WITH_INFO) << GetOdbcError(stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(fetched, 2);
+    EXPECT_EQ(values[0], 1);
+    EXPECT_EQ(values[1], 128);
+    EXPECT_EQ(lengths[0], 2);
+    EXPECT_EQ(lengths[1], SQL_NULL_DATA);
+    EXPECT_EQ(small[0], 1);
+    EXPECT_EQ(statuses[0], SQL_ROW_SUCCESS);
+    EXPECT_EQ(statuses[1], SQL_ROW_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "22003"));
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);
     SQLFreeHandle(SQL_HANDLE_DBC, dbc);
