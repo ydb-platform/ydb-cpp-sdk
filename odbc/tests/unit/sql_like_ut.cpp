@@ -14,6 +14,9 @@ TEST(SqlLikeMatch, UnderscoreMatchesSingleChar) {
     EXPECT_TRUE(SqlLikeMatch("a_c", "a_c"));
     EXPECT_TRUE(SqlLikeMatch("abc", "a_c"));
     EXPECT_FALSE(SqlLikeMatch("abbc", "a_c"));
+    EXPECT_TRUE(SqlLikeMatch("caf\xC3\xA9", "caf_"));
+    EXPECT_TRUE(SqlLikeMatch("caf\xC3\xA9", "%_"));
+    EXPECT_FALSE(SqlLikeMatch("\xC3\xA9", "%\xA9"));
 }
 
 TEST(SqlLikeMatch, EmptyPatternMatchesOnlyEmptyText) {

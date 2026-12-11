@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <bitset>
 #include <cctype>
+#include <charconv>
 #include <limits>
 #include <stdexcept>
 
@@ -41,6 +42,7 @@ struct TSqlScanner {
     size_t QuestionCount = 0;
     SQLSMALLINT MaxDollarIndex = 0;
     std::bitset<MaxParameters + 1U> Indices;
+    std::vector<std::string_view> LocalNames;
 
     void Append(std::string_view text) {
         if (Output_) {
@@ -116,6 +118,9 @@ struct TSqlScanner {
                 pos = commentEnd;
             } else if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
                 pos = std::min(SkipQuoted(pos, end), end);
+            } else if (Sql_[pos] == '{') {
+                const auto close = FindClose(pos, end, '{', '}');
+                pos = close == std::string_view::npos ? end : close + 1;
             } else if (Sql_[pos] == ';') {
                 return pos;
             } else {
@@ -366,6 +371,9 @@ struct TSqlScanner {
             || Sql_[digitsEnd] == '_')) {
             return false;
         }
+        if (std::ranges::find(LocalNames, Sql_.substr(pos, digitsEnd - pos)) != LocalNames.end()) {
+            return false;
+        }
         unsigned value = 0;
         for (size_t i = pos + 2; i < digitsEnd; ++i) {
             value = value * 10 + static_cast<unsigned>(Sql_[i] - '0');
@@ -377,13 +385,40 @@ struct TSqlScanner {
         return true;
     }
 
-    void Scan(size_t begin, size_t end, bool parameters) {
+    void Scan(size_t begin, size_t end, bool parameters, bool scanStatements = false) {
+        bool statementStart = scanStatements;
         for (size_t pos = begin; pos < end;) {
             const size_t commentEnd = SkipComment(pos, end);
             if (commentEnd != pos) {
                 Append(Sql_.substr(pos, commentEnd - pos));
                 pos = commentEnd;
                 continue;
+            }
+            if (statementStart && !std::isspace(static_cast<unsigned char>(Sql_[pos]))) {
+                statementStart = false;
+                if (StartsWithKeyword(Sql_, pos, "DEFINE")) {
+                    if (const auto semicolon = FindDefineEnd(pos + 6, end); semicolon != std::string_view::npos) {
+                        Scan(pos, semicolon + 1, parameters);
+                        pos = semicolon + 1;
+                        statementStart = true;
+                        continue;
+                    }
+                }
+                if (Sql_.substr(pos, 2) == "$p" && IsNamedExpressionAssignment(pos, end)) {
+                    size_t nameEnd = pos + 1;
+                    while (nameEnd < end && (std::isalnum(static_cast<unsigned char>(Sql_[nameEnd]))
+                        || Sql_[nameEnd] == '_')) {
+                        ++nameEnd;
+                    }
+                    const auto name = Sql_.substr(pos, nameEnd - pos);
+                    Append(name);
+                    const size_t semicolon = FindStatementEnd(nameEnd, end);
+                    pos = semicolon == std::string_view::npos ? end : semicolon + 1;
+                    Scan(nameEnd, pos, parameters);
+                    LocalNames.push_back(name);
+                    statementStart = true;
+                    continue;
+                }
             }
             if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
                 const size_t next = std::min(SkipQuoted(pos, end), end);
@@ -424,6 +459,9 @@ struct TSqlScanner {
                     Indices.set(index);
                 }
             }
+            if (scanStatements && Sql_[pos] == ';') {
+                statementStart = true;
+            }
             Append(Sql_[pos++]);
         }
     }
@@ -437,12 +475,20 @@ TParamRewriteResult RewriteSql(
     std::string body;
     body.reserve(sql.size());
     TSqlScanner scanner{sql, &body, escapes};
-    scanner.Scan(0, sql.size(), true);
+    scanner.Scan(0, sql.size(), true, true);
     if (scanner.Indices.none()) {
         return {.Sql = std::move(body)};
     }
     if (scanner.QuestionCount > 0 && scanner.QuestionCount != boundParams.size()) {
         return {.Success = false, .SqlState = "07002", .Message = "COUNT field incorrect: unbound ? placeholders"};
+    }
+    for (const auto name : scanner.LocalNames) {
+        size_t index = 0;
+        const auto [end, error] = std::from_chars(name.data() + 2, name.data() + name.size(), index);
+        if (error == std::errc{} && end == name.data() + name.size()
+            && name[2] != '0' && index <= scanner.QuestionCount) {
+            return {.Success = false, .SqlState = "07002", .Message = "Parameter conflicts with a YQL local name"};
+        }
     }
     std::string declarations;
     for (size_t rawIndex = 0; rawIndex < scanner.Indices.size(); ++rawIndex) {
@@ -587,7 +633,7 @@ bool HasMultipleSqlStatements(std::string_view sql) {
 
 SQLSMALLINT CountOdbcParams(std::string_view sql, bool rewriteEscapes) {
     TSqlScanner scanner{sql, nullptr, rewriteEscapes};
-    scanner.Scan(0, sql.size(), true);
+    scanner.Scan(0, sql.size(), true, true);
     return scanner.QuestionCount > 0
         ? static_cast<SQLSMALLINT>(scanner.QuestionCount)
         : scanner.MaxDollarIndex;

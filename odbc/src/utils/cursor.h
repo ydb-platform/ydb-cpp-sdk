@@ -39,7 +39,7 @@ public:
     virtual SQLULEN GetRowNumber() const;
     virtual SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                               SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                              SQLLEN* offset = nullptr) = 0;
+                              SQLLEN* offset = nullptr, const TNumericFormat* numeric = nullptr) = 0;
     const std::vector<TColumnMeta>& GetColumnMeta() const {
         return Columns_;
     }

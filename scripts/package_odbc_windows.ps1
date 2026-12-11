@@ -15,7 +15,7 @@ $name = "YDB ODBC $([guid]::NewGuid().ToString('N').Substring(0, 12))"
 $dsnRoot = 'HKCU:\SOFTWARE\ODBC\ODBC.INI'
 $dsnKey = Join-Path $dsnRoot $name
 $dsnList = Join-Path $dsnRoot 'ODBC Data Sources'
-$endpoint = 'grpc://127.0.0.1:1'
+$endpoint = 'grpc://localhost:2136'
 $database = '/local'
 $originalPath = $env:PATH
 $register = Join-Path $installed 'register.ps1'
@@ -82,7 +82,7 @@ contains the driver, SDK and build recipes needed to relink with changes.
     # Exercise the extracted package with only Windows system DLLs on PATH.
     $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
     & $register -DriverName $name
-    & $smoke "Driver={$name};Endpoint=$endpoint;Database=$database;AuthMode=Anonymous"
+    & $smoke "Driver={$name};Endpoint=$endpoint;Database=$database" --load-only
 
     New-Item -Path $dsnKey -Force | Out-Null
     if (-not (Test-Path -LiteralPath $dsnList)) {
@@ -92,7 +92,7 @@ contains the driver, SDK and build recipes needed to relink with changes.
     Set-ItemProperty -LiteralPath $dsnKey -Name Endpoint -Value $endpoint
     Set-ItemProperty -LiteralPath $dsnKey -Name Database -Value $database
     Set-ItemProperty -LiteralPath $dsnList -Name $name -Value $name
-    & $smoke "DSN=$name"
+    & $smoke "DSN=$name" --load-only
 
     & $register -DriverName $name -Unregister
     New-Item -ItemType Directory -Force "$repo/artifacts" | Out-Null

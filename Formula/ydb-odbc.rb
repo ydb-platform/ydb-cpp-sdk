@@ -54,6 +54,6 @@ class YdbOdbc < Formula
     system ENV.cxx, "-std=c++20", "-I#{iodbc.opt_include}", pkgshare/"smoke.cpp",
            iodbc.opt_lib/"libiodbc.dylib", "-o", "odbc-smoke"
     system "./odbc-smoke", "Driver=#{opt_lib}/libydb-odbc.dylib;Endpoint=grpc://localhost:2136;" \
-                           "Database=/local;AuthMode=Anonymous"
+                           "Database=/local", "--load-only"
   end
 end

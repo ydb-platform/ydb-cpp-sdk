@@ -47,6 +47,7 @@ SQLRETURN WriteString(TErrorManager* errors, std::string_view value, SQLPOINTER 
     const auto reportLength = [&] {
         if (length) {
             if constexpr (Mode == EStringWriteMode::Odbc
+                          || Mode == EStringWriteMode::OptionalOdbc
                           || Mode == EStringWriteMode::Diagnostic
                           || Mode == EStringWriteMode::ColumnAttribute) {
                 *length = static_cast<TLength>(std::min<SQLLEN>(

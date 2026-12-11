@@ -104,7 +104,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset) override {
+                      SQLLEN* offset, const TNumericFormat* numeric) override {
         const size_t rowIndex = ToSize(row);
         if (rowIndex >= CurrentRows_.size()) {
             return SQL_NO_DATA;
@@ -114,7 +114,7 @@ public:
         }
         TValueParser parser(CurrentRows_[rowIndex][columnNumber - 1]);
         return ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
     }
 
 private:
@@ -132,7 +132,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset) override {
+                      SQLLEN* offset, const TNumericFormat* numeric) override {
         const auto rowIndex = CurrentRow(row);
         if (!rowIndex) {
             return SQL_NO_DATA;
@@ -143,7 +143,7 @@ public:
         EnsureRow(*rowIndex);
         TValueParser parser(Rows_[*rowIndex][columnNumber - 1]);
         return ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
     }
 
 private:
@@ -171,7 +171,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset) override {
+                      SQLLEN* offset, const TNumericFormat*) override {
         const auto rowIndex = CurrentRow(row);
         if (!rowIndex) {
             return SQL_NO_DATA;

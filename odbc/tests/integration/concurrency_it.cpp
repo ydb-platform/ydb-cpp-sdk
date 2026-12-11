@@ -14,6 +14,7 @@
 #include <atomic>
 #include <chrono>
 #include <future>
+#include <limits>
 #include <thread>
 #include <tuple>
 
@@ -138,9 +139,10 @@ public:
 
 protected:
     NYdb::NQuery::TExecuteQueryResult ExecuteQuery(
-        NYdb::NQuery::TSession& session, const NYdb::TParams& params, SQLULEN paramSet) override
+        NYdb::NQuery::TSession& session, const NYdb::TParams& params, SQLULEN paramSet,
+        NYdb::TDeadline deadline) override
     {
-        auto result = TStatement::ExecuteQuery(session, params, paramSet);
+        auto result = TStatement::ExecuteQuery(session, params, paramSet, deadline);
         auto expected = EState::Armed;
         if (State_.compare_exchange_strong(expected, EState::Paused)) {
             EXPECT_TRUE(result.IsSuccess()) << result.GetIssues().ToString();
@@ -366,6 +368,140 @@ TEST(DirectApi, OptionalParameterDeclarations) {
             }
             ASSERT_EQ(SQLFreeStmt(statement.Handle, SQL_CLOSE), SQL_SUCCESS);
         }
+    }
+}
+
+TEST(DirectApi, PreservesBindingsAcrossParameterlessStatements) {
+    TConnectionHandles connection;
+    TStatementHandle setup(connection.Dbc), statement(connection.Dbc);
+    ASSERT_EQ(Execute(setup.Handle, "DROP TABLE IF EXISTS odbc_kept_bindings"), SQL_SUCCESS);
+    ASSERT_EQ(Execute(setup.Handle, "CREATE TABLE odbc_kept_bindings (id Int32, PRIMARY KEY (id))"), SQL_SUCCESS);
+    Y_DEFER { Execute(setup.Handle, "DROP TABLE odbc_kept_bindings"); };
+    ASSERT_EQ(Execute(setup.Handle, "UPSERT INTO odbc_kept_bindings (id) VALUES (1)"), SQL_SUCCESS);
+    SQLCHAR query[] = "SELECT ?";
+    SQLINTEGER value = 42;
+    SQLUSMALLINT operation = SQL_PARAM_IGNORE, status = 99;
+    SQLULEN processed = 99;
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,
+                               0, 0, &value, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAM_OPERATION_PTR, &operation, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAM_STATUS_PTR, &status, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAMS_PROCESSED_PTR, &processed, 0), SQL_SUCCESS);
+    ASSERT_EQ(Execute(statement.Handle, "DELETE FROM odbc_kept_bindings"), SQL_SUCCESS);
+    EXPECT_EQ(status, 99);
+    EXPECT_EQ(processed, 99);
+    ASSERT_EQ(Execute(setup.Handle, "SELECT id FROM odbc_kept_bindings"), SQL_SUCCESS);
+    EXPECT_EQ(SQLFetch(setup.Handle), SQL_NO_DATA);
+    operation = SQL_PARAM_PROCEED;
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    SQLINTEGER fetched = 0;
+    ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_LONG, &fetched, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(fetched, value);
+}
+
+TEST(DirectApi, QueryTimeoutUsesOneDeadlineAcrossParameterSets) {
+    struct TObservedStatement : TStatement {
+        using TStatement::TStatement;
+        std::vector<NYdb::TDeadline> Deadlines;
+
+        NYdb::NQuery::TExecuteQueryResult ExecuteQuery(NYdb::NQuery::TSession& session,
+            const NYdb::TParams& params, SQLULEN paramSet, NYdb::TDeadline deadline) override {
+            Deadlines.push_back(deadline);
+            return TStatement::ExecuteQuery(session, params, paramSet, deadline);
+        }
+    };
+    TConnectionHandles connection;
+    auto owned = std::make_unique<TObservedStatement>(CheckedHandle<TConnection>(connection.Dbc));
+    auto* observed = owned.get();
+    TStatementHandle statement(std::move(owned));
+    SQLULEN timeout = std::numeric_limits<SQLULEN>::max();
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_QUERY_TIMEOUT, &timeout, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(timeout, 10);
+    SQLCHAR query[] = "SELECT ?";
+    SQLINTEGER values[] = {41, 42};
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAMSET_SIZE, reinterpret_cast<SQLPOINTER>(2), 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,
+                               0, 0, values, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+    ASSERT_EQ(observed->Deadlines.size(), 2);
+    EXPECT_NE(observed->Deadlines[0], NYdb::TDeadline::Max());
+    EXPECT_EQ(observed->Deadlines[0], observed->Deadlines[1]);
+}
+
+TEST(DirectApi, FailedCatalogChangePreservesCursor) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
+    SQLCHAR missing[] = "/missing_odbc_catalog_db";
+    EXPECT_EQ(SQLSetConnectAttr(connection.Dbc, SQL_ATTR_CURRENT_CATALOG, missing, SQL_NTS), SQL_ERROR);
+    SQLCHAR catalog[64]{};
+    ASSERT_EQ(SQLGetConnectAttr(connection.Dbc, SQL_ATTR_CURRENT_CATALOG, catalog, sizeof(catalog), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(reinterpret_cast<char*>(catalog), "/local");
+    EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(Execute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+}
+
+TEST(DirectApi, MetadataOutputsAndNumericDescriptor) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    ASSERT_EQ(Execute(statement.Handle, "SELECT CAST('12.75' AS Decimal(5,2)) AS amount, "
+                                       "CAST('12.75' AS Decimal(5,2)) AS rounded"), SQL_SUCCESS);
+    SQLSMALLINT length = -1;
+    EXPECT_EQ(SQLGetInfo(connection.Dbc, SQL_DBMS_NAME, nullptr, 0, &length), SQL_SUCCESS);
+    EXPECT_EQ(length, 3);
+    SQLSMALLINT type = 0, scale = -1;
+    SQLULEN size = 0;
+    EXPECT_EQ(SQLDescribeCol(statement.Handle, 1, nullptr, 0, &length, &type, &size, &scale, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(length, 6);
+    EXPECT_EQ(type, SQL_DECIMAL);
+    SQLCHAR name[2]{};
+    type = 0;
+    EXPECT_EQ(SQLDescribeCol(statement.Handle, 1, name, sizeof(name), &length, &type, &size, &scale, nullptr),
+              SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(type, SQL_DECIMAL);
+    EXPECT_EQ(size, 5);
+    EXPECT_EQ(scale, 2);
+    SQLLEN columns = -1;
+    EXPECT_EQ(SQLColAttribute(statement.Handle, 0, SQL_DESC_COUNT, nullptr, 0, nullptr, &columns), SQL_SUCCESS);
+    EXPECT_EQ(columns, 2);
+
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescRec(ard, 2, SQL_C_NUMERIC, 0, 0, 4, 1, nullptr, nullptr, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    SQL_NUMERIC_STRUCT value{};
+    EXPECT_EQ(SQLGetData(statement.Handle, 1, SQL_C_NUMERIC, &value, 0, nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(SqlState(statement.Handle), "01S07");
+    EXPECT_EQ(value.scale, 0);
+    EXPECT_EQ(value.val[0], 12);
+    EXPECT_EQ(SQLGetData(statement.Handle, 2, SQL_ARD_TYPE, &value, 0, nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(SqlState(statement.Handle), "01S07");
+    EXPECT_EQ(value.precision, 4);
+    EXPECT_EQ(value.scale, 1);
+    EXPECT_EQ(value.val[0], 127);
+}
+
+TEST(DirectApi, PutDataRejectsCombiningNullWithOtherChunks) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR query[] = "SELECT ?";
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    char data[] = "value";
+    SQLLEN indicator = SQL_DATA_AT_EXEC;
+    ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR,
+                               8, 0, data, sizeof(data), &indicator), SQL_SUCCESS);
+    for (const SQLLEN first : {SQLLEN{0}, SQLLEN{SQL_NULL_DATA}}) {
+        ASSERT_EQ(SQLExecute(statement.Handle), SQL_NEED_DATA);
+        SQLPOINTER token = nullptr;
+        ASSERT_EQ(SQLParamData(statement.Handle, &token), SQL_NEED_DATA);
+        ASSERT_EQ(SQLPutData(statement.Handle, data, first), SQL_SUCCESS);
+        EXPECT_EQ(SQLPutData(statement.Handle, data, first == SQL_NULL_DATA ? SQL_NTS : SQL_NULL_DATA), SQL_ERROR);
+        EXPECT_EQ(SqlState(statement.Handle), "HY020");
+        ASSERT_EQ(SQLCancel(statement.Handle), SQL_SUCCESS);
     }
 }
 

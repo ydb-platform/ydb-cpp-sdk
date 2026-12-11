@@ -160,23 +160,23 @@ SQLRETURN TStatement::Prepare(const std::string& statementText) {
     ClearResults();
     PreparedQuery_ = GetConnection().PrepareSql(statementText);
     ResetPreparedParamMetadata(
-        CountOdbcParams(PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON), false);
+        CountOdbcParams(PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON));
     IsPrepared_ = true;
     return SQL_SUCCESS;
 }
 
-void TStatement::ResetPreparedParamMetadata(SQLSMALLINT paramCount, bool keepExcessBindings) {
+void TStatement::ResetPreparedParamMetadata(SQLSMALLINT paramCount) {
     ImpParamDesc_.WithLock([&](TDescriptor& desc) {
         for (SQLSMALLINT i = desc.GetRecordCount(); i > paramCount; --i) {
             const auto* record = desc.FindRecord(i);
-            if (!keepExcessBindings || !record || record->Inferred || record->Type == SQL_UNKNOWN_TYPE) {
+            if (record && (record->Inferred || record->Type == SQL_UNKNOWN_TYPE)) {
                 desc.RemoveRecord(i);
             }
         }
         for (SQLUSMALLINT i = 1; i <= paramCount; ++i) {
             desc.RemoveInferredRecord(i);
             auto& record = desc.Record(i);
-            if (!keepExcessBindings || record.Type == SQL_UNKNOWN_TYPE) {
+            if (record.Type == SQL_UNKNOWN_TYPE) {
                 record.Nullable = SQL_NULLABLE_UNKNOWN;
             }
             record.WideTemporalType.reset();
@@ -200,11 +200,13 @@ SQLRETURN TStatement::Execute() {
     const SQLULEN paramsetSize = ParamCount_ > 0 ? ParamBindings_.GetArraySize() : 1;
     ClearResults();
     RowCount_ = -1;
-    if (auto* processed = ImpParamBindings_.GetRowsProcessedPtr()) {
-        *processed = 0;
-    }
-    if (auto* statuses = ImpParamBindings_.GetArrayStatusPtr()) {
-        std::fill_n(statuses, paramsetSize, SQL_PARAM_UNUSED);
+    if (ParamCount_ > 0) {
+        if (auto* processed = ImpParamBindings_.GetRowsProcessedPtr()) {
+            *processed = 0;
+        }
+        if (auto* statuses = ImpParamBindings_.GetArrayStatusPtr()) {
+            std::fill_n(statuses, paramsetSize, SQL_PARAM_UNUSED);
+        }
     }
     if (paramsetSize > 1
         && !StartsWithSqlStatement(PreparedQuery_, {"SELECT", "INSERT", "UPDATE", "DELETE", "UPSERT", "REPLACE"})) {
@@ -241,9 +243,9 @@ SQLRETURN TStatement::ExecuteInternal() {
     bool hasSuccessfulParamSet = false;
     bool rowCountUsable = true;
     const SQLULEN paramsetSize = ParamCount_ > 0 ? ParamBindings_.GetArraySize() : 1;
-    SQLUSMALLINT* const operations = ParamBindings_.GetArrayStatusPtr();
-    SQLUSMALLINT* const statuses = ImpParamBindings_.GetArrayStatusPtr();
-    SQLULEN* const processed = ImpParamBindings_.GetRowsProcessedPtr();
+    SQLUSMALLINT* const operations = ParamCount_ ? ParamBindings_.GetArrayStatusPtr() : nullptr;
+    SQLUSMALLINT* const statuses = ParamCount_ ? ImpParamBindings_.GetArrayStatusPtr() : nullptr;
+    SQLULEN* const processed = ParamCount_ ? ImpParamBindings_.GetRowsProcessedPtr() : nullptr;
     SQLRETURN result = SQL_SUCCESS;
     for (SQLULEN paramSet = 0; paramSet < paramsetSize; ++paramSet) {
         if (operations && operations[paramSet] == SQL_PARAM_IGNORE) {
@@ -324,12 +326,12 @@ SQLRETURN TStatement::ExecuteParamSet(
     }
 
     if (GetConnection().GetAutocommit()) {
-        const NYdb::NRetry::TRetryOperationSettings retrySettings = MakeAutocommitRetrySettings();
+        const auto retrySettings = MakeExecutionRetrySettings();
 
         const NYdb::TStatus execStatus = client->RetryQuerySync(
             [this, &params, &affectedRows, paramSet](NQuery::TSession session) -> NYdb::TStatus {
                 CheckCancellation();
-                NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet);
+                NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet, QueryDeadline_);
                 CheckExecutionStatus(result);
                 if (!result.IsSuccess()) {
                     return StatusFrom(result);
@@ -344,7 +346,7 @@ SQLRETURN TStatement::ExecuteParamSet(
     } else {
         auto session = GetConnection().GetOrCreateTx(*this).GetSession();
         CheckCancellation();
-        NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet);
+        NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet, QueryDeadline_);
         NStatusHelpers::ThrowOnError(result);
         // Statistics may include deferred writes from earlier statements in this
         // transaction, so they cannot determine this statement's affected rows.
@@ -389,13 +391,16 @@ SQLUSMALLINT TStatement::FindNextNeedDataParam(SQLULEN paramSet) const {
     return 0;
 }
 
-NYdb::NRetry::TRetryOperationSettings TStatement::MakeAutocommitRetrySettings() {
+NYdb::NRetry::TRetryOperationSettings TStatement::MakeExecutionRetrySettings() const {
     NYdb::NRetry::TRetryOperationSettings settings;
     settings.Idempotent(false);
-    SQLUINTEGER queryTimeoutSec = Attributes_.GetQueryTimeoutSec();
-    if (queryTimeoutSec > 0) {
-        const TDuration deadline = TDuration::Seconds(queryTimeoutSec);
-        settings.MaxTimeout(deadline).GetSessionClientTimeout(deadline);
+    if (QueryDeadline_ != TDeadline::Max()) {
+        const auto remaining = QueryDeadline_.GetTimePoint() - TDeadline::Clock::now();
+        if (remaining <= TDeadline::Duration::zero()) {
+            throw TOdbcException("HYT00", 0, "Query timeout expired");
+        }
+        const auto timeout = TDuration::MicroSeconds(std::chrono::ceil<std::chrono::microseconds>(remaining).count());
+        settings.MaxTimeout(timeout).GetSessionClientTimeout(timeout);
     }
     return settings;
 }
@@ -403,7 +408,8 @@ NYdb::NRetry::TRetryOperationSettings TStatement::MakeAutocommitRetrySettings() 
 NQuery::TExecuteQueryResult TStatement::ExecuteQuery(
     NQuery::TSession& session,
     const NYdb::TParams& params,
-    SQLULEN paramSet)
+    SQLULEN paramSet,
+    TDeadline deadline)
 {
     const std::vector<TBoundParam> activeParams = GetBoundParams(paramSet);
     const TParamRewriteResult rewritten = RewriteOdbcSql(
@@ -416,10 +422,7 @@ NQuery::TExecuteQueryResult TStatement::ExecuteQuery(
     const std::string queryText = GetConnection().WrapQueryForCurrentCatalog(rewritten.Sql);
     NQuery::TExecuteQuerySettings execSettings;
     execSettings.StatsMode(NQuery::EStatsMode::Basic).CollectAffectedRows(true);
-    const SQLUINTEGER queryTimeoutSec = Attributes_.GetQueryTimeoutSec();
-    if (queryTimeoutSec > 0) {
-        execSettings.ClientTimeout(TDuration::Seconds(queryTimeoutSec));
-    }
+    execSettings.Deadline(deadline);
     const auto txSettings = GetConnection().MakeTxSettings();
     if (GetConnection().GetAutocommit()) {
         // TS_SNAPSHOT_RW doesn't support explicit BeginTx() - we use NoTx() instead
@@ -560,11 +563,22 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
         return SQL_NO_DATA;
     }
     const auto& column = Cursor_->GetColumnMeta()[columnNumber - 1];
+    TNumericFormat numeric;
+    if (targetType == SQL_ARD_TYPE) {
+        RefreshRowBindings();
+        const auto* record = columnNumber <= std::numeric_limits<SQLSMALLINT>::max()
+            ? RowBindings_.FindRecord(static_cast<SQLSMALLINT>(columnNumber)) : nullptr;
+        if (!record) {
+            return AddError("07009", 0, "Invalid descriptor index");
+        }
+        targetType = record->Type;
+        numeric = {static_cast<SQLULEN>(record->Precision), record->Scale};
+    }
     targetType = ResolveCType(targetType, column.SqlType, column.Unsigned);
     SQLLEN offset = GetDataOffset_;
     const SQLRETURN rc = Cursor_->GetData(
         0, columnNumber, targetType, targetValue, bufferLength, strLenOrInd,
-        &offset);
+        &offset, targetType == SQL_C_NUMERIC ? &numeric : nullptr);
     if (targetValue && SQL_SUCCEEDED(rc)) {
         GetDataOffset_ = rc == SQL_SUCCESS ? -1 : offset;
     }
@@ -577,8 +591,8 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
         return SQL_NO_DATA;
     }
     SQLRETURN result = SQL_SUCCESS;
-    for (SQLSMALLINT number = 1; number <= RowBindings_.GetRecordCount(); ++number) {
-        const TDescRecord* col = RowBindings_.FindRecord(number);
+    for (int number = 1; number <= RowBindings_.GetRecordCount(); ++number) {
+        const auto* col = RowBindings_.FindRecord(static_cast<SQLSMALLINT>(number));
         if (!col || (!col->DataPtr && !col->IndicatorPtr && !col->OctetLengthPtr)) {
             continue;
         }
@@ -935,11 +949,18 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
     TAtExecValue& value = AtExecValues_[NeedDataParam_];
     SQLLEN chunkLen = strLenOrInd;
     if (chunkLen == SQL_NULL_DATA) {
+        if (value.HasChunk && value.Indicator != SQL_NULL_DATA) {
+            throw TOdbcException("HY020", 0, "Cannot concatenate NULL with parameter data");
+        }
         value.Indicator = SQL_NULL_DATA;
+        value.HasChunk = true;
         return SQL_SUCCESS;
     }
     if (chunkLen == SQL_DEFAULT_PARAM) {
         throw TOdbcException("07S01", 0, "Default parameters are not supported");
+    }
+    if (value.Indicator == SQL_NULL_DATA) {
+        throw TOdbcException("HY020", 0, "Cannot concatenate NULL with parameter data");
     }
     const auto cType = ResolveCType(param->Type, imp->Type, imp->Unsigned);
     if (const auto fixedSize = GetCTypeSize(cType, 0)) {
@@ -971,6 +992,7 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
         }
         value.Data.append(static_cast<const char*>(data), static_cast<size_t>(chunkLen));
     }
+    value.HasChunk = true;
     return SQL_SUCCESS;
 }
 
@@ -1008,6 +1030,8 @@ SQLRETURN TStatement::Cancel() {
 }
 
 void TStatement::StartExecution() {
+    const auto seconds = Attributes_.GetQueryTimeoutSec();
+    QueryDeadline_ = seconds ? TDeadline::AfterDuration(TDuration::Seconds(seconds)) : TDeadline::Max();
     ExecutionState_.store(EExecutionState::Executing, std::memory_order_relaxed);
 }
 
@@ -1187,24 +1211,17 @@ std::vector<TColumnMeta> TStatement::ReadQueryMetadata(
     const NYdb::TParams params = suppliedParams ? *suppliedParams : NYdb::TParamsBuilder().Build();
     const std::string queryText = GetConnection().WrapQueryForCurrentCatalog(sql);
 
-    NYdb::NRetry::TRetryOperationSettings retrySettings;
+    auto retrySettings = MakeExecutionRetrySettings();
     retrySettings.Idempotent(true);
-    const SQLUINTEGER queryTimeoutSec = Attributes_.GetQueryTimeoutSec();
-    if (queryTimeoutSec > 0) {
-        const TDuration deadline = TDuration::Seconds(queryTimeoutSec);
-        retrySettings.MaxTimeout(deadline).GetSessionClientTimeout(deadline);
-    }
 
     std::optional<std::vector<TColumnMeta>> columns;
     const NYdb::TStatus execStatus = client->RetryQuerySync(
-        [this, &queryText, &params, &columns, queryTimeoutSec, parameters](
+        [this, &queryText, &params, &columns, parameters](
             NQuery::TSession session) -> NYdb::TStatus {
             CheckCancellation();
             NQuery::TExecuteQuerySettings execSettings;
             execSettings.SchemaInclusionMode(NQuery::ESchemaInclusionMode::Always);
-            if (queryTimeoutSec > 0) {
-                execSettings.ClientTimeout(TDuration::Seconds(queryTimeoutSec));
-            }
+            execSettings.Deadline(QueryDeadline_);
             NQuery::TExecuteQueryResult result = session.ExecuteQuery(
                 queryText,
                 NQuery::TTxControl::NoTx(),
@@ -1385,9 +1402,9 @@ SQLRETURN TStatement::SetStmtAttr(
                 value, Attributes_.RowsetSize, *this, "SQL_ROWSET_SIZE",
                 [](SQLULEN input) { return input > 0; });
         case SQL_ATTR_QUERY_TIMEOUT:
-            return SetCheckedAttribute<SQLINTEGER>(
+            return SetCheckedAttribute<SQLULEN>(
                 value, Attributes_.QueryTimeoutSec, *this, "SQL_ATTR_QUERY_TIMEOUT",
-                [](SQLINTEGER input) { return input >= 0; });
+                [](SQLULEN input) { return input <= std::numeric_limits<SQLUINTEGER>::max(); });
         case SQL_ATTR_MAX_ROWS:
             return SetCheckedAttribute<SQLLEN>(
                 value, Attributes_.MaxRows, *this, "SQL_ATTR_MAX_ROWS",
@@ -1399,7 +1416,7 @@ SQLRETURN TStatement::SetStmtAttr(
             }
             if (noScan != Attributes_.NoScan) {
                 if (IsPrepared_) {
-                    ResetPreparedParamMetadata(CountOdbcParams(PreparedQuery_, noScan != SQL_NOSCAN_ON), true);
+                    ResetPreparedParamMetadata(CountOdbcParams(PreparedQuery_, noScan != SQL_NOSCAN_ON));
                 }
                 Attributes_.NoScan = noScan;
                 InvalidatePreparedColumnMeta();

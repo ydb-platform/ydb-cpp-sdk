@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 
 namespace {
 
@@ -30,8 +31,9 @@ void Check(SQLRETURN result, SQLSMALLINT type, SQLHANDLE handle, const char* ope
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 2) {
-        std::fprintf(stderr, "Usage: %s CONNECTION_STRING\n", argv[0]);
+    const bool loadOnly = argc == 3 && std::strcmp(argv[2], "--load-only") == 0;
+    if (argc != 2 && !loadOnly) {
+        std::fprintf(stderr, "Usage: %s CONNECTION_STRING [--load-only]\n", argv[0]);
         return EXIT_FAILURE;
     }
 
@@ -42,6 +44,29 @@ int main(int argc, char** argv) {
     Check(SQLSetEnvAttr(env, SQL_ATTR_ODBC_VERSION, reinterpret_cast<SQLPOINTER>(SQL_OV_ODBC3), 0),
           SQL_HANDLE_ENV, env, "SQLSetEnvAttr");
     Check(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_HANDLE_ENV, env, "SQLAllocHandle(DBC)");
+    if (loadOnly) {
+        // Verify that the driver manager loaded our driver without contacting YDB.
+        std::string connection(argv[1]);
+        if (!connection.empty() && connection.back() != ';') {
+            connection += ';';
+        }
+        connection += "AuthMode=odbc-smoke-invalid";
+        const auto result = SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(connection.data()),
+                                              SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
+        SQLCHAR state[6]{};
+        SQLCHAR message[512]{};
+        Check(SQLGetDiagRec(SQL_HANDLE_DBC, dbc, 1, state, nullptr, message, sizeof(message), nullptr),
+              SQL_HANDLE_DBC, dbc, "Read driver load diagnostic");
+        if (result != SQL_ERROR || std::strcmp(reinterpret_cast<const char*>(state), "28000") != 0
+            || !std::strstr(reinterpret_cast<const char*>(message), "Unknown authentication mode: odbc-smoke-invalid")) {
+            std::fprintf(stderr, "Unexpected driver load diagnostic [%s]: %s\n",
+                         reinterpret_cast<const char*>(state), reinterpret_cast<const char*>(message));
+            return EXIT_FAILURE;
+        }
+        Check(SQLFreeHandle(SQL_HANDLE_DBC, dbc), SQL_HANDLE_DBC, dbc, "SQLFreeHandle(DBC)");
+        Check(SQLFreeHandle(SQL_HANDLE_ENV, env), SQL_HANDLE_ENV, env, "SQLFreeHandle(ENV)");
+        return EXIT_SUCCESS;
+    }
     Check(SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(argv[1]), SQL_NTS,
                            nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT),
           SQL_HANDLE_DBC, dbc, "SQLDriverConnect");

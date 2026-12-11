@@ -13,6 +13,11 @@ namespace NYdb::NOdbc {
 
 using TOdbcScalar = std::variant<std::monostate, int64_t, uint64_t, double, std::string>;
 
+struct TNumericFormat {
+    SQLULEN Precision = 0;
+    SQLSMALLINT Scale = 0;
+};
+
 SQLRETURN ConvertParam(
     const TBoundParam& param,
     TParamValueBuilder& builder,
@@ -20,7 +25,8 @@ SQLRETURN ConvertParam(
 SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOINTER targetValue,
                         SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr);
 SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER targetValue,
-                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr);
+                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr,
+                        const TNumericFormat* numeric = nullptr);
 const char* ConsumeLastConvertSqlState();
 
 } // namespace NYdb::NOdbc
