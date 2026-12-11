@@ -1,3 +1,6 @@
+@PACKAGE_INIT@
+
+set(_ydb_sdk_install_prefix "${PACKAGE_PREFIX_DIR}")
 set(YDB-CPP-SDK_AVAILABLE_COMPONENTS @YDB-CPP-SDK_AVAILABLE_COMPONENTS@)
 set(YDB-CPP-SDK_COMPONENT_TARGETS @YDB-CPP-SDK_COMPONENT_TARGETS@)
 
@@ -45,6 +48,60 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 find_package(IDN REQUIRED)
 find_package(Iconv REQUIRED)
 find_package(OpenSSL REQUIRED)
+
+if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM")
+  function(_ydb_sdk_find_bundled_dependency package lib_dir target)
+    if (NOT TARGET "${target}")
+      find_package(${package} CONFIG REQUIRED NO_DEFAULT_PATH)
+    endif()
+    if (NOT TARGET "${target}")
+      message(FATAL_ERROR "ydb-cpp-sdk requires its bundled ${package} targets. ${target} is missing.")
+    endif()
+
+    get_filename_component(_lib_dir "${lib_dir}" REALPATH BASE_DIR "${_ydb_sdk_install_prefix}")
+    foreach(_target IN ITEMS "${target}" ${ARGN})
+      if (NOT TARGET "${_target}")
+        continue()
+      endif()
+      get_target_property(_location "${_target}" IMPORTED_LOCATION_RELEASE)
+      if (NOT _location)
+        get_target_property(_location "${_target}" IMPORTED_LOCATION)
+      endif()
+      set(_is_bundled FALSE)
+      if (_location)
+        get_filename_component(_location "${_location}" REALPATH)
+        cmake_path(IS_PREFIX _lib_dir "${_location}" NORMALIZE _is_bundled)
+      endif()
+      if (NOT _is_bundled)
+        message(FATAL_ERROR "ydb-cpp-sdk requires its bundled ${package} targets. Another package provided ${_target}.")
+      endif()
+    endforeach()
+  endfunction()
+
+  function(_ydb_sdk_find_bundled_dependencies)
+    list(PREPEND CMAKE_PREFIX_PATH "${_ydb_sdk_install_prefix}")
+    get_filename_component(absl_DIR "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../absl" REALPATH)
+    # Resolve Abseil before Protobuf or gRPC can load another ABI from the host.
+    _ydb_sdk_find_bundled_dependency(absl "@CMAKE_INSTALL_LIBDIR@" absl::base)
+    if ("@WIN32@" OR "@APPLE@")
+      # gRPC also looks up Protobuf, so keep both package directories in scope.
+      get_filename_component(Protobuf_DIR "@CMAKE_INSTALL_CMAKEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      get_filename_component(gRPC_DIR "@gRPC_INSTALL_CMAKEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      _ydb_sdk_find_bundled_dependency(Protobuf "@CMAKE_INSTALL_LIBDIR@"
+        protobuf::libprotobuf protobuf::libprotobuf-lite)
+      _ydb_sdk_find_bundled_dependency(gRPC "@gRPC_INSTALL_LIBDIR@" gRPC::grpc++ gRPC::grpc)
+      # OpenTelemetry otherwise repeats dependency discovery in its config.
+      set(Protobuf_FOUND TRUE PARENT_SCOPE)
+      set(gRPC_FOUND TRUE PARENT_SCOPE)
+    endif()
+  endfunction()
+  if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/../absl/abslConfig.cmake")
+    _ydb_sdk_find_bundled_dependencies()
+  endif()
+endif()
+
 if (NOT TARGET protobuf::libprotobuf)
   find_package(Protobuf CONFIG QUIET)
   if (NOT Protobuf_FOUND)
@@ -92,9 +149,25 @@ endif()
 if ("@YDB_SDK_DEPENDENCY_MODE@" STREQUAL "CPM" AND
     (@YDB_SDK_ENABLE_OTEL_METRICS@ OR @YDB_SDK_ENABLE_OTEL_TRACE@))
   if (_ydb_sdk_needs_otel_metrics OR _ydb_sdk_needs_otel_tracing)
-    get_filename_component(_ydb_sdk_cmake_lib_dir "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
-    list(APPEND CMAKE_PREFIX_PATH "${_ydb_sdk_cmake_lib_dir}")
-    find_package(opentelemetry-cpp CONFIG REQUIRED)
+    function(_ydb_sdk_find_bundled_otel)
+      set(opentelemetry-cpp_DIR "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../opentelemetry-cpp")
+      list(PREPEND CMAKE_PREFIX_PATH "${_ydb_sdk_install_prefix}")
+      find_package(opentelemetry-cpp CONFIG REQUIRED NO_DEFAULT_PATH)
+      _ydb_sdk_find_bundled_dependency(opentelemetry-cpp "@CMAKE_INSTALL_LIBDIR@"
+        opentelemetry-cpp::trace opentelemetry-cpp::metrics
+        opentelemetry-cpp::common opentelemetry-cpp::resources)
+
+      get_target_property(_otel_include opentelemetry-cpp::api INTERFACE_INCLUDE_DIRECTORIES)
+      get_target_property(_otel_definitions opentelemetry-cpp::api INTERFACE_COMPILE_DEFINITIONS)
+      get_filename_component(_otel_include "${_otel_include}" REALPATH)
+      get_filename_component(_sdk_include "@CMAKE_INSTALL_INCLUDEDIR@" REALPATH
+        BASE_DIR "${_ydb_sdk_install_prefix}")
+      if (NOT _otel_include STREQUAL _sdk_include OR
+          NOT "OPENTELEMETRY_ABI_VERSION_NO=2" IN_LIST _otel_definitions)
+        message(FATAL_ERROR "ydb-cpp-sdk requires its bundled opentelemetry-cpp API target with ABI v2.")
+      endif()
+    endfunction()
+    _ydb_sdk_find_bundled_otel()
   endif()
 endif()
 
@@ -115,7 +188,9 @@ function(_find_ydb_sdk_component CompName)
     message(FATAL_ERROR "${CompName} is not available component")
   endif()
   list(GET YDB-CPP-SDK_COMPONENT_TARGETS ${CompId} Tgt)
-  add_library(YDB-CPP-SDK::${CompName} ALIAS YDB-CPP-SDK::${Tgt})
+  if (NOT TARGET YDB-CPP-SDK::${CompName})
+    add_library(YDB-CPP-SDK::${CompName} ALIAS YDB-CPP-SDK::${Tgt})
+  endif()
   set(${_ydb_sdk_package_name}_${CompName}_FOUND TRUE PARENT_SCOPE)
 endfunction()
 
@@ -125,6 +200,7 @@ foreach(ITEM_COMPONENT IN LISTS _ydb_sdk_find_components)
   _find_ydb_sdk_component(${ITEM_COMPONENT})
 endforeach()
 
-@PACKAGE_INIT@
+set(PACKAGE_PREFIX_DIR "${_ydb_sdk_install_prefix}")
+unset(_ydb_sdk_install_prefix)
 
 check_required_components(${_ydb_sdk_package_name})

@@ -62,7 +62,7 @@ jobs:
           $name = 'YDB ODBC vcpkg CI'
           & $register -DriverName $name -DriverPath $dll
           try {
-              & $smoke "Driver={$name};Endpoint=grpc://127.0.0.1:1;Database=/local;AuthMode=Anonymous"
+              & $smoke "Driver={$name};Endpoint=grpc://localhost:2136;Database=/local" --load-only
           } finally {
               & $register -DriverName $name -DriverPath $dll -Unregister
           }

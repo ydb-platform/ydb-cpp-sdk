@@ -57,6 +57,15 @@ std::optional<To> ReadInteger(const TBoundParam& param) {
 }
 
 template <typename To>
+std::optional<To> NarrowReal(double value) {
+    if (std::isfinite(value) && std::abs(value) > std::numeric_limits<To>::max()) {
+        Error("22003");
+        return std::nullopt;
+    }
+    return static_cast<To>(value);
+}
+
+template <typename To>
 std::optional<To> ReadReal(const TBoundParam& param) {
     if (!param.ParameterValuePtr) {
         return std::nullopt;
@@ -65,7 +74,7 @@ std::optional<To> ReadReal(const TBoundParam& param) {
         return static_cast<To>(*static_cast<const SQLREAL*>(param.ParameterValuePtr));
     }
     if (param.ValueType == SQL_C_DOUBLE) {
-        return static_cast<To>(*static_cast<const SQLDOUBLE*>(param.ParameterValuePtr));
+        return NarrowReal<To>(*static_cast<const SQLDOUBLE*>(param.ParameterValuePtr));
     }
     return std::nullopt;
 }
@@ -75,8 +84,11 @@ std::optional<std::string> ReadBytes(const TBoundParam& param) {
         return std::nullopt;
     }
     const char* data = static_cast<const char*>(param.ParameterValuePtr);
-    SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr
-        : param.ValueType == SQL_C_CHAR ? SQL_NTS : param.BufferLength;
+    if (!param.StrLenOrIndPtr && param.ValueType == SQL_C_BINARY && param.BufferLength > 0) {
+        const auto* end = static_cast<const char*>(std::memchr(data, 0, param.BufferLength));
+        return std::string(data, end ? end - data : param.BufferLength);
+    }
+    SQLLEN length = param.StrLenOrIndPtr ? *param.StrLenOrIndPtr : SQL_NTS;
     if (length == SQL_NTS) {
         return std::string(data);
     }
@@ -420,9 +432,35 @@ SQLRETURN WriteInteger(Source value, SQLSMALLINT type, SQLPOINTER target, SQLLEN
 }
 
 SQLRETURN WriteReal(double value, SQLSMALLINT type, SQLPOINTER target, SQLLEN* indicator) {
-    return type == SQL_C_DOUBLE
-        ? WriteScalar<SQLDOUBLE>(value, target, indicator)
-        : WriteScalar<SQLREAL>(static_cast<SQLREAL>(value), target, indicator);
+    if (type == SQL_C_DOUBLE) {
+        return WriteScalar<SQLDOUBLE>(value, target, indicator);
+    }
+    const auto narrowed = NarrowReal<SQLREAL>(value);
+    return narrowed ? WriteScalar(*narrowed, target, indicator) : SQL_ERROR;
+}
+
+template <typename Integer>
+std::optional<Integer> TruncateReal(double value) {
+    value = std::trunc(value);
+    if (!std::isfinite(value) || value < static_cast<double>(std::numeric_limits<Integer>::lowest())
+        || value >= std::ldexp(1.0, std::numeric_limits<Integer>::digits)) {
+        Error("22003");
+        return std::nullopt;
+    }
+    return static_cast<Integer>(value);
+}
+
+SQLRETURN FinishNumericConversion(SQLRETURN result, bool truncated, SQLLEN* offset) {
+    if (result == SQL_SUCCESS) {
+        if (offset) {
+            *offset = -1;
+        }
+        if (truncated) {
+            LastConvertSqlState = "01S07";
+            return SQL_SUCCESS_WITH_INFO;
+        }
+    }
+    return result;
 }
 
 std::optional<TSqlTime> GetAsTime(TValueParser& parser, EPrimitiveType type) {
@@ -436,9 +474,13 @@ std::optional<TSqlTime> GetAsTime(TValueParser& parser, EPrimitiveType type) {
         case EPrimitiveType::TzDate:
         case EPrimitiveType::TzDatetime:
         case EPrimitiveType::TzTimestamp: {
-            const std::string value = type == EPrimitiveType::TzDate ? parser.GetTzDate()
+            std::string value = type == EPrimitiveType::TzDate ? parser.GetTzDate()
                 : type == EPrimitiveType::TzDatetime ? parser.GetTzDatetime()
                                                      : parser.GetTzTimestamp();
+            // ODBC temporal structs have no time zone. Return the local civil value.
+            if (const auto comma = value.find(','); comma != std::string::npos) {
+                value.resize(comma);
+            }
             TInstant instant;
             if (TInstant::TryParseIso8601(value, instant)) {
                 return TSqlTime(std::chrono::microseconds(instant.MicroSeconds()));
@@ -486,32 +528,33 @@ SQLRETURN WriteTemporal(TValueParser& parser, EPrimitiveType type, SQLSMALLINT t
 }
 
 SQLRETURN WriteNumericStruct(std::string text, SQLPOINTER target, SQLLEN* indicator,
-                             SQLULEN precision, SQLSMALLINT scale) {
+                             SQLULEN precision, SQLSMALLINT scale, SQLLEN* offset) {
+    if (precision > 38 || !std::in_range<SQLSCHAR>(scale)) {
+        return Error("22003");
+    }
     bool positive = true;
     if (!text.empty() && (text.front() == '-' || text.front() == '+')) {
         positive = text.front() != '-';
         text.erase(text.begin());
     }
     const auto point = text.find('.');
+    const auto integral = static_cast<SQLLEN>(point == std::string::npos ? text.size() : point);
     if (point != std::string::npos) {
         text.erase(point, 1);
     }
-    while (!text.empty() && text.front() == '0') {
-        text.erase(text.begin());
+    if (text.empty() || text.find_first_not_of("0123456789") != std::string::npos) {
+        return Error("22018");
     }
-    if (text.empty()) {
-        text = "0";
+    const auto size = static_cast<size_t>(std::max<SQLLEN>(integral + scale, 0));
+    const bool truncated = size < text.size() && text.find_first_not_of('0', size) != std::string::npos;
+    text.resize(size, '0');
+    const auto digits = std::string_view(text).substr(std::min(text.find_first_not_of('0'), text.size()));
+    if (digits.size() > precision) {
+        return Error("22003");
     }
     unsigned __int128 magnitude = 0;
-    for (const char ch : text) {
-        if (ch < '0' || ch > '9') {
-            return Error("22018");
-        }
-        const auto previous = magnitude;
+    for (const char ch : digits) {
         magnitude = magnitude * 10 + static_cast<unsigned>(ch - '0');
-        if (magnitude < previous) {
-            return Error("22003");
-        }
     }
     if (target) {
         auto& out = *static_cast<SQL_NUMERIC_STRUCT*>(target);
@@ -523,14 +566,11 @@ SQLRETURN WriteNumericStruct(std::string text, SQLPOINTER target, SQLLEN* indica
             out.val[i] = static_cast<SQLCHAR>(magnitude & 0xff);
             magnitude >>= 8;
         }
-        if (magnitude) {
-            return Error("22003");
-        }
     }
     if (indicator) {
         *indicator = sizeof(SQL_NUMERIC_STRUCT);
     }
-    return SQL_SUCCESS;
+    return FinishNumericConversion(SQL_SUCCESS, truncated, offset);
 }
 
 SQLRETURN WriteText(std::string_view text, SQLSMALLINT type, SQLPOINTER target,
@@ -607,7 +647,7 @@ std::optional<Integer> ParseDecimalInteger(const std::string& text) {
 }
 
 SQLRETURN ConvertDecimal(TValueParser& parser, SQLSMALLINT type, SQLPOINTER target,
-                         SQLLEN bufferLength, SQLLEN* indicator, SQLLEN* offset) {
+                         SQLLEN bufferLength, SQLLEN* indicator, SQLLEN* offset, const TNumericFormat* numeric) {
     const TDecimalValue decimal = parser.GetDecimal();
     const std::string text = FormatDecimalText(decimal);
     if (type == SQL_C_DOUBLE || type == SQL_C_FLOAT) {
@@ -618,8 +658,9 @@ SQLRETURN ConvertDecimal(TValueParser& parser, SQLSMALLINT type, SQLPOINTER targ
         }
     }
     if (type == SQL_C_NUMERIC) {
-        return WriteNumericStruct(text, target, indicator, decimal.DecimalType_.Precision,
-                                  decimal.DecimalType_.Scale);
+        const auto precision = numeric && numeric->Precision ? numeric->Precision : decimal.DecimalType_.Precision;
+        return WriteNumericStruct(text, target, indicator, precision,
+                                  numeric ? numeric->Scale : decimal.DecimalType_.Scale, offset);
     }
     if (IsIntegerTarget(type)) {
         const auto write = [&]<typename Integer>() -> SQLRETURN {
@@ -628,17 +669,9 @@ SQLRETURN ConvertDecimal(TValueParser& parser, SQLSMALLINT type, SQLPOINTER targ
         };
         const SQLRETURN result = IsUnsignedIntegerTarget(type)
             ? write.template operator()<uint64_t>() : write.template operator()<int64_t>();
-        if (result == SQL_SUCCESS) {
-            if (offset) {
-                *offset = -1;
-            }
-            const size_t point = text.find('.');
-            if (point != std::string::npos && text.find_first_not_of('0', point + 1) != std::string::npos) {
-                LastConvertSqlState = "01S07";
-                return SQL_SUCCESS_WITH_INFO;
-            }
-        }
-        return result;
+        const size_t point = text.find('.');
+        return FinishNumericConversion(result,
+            point != std::string::npos && text.find_first_not_of('0', point + 1) != std::string::npos, offset);
     }
     return WriteText(text, type, target, bufferLength, indicator, offset);
 }
@@ -707,13 +740,7 @@ std::optional<Value> ReadScalar(const TBoundParam& param) {
         });
     } else {
         if (const auto real = ReadReal<double>(param)) {
-            const double value = std::trunc(*real);
-            if (!std::isfinite(value) || value < static_cast<double>(std::numeric_limits<Value>::lowest())
-                || value >= std::ldexp(1.0, std::numeric_limits<Value>::digits)) {
-                Error("22003");
-                return std::nullopt;
-            }
-            return static_cast<Value>(value);
+            return TruncateReal<Value>(*real);
         }
         return ReadInteger<Value>(param);
     }
@@ -1018,9 +1045,19 @@ SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOI
             } else if constexpr (std::is_same_v<T, std::monostate>) {
                 return SQL_ERROR;
             } else {
-                if constexpr (!std::is_floating_point_v<T>) {
-                    if (IsIntegerTarget(targetType)) {
+                if (IsIntegerTarget(targetType)) {
+                    if constexpr (!std::is_floating_point_v<T>) {
                         return WriteInteger(scalar, targetType, targetValue, strLenOrInd);
+                    } else {
+                        const auto result = VisitCInteger(targetType, [&](auto type) -> SQLRETURN {
+                            using TInteger = typename decltype(type)::type;
+                            const auto integer = TruncateReal<TInteger>(scalar);
+                            if (!integer || (targetType == SQL_C_BIT && *integer > 1)) {
+                                return Error("22003");
+                            }
+                            return WriteScalar(*integer, targetValue, strLenOrInd);
+                        }).value_or(SQL_ERROR);
+                        return FinishNumericConversion(result, scalar != std::trunc(scalar), offset);
                     }
                 }
                 if (targetType == SQL_C_DOUBLE || targetType == SQL_C_FLOAT) {
@@ -1036,7 +1073,7 @@ SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOI
 }
 
 SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER targetValue,
-                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset) {
+                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset, const TNumericFormat* numeric) {
     LastConvertSqlState = nullptr;
     if (bufferLength < 0) {
         return Error("HY090");
@@ -1051,12 +1088,12 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
     if (parser.GetKind() == TTypeParser::ETypeKind::Optional) {
         parser.OpenOptional();
         const SQLRETURN result = ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
         parser.CloseOptional();
         return result;
     }
     if (parser.GetKind() == TTypeParser::ETypeKind::Decimal) {
-        return ConvertDecimal(parser, targetType, targetValue, bufferLength, strLenOrInd, offset);
+        return ConvertDecimal(parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
     }
     if (parser.GetKind() != TTypeParser::ETypeKind::Primitive) {
         return SQL_ERROR;

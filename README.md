@@ -157,8 +157,46 @@ find_package(ydb-cpp-sdk REQUIRED COMPONENTS Driver Table Topic)
 target_link_libraries(myapp PRIVATE YDB-CPP-SDK::Driver YDB-CPP-SDK::Table)
 ```
 
-Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` since the packages install
-under the Yandex prefix.
+Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` for the Debian packages.
+
+On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
+2022 x64 toolchain and `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`. Build in
+Release mode with `-DCMAKE_BUILD_TYPE=Release` for single-config generators
+or `cmake --build <build-dir> --config Release` for multi-config generators.
+Pass `-DCMAKE_PREFIX_PATH="<sdk>;<dependency-prefix>"` with compatible
+Windows x64 static Release builds of OpenSSL and GNU libiconv.
+
+On Apple Silicon with macOS 26.0 or later, extract the SDK `.tar.gz` into a
+directory of your choice. Install the Homebrew prerequisites
+`libidn libidn2 libnghttp2 openssl@3` and add the extraction directory and
+the dependency prefixes to `CMAKE_PREFIX_PATH`.
+
+Use the installed CMake package configs for the bundled libraries in the
+Windows and macOS archives. Use the SDK's Abseil targets in the same project.
+
+### Install with package managers
+
+On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
+prefix paths for the SDK and its dependencies.
+
+```bash
+brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+# To update:
+brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+```
+
+On Windows x64, download the SDK's `.nupkg` from GitHub Releases into a folder.
+Use that folder as a Chocolatey source.
+
+```powershell
+choco install ydb-cpp-sdk --source="$PWD"
+# After downloading a newer .nupkg into the folder:
+choco upgrade ydb-cpp-sdk --source="$PWD"
+```
+
+Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
+in the Windows CMake instructions above.
 
 ### Test
 

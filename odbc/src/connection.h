@@ -11,6 +11,7 @@
 
 #include "odbc_compat.h"
 
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -42,7 +43,7 @@ private:
         }
     };
 
-    std::optional<TYdbState> Ydb_;
+    std::unique_ptr<TYdbState> Ydb_;
     std::optional<TDriverConfig> DriverConfig_;
     std::optional<NQuery::TTransaction> Tx_;
 
@@ -56,7 +57,7 @@ private:
 
     void DestroyYdbState();
     void ApplyResolvedSettings(TResolvedConnectionSettings&& settings);
-    void RecreateYdbClients();
+    std::unique_ptr<TYdbState> OpenDatabase(const TDriverConfig& config);
     void RebindToDatabase(std::string_view newDatabase);
     void InvalidatePreparedStatementMetadata();
     SQLRETURN EndTx(bool commit);
@@ -75,7 +76,7 @@ public:
     SQLRETURN DriverConnect(std::string_view connectionString, SQLCHAR* outConnectionString,
                             SQLSMALLINT bufferLength, SQLSMALLINT* stringLength2Ptr);
     SQLRETURN Disconnect();
-    bool IsConnected() const { return Ydb_.has_value(); }
+    bool IsConnected() const { return static_cast<bool>(Ydb_); }
 
     void CloseStatementCursors();
     // Test seam for holding transaction ordering without a server-side operation.

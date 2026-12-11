@@ -67,6 +67,17 @@ TEST_F(TOdbcDescriptor, FetchUsesLatestColumnBinding) {
     EXPECT_EQ(second, SQL_INTEGER);
 }
 
+TEST(OdbcStatement, FetchWithMaximumDescriptorCount) {
+    TConnection connection;
+    TStatement statement(&connection);
+    ASSERT_EQ(statement.GetTypeInfo(SQL_INTEGER), SQL_SUCCESS);
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(statement.GetStmtAttr(SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    auto* descriptor = CheckedHandle<TDescriptor>(ard);
+    ASSERT_EQ(descriptor->SetDescField(0, SQL_DESC_COUNT, reinterpret_cast<SQLPOINTER>(32767), 0), SQL_SUCCESS);
+    EXPECT_EQ(statement.Fetch(), SQL_SUCCESS);
+}
+
 TEST_F(TOdbcDescriptor, DescriptorRecordsUseFixedSizeBindings) {
     SQL_TIMESTAMP_STRUCT timestamps[2] = {};
     SQL_NUMERIC_STRUCT amounts[2] = {};

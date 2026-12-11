@@ -3,6 +3,13 @@ set -euo pipefail
 
 tmp_dir=$(mktemp -d)
 
+# Standalone uses the RapidJSON package's include directory. Normalize both
+# upstream snapshots before diff3 so this spelling does not cause conflicts.
+read_upstream_file() {
+    git -C "$1" show "$2:$3" |
+        sed -E 's|^([[:space:]]*#[[:space:]]*include[[:space:]]*[<"])contrib/libs/rapidjson/include/rapidjson/|\1rapidjson/|'
+}
+
 sync_upstream_tree() {
     local upstream_repo=$1
     local oss_repo=$2
@@ -62,8 +69,8 @@ sync_upstream_tree() {
                     continue
                 fi
 
-                git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
-                git -C "$upstream_repo" show "$current_commit:$new_path" > "$upstream_file"
+                read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
+                read_upstream_file "$upstream_repo" "$current_commit" "$new_path" > "$upstream_file"
                 mkdir -p "$(dirname "$local_target")"
 
                 if cmp -s "$local_file" "$base_file"; then
@@ -86,9 +93,9 @@ sync_upstream_tree() {
                 fi
                 if [ ! -e "$local_file" ]; then
                     mkdir -p "$(dirname "$local_file")"
-                    git -C "$upstream_repo" show "$current_commit:$path" > "$local_file"
+                    read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$local_file"
                 else
-                    git -C "$upstream_repo" show "$current_commit:$path" > "$upstream_file"
+                    read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$upstream_file"
                     if ! cmp -s "$local_file" "$upstream_file"; then
                         echo "Cannot import added upstream file modified locally: $path" >&2
                         conflicts=$((conflicts + 1))
@@ -97,7 +104,7 @@ sync_upstream_tree() {
                 ;;
             D)
                 if [ -e "$local_file" ]; then
-                    git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
+                    read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
                     if cmp -s "$local_file" "$base_file"; then
                         rm "$local_file"
                     else
@@ -116,8 +123,8 @@ sync_upstream_tree() {
                     continue
                 fi
 
-                git -C "$upstream_repo" show "$previous_commit:$path" > "$base_file"
-                git -C "$upstream_repo" show "$current_commit:$path" > "$upstream_file"
+                read_upstream_file "$upstream_repo" "$previous_commit" "$path" > "$base_file"
+                read_upstream_file "$upstream_repo" "$current_commit" "$path" > "$upstream_file"
 
                 if cmp -s "$local_file" "$upstream_file"; then
                     continue
@@ -220,6 +227,9 @@ cp $2/AGENTS.md $tmp_dir
 sync_upstream_tree "$1" "$2" "$tmp_dir" util
 sync_upstream_tree "$1" "$2" "$tmp_dir" library/cpp managed
 copy_upstream_component "$1" "$tmp_dir" library/cpp/yt/threading
+if [ -f "$tmp_dir/library/cpp/monlib/encode/json/json_decoder_helpers.cpp" ]; then
+    copy_upstream_component "$1" "$tmp_dir" library/cpp/sse
+fi
 sync_upstream_tree "$1" "$2" "$tmp_dir" contrib/libs/libc_compat managed
 sync_upstream_tree "$1" "$2" "$tmp_dir" contrib/libs/lzmasdk managed
 sync_upstream_tree "$1" "$2" "$tmp_dir" tools/enum_parser managed
@@ -255,6 +265,30 @@ cd -
 echo "Copying completed"
 echo "Patching sources..."
 
+# Keep Windows API macros out of the bundled gRPC headers.
+grpc_common="$tmp_dir/src/library/grpc/client/grpc_common.h"
+if ! grep -Fxq '    #include <grpc/event_engine/port.h>' "$grpc_common"; then
+    sed -i '/^#pragma once$/a\
+\
+#if defined(_WIN32)\
+    #ifndef OPTIONAL\
+        #define OPTIONAL\
+    #endif\
+    #include <grpc/event_engine/port.h>\
+    #include <util/system/win_undef.h>\
+#endif' "$grpc_common"
+fi
+
+# MSVC's string_view iterators cannot be passed to pointer-based base64 APIs.
+base64_header="$tmp_dir/src/library/string_utils/base64/base64.h"
+if ! grep -Fxq '#include <string_view>' "$base64_header"; then
+    sed -i '/^#include <string>$/a\#include <string_view>' "$base64_header"
+fi
+sed -i 's/src.begin(), src.end()/src.data(), src.data() + src.size()/g' "$base64_header"
+sed -i -e 's/s.begin(), s.end()/s.data(), s.data() + s.size()/g' \
+    -e 's/s.end() - tailSize/s.data() + s.size() - tailSize/g' \
+    "$tmp_dir/src/library/string_utils/base64/base64.cpp"
+
 rm -rf $tmp_dir/adapters $tmp_dir/client
 
 SED_INCLUDE='(^\s*#include\s*)(<|\")'
@@ -273,10 +307,19 @@ do
          s/(inline\s*namespace\s*)Dev/\1V3/g;' $f
 done
 
+# Preserve standalone SDK adaptations that are absent from the source tree.
+for sdk_patch in windows-sdk-compat.patch reader-metrics-tests.patch; do
+    patch_path="$tmp_dir/.github/scripts/$sdk_patch"
+    if ! patch --directory="$tmp_dir" -p1 --reverse --forward --batch --dry-run --silent --fuzz=0 < "$patch_path" > /dev/null; then
+        patch --directory="$tmp_dir" -p1 --forward --batch --fuzz=0 < "$patch_path"
+    fi
+done
+
 echo "Patching completed"
 echo "RSync..."
 
-rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' $tmp_dir/ $2
+rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' \
+  --filter '- /Formula/' --filter '- /packaging/' "$tmp_dir/" "$2"
 rm -rf $tmp_dir
 
 echo "RSync completed"

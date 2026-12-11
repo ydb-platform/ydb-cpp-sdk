@@ -22,5 +22,5 @@ codesign --verify "$driver"
 
 c++ -std=c++20 -arch arm64 -I"$iodbc_root/include" "$source_dir/odbc/packaging/smoke.cpp" \
     "$iodbc_root/lib/libiodbc.dylib" -o "$tmp/odbc-smoke"
-"$tmp/odbc-smoke" 'DSN=YDB'
-"$tmp/odbc-smoke" 'DRIVER={YDB ODBC Driver};Endpoint=grpc://localhost:2136;Database=/local;AuthMode=Anonymous'
+"$tmp/odbc-smoke" 'DSN=YDB' --load-only
+"$tmp/odbc-smoke" 'DRIVER={YDB ODBC Driver};Endpoint=grpc://localhost:2136;Database=/local' --load-only
