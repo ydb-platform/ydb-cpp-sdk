@@ -4,6 +4,7 @@
 #include "utils/attr.h"
 #include "utils/diag.h"
 #include "utils/param_rewrite.h"
+#include "utils/sql_type_map.h"
 #include "utils/status_util.h"
 
 #include <ydb-cpp-sdk/client/params/params.h>
@@ -18,6 +19,7 @@
 #include <algorithm>
 #include <atomic>
 #include <charconv>
+#include <cstddef>
 #include <cstring>
 #include <limits>
 #include <ranges>
@@ -26,6 +28,17 @@
 namespace NYdb::NOdbc {
 
 namespace {
+
+    void AddConversionDiagnostic(TErrorManager& errors, SQLRETURN result) {
+        const char* state = ConsumeLastConvertSqlState();
+        if (result == SQL_SUCCESS_WITH_INFO) {
+            errors.AddError(state ? state : "01004", 0,
+                state ? "Fractional truncation" : "String data, right truncated", result);
+        } else if (state) {
+            errors.AddError(state, 0,
+                std::strcmp(state, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
+        }
+    }
 
     std::optional<SQLLEN> ExtractAffectedRows(
         const NQuery::TExecuteQueryResult& result, std::string_view query) {
@@ -322,9 +335,7 @@ SQLRETURN TStatement::ExecuteParamSet(
                     return StatusFrom(result);
                 }
                 affectedRows = ExtractAffectedRows(result, PreparedQuery_);
-                if (!IsCancelRequested()) {
-                    SetResults(result);
-                }
+                SetResults(result);
                 return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
             },
             retrySettings);
@@ -337,9 +348,7 @@ SQLRETURN TStatement::ExecuteParamSet(
         NStatusHelpers::ThrowOnError(result);
         // Statistics may include deferred writes from earlier statements in this
         // transaction, so they cannot determine this statement's affected rows.
-        if (!IsCancelRequested()) {
-            SetResults(result);
-        }
+        SetResults(result);
     }
     InAtExec_ = false;
     NeedDataParam_ = 0;
@@ -370,7 +379,9 @@ SQLUSMALLINT TStatement::FindNextNeedDataParam(SQLULEN paramSet) const {
     }
     for (SQLUSMALLINT i = 1; i <= ParamCount_; ++i) {
         const auto* record = ParamBindings_.FindRecord(i);
-        if (record && ImpParamBindings_.FindRecord(i) && ParamBindings_.ResolveBinding(*record, paramSet).IsDataAtExec()
+        const auto* imp = ImpParamBindings_.FindRecord(i);
+        if (record && imp && ParamBindings_.ResolveBinding(*record, paramSet, true,
+                ResolveCType(record->Type, imp->Type, imp->Unsigned)).IsDataAtExec()
             && (AtExecValues_.size() <= i || !AtExecValues_[i].Complete)) {
             return i;
         }
@@ -495,6 +506,7 @@ SQLRETURN TStatement::FetchRows(SQLSMALLINT orientation, SQLLEN offset, SQLULEN 
     }
 
     SQLRETURN result = SQL_SUCCESS;
+    SQLULEN failedRows = 0;
     for (SQLULEN row = 0; row < fetch.Rows; ++row) {
         const SQLULEN rows = row + 1;
         const SQLRETURN rowResult = FillBoundColumns(row, !extended);
@@ -507,12 +519,16 @@ SQLRETURN TStatement::FetchRows(SQLSMALLINT orientation, SQLLEN offset, SQLULEN 
                 : rowResult == SQL_SUCCESS ? SQL_ROW_SUCCESS : SQL_ROW_ERROR;
         }
         if (rowResult == SQL_ERROR) {
+            ++failedRows;
             result = extended
                 ? AddError("01S01", 0, "Error in row", SQL_SUCCESS_WITH_INFO)
                 : SQL_ERROR;
         } else if (rowResult == SQL_SUCCESS_WITH_INFO && result == SQL_SUCCESS) {
             result = SQL_SUCCESS_WITH_INFO;
         }
+    }
+    if (!extended && failedRows && failedRows < fetch.Rows) {
+        result = SQL_SUCCESS_WITH_INFO;
     }
     GetDataColumn_ = 0;
     if (fetch.OverlappedStart) {
@@ -543,6 +559,8 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
     if (GetDataOffset_ < 0) {
         return SQL_NO_DATA;
     }
+    const auto& column = Cursor_->GetColumnMeta()[columnNumber - 1];
+    targetType = ResolveCType(targetType, column.SqlType, column.Unsigned);
     SQLLEN offset = GetDataOffset_;
     const SQLRETURN rc = Cursor_->GetData(
         0, columnNumber, targetType, targetValue, bufferLength, strLenOrInd,
@@ -550,11 +568,7 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
     if (targetValue && SQL_SUCCEEDED(rc)) {
         GetDataOffset_ = rc == SQL_SUCCESS ? -1 : offset;
     }
-    if (const char* sqlState = ConsumeLastConvertSqlState()) {
-        AddError(sqlState, 0, std::strcmp(sqlState, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
-    } else if (rc == SQL_SUCCESS_WITH_INFO) {
-        AddError("01004", 0, "String data, right truncated", SQL_SUCCESS_WITH_INFO);
-    }
+    AddConversionDiagnostic(*this, rc);
     return rc;
 }
 
@@ -565,7 +579,7 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
     SQLRETURN result = SQL_SUCCESS;
     for (SQLSMALLINT number = 1; number <= RowBindings_.GetRecordCount(); ++number) {
         const TDescRecord* col = RowBindings_.FindRecord(number);
-        if (!col || !col->DataPtr) {
+        if (!col || (!col->DataPtr && !col->IndicatorPtr && !col->OctetLengthPtr)) {
             continue;
         }
         if (static_cast<size_t>(number) > Cursor_->GetColumnMeta().size()) {
@@ -575,12 +589,14 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
             result = SQL_ERROR;
             continue;
         }
-        const TResolvedBinding binding = RowBindings_.ResolveBinding(*col, row, useOffset);
+        const auto& metadata = Cursor_->GetColumnMeta()[number - 1];
+        const auto targetType = ResolveCType(col->Type, metadata.SqlType, metadata.Unsigned);
+        const TResolvedBinding binding = RowBindings_.ResolveBinding(*col, row, useOffset, targetType);
         SQLLEN* indicator = binding.Indicator;
         SQLLEN* length = binding.OctetLength;
         SQLLEN convertedLength = 0;
         SQLRETURN rc = Cursor_->GetData(
-            row, static_cast<SQLUSMALLINT>(number), col->Type,
+            row, static_cast<SQLUSMALLINT>(number), targetType,
             binding.Data, col->OctetLength,
             &convertedLength);
         if (convertedLength == SQL_NULL_DATA) {
@@ -601,15 +617,12 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
                 *indicator = 0;
             }
         }
+        AddConversionDiagnostic(*this, rc);
         if (rc == SQL_SUCCESS_WITH_INFO) {
-            AddError("01004", 0, "String data, right truncated", SQL_SUCCESS_WITH_INFO);
             if (result == SQL_SUCCESS) {
                 result = SQL_SUCCESS_WITH_INFO;
             }
         } else if (rc != SQL_SUCCESS) {
-            if (const char* sqlState = ConsumeLastConvertSqlState()) {
-                AddError(sqlState, 0, std::strcmp(sqlState, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
-            }
             result = rc;
         }
     }
@@ -617,18 +630,19 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
 }
 
 SQLRETURN TStatement::BindCol(SQLUSMALLINT columnNumber, SQLSMALLINT targetType, SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd) {
-    if (targetValue && columnNumber < 1) {
+    const bool bound = targetValue || strLenOrInd;
+    if (bound && columnNumber < 1) {
         return AddError("07009", 0, "Invalid descriptor index");
     }
     if (Cursor_) {
         const size_t n = Cursor_->GetColumnMeta().size();
-        if (targetValue && n > 0 && static_cast<size_t>(columnNumber) > n) {
+        if (bound && n > 0 && static_cast<size_t>(columnNumber) > n) {
             return AddError("07009", 0, "Invalid descriptor index");
         }
     }
 
     GetAppRowDesc().WithLock([&](TDescriptor& desc) {
-        if (!targetValue) {
+        if (!bound) {
             desc.RemoveRecord(static_cast<SQLSMALLINT>(columnNumber));
             return;
         }
@@ -710,7 +724,8 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
         if (!app || !imp) {
             continue;
         }
-        const TResolvedBinding binding = ParamBindings_.ResolveBinding(*app, paramSet);
+        const auto cType = ResolveCType(app->Type, imp->Type, imp->Unsigned);
+        const TResolvedBinding binding = ParamBindings_.ResolveBinding(*app, paramSet, true, cType);
         const bool isNullData = binding.Indicator
             && *binding.Indicator == SQL_NULL_DATA;
         const bool atExec = binding.IsDataAtExec();
@@ -719,7 +734,7 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
             && AtExecValues_[number].Complete
             && AtExecValues_[number].Indicator == SQL_NULL_DATA;
         TBoundParam param{
-            static_cast<SQLUSMALLINT>(number), app->Type, imp->Type,
+            static_cast<SQLUSMALLINT>(number), cType, imp->Type,
             static_cast<SQLULEN>(imp->Length), imp->Scale, binding.Data, app->OctetLength,
             binding.OctetLength, atExec, isNullData || atExecNullData,
             imp->WideTemporalType.value_or(EWideTemporal::None)};
@@ -758,6 +773,15 @@ SQLRETURN TStatement::BuildParams(NYdb::TParams& out, SQLULEN paramSet) {
             TBoundParam tmp = param;
             tmp.ParameterValuePtr = value.Data.data();
             tmp.StrLenOrIndPtr = &indicator;
+            alignas(std::max_align_t) char fixedData[std::max(sizeof(SQL_NUMERIC_STRUCT), sizeof(SQL_TIMESTAMP_STRUCT))];
+            const auto fixedSize = GetCTypeSize(tmp.ValueType, 0);
+            if (fixedSize && indicator != SQL_NULL_DATA) {
+                if (fixedSize != value.Data.size() || fixedSize > sizeof(fixedData)) {
+                    return AddError("HY010", 0, "Missing fixed-size data-at-execution parameter value");
+                }
+                std::memcpy(fixedData, value.Data.data(), fixedSize);
+                tmp.ParameterValuePtr = fixedData;
+            }
             const bool optional = BoundParamIsNull(tmp)
                 || GetDeclaredParamOptionality(PreparedQuery_, param.ParamNumber).value_or(false);
             const SQLRETURN convRc = ConvertParam(
@@ -799,6 +823,7 @@ void TStatement::ResetForMetadata() {
     ParamCount_ = 0;
     PreparedColumnMeta_.reset();
     ClearResults();
+    CheckCancellation();
 }
 
 SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataTypePtr, SQLULEN* paramSizePtr,
@@ -900,7 +925,8 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
     RefreshParamBindings();
     const TDescRecord* param = ParamBindings_.FindRecord(
         static_cast<SQLSMALLINT>(NeedDataParam_));
-    if (!param) {
+    const TDescRecord* imp = ImpParamBindings_.FindRecord(static_cast<SQLSMALLINT>(NeedDataParam_));
+    if (!param || !imp) {
         throw TOdbcException("HY010", 0, "Function sequence error");
     }
     if (AtExecValues_.size() <= NeedDataParam_) {
@@ -915,11 +941,26 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
     if (chunkLen == SQL_DEFAULT_PARAM) {
         throw TOdbcException("07S01", 0, "Default parameters are not supported");
     }
-    if (chunkLen == SQL_NTS) {
+    const auto cType = ResolveCType(param->Type, imp->Type, imp->Unsigned);
+    if (const auto fixedSize = GetCTypeSize(cType, 0)) {
+        if (!value.Data.empty()) {
+            throw TOdbcException("HY019", 0, "Fixed-size data cannot be sent in pieces");
+        }
+        chunkLen = static_cast<SQLLEN>(fixedSize);
+    } else if (chunkLen == SQL_NTS) {
         if (!data) {
             throw TOdbcException("HY009", 0, "Invalid use of null pointer");
         }
-        chunkLen = static_cast<SQLLEN>(std::strlen(static_cast<const char*>(data)));
+        if (cType == SQL_C_WCHAR) {
+            const auto* text = static_cast<const SQLWCHAR*>(data);
+            const auto* end = text;
+            while (*end) {
+                ++end;
+            }
+            chunkLen = (end - text) * sizeof(SQLWCHAR);
+        } else {
+            chunkLen = static_cast<SQLLEN>(std::strlen(static_cast<const char*>(data)));
+        }
     }
     if (chunkLen < 0) {
         throw TOdbcException("HY090", 0, "Invalid string or buffer length");
@@ -990,10 +1031,10 @@ bool TStatement::CancelExecuting() {
         std::memory_order_relaxed) || expected == EExecutionState::CancelRequested;
 }
 
-bool TStatement::FinishExecution() noexcept {
+bool TStatement::FinishExecution(bool succeeded) noexcept {
     const bool requested = ExecutionState_.exchange(EExecutionState::Idle, std::memory_order_relaxed)
         == EExecutionState::CancelRequested;
-    if (requested) {
+    if (requested && !succeeded) {
         try {
             ClearResults();
         } catch (const std::bad_alloc&) {

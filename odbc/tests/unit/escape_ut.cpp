@@ -63,6 +63,11 @@ TEST(OdbcEscapeRewrite, ConvertOdbcToYqlCast) {
         "SELECT CAST(42 AS Int16) AS v");
 }
 
+TEST(OdbcEscapeRewrite, PreservesNativeConvertIdentifiers) {
+    const std::string sql = "SELECT $myconvert(42, SQL_INTEGER), $convert(42, SQL_INTEGER)";
+    EXPECT_EQ(RewriteOdbcEscapes(sql), sql);
+}
+
 TEST(OdbcEscapeRewrite, ConvertNestedInFn) {
     EXPECT_EQ(RewriteOdbcEscapes("{fn CONVERT(x, SQL_INTEGER)}"), "CAST(x AS Int32)");
 }

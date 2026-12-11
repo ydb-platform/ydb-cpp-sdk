@@ -153,21 +153,24 @@ SQLRETURN TConnection::Execute(TStatement& statement) {
     return statement.ExecuteInternal();
 }
 
-void TConnection::EndTranFromEnvironment(SQLSMALLINT completionType) {
+SQLRETURN TConnection::EndTranFromEnvironment(SQLSMALLINT completionType) {
     auto check = LockShared();
     if (GetAutocommit()) {
-        return;
+        return SQL_SUCCESS;
     }
     check.unlock();
     auto lifecycle = LockExclusive();
     auto operation = LockOperation();
     if (GetAutocommit()) {
-        return;
+        return SQL_SUCCESS;
     }
-    if (completionType == SQL_COMMIT) {
-        CommitTx();
-    } else {
-        RollbackTx();
+    ClearErrors();
+    try {
+        const auto result = EndTx(completionType == SQL_COMMIT);
+        SetLastReturnCode(result);
+        return result;
+    } catch (...) {
+        return RecordCurrentException(*this);
     }
 }
 
@@ -209,16 +212,24 @@ SQLRETURN TConnection::SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTE
         return SetAutocommit(token == SQL_AUTOCOMMIT_ON);
     }
     if (attr == SQL_ATTR_CURRENT_CATALOG) {
+        auto attributes = Attributes_;
         std::optional<std::string> rebindDatabase;
-        SQLRETURN rc = Attributes_.ApplyCatalogChange(value, stringLength, Database_, rebindDatabase, *this);
+        SQLRETURN rc = attributes.ApplyCatalogChange(value, stringLength, Database_, rebindDatabase, *this);
         if (rc != SQL_SUCCESS) {
             return rc;
         }
+        if (rebindDatabase && Tx_) {
+            return AddError("HY011", 0, "Cannot change the database during a transaction");
+        }
+        Attributes_ = std::move(attributes);
         InvalidatePreparedStatementMetadata();
         if (rebindDatabase) {
             RebindToDatabase(*rebindDatabase);
         }
         return SQL_SUCCESS;
+    }
+    if (attr == SQL_ATTR_TXN_ISOLATION && Tx_) {
+        return AddError("HY011", 0, "Cannot change isolation during a transaction");
     }
     return Attributes_.SetConnectAttr(attr, value, *this);
 }
@@ -337,16 +348,45 @@ void TConnection::RecreateYdbClients() {
 }
 
 void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) {
+    if (IsConnected()) {
+        throw TOdbcException("08002", 0, "Connection already open");
+    }
     TConnectionAttributes::NormalizeCatalogPath(settings.Database);
-    settings.DriverConfig.SetDatabase(settings.Database);
+    settings.DriverConfig.SetDatabase(settings.Database).SetDiscoveryMode(EDiscoveryMode::Async);
+
+    Ydb_.emplace(settings.DriverConfig);
+    bool connected = false;
+    Y_DEFER {
+        if (!connected) {
+            DestroyYdbState();
+        }
+    };
+    NQuery::TCreateSessionSettings login;
+    if (const auto seconds = Attributes_.GetLoginTimeout()) {
+        login.ClientTimeout(TDuration::Seconds(seconds));
+    }
+    // Discovery also consumes the login budget. The session RPC deadline alone
+    // does not bound the wait for discovery to return an endpoint.
+    auto session = Ydb_->QueryClient.GetSession(login);
+    if (!session.Wait(login.ClientTimeout_)) {
+        throw TOdbcException("HYT00", 0, "Login timeout expired");
+    }
+    const auto status = session.ExtractValue();
+    if (!status.IsSuccess()) {
+        const auto code = status.GetStatus();
+        const char* state = code == EStatus::UNAUTHORIZED || code == EStatus::CLIENT_UNAUTHENTICATED
+            ? "28000" : code == EStatus::TIMEOUT || code == EStatus::CLIENT_DEADLINE_EXCEEDED
+            ? "HYT00" : "08001";
+        throw TOdbcException(state, static_cast<SQLINTEGER>(code), status.GetIssues().ToString());
+    }
 
     Database_ = std::move(settings.Database);
     ServerName_ = std::move(settings.Endpoint);
     DataSourceName_ = std::move(settings.DataSourceName);
     AnsiSql_ = settings.AnsiSql;
     DriverConfig_.emplace(std::move(settings.DriverConfig));
-    RecreateYdbClients();
     Attributes_.SetCurrentCatalog(Database_);
+    connected = true;
 }
 
 void TConnection::RebindToDatabase(std::string_view newDatabase) {

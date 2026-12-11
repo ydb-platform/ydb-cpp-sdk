@@ -86,6 +86,16 @@ TEST(TransactionApi, AutocommitOffCommit) {
                   dbc, SQL_HANDLE_DBC);
     CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"UPSERT INTO test_commit (id, value) VALUES (1, 200)", SQL_NTS),
                   stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_CURRENT_CATALOG, (SQLPOINTER)"/other", SQL_NTS), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(dbc, SQL_HANDLE_DBC), "HY011"));
+    SQLCHAR catalog[64] = {};
+    ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_CURRENT_CATALOG, catalog, sizeof(catalog), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(reinterpret_cast<char*>(catalog), "/local");
+    EXPECT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_TXN_ISOLATION, (SQLPOINTER)SQL_TXN_REPEATABLE_READ, 0), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(dbc, SQL_HANDLE_DBC), "HY011"));
+    SQLUINTEGER isolation = 0;
+    ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_TXN_ISOLATION, &isolation, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(isolation, SQL_TXN_SERIALIZABLE);
     CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"SELECT 1; SELECT 2", SQL_NTS), stmt, SQL_HANDLE_STMT);
     ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
     CHECK_ODBC_OK(SQLEndTran(SQL_HANDLE_DBC, dbc, SQL_COMMIT), dbc, SQL_HANDLE_DBC);

@@ -153,6 +153,8 @@ TEST(OdbcParamRewrite, DetectsOptionalDeclarationsBeforeComments) {
     EXPECT_EQ(GetDeclaredParamOptionality(
         "pragma TablePathPrefix = \"/local\"; declare /* p */ $p1 as Int32?; SELECT $p1", 1),
         true);
+    EXPECT_EQ(GetDeclaredParamOptionality(
+        "DECLARE $p1 AS /* type */ Optional /* item */ <Int32>; SELECT $p1", 1), true);
 }
 
 TEST(OdbcParamRewrite, SkipsParameterMarkersInComments) {
@@ -200,6 +202,10 @@ TEST(OdbcParamRewrite, CountOdbcParams) {
     EXPECT_EQ(CountOdbcParams("SELECT 1"), 0);
     EXPECT_EQ(CountOdbcParams("SELECT {fn CONVERT(?, SQL_INTEGER)}, {fn ABS(?)}"), 2);
     EXPECT_EQ(CountOdbcParams("SELECT {fn CONVERT($p3, SQL_INTEGER)}"), 3);
+    constexpr std::string_view sql = "$p32768_local = 42; SELECT $p32768_local";
+    EXPECT_EQ(CountOdbcParams(sql), 0);
+    EXPECT_EQ(RewriteParams(sql, {}).Sql, sql);
+    EXPECT_EQ(CountOdbcParams("SELECT $p1_local, $p987x, $p2"), 2);
 }
 
 TEST(OdbcParamRewrite, ParameterCountLimits) {

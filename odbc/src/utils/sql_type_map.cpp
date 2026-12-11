@@ -104,7 +104,30 @@ SQLULEN GetCTypeSize(SQLSMALLINT cType, SQLLEN variableLength) {
         case SQL_C_TIMESTAMP: return sizeof(SQL_TIMESTAMP_STRUCT);
 #endif
         case SQL_C_GUID: return sizeof(SQLGUID);
+        case SQL_C_NUMERIC: return sizeof(SQL_NUMERIC_STRUCT);
         default: return static_cast<SQLULEN>(std::max<SQLLEN>(variableLength, 0));
+    }
+}
+
+SQLSMALLINT ResolveCType(SQLSMALLINT cType, SQLSMALLINT sqlType, bool isUnsigned) {
+    if (cType != SQL_C_DEFAULT) {
+        return cType;
+    }
+    switch (CanonicalType(sqlType)) {
+        case SQL_TINYINT: return isUnsigned ? SQL_C_UTINYINT : SQL_C_STINYINT;
+        case SQL_SMALLINT: return isUnsigned ? SQL_C_USHORT : SQL_C_SSHORT;
+        case SQL_INTEGER: return isUnsigned ? SQL_C_ULONG : SQL_C_SLONG;
+        case SQL_BIGINT: return isUnsigned ? SQL_C_UBIGINT : SQL_C_SBIGINT;
+        case SQL_BIT: return SQL_C_BIT;
+        case SQL_REAL: return SQL_C_FLOAT;
+        case SQL_FLOAT: case SQL_DOUBLE: return SQL_C_DOUBLE;
+        case SQL_BINARY: case SQL_VARBINARY: case SQL_LONGVARBINARY: return SQL_C_BINARY;
+        case SQL_WCHAR: case SQL_WVARCHAR: case SQL_WLONGVARCHAR: return SQL_C_WCHAR;
+        case SQL_TYPE_DATE: return SQL_C_TYPE_DATE;
+        case SQL_TYPE_TIME: return SQL_C_TYPE_TIME;
+        case SQL_TYPE_TIMESTAMP: return SQL_C_TYPE_TIMESTAMP;
+        case SQL_GUID: return SQL_C_GUID;
+        default: return SQL_C_CHAR;
     }
 }
 
