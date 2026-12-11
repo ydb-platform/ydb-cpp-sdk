@@ -169,8 +169,9 @@ else()
   )
   if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Keep Abseil's architecture flag pairs intact after CMake de-duplication.
-    foreach(_target IN ITEMS absl_random_internal_randen_hwaes
-        absl_random_internal_randen_hwaes_impl)
+    foreach(_alias IN ITEMS absl::random_internal_randen_hwaes
+        absl::random_internal_randen_hwaes_impl)
+      get_target_property(_target ${_alias} ALIASED_TARGET)
       get_target_property(_copts ${_target} COMPILE_OPTIONS)
       list(REMOVE_ITEM _copts
         -Xarch_x86_64 -maes -msse4.1 -Xarch_arm64 -march=armv8-a+crypto)
@@ -473,6 +474,9 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
   set(OPENTELEMETRY_INSTALL ${YDB_SDK_INSTALL} CACHE BOOL "" FORCE)
 
   string(REPLACE "." "_" _ydb_sdk_curl_tag "${YDB_SDK_CURL_VERSION}")
+  if(WIN32)
+    set(_ydb_sdk_curl_tls_option "CURL_USE_SCHANNEL ON")
+  endif()
   CPMAddPackage(
     NAME curl
     GITHUB_REPOSITORY curl/curl
@@ -489,6 +493,7 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
       "CURL_BROTLI OFF"
       "CURL_ZSTD OFF"
       "HTTP_ONLY ON"
+      ${_ydb_sdk_curl_tls_option}
   )
   _ydb_sdk_cpm_package_stub(CURL
     "set(CURL_FOUND TRUE)\nset(CURL_VERSION ${YDB_SDK_CURL_VERSION})\nset(CURL_VERSION_STRING ${YDB_SDK_CURL_VERSION})")

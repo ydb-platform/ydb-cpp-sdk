@@ -1,0 +1,42 @@
+name: SDK source packages
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/sdk-source-packages.yaml
+      - Formula/ydb-cpp-sdk.rb
+      - cmake/**
+      - CMakeLists.txt
+      - '**/CMakeLists.txt'
+      - tests/deb_package/test_project/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    name: Homebrew SDK (macOS arm64)
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew/downloads
+          key: sdk-homebrew-downloads-${{ runner.arch }}-${{ hashFiles('Formula/ydb-cpp-sdk.rb') }}
+          restore-keys: |
+            sdk-homebrew-downloads-${{ runner.arch }}-
+      - name: Build and test the formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_MAKE_JOBS: '3'
+        run: |
+          git branch ydb-sdk-ci
+          brew tap ydb-platform/ydb-cpp-sdk "$GITHUB_WORKSPACE"
+          formula="$(brew --repository ydb-platform/ydb-cpp-sdk)/Formula/ydb-cpp-sdk.rb"
+          sed -i '' "s|^  head .*|  head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$formula"
+          brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+          brew test --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk

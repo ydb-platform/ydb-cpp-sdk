@@ -1,0 +1,58 @@
+function(_ydb_sdk_relocate_installed_helpers)
+  set(configured_prefix [==[@CMAKE_INSTALL_PREFIX@]==])
+  # Skip manifest entries added before the SDK started installing.
+  list(SUBLIST CMAKE_INSTALL_MANIFEST_FILES "${_ydb_sdk_install_manifest_start}" -1 sdk_installed_files)
+  foreach(installed_file IN LISTS sdk_installed_files)
+    get_filename_component(name "${installed_file}" NAME)
+    if(NOT name MATCHES "(^curl-config$|\\.pc$)")
+      continue()
+    endif()
+    cmake_path(IS_PREFIX CMAKE_INSTALL_PREFIX "${installed_file}" NORMALIZE inside_prefix)
+    if(NOT inside_prefix)
+      continue()
+    endif()
+
+    set(staged_file "$ENV{DESTDIR}${installed_file}")
+    get_filename_component(installed_dir "${installed_file}" DIRECTORY)
+    cmake_path(RELATIVE_PATH CMAKE_INSTALL_PREFIX BASE_DIRECTORY "${installed_dir}"
+      OUTPUT_VARIABLE prefix_from_helper)
+    file(READ "${staged_file}" original)
+
+    if(name STREQUAL "curl-config")
+      set(curl_prefix "prefix=\"$(CDPATH= cd -- \"$(dirname -- \"$0\")/${prefix_from_helper}\" && pwd)\" || exit 1")
+      string(REGEX REPLACE "(^|\n)prefix='[^\r\n]*'" "\\1${curl_prefix}" contents "${original}")
+    else()
+      set(pc_prefix "prefix=\${pcfiledir}/${prefix_from_helper}")
+      if(original MATCHES "(^|\n)prefix=")
+        string(REGEX REPLACE "(^|\n)prefix=[^\r\n]*" "\\1${pc_prefix}" contents "${original}")
+      else()
+        set(contents "${pc_prefix}\n${original}")
+      endif()
+
+      # Some dependencies put absolute directories in these fields. Preserve
+      # directories outside the configured SDK prefix and existing references.
+      foreach(variable IN ITEMS exec_prefix bindir libdir includedir)
+        if(contents MATCHES "(^|\n)${variable}=([^\r\n]+)")
+          set(directory "${CMAKE_MATCH_2}")
+          cmake_path(IS_PREFIX configured_prefix "${directory}" NORMALIZE from_sdk)
+          if(from_sdk)
+            cmake_path(RELATIVE_PATH directory BASE_DIRECTORY "${configured_prefix}"
+              OUTPUT_VARIABLE relative_directory)
+            set(value "\${prefix}")
+            if(NOT relative_directory STREQUAL ".")
+              string(APPEND value "/${relative_directory}")
+            endif()
+            string(REGEX REPLACE "(^|\n)${variable}=[^\r\n]*" "\\1${variable}=${value}"
+              contents "${contents}")
+          endif()
+        endif()
+      endforeach()
+    endif()
+
+    if(NOT contents STREQUAL original)
+      file(WRITE "${staged_file}" "${contents}")
+    endif()
+  endforeach()
+endfunction()
+
+_ydb_sdk_relocate_installed_helpers()

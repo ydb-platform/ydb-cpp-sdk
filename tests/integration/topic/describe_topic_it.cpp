@@ -122,8 +122,8 @@ TEST_F(Describe, TEST_NAME(Location)) {
 
 TEST_F(Describe, TEST_NAME(MetricsLevel)) {
     const char* version = std::getenv("YDB_VERSION");
-    if (version && std::string(version) == "25.2") {
-        GTEST_SKIP() << "YDB 25.2 does not support topic metrics levels";
+    if (version && std::string(version) < "25.3") {
+        GTEST_SKIP() << "YDB " << version << " does not support topic metrics levels";
     }
 
     TTopicClient client(MakeDriver());

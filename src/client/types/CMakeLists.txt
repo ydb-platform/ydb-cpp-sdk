@@ -13,10 +13,11 @@ target_sources(client-types PRIVATE
   ydb.cpp
 )
 
-target_compile_options(client-types PRIVATE
-  "$<$<CXX_COMPILER_ID:MSVC>:/FI${YDB_SDK_SOURCE_DIR}/util/stream/str.h>"
-  "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-include${YDB_SDK_SOURCE_DIR}/util/stream/str.h>"
-)
+if(MSVC)
+  target_compile_options(client-types PRIVATE "/FI${YDB_SDK_SOURCE_DIR}/util/stream/str.h")
+else()
+  target_compile_options(client-types PRIVATE "-include${YDB_SDK_SOURCE_DIR}/util/stream/str.h")
+endif()
 
 target_link_libraries(client-types PUBLIC
   yutil

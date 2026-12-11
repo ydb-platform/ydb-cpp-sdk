@@ -1,0 +1,12 @@
+set(APPLE TRUE)
+set(YDB_SDK_INSTALL ON)
+get_filename_component(YDB_SDK_SOURCE_DIR "../../../.." ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(base64_SOURCE_DIR "${YDB_SDK_SOURCE_DIR}")
+set(YDB_SDK_VERSION 1.0.0)
+set(CMAKE_INSTALL_DATADIR share)
+set(CMAKE_INSTALL_BINDIR bin)
+include("${YDB_SDK_SOURCE_DIR}/cmake/install.cmake")
+
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/sdk.pc" "prefix=${CMAKE_INSTALL_PREFIX}\nlibdir=${CMAKE_INSTALL_PREFIX}/lib\n")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/sdk.pc" DESTINATION lib/pkgconfig COMPONENT libydb-cpp)
+include("${YDB_SDK_SOURCE_DIR}/cmake/PackSDK.cmake")
