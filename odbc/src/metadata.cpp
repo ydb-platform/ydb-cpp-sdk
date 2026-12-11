@@ -182,7 +182,7 @@ SQLRETURN WriteInfo(TConnection* connection, const TInfoValue& value, SQLPOINTER
         [&](auto item) -> SQLRETURN {
             using T = decltype(item);
             if constexpr (std::is_same_v<T, std::string_view>) {
-                return Diag::WriteOdbcString(*connection, item, output, bufferLength, length);
+                return Diag::WriteOptionalOdbcString(*connection, item, output, bufferLength, length);
             } else {
                 return WriteInfoScalar(connection, item, output, length);
             }
@@ -219,19 +219,19 @@ SQLRETURN NMetadata::GetInfo(TConnection* connection, SQLUSMALLINT infoType,
                              SQLSMALLINT* stringLengthPtr) {
     switch (infoType) {
         case SQL_DBMS_VER:
-            return Diag::WriteOdbcString(
+            return Diag::WriteOptionalOdbcString(
                 *connection, connection->GetDbmsVersion(), infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATA_SOURCE_READ_ONLY:
-            return Diag::WriteOdbcString(*connection, connection->IsDataSourceReadOnly() ? "Y" : "N",
+            return Diag::WriteOptionalOdbcString(*connection, connection->IsDataSourceReadOnly() ? "Y" : "N",
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATA_SOURCE_NAME:
-            return Diag::WriteOdbcString(*connection, connection->GetDataSourceName(),
+            return Diag::WriteOptionalOdbcString(*connection, connection->GetDataSourceName(),
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATABASE_NAME:
-            return Diag::WriteOdbcString(*connection, connection->GetDatabaseName(),
+            return Diag::WriteOptionalOdbcString(*connection, connection->GetDatabaseName(),
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_SERVER_NAME:
-            return Diag::WriteOdbcString(*connection, connection->GetServerName(),
+            return Diag::WriteOptionalOdbcString(*connection, connection->GetServerName(),
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_TXN_ISOLATION_OPTION:
             return WriteInfoScalar(connection, connection->GetSupportedTxnIsolationOptions(),
@@ -276,9 +276,9 @@ SQLRETURN NMetadata::DescribeCol(TStatement* statement, SQLUSMALLINT columnNumbe
                                  SQLULEN* columnSizePtr, SQLSMALLINT* decimalDigitsPtr,
                                  SQLSMALLINT* nullablePtr) {
     const auto& column = GetColumn(statement, columnNumber);
-    const SQLRETURN result = Diag::WriteOdbcString(
+    const SQLRETURN result = Diag::WriteOptionalOdbcString(
         *statement, column.Name, columnName, bufferLength, nameLengthPtr);
-    if (result != SQL_SUCCESS) {
+    if (!SQL_SUCCEEDED(result)) {
         return result;
     }
     if (dataTypePtr) {
@@ -293,13 +293,18 @@ SQLRETURN NMetadata::DescribeCol(TStatement* statement, SQLUSMALLINT columnNumbe
     if (nullablePtr) {
         *nullablePtr = column.Nullable;
     }
-    return SQL_SUCCESS;
+    return result;
 }
 
 SQLRETURN NMetadata::ColAttribute(TStatement* statement, SQLUSMALLINT columnNumber,
                                   SQLUSMALLINT fieldIdentifier, SQLPOINTER characterAttributePtr,
                                   SQLSMALLINT bufferLength, SQLSMALLINT* stringLengthAttributePtr,
                                   SQLLEN* numericAttributePtr) {
+    if (fieldIdentifier == SQL_DESC_COUNT) {
+        SQLSMALLINT count = 0;
+        const SQLRETURN result = statement->NumResultCols(&count);
+        return SQL_SUCCEEDED(result) ? WriteAttributeNumber(statement, count, numericAttributePtr) : result;
+    }
     const auto& column = GetColumn(statement, columnNumber);
     switch (fieldIdentifier) {
         case SQL_DESC_NAME:

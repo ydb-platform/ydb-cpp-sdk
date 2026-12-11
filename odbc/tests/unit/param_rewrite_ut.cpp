@@ -92,6 +92,14 @@ TEST(OdbcParamRewrite, RewritesEscapesAndParametersInOnePass) {
     EXPECT_EQ(result.Sql, "DECLARE $p1 AS Int32;\nSELECT CAST($p1 AS Int32)");
 }
 
+TEST(OdbcParamRewrite, KeepsNativeNamedExpressionsLocal) {
+    constexpr auto sql = "PRAGMA OrderedColumns;\n$p1 /* assignment */ = 42;\nSELECT $p1";
+    EXPECT_EQ(CountOdbcParams(sql), 0);
+    EXPECT_EQ(RewriteParams(sql, {}).Sql, sql);
+    EXPECT_EQ(CountOdbcParams("$p999999 = $p2; SELECT $p999999"), 2);
+    EXPECT_FALSE(RewriteParams("$p1 = 42; SELECT $p1, ?", {IntParam(1)}).Success);
+}
+
 TEST(OdbcParamRewrite, SkipsParametersInUntranslatedEscapes) {
     constexpr std::string_view sql = "SELECT {fn CONVERT(?, SQL_INTEGER)} FROM t WHERE id = ?";
     EXPECT_EQ(CountOdbcParams(sql, true), 2);
@@ -112,6 +120,10 @@ TEST(OdbcParamRewrite, UsesBoundCTypeForYdbDeclaration) {
         &value, sizeof(value), nullptr
     }};
     EXPECT_EQ(RewriteParams("SELECT ?", params).Sql,
+              "DECLARE $p1 AS Uint64;\nSELECT $p1");
+    auto wide = params.front();
+    wide.ValueType = SQL_C_ULONG;
+    EXPECT_EQ(RewriteParams("SELECT ?", {wide}).Sql,
               "DECLARE $p1 AS Uint64;\nSELECT $p1");
 }
 

@@ -274,6 +274,58 @@ TEST(OdbcConvert, DatetimeMetadataIncludesDate) {
     EXPECT_EQ(value.fraction, 0);
 }
 
+TEST(OdbcConvert, ZonedDateAndTimestampReturnCivilFields) {
+    const auto date = TValueBuilder().TzDate("2018-02-07,Europe/Moscow").Build();
+    const auto timestamp = TValueBuilder().TzTimestamp("2018-02-07T15:00:00.123456,Europe/Moscow").Build();
+    TValueParser dateParser(date), timestampParser(timestamp);
+    SQL_DATE_STRUCT day{};
+    SQL_TIMESTAMP_STRUCT moment{};
+    ASSERT_EQ(ConvertColumn(dateParser, SQL_C_TYPE_DATE, &day, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(day.day, 7);
+    ASSERT_EQ(ConvertColumn(timestampParser, SQL_C_TYPE_TIMESTAMP, &moment, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(moment.hour, 15);
+    EXPECT_EQ(moment.fraction, 123456000);
+}
+
+TEST(OdbcConvert, FloatingPointNarrowingReportsRangeAndFraction) {
+    SQLINTEGER integer = 0;
+    EXPECT_EQ(ConvertColumn(TOdbcScalar{1.25}, SQL_C_SLONG, &integer, 0, nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(integer, 1);
+    EXPECT_EQ(ConvertColumn(TOdbcScalar{2147483648.0}, SQL_C_SLONG, &integer, 0, nullptr), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22003");
+    SQLREAL single = 5;
+    EXPECT_EQ(ConvertColumn(TOdbcScalar{1e100}, SQL_C_FLOAT, &single, 0, nullptr), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22003");
+    EXPECT_EQ(single, 5);
+    SQLDOUBLE input = 1e100;
+    TBoundParam param{1, SQL_C_DOUBLE, SQL_REAL, 0, 0, &input, 0, nullptr};
+    TParamsBuilder builder;
+    EXPECT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22003");
+}
+
+TEST(OdbcConvert, UnsignedDecimalInputHonorsPrecision) {
+    SQLUINTEGER value = 9999;
+    TBoundParam param{1, SQL_C_ULONG, SQL_DECIMAL, 3, 0, &value, 0, nullptr};
+    TParamsBuilder builder;
+    EXPECT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22003");
+}
+
+TEST(OdbcConvert, BinaryParametersOnlyUseExplicitLengthForEmbeddedZero) {
+    char input[] = {'A', 0, 'B'};
+    SQLLEN length = sizeof(input);
+    for (SQLLEN* indicator : {static_cast<SQLLEN*>(nullptr), &length}) {
+        TBoundParam param{1, SQL_C_BINARY, SQL_BINARY, 0, 0, input, sizeof(input), indicator};
+        TParamsBuilder builder;
+        ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+        const auto value = builder.Build().GetValue("$p1");
+        ASSERT_TRUE(value);
+        EXPECT_EQ(TValueParser(*value).GetString(), std::string(input, indicator ? sizeof(input) : 1));
+    }
+}
+
 TEST(OdbcConvert, StringToYdbUtf8) {
     const char* str = "hello";
     SQLLEN len = 5;

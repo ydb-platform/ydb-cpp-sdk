@@ -32,12 +32,16 @@ constexpr std::array TypeSpecs{
     TSqlTypeSpec{SQL_TYPE_TIMESTAMP, "TIMESTAMP", EParamType::Timestamp, "Timestamp", 26, true},
 };
 
-std::optional<TParamTypeSpec> UnsignedType(SQLSMALLINT type) {
-    switch (type) {
-        case SQL_C_UTINYINT: return TParamTypeSpec{EParamType::Uint8, "Uint8"};
-        case SQL_C_USHORT: return TParamTypeSpec{EParamType::Uint16, "Uint16"};
-        case SQL_C_ULONG: return TParamTypeSpec{EParamType::Uint32, "Uint32"};
-        case SQL_C_UBIGINT: return TParamTypeSpec{EParamType::Uint64, "Uint64"};
+std::optional<TParamTypeSpec> UnsignedType(SQLSMALLINT sqlType, SQLSMALLINT cType) {
+    if (cType != SQL_C_UTINYINT && cType != SQL_C_USHORT
+        && cType != SQL_C_ULONG && cType != SQL_C_UBIGINT) {
+        return std::nullopt;
+    }
+    switch (sqlType) {
+        case SQL_TINYINT: return TParamTypeSpec{EParamType::Uint8, "Uint8"};
+        case SQL_SMALLINT: return TParamTypeSpec{EParamType::Uint16, "Uint16"};
+        case SQL_INTEGER: return TParamTypeSpec{EParamType::Uint32, "Uint32"};
+        case SQL_BIGINT: return TParamTypeSpec{EParamType::Uint64, "Uint64"};
         default: return std::nullopt;
     }
 }
@@ -50,11 +54,6 @@ SQLSMALLINT CanonicalType(SQLSMALLINT type) {
         return SQL_TYPE_TIME;
     }
     return type == SQL_TIMESTAMP ? SQL_TYPE_TIMESTAMP : type;
-}
-
-bool IsIntegerType(SQLSMALLINT type) {
-    return type == SQL_BIGINT || type == SQL_INTEGER || type == SQL_SMALLINT
-        || type == SQL_TINYINT;
 }
 
 } // namespace
@@ -158,13 +157,10 @@ std::optional<TParamTypeSpec> ResolveParamType(const TBoundParam& param) {
         return TParamTypeSpec{EParamType::Datetime64, "Datetime64"};
     if (param.WideTemporal == EWideTemporal::Timestamp64 && sqlType == SQL_TYPE_TIMESTAMP)
         return TParamTypeSpec{EParamType::Timestamp64, "Timestamp64"};
-    const bool decimal = sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC;
-    if ((IsIntegerType(sqlType) || (decimal && param.DecimalDigits == 0))) {
-        if (auto type = UnsignedType(param.ValueType)) {
-            return type;
-        }
+    if (auto type = UnsignedType(sqlType, param.ValueType)) {
+        return type;
     }
-    if (decimal) {
+    if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC) {
         const SQLULEN precision = param.ColumnSize ? param.ColumnSize : 22;
         const SQLSMALLINT scale = param.ColumnSize ? param.DecimalDigits : 9;
         if (!precision || precision > 35 || scale < 0 || static_cast<SQLULEN>(scale) > precision) {

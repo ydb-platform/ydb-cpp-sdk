@@ -106,7 +106,7 @@ private:
     enum class EExecutionState : unsigned char { Idle, Executing, CancelRequested };
 
     struct TAttributes {
-        SQLUINTEGER QueryTimeoutSec = 0;
+        SQLULEN QueryTimeoutSec = 0;
         SQLULEN MaxRows = 0;
         SQLULEN NoScan = SQL_NOSCAN_OFF;
         SQLULEN MetadataId = SQL_FALSE;
@@ -114,7 +114,7 @@ private:
         SQLULEN Concurrency = SQL_CONCUR_READ_ONLY;
         SQLULEN RowsetSize = 1;
 
-        SQLUINTEGER GetQueryTimeoutSec() const noexcept { return QueryTimeoutSec; }
+        SQLULEN GetQueryTimeoutSec() const noexcept { return QueryTimeoutSec; }
         SQLULEN GetMaxRows() const noexcept { return MaxRows; }
         SQLULEN GetNoScanMode() const noexcept { return NoScan; }
         SQLULEN GetMetadataId() const noexcept { return MetadataId; }
@@ -133,6 +133,7 @@ private:
         std::string Data;
         SQLLEN Indicator = 0;
         bool Complete = false;
+        bool HasChunk = false;
     };
 
     std::unique_ptr<ICursor> Cursor_;
@@ -160,6 +161,7 @@ private:
     uint64_t ImpParamGeneration_ = 0;
     uint64_t ImpRowGeneration_ = 0;
     std::atomic<EExecutionState> ExecutionState_ = EExecutionState::Idle;
+    TDeadline QueryDeadline_ = TDeadline::Max();
     SQLUSMALLINT NeedDataParam_ = 0;
     bool InAtExec_ = false;
     std::vector<TAtExecValue> AtExecValues_; // indexed by parameter number
@@ -184,7 +186,7 @@ private:
     TDescriptor& GetAppParamDesc() { return AppParamDescPtr_ ? *AppParamDescPtr_ : AppParamDesc_; }
     void RefreshRowBindings();
     void RefreshParamBindings();
-    void ResetPreparedParamMetadata(SQLSMALLINT paramCount, bool keepExcessBindings);
+    void ResetPreparedParamMetadata(SQLSMALLINT paramCount);
     void StartExecution();
     bool FinishExecution(bool succeeded = false) noexcept;
     void CheckCancellation() const;
@@ -212,10 +214,11 @@ protected:
     virtual NQuery::TExecuteQueryResult ExecuteQuery(
         NQuery::TSession& session,
         const NYdb::TParams& params,
-        SQLULEN paramSet);
+        SQLULEN paramSet,
+        TDeadline deadline);
 
 private:
-    NYdb::NRetry::TRetryOperationSettings MakeAutocommitRetrySettings();
+    NYdb::NRetry::TRetryOperationSettings MakeExecutionRetrySettings() const;
     std::vector<NScheme::TSchemeEntry> GetMetadataEntries(const TMetadataArgument& tableName,
                                                           bool patternsAllowed);
     void VisitEntry(const std::string& path, const std::string& tableName,

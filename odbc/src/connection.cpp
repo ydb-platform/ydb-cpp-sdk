@@ -6,8 +6,6 @@
 #include <ydb-cpp-sdk/client/result/result.h>
 #include <ydb-cpp-sdk/client/types/status/status.h>
 
-#include <util/generic/scope.h>
-
 #include <string>
 #include <cstring>
 
@@ -110,13 +108,14 @@ NQuery::TTransaction& TConnection::GetOrCreateTx(TStatement& statement) {
         // Retry only transaction creation; never replay statements in an existing transaction.
         auto status = Ydb_->QueryClient.RetryQuerySync([&](NQuery::TSession session) {
             statement.CheckCancellation();
-            auto result = session.BeginTransaction(MakeTxSettings()).ExtractValueSync();
+            auto result = session.BeginTransaction(MakeTxSettings(),
+                NQuery::TBeginTxSettings().Deadline(statement.QueryDeadline_)).ExtractValueSync();
             statement.CheckExecutionStatus(result);
             if (result.IsSuccess()) {
                 Tx_.emplace(result.GetTransaction());
             }
             return TStatus(result);
-        });
+        }, statement.MakeExecutionRetrySettings());
         NStatusHelpers::ThrowOnError(status);
     }
     return *Tx_;
@@ -221,11 +220,11 @@ SQLRETURN TConnection::SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTE
         if (rebindDatabase && Tx_) {
             return AddError("HY011", 0, "Cannot change the database during a transaction");
         }
-        Attributes_ = std::move(attributes);
-        InvalidatePreparedStatementMetadata();
         if (rebindDatabase) {
             RebindToDatabase(*rebindDatabase);
         }
+        Attributes_ = std::move(attributes);
+        InvalidatePreparedStatementMetadata();
         return SQL_SUCCESS;
     }
     if (attr == SQL_ATTR_TXN_ISOLATION && Tx_) {
@@ -336,38 +335,15 @@ const std::string& TConnection::GetDbmsVersion() {
     return *DbmsVersionCache_;
 }
 
-void TConnection::RecreateYdbClients() {
-    if (!DriverConfig_) {
-        throw TOdbcException("08003", 0, "Connection configuration is not available");
-    }
-    InvalidatePreparedStatementMetadata();
-    CloseStatementCursors();
-    DestroyYdbState();
-    DbmsVersionCache_.reset();
-    Ydb_.emplace(*DriverConfig_);
-}
-
-void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) {
-    if (IsConnected()) {
-        throw TOdbcException("08002", 0, "Connection already open");
-    }
-    TConnectionAttributes::NormalizeCatalogPath(settings.Database);
-    settings.DriverConfig.SetDatabase(settings.Database).SetDiscoveryMode(EDiscoveryMode::Async);
-
-    Ydb_.emplace(settings.DriverConfig);
-    bool connected = false;
-    Y_DEFER {
-        if (!connected) {
-            DestroyYdbState();
-        }
-    };
+std::unique_ptr<TConnection::TYdbState> TConnection::OpenDatabase(const TDriverConfig& config) {
+    auto state = std::make_unique<TYdbState>(config);
     NQuery::TCreateSessionSettings login;
     if (const auto seconds = Attributes_.GetLoginTimeout()) {
         login.ClientTimeout(TDuration::Seconds(seconds));
     }
     // Discovery also consumes the login budget. The session RPC deadline alone
     // does not bound the wait for discovery to return an endpoint.
-    auto session = Ydb_->QueryClient.GetSession(login);
+    auto session = state->QueryClient.GetSession(login);
     if (!session.Wait(login.ClientTimeout_)) {
         throw TOdbcException("HYT00", 0, "Login timeout expired");
     }
@@ -379,6 +355,16 @@ void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) 
             ? "HYT00" : "08001";
         throw TOdbcException(state, static_cast<SQLINTEGER>(code), status.GetIssues().ToString());
     }
+    return state;
+}
+
+void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) {
+    if (IsConnected()) {
+        throw TOdbcException("08002", 0, "Connection already open");
+    }
+    TConnectionAttributes::NormalizeCatalogPath(settings.Database);
+    settings.DriverConfig.SetDatabase(settings.Database).SetDiscoveryMode(EDiscoveryMode::Async);
+    auto state = OpenDatabase(settings.DriverConfig);
 
     Database_ = std::move(settings.Database);
     ServerName_ = std::move(settings.Endpoint);
@@ -386,7 +372,7 @@ void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) 
     AnsiSql_ = settings.AnsiSql;
     DriverConfig_.emplace(std::move(settings.DriverConfig));
     Attributes_.SetCurrentCatalog(Database_);
-    connected = true;
+    Ydb_ = std::move(state);
 }
 
 void TConnection::RebindToDatabase(std::string_view newDatabase) {
@@ -395,10 +381,14 @@ void TConnection::RebindToDatabase(std::string_view newDatabase) {
     }
     std::string db(newDatabase);
     TConnectionAttributes::NormalizeCatalogPath(db);
+    auto config = *DriverConfig_;
+    config.SetDatabase(db);
+    auto state = OpenDatabase(config);
+    CloseStatementCursors();
     Database_ = std::move(db);
-    DriverConfig_->SetDatabase(Database_);
-    Attributes_.SetCurrentCatalog(Database_);
-    RecreateYdbClients();
+    DriverConfig_ = std::move(config);
+    DbmsVersionCache_.reset();
+    Ydb_ = std::move(state);
 }
 
 

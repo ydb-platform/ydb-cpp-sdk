@@ -124,11 +124,11 @@ LuaSQL's [commit-error handler](https://github.com/lunarmodules/luasql/blob/491f
 
 `?` parameters derive their YDB types from `SQLBindParameter`; native `$pN` parameters also work. Autocommit DML reports affected rows from YDB statistics, summed across executed parameter-array entries. Counts within explicit transactions are `-1`: deferred writes cannot be attributed to individual statements.
 
-Independent connections and autocommit statements can run concurrently; calls on one handle and statements in an explicit transaction execute in order. Cross-thread `SQLCancel` stops further attempts and discards pending results, but an in-flight RPC can still finish and writes can commit. Keep bound buffers alive until calls finish.
+Independent connections and autocommit statements can run concurrently. Calls on one handle and statements in an explicit transaction execute in order. Cross-thread `SQLCancel` stops further attempts. An in-flight query can still succeed, return rows, or commit writes. The driver manager may affect cursor handling. Keep bound buffers alive until calls finish.
 
 ## CI coverage
 
-[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. The Linux check runs a query against YDB. The Windows and macOS checks load the installed driver through the platform driver manager and read driver metadata.
+[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. Linux runs a query against YDB. Windows and macOS check driver loading through the platform driver manager.
 
 [Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 25.2–25.4, 26.1–26.3 and trunk. Authentication runs on 26.3 and trunk.
 

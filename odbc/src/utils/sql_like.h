@@ -13,6 +13,12 @@ inline bool SqlLikeMatch(std::string_view text, std::string_view pattern) {
 
     const size_t textLen = text.size();
     const size_t patLen = pattern.size();
+    const auto nextCharacter = [&](size_t pos) {
+        do {
+            ++pos;
+        } while (pos < textLen && (static_cast<unsigned char>(text[pos]) & 0xC0) == 0x80);
+        return pos;
+    };
 
     while (textPos < textLen) {
         if (patPos < patLen && pattern[patPos] == '%') {
@@ -32,7 +38,7 @@ inline bool SqlLikeMatch(std::string_view text, std::string_view pattern) {
                 anyCharacter = false;
             }
             if (anyCharacter || expected == text[textPos]) {
-                ++textPos;
+                textPos = anyCharacter ? nextCharacter(textPos) : textPos + 1;
                 patPos = nextPat;
                 continue;
             }
@@ -40,7 +46,8 @@ inline bool SqlLikeMatch(std::string_view text, std::string_view pattern) {
 
         if (retryPat != std::string_view::npos) {
             patPos = retryPat;
-            textPos = ++retryText;
+            retryText = nextCharacter(retryText);
+            textPos = retryText;
             continue;
         }
 
