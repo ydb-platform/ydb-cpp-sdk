@@ -14,20 +14,24 @@ protected:
     std::unique_lock<std::mutex> Lock_ = Descriptor_.LockOperation();
 };
 
-TEST_F(TOdbcDescriptor, ScalarUpdatePreservesOtherFields) {
+TEST_F(TOdbcDescriptor, TypeUpdateUnbindsDataAndPreservesOtherFields) {
     std::string name(256, 'x');
     ASSERT_EQ(Descriptor_.SetDescField(1, SQL_DESC_NAME, name.data(), SQL_NTS), SQL_SUCCESS);
     SQLINTEGER value = 42;
+    SQLLEN indicator = 0;
     ASSERT_EQ(Descriptor_.SetDescField(1, SQL_DESC_DATA_PTR, &value, 0), SQL_SUCCESS);
+    ASSERT_EQ(Descriptor_.SetDescField(1, SQL_DESC_INDICATOR_PTR, &indicator, 0), SQL_SUCCESS);
     ASSERT_EQ(Descriptor_.SetDescField(1, SQL_DESC_CONCISE_TYPE,
         reinterpret_cast<SQLPOINTER>(SQL_C_LONG), 0), SQL_SUCCESS);
 
     char output[257] = {};
     ASSERT_EQ(Descriptor_.GetDescField(1, SQL_DESC_NAME, output, sizeof(output), nullptr), SQL_SUCCESS);
     EXPECT_EQ(output, name);
-    SQLPOINTER pointer = nullptr;
+    SQLPOINTER pointer = &value;
     ASSERT_EQ(Descriptor_.GetDescField(1, SQL_DESC_DATA_PTR, &pointer, 0, nullptr), SQL_SUCCESS);
-    EXPECT_EQ(pointer, &value);
+    EXPECT_EQ(pointer, nullptr);
+    ASSERT_EQ(Descriptor_.GetDescField(1, SQL_DESC_INDICATOR_PTR, &pointer, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(pointer, &indicator);
     SQLSMALLINT type = 0;
     ASSERT_EQ(Descriptor_.GetDescField(1, SQL_DESC_CONCISE_TYPE, &type, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(type, SQL_C_LONG);
