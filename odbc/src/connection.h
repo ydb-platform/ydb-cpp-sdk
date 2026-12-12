@@ -52,6 +52,7 @@ private:
     std::string DataSourceName_;
     bool AnsiSql_ = false;
     bool CatalogSetByApplication_ = false;
+    const bool Odbc2_;
 
     TConnectionAttributes Attributes_;
     mutable std::optional<std::string> DbmsVersionCache_;
@@ -63,7 +64,11 @@ private:
     void InvalidatePreparedStatementMetadata();
     SQLRETURN EndTx(bool commit);
 public:
-    explicit TConnection(TEnvironment* parent = nullptr) : THandle(parent) {}
+    explicit TConnection(TEnvironment* parent = nullptr)
+        : THandle(parent)
+        , Odbc2_(parent && parent->GetOdbcVersion() == SQL_OV_ODBC2)
+    {}
+    bool UsesOdbc2() const noexcept { return Odbc2_; }
     TConnection& GetConnection() noexcept { return *this; }
     template<class... Args>
     auto LockShared(Args... args) { return std::shared_lock(Lifecycle_, args...); }

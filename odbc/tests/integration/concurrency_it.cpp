@@ -28,10 +28,10 @@ public:
     SQLHENV Env = SQL_NULL_HENV;
     SQLHDBC Dbc = SQL_NULL_HDBC;
 
-    TConnectionHandles() {
+    explicit TConnectionHandles(SQLINTEGER odbcVersion = SQL_OV_ODBC3) {
         EXPECT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &Env), SQL_SUCCESS);
         EXPECT_EQ(SQLSetEnvAttr(Env, SQL_ATTR_ODBC_VERSION,
-                               reinterpret_cast<SQLPOINTER>(SQL_OV_ODBC3), 0), SQL_SUCCESS);
+                               reinterpret_cast<SQLPOINTER>(static_cast<uintptr_t>(odbcVersion)), 0), SQL_SUCCESS);
         EXPECT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, Env, &Dbc), SQL_SUCCESS);
         EXPECT_EQ(SQLDriverConnect(Dbc, nullptr,
             reinterpret_cast<SQLCHAR*>(const_cast<char*>("Server=localhost:2136;Database=/local;")),
@@ -506,6 +506,23 @@ TEST(DirectApi, InvalidConnectionBufferDoesNotOpenConnection) {
     char actual[64] = {};
     ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_CURRENT_CATALOG, actual, sizeof(actual), nullptr), SQL_SUCCESS);
     EXPECT_STREQ(actual, catalog);
+}
+
+TEST(DirectApi, ZeroRowDmlUsesApplicationOdbcVersion) {
+    TConnectionHandles legacy(SQL_OV_ODBC2), modern;
+    TStatementHandle legacyStatement(legacy.Dbc), modernStatement(modern.Dbc);
+    ASSERT_EQ(Execute(modernStatement.Handle, "DROP TABLE IF EXISTS odbc_zero_row_version"), SQL_SUCCESS);
+    ASSERT_EQ(Execute(modernStatement.Handle,
+        "CREATE TABLE odbc_zero_row_version (id Int32, PRIMARY KEY (id))"), SQL_SUCCESS);
+    Y_DEFER { EXPECT_EQ(Execute(modernStatement.Handle, "DROP TABLE odbc_zero_row_version"), SQL_SUCCESS); };
+    const char* sql = "DELETE FROM odbc_zero_row_version WHERE NOT (1 = 1)";
+    EXPECT_EQ(Execute(legacyStatement.Handle, sql), SQL_SUCCESS);
+    EXPECT_EQ(Execute(modernStatement.Handle, sql), SQL_NO_DATA);
+    for (SQLHSTMT statement : {legacyStatement.Handle, modernStatement.Handle}) {
+        SQLLEN rows = -1;
+        EXPECT_EQ(SQLRowCount(statement, &rows), SQL_SUCCESS);
+        EXPECT_EQ(rows, 0);
+    }
 }
 
 TEST(DirectApi, DecimalBindingUsesImplementationDescriptorPrecision) {

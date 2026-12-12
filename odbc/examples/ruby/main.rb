@@ -22,7 +22,11 @@ begin
     puts ['schema', *columns.fetch_all.map { |column| column[3] }].join("\t")
   end
   puts "updated\t#{connection.do("UPDATE #{table} SET quantity = 21 WHERE id = 2")}"
-  puts "deleted\t#{connection.do("DELETE FROM #{table} WHERE id = 999")}"
+  # RubyODBC discards the affected-row count when ODBC 3 returns SQL_NO_DATA.
+  count_rows = -> { connection.run("SELECT COUNT(*) FROM #{table}") { |rows| rows.fetch.first } }
+  before_delete = count_rows.call
+  connection.do("DELETE FROM #{table} WHERE id = 999")
+  puts "deleted\t#{before_delete - count_rows.call}"
 
   # The reader has its own connection and sees only committed changes.
   reader = ODBC::Database.new.drvconnect(connection_string)

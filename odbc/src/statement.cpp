@@ -375,6 +375,7 @@ SQLRETURN TStatement::ExecuteInternal() {
     }
     completed = true;
     if (result == SQL_SUCCESS && paramsetSize == 1 && RowCount_ == 0 && hasSuccessfulParamSet
+        && !GetConnection().UsesOdbc2()
         && StartsWithSqlStatement(PreparedQuery_, {"UPDATE", "INSERT", "DELETE"})) {
         return SQL_NO_DATA;
     }
