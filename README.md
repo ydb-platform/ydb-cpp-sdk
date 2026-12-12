@@ -99,14 +99,18 @@ The SDK can be packaged as Debian development packages with CPack. The complete 
 - `libydb-cpp-iam-dev` — IAM credentials plugin;
 - `libydb-cpp-otel-metrics-dev` — OpenTelemetry metrics plugin;
 - `libydb-cpp-otel-tracing-dev` — OpenTelemetry tracing plugin (requires `libydb-cpp-otel-metrics-dev` for OTel headers/libs).
-- `ydb-odbc` — YDB ODBC driver and unixODBC registration template.
 
-The CPack-only packaging flow is intended for Ubuntu 24.04. It builds and
-installs the Google common-protos package before packaging the SDK components,
-so all six packages use the distro protobuf ABI:
+On Ubuntu 24.04, build the five SDK packages with CPack. The script installs
+Google common-protos first so all packages use the distro protobuf ABI.
 
 ```bash
 ./scripts/build_cpack_deb_packages.sh build-deb/packages
+```
+
+Build the ODBC driver separately with the same script.
+
+```bash
+YDB_DEB_COMPONENTS=ydb-odbc ./scripts/build_cpack_deb_packages.sh build-deb/packages
 ```
 
 The generated `.deb` files are placed into `build-deb/packages/`. SDK files

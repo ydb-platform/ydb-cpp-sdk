@@ -8,6 +8,7 @@ namespace NYdb::NOdbc {
 namespace {
 
 constexpr std::array TypeSpecs{
+    TSqlTypeSpec{SQL_GUID, "GUID", EParamType::Uuid, "Uuid", 36, true},
     TSqlTypeSpec{SQL_BIGINT, "BIGINT", EParamType::Int64, "Int64", 19, true},
     TSqlTypeSpec{SQL_INTEGER, "INTEGER", EParamType::Int32, "Int32", 10, true},
     TSqlTypeSpec{SQL_SMALLINT, "SMALLINT", EParamType::Int16, "Int16", 5, true},

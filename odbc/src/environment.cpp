@@ -17,7 +17,10 @@ SQLRETURN TEnvironment::SetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQL
             return SQL_SUCCESS;
         }
         case SQL_ATTR_OUTPUT_NTS: {
-            if (value && static_cast<SQLINTEGER>(reinterpret_cast<intptr_t>(value)) != SQL_TRUE) {
+            if (!value) {
+                return AddError("HYC00", 0, "Non-terminated output is not supported");
+            }
+            if (reinterpret_cast<intptr_t>(value) != SQL_TRUE) {
                 return AddError("HY024", 0, "SQL_ATTR_OUTPUT_NTS must be SQL_TRUE");
             }
             return SQL_SUCCESS;

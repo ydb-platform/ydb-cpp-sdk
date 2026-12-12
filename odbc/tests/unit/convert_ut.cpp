@@ -159,6 +159,19 @@ TEST(OdbcConvert, WideChunksReuseTranscodedText) {
     EXPECT_EQ(bytes, sizeof(SQLWCHAR));
 }
 
+TEST(OdbcConvert, WideDatesKeepTheFullYearAsText) {
+    for (const auto& [days, expected] : {std::pair{13890172, "40000-01-01"}, {-719528, "-0001-01-01"}}) {
+        const auto value = TValueBuilder().Date32(std::chrono::sys_time<TWideDays>(TWideDays(days))).Build();
+        TValueParser parser(value);
+        char text[32] = {};
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_CHAR, text, sizeof(text), nullptr), SQL_SUCCESS);
+        EXPECT_STREQ(text, expected);
+        SQL_DATE_STRUCT date{};
+        EXPECT_EQ(ConvertColumn(parser, SQL_C_TYPE_DATE, &date, 0, nullptr), SQL_ERROR);
+        EXPECT_STREQ(ConsumeLastConvertSqlState(), "22007");
+    }
+}
+
 TEST(OdbcConvert, TimestampConversionsReportDiscardedFields) {
     SQL_DATE_STRUCT input{2025, 1, 2};
     TParamsBuilder builder;
@@ -310,14 +323,14 @@ TEST(OdbcConvert, DoubleToYdbDecimalPreservesPrecisionAndScale) {
 TEST(OdbcConvert, DecimalConversionDiagnostics) {
     char text[16] = {};
     TBoundParam param{1, SQL_C_CHAR, SQL_DECIMAL, 5, 2, text, sizeof(text), nullptr};
-    for (const auto& [input, state] : {std::pair{"1000", "22003"}, {"1000x", "22018"}, {".", "22018"}}) {
+    for (const auto& [input, state] : {std::pair{"1000", "22003"}, {"1000x", "22018"}, {".", "22018"}, {"1.239", "22001"}}) {
         std::strcpy(text, input);
         TParamsBuilder builder;
         EXPECT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_ERROR);
         EXPECT_STREQ(ConsumeLastConvertSqlState(), state);
     }
 
-    std::strcpy(text, "12.75");
+    std::strcpy(text, "12.7500");
     TParamsBuilder builder;
     ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
     const auto value = builder.Build().GetValue("$p1");
@@ -369,6 +382,15 @@ TEST(OdbcConvert, GuidAndIntervalBindings) {
     EXPECT_EQ(value.Data4[0], 0x12);
     EXPECT_EQ(value.Data4[2], 0x56);
     EXPECT_EQ(value.Data4[7], 0xf0);
+    SQLLEN length = sizeof(value);
+    TBoundParam param{1, SQL_C_GUID, SQL_GUID, 36, 0, &value, sizeof(value), &length};
+    TParamsBuilder builder;
+    ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+    length = SQL_NULL_DATA;
+    ASSERT_EQ(ConvertParam(param, builder.AddParam("$p2")), SQL_SUCCESS);
+    const auto params = builder.Build();
+    EXPECT_EQ(TValueParser(*params.GetValue("$p1")).GetUuid().ToString(), guidParser.GetUuid().ToString());
+    EXPECT_FALSE(TValueParser(*params.GetValue("$p2")).GetOptionalUuid());
 
     for (const auto& interval : {TValueBuilder().Interval(-42).Build(),
                                 TValueBuilder().Interval64(TWideMicroseconds(-42)).Build()}) {

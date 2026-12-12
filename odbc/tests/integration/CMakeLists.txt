@@ -17,6 +17,7 @@ add_odbc_test(NAME odbc-authentication_it
   SOURCES
     authentication_it.cpp
   LINK_LIBRARIES
+    YDB-CPP-SDK::Scheme
     tests-iam-mocks
     client-oauth2-ut-helpers
     cpp-testing-unittest

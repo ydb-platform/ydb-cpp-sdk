@@ -1,5 +1,7 @@
 #include "test_utils.h"
 
+#include <ydb-cpp-sdk/client/scheme/scheme.h>
+
 #include <tests/common/iam_mocks/iam_grpc_mock_server.h>
 #include <tests/common/iam_mocks/iam_http_assertions.h>
 #include <tests/common/iam_mocks/iam_http_mock_server.h>
@@ -193,6 +195,42 @@ TEST_F(OdbcAuthentication, TemporalBindingsWithWriteOnlyPermissions) {
     CHECK_ODBC_OK(SQLBindParameter(statement, 2, SQL_PARAM_INPUT, SQL_C_TYPE_TIMESTAMP, SQL_TYPE_TIMESTAMP,
         26, 6, &timestamp, sizeof(timestamp), &timestampLength), statement, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLExecute(statement), statement, SQL_HANDLE_STMT);
+}
+
+TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
+    NYdb::TDriver driver(NYdb::TDriverConfig().SetEndpoint(Endpoint_).SetDatabase(Database_).SetAuthToken("root@builtin"));
+    NYdb::NScheme::TSchemeClient scheme(driver);
+    const auto hidden = Database_ + "/odbchidden";
+    ASSERT_TRUE(scheme.MakeDirectory(hidden).GetValueSync().IsSuccess());
+    Y_DEFER { EXPECT_TRUE(scheme.RemoveDirectory(hidden).GetValueSync().IsSuccess()); };
+    ASSERT_TRUE(scheme.ModifyPermissions(hidden, NYdb::NScheme::TModifyPermissionsSettings()
+        .AddInterruptInheritance(true)).GetValueSync().IsSuccess());
+    ASSERT_NO_FATAL_FAILURE(Connect("Token=root@builtin;"));
+    ASSERT_NO_FATAL_FAILURE(Execute("CREATE TABLE odbcvisible (id Int32, PRIMARY KEY (id))"));
+    Y_DEFER {
+        ASSERT_NO_FATAL_FAILURE(Connect("Token=root@builtin;"));
+        ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE odbcvisible"));
+        ASSERT_NO_FATAL_FAILURE(Execute("REVOKE CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` FROM `odbclist@builtin`"));
+    };
+    ASSERT_NO_FATAL_FAILURE(Execute("GRANT CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` TO `odbclist@builtin`"));
+    ASSERT_NO_FATAL_FAILURE(Connect("Token=odbclist@builtin;"));
+    SQLHSTMT stmt = SQL_NULL_HSTMT;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_STMT, Dbc_, &stmt), SQL_SUCCESS);
+    Y_DEFER { SQLFreeHandle(SQL_HANDLE_STMT, stmt); };
+    SQLCHAR pattern[] = "odbc%";
+    ASSERT_EQ(SQLTables(stmt, nullptr, 0, nullptr, 0, pattern, SQL_NTS, nullptr, 0), SQL_SUCCESS)
+        << GetOdbcError(stmt, SQL_HANDLE_STMT);
+    bool found = false;
+    while (SQLFetch(stmt) == SQL_SUCCESS) {
+        char name[128]{};
+        ASSERT_EQ(SQLGetData(stmt, 3, SQL_C_CHAR, name, sizeof(name), nullptr), SQL_SUCCESS);
+        found |= std::string_view(name) == "odbcvisible";
+    }
+    EXPECT_TRUE(found);
+    ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
+    SQLCHAR exact[] = "odbchidden/probe";
+    EXPECT_EQ(SQLTables(stmt, nullptr, 0, nullptr, 0, exact, SQL_NTS, nullptr, 0), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "28000"));
 }
 
 TEST_F(OdbcAuthentication, MetadataService) {

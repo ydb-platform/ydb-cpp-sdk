@@ -83,6 +83,7 @@ TEST(OdbcEscapeRewrite, NestedFnEscapes) {
 }
 
 TEST(OdbcEscapeRewrite, NestedConvertArguments) {
+    EXPECT_EQ(RewriteOdbcEscapes("{fn CONVERT(@@a,b@@, SQL_VARCHAR)}"), "CAST(@@a,b@@ AS Utf8)");
     EXPECT_EQ(
         RewriteOdbcEscapes("{fn CONVERT(COALESCE(x, 1), SQL_INTEGER)}"),
         "CAST(COALESCE(x, 1) AS Int32)");

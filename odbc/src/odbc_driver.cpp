@@ -267,9 +267,9 @@ SQLRETURN SQL_API SQLGetEnvAttr(SQLHENV environmentHandle,
 ODBC_EXCLUSIVE(SQLDriverConnect, TConnection, TConnection::DriverConnect,
     (SQLHDBC connectionHandle, SQLHWND, SQLCHAR* inConnectionString,
      SQLSMALLINT stringLength1, SQLCHAR* outConnectionString, SQLSMALLINT bufferLength,
-     SQLSMALLINT* stringLength2Ptr, SQLUSMALLINT),
+     SQLSMALLINT* stringLength2Ptr, SQLUSMALLINT completion),
     (connectionHandle, Text(inConnectionString, stringLength1), outConnectionString,
-     bufferLength, stringLength2Ptr))
+     bufferLength, stringLength2Ptr, completion))
 
 ODBC_EXCLUSIVE(SQLConnect, TConnection, TConnection::Connect,
     (SQLHDBC connectionHandle, SQLCHAR* serverName, SQLSMALLINT nameLength1,
