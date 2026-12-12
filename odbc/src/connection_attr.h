@@ -27,7 +27,7 @@ public:
         return SQL_SUCCESS;
     }
     bool GetAutocommit() const { return Autocommit_; }
-    SQLUINTEGER GetLoginTimeout() const { return LoginTimeout_; }
+    std::optional<SQLUINTEGER> GetLoginTimeout() const { return LoginTimeout_; }
 
     SQLRETURN SetConnectAttr(
         SQLINTEGER attr,
@@ -68,7 +68,7 @@ private:
     std::string CurrentCatalog_;
     std::optional<SQLPOINTER> QuietMode_;
     std::optional<SQLUINTEGER> TranslateOption_;
-    SQLUINTEGER LoginTimeout_ = 0;
+    std::optional<SQLUINTEGER> LoginTimeout_;
     SQLUINTEGER AccessMode_ = SQL_MODE_READ_WRITE;
     SQLUINTEGER TxnIsolation_ = SQL_TXN_SERIALIZABLE;
     using TStoredProperties = TScalarProperties<

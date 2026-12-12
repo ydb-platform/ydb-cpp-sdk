@@ -25,7 +25,6 @@ enum class EDescType {
 struct TDescRecord {
     std::string Name;
     SQLSMALLINT Type = SQL_UNKNOWN_TYPE;
-    SQLSMALLINT SubType = 0;
     SQLLEN Length = 0;
     SQLLEN OctetLength = 0;
     SQLSMALLINT Precision = 0;
@@ -37,8 +36,14 @@ struct TDescRecord {
     SQLLEN* OctetLengthPtr = nullptr;
     SQLSMALLINT ParameterType = SQL_PARAM_INPUT;
     bool Active = false;
+    bool IndicatorOnly = false;
     bool Inferred = false;
     std::optional<EWideTemporal> WideTemporalType;
+
+    void ClearDataBinding() {
+        DataPtr = nullptr;
+        IndicatorOnly = false;
+    }
 };
 
 struct TResolvedBinding {

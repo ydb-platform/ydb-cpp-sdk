@@ -29,6 +29,15 @@ SQLSMALLINT DateTimeCode(SQLSMALLINT type) {
     }
 }
 
+SQLSMALLINT DateTimeType(SQLSMALLINT code) {
+    switch (code) {
+        case SQL_CODE_DATE: return SQL_TYPE_DATE;
+        case SQL_CODE_TIME: return SQL_TYPE_TIME;
+        case SQL_CODE_TIMESTAMP: return SQL_TYPE_TIMESTAMP;
+        default: return SQL_DATETIME;
+    }
+}
+
 std::string TypeName(SQLSMALLINT type) {
     const TSqlTypeSpec* spec = FindSqlTypeSpec(type);
     return spec ? std::string(spec->Name) : type == SQL_GUID ? "GUID" : "";
@@ -275,9 +284,27 @@ SQLRETURN TDescriptor::SetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
         return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
     }
 
+    if (field == SQL_DESC_DATETIME_INTERVAL_CODE) {
+        const auto type = DateTimeType(static_cast<SQLSMALLINT>(reinterpret_cast<intptr_t>(value)));
+        const auto* existing = FindRecord(recNumber);
+        if (type == SQL_DATETIME || !existing
+            || (existing->Type != SQL_DATETIME && !DateTimeCode(existing->Type))) {
+            return AddError("HY021", 0, "Inconsistent descriptor datetime type");
+        }
+        auto& record = Record(recNumber);
+        record.Type = type;
+        record.Inferred = false;
+        record.ClearDataBinding();
+        return SQL_SUCCESS;
+    }
     if (TRecordProperties::CanSet(field)) {
         auto& record = Record(recNumber);
         TRecordProperties::Set(field, record, value);
+        if (field == SQL_DESC_DATA_PTR) {
+            record.IndicatorOnly = false;
+        } else if (field != SQL_DESC_INDICATOR_PTR && field != SQL_DESC_OCTET_LENGTH_PTR) {
+            record.ClearDataBinding();
+        }
         if (field == SQL_DESC_TYPE || field == SQL_DESC_CONCISE_TYPE) {
             record.Inferred = false;
         }
@@ -293,7 +320,9 @@ SQLRETURN TDescriptor::SetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
         std::string name = bufferLength == SQL_NTS
             ? std::string(static_cast<const char*>(value))
             : std::string(static_cast<const char*>(value), static_cast<size_t>(bufferLength));
-        Record(recNumber).Name = std::move(name);
+        auto& record = Record(recNumber);
+        record.Name = std::move(name);
+        record.ClearDataBinding();
         return SQL_SUCCESS;
     }
     return Diag::AddNotImplemented(*this);
@@ -307,21 +336,17 @@ SQLRETURN TDescriptor::SetDescRec(SQLSMALLINT recNumber, SQLSMALLINT type, SQLSM
         return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
     }
     if (type == SQL_DATETIME) {
-        switch (subType) {
-            case SQL_CODE_DATE: type = SQL_TYPE_DATE; break;
-            case SQL_CODE_TIME: type = SQL_TYPE_TIME; break;
-            case SQL_CODE_TIMESTAMP: type = SQL_TYPE_TIMESTAMP; break;
-        }
+        type = DateTimeType(subType);
     }
     TDescRecord& record = Record(recNumber);
     record.Type = type;
     record.Inferred = false;
-    record.SubType = subType;
     record.Length = length;
     record.OctetLength = length;
     record.Precision = precision;
     record.Scale = scale;
     record.DataPtr = dataPtr;
+    record.IndicatorOnly = false;
     record.OctetLengthPtr = stringLengthPtr;
     record.IndicatorPtr = indicatorPtr;
     return SQL_SUCCESS;

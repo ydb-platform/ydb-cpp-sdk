@@ -4,7 +4,7 @@ GitHub Releases provide an Ubuntu 24.04 amd64 `.deb`, a Windows x64 Chocolatey `
 
 ## Install and build
 
-The Ubuntu package registers the driver with unixODBC.
+The Ubuntu package registers the driver with unixODBC and preserves any existing YDB driver registration.
 
 ```sh
 sudo apt install ./ydb-odbc_*.deb
@@ -36,6 +36,8 @@ driver="$(brew --prefix)/lib/ydb-odbc/libydb-odbc.dylib"
 "$(brew --prefix libiodbc)/bin/iodbctest" \
   "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local;AuthMode=Anonymous"
 ```
+
+With iODBC 3.52, bind UTF-8 values as `SQL_C_CHAR`. Its ANSI-driver conversion can corrupt `SQL_C_WCHAR` parameters. [iODBC parameter conversion](https://github.com/openlink/iODBC/blob/v3.52.16/iodbc/execute.c).
 
 For managed Windows deployment, IT can use an [App Control managed installer](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/configure-authorized-apps-deployed-with-a-managed-installer) or create [hash allow rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-path-based-rules) for the installed DLL and any scripts governed by policy.
 
@@ -99,6 +101,8 @@ On macOS, use the absolute `.dylib` path or a driver name you registered with iO
 
 `AuthMode` also accepts `Static` (`UID`/`PWD`), `Metadata`, `ServiceAccount` (`ServiceAccountKeyFile`), `OAuth2` (`OAuth2KeyFile`) and `Environment` (SDK credential environment variables). Without credentials, authentication defaults to `Anonymous`. `RootCertificate` accepts a PEM file path; `ClientCertificate` and `ClientPrivateKey` must be supplied together. Certificates require TLS. Add `AnsiSQL=1` for SQL-generating clients that need the ANSI lexer and Unicode literals.
 
+On unixODBC, pass long tokens in the connection string or via SDK credential environment variables. The unixODBC INI parser limits DSN line length.
+
 ## Examples
 
 Set `ODBC_CONNECTION_STRING` to a full connection string with `AnsiSQL=1` or `Driver=YDB;DSN=YDB`. The binding examples also accept it as their first argument. They create and remove their own tables, bind values, perform CRUD, inspect metadata, reuse cursors and demonstrate commit, rollback and independent connections. Each directory contains the expected output checked by CI. Use ruby-odbc 0.999993 and the LuaSQL/HDBC-odbc revisions and installation commands in the [Examples workflow](../.github/workflows/examples.yaml).
@@ -119,13 +123,13 @@ PHP, Qt, Ruby, R and HDBC retry the **entire transaction**, including commit, up
 
 LuaSQL's [commit-error handler](https://github.com/lunarmodules/luasql/blob/491fea76b9d9ee613fcd7de6b8a1c902e3668d11/src/ls_odbc.c#L991) uses the wrong diagnostic handle type and hangs on a failed commit. Its example covers successful commit and rollback; reliable transaction retries require that upstream defect to be fixed.
 
-`?` parameters derive their YDB types from `SQLBindParameter`; native `$pN` parameters also work. Autocommit DML reports affected rows from YDB statistics, summed across executed parameter-array entries. Counts within explicit transactions are `-1`: deferred writes cannot be attributed to individual statements.
+`?` parameters derive their YDB types from `SQLBindParameter`. Native `$pN` parameters also work. Autocommit DML commits each parameter set independently and reports the sum of available affected-row counts. Earlier sets can remain committed after a later set fails. Use an explicit transaction for atomic execution. Its affected-row count is `-1` because deferred writes cannot be attributed to one statement.
 
 Independent connections and autocommit statements can run concurrently. Calls on one handle and statements in an explicit transaction execute in order. Cross-thread `SQLCancel` stops further attempts. An in-flight query can still succeed, return rows, or commit writes. The driver manager may affect cursor handling. Keep bound buffers alive until calls finish.
 
 ## CI coverage
 
-[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver with a YDB query on Linux, Chocolatey on Windows, and Homebrew with iODBC on macOS. The Windows and macOS jobs test install, upgrade, and uninstall.
+[Release packaging](../.github/workflows/odbc-release.yaml) runs a YDB query with the installed Debian driver. Windows and macOS CI verify package install, upgrade, driver loading, and uninstall.
 
 [Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 25.2–25.4, 26.1–26.3 and trunk. Authentication runs on 26.3 and trunk.
 

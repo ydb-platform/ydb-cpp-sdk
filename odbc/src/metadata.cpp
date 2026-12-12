@@ -4,6 +4,7 @@
 #include "utils/sql_type_map.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <cstring>
 #include <ranges>
 #include <string_view>
@@ -42,7 +43,6 @@ constexpr SQLUINTEGER kStringConversions = SQL_CVT_CHAR | SQL_CVT_VARCHAR | SQL_
 
 constexpr TInfo kInfo[] = {
     S(SQL_DRIVER_NAME, "ydb-odbc"),
-    S(SQL_DRIVER_VER, YDB_ODBC_DRIVER_VERSION),
     S(SQL_DRIVER_ODBC_VER, "03.00"),
     U32(SQL_ODBC_INTERFACE_CONFORMANCE, SQL_OIC_CORE),
     U16(SQL_ODBC_API_CONFORMANCE, SQL_OAC_LEVEL1),
@@ -218,6 +218,13 @@ SQLRETURN NMetadata::GetInfo(TConnection* connection, SQLUSMALLINT infoType,
                              SQLPOINTER infoValuePtr, SQLSMALLINT bufferLength,
                              SQLSMALLINT* stringLengthPtr) {
     switch (infoType) {
+        case SQL_DRIVER_VER: {
+            unsigned major = 0, minor = 0, patch = 0;
+            std::sscanf(YDB_ODBC_DRIVER_VERSION, "%u.%u.%u", &major, &minor, &patch);
+            char version[32];
+            std::snprintf(version, sizeof(version), "%02u.%02u.%04u", major, minor, patch);
+            return Diag::WriteOptionalOdbcString(*connection, version, infoValuePtr, bufferLength, stringLengthPtr);
+        }
         case SQL_DBMS_VER:
             return Diag::WriteOptionalOdbcString(
                 *connection, connection->GetDbmsVersion(), infoValuePtr, bufferLength, stringLengthPtr);

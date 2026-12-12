@@ -36,13 +36,23 @@ struct TSqlScanner {
     std::string_view Sql_;
     std::string* Output_;
     bool RewriteEscapes_;
-    bool AnsiQuotes_ = Sql_.substr(0, SkipSqlTrivia(0, Sql_.size())).find("--!ansi_lexer")
-        != std::string_view::npos;
+    bool AnsiQuotes_ = false;
 
     size_t QuestionCount = 0;
     SQLSMALLINT MaxDollarIndex = 0;
     std::bitset<MaxParameters + 1U> Indices;
     std::vector<std::string_view> LocalNames;
+
+    TSqlScanner(std::string_view sql, std::string* output, bool escapes)
+        : Sql_(sql), Output_(output), RewriteEscapes_(escapes)
+    {
+        AnsiQuotes_ = Sql_.substr(0, SkipSqlTrivia(0, Sql_.size())).find("--!ansi_lexer")
+            != std::string_view::npos;
+    }
+
+    SQLSMALLINT ParameterCount() const {
+        return std::max(static_cast<SQLSMALLINT>(QuestionCount), MaxDollarIndex);
+    }
 
     void Append(std::string_view text) {
         if (Output_) {
@@ -84,6 +94,25 @@ struct TSqlScanner {
         return std::string_view::npos;
     }
 
+    size_t SkipLiteral(size_t pos, size_t end, bool backslashEscapes = true) const {
+        if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
+            return SkipQuoted(pos, end, backslashEscapes);
+        }
+        if (pos + 1 >= end || Sql_.substr(pos, 2) != "@@") {
+            return pos;
+        }
+        for (pos += 2; pos + 1 < end; pos += 4) {
+            pos = Sql_.find("@@", pos);
+            if (pos == std::string_view::npos || pos + 1 >= end) {
+                break;
+            }
+            if (end - pos < 4 || Sql_.substr(pos, 4) != "@@@@") {
+                return pos + 2;
+            }
+        }
+        return std::string_view::npos;
+    }
+
     size_t SkipComment(size_t pos, size_t end) const {
         if (pos + 1 >= end) {
             return pos;
@@ -93,6 +122,21 @@ struct TSqlScanner {
             return newline == std::string_view::npos || newline >= end ? end : newline + 1;
         }
         if (Sql_[pos] == '/' && Sql_[pos + 1] == '*') {
+            if (AnsiQuotes_) {
+                size_t depth = 1;
+                for (pos += 2; pos + 1 < end; ++pos) {
+                    if (Sql_.substr(pos, 2) == "/*") {
+                        ++depth;
+                        ++pos;
+                    } else if (Sql_.substr(pos, 2) == "*/") {
+                        if (--depth == 0) {
+                            return pos + 2;
+                        }
+                        ++pos;
+                    }
+                }
+                return end;
+            }
             const size_t close = Sql_.find("*/", pos + 2);
             return close == std::string_view::npos || close + 2 > end ? end : close + 2;
         }
@@ -116,8 +160,8 @@ struct TSqlScanner {
             const size_t commentEnd = SkipComment(pos, end);
             if (commentEnd != pos) {
                 pos = commentEnd;
-            } else if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
-                pos = std::min(SkipQuoted(pos, end), end);
+            } else if (const auto next = SkipLiteral(pos, end); next != pos) {
+                pos = std::min(next, end);
             } else if (Sql_[pos] == '{') {
                 const auto close = FindClose(pos, end, '{', '}');
                 pos = close == std::string_view::npos ? end : close + 1;
@@ -137,8 +181,8 @@ struct TSqlScanner {
                 pos = commentEnd;
                 continue;
             }
-            if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
-                pos = std::min(SkipQuoted(pos, end), end);
+            if (const auto next = SkipLiteral(pos, end); next != pos) {
+                pos = std::min(next, end);
                 continue;
             }
             if (StartsWithKeyword(Sql_, pos, "END")) {
@@ -192,8 +236,8 @@ struct TSqlScanner {
                 pos = commentEnd;
                 continue;
             }
-            if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
-                pos = SkipQuoted(pos, end, backslashEscapes);
+            if (const auto next = SkipLiteral(pos, end, backslashEscapes); next != pos) {
+                pos = next;
                 continue;
             }
             if (Sql_[pos] == left) {
@@ -289,7 +333,12 @@ struct TSqlScanner {
         }
         if (EqualNoCase(keyword, "escape")) {
             Append(" ESCAPE '");
-            AppendDecoded(valueBegin, valueEnd);
+            for (const char ch : Sql_.substr(valueBegin, valueEnd - valueBegin)) {
+                if (ch == '\\' && !AnsiQuotes_) {
+                    Append('\\');
+                }
+                Append(ch);
+            }
             Append('\'');
         } else {
             Append("CAST('");
@@ -420,8 +469,8 @@ struct TSqlScanner {
                     continue;
                 }
             }
-            if (Sql_[pos] == '\'' || Sql_[pos] == '"' || Sql_[pos] == '`') {
-                const size_t next = std::min(SkipQuoted(pos, end), end);
+            if (const auto literal = SkipLiteral(pos, end); literal != pos) {
+                const size_t next = std::min(literal, end);
                 Append(Sql_.substr(pos, next - pos));
                 pos = next;
                 continue;
@@ -479,7 +528,7 @@ TParamRewriteResult RewriteSql(
     if (scanner.Indices.none()) {
         return {.Sql = std::move(body)};
     }
-    if (scanner.QuestionCount > 0 && scanner.QuestionCount != boundParams.size()) {
+    if (scanner.QuestionCount > 0 && static_cast<size_t>(scanner.ParameterCount()) != boundParams.size()) {
         return {.Success = false, .SqlState = "07002", .Message = "COUNT field incorrect: unbound ? placeholders"};
     }
     for (const auto name : scanner.LocalNames) {
@@ -551,10 +600,7 @@ std::optional<bool> GetDeclaredParamOptionality(
     const TSqlScanner scanner{sql, nullptr, false};
     for (size_t pos = scanner.SkipSqlTrivia(0, sql.size()); pos < sql.size();) {
         const bool isDeclare = StartsWithKeyword(sql, pos, "DECLARE");
-        if (!isDeclare && !StartsWithKeyword(sql, pos, "PRAGMA")) {
-            break;
-        }
-        const size_t semicolon = scanner.FindStatementEnd(pos, sql.size());
+        const size_t semicolon = scanner.FindPrologueEnd(pos, sql.size());
         if (semicolon == std::string_view::npos) {
             break;
         }
@@ -595,8 +641,8 @@ std::string_view TrimTrailingSqlTrivia(std::string_view sql) {
             pos = commentEnd;
         } else if (std::isspace(static_cast<unsigned char>(sql[pos]))) {
             ++pos;
-        } else if (sql[pos] == '\'' || sql[pos] == '"' || sql[pos] == '`') {
-            pos = std::min(scanner.SkipQuoted(pos, sql.size()), sql.size());
+        } else if (const auto next = scanner.SkipLiteral(pos, sql.size()); next != pos) {
+            pos = std::min(next, sql.size());
             codeEnd = pos;
         } else {
             codeEnd = ++pos;
@@ -631,12 +677,40 @@ bool HasMultipleSqlStatements(std::string_view sql) {
         && scanner.SkipSqlTrivia(statementEnd + 1, sql.size()) < sql.size();
 }
 
+bool HasReturningClause(std::string_view sql) {
+    const TSqlScanner scanner{sql, nullptr, false};
+    for (size_t pos = sql.size() - GetSqlStatement(sql).size(); pos < sql.size();) {
+        if (const auto next = scanner.SkipSqlTrivia(pos, sql.size()); next != pos) {
+            pos = next;
+        } else if (const auto literal = scanner.SkipLiteral(pos, sql.size()); literal != pos) {
+            pos = std::min(literal, sql.size());
+        } else if (sql[pos] == '(') {
+            const auto close = scanner.FindClose(pos, sql.size(), '(', ')');
+            pos = close == std::string_view::npos ? sql.size() : close + 1;
+        } else if ((pos == 0 || sql[pos - 1] != '$') && StartsWithKeyword(sql, pos, "RETURNING")) {
+            pos = scanner.SkipSqlTrivia(pos + std::string_view("RETURNING").size(), sql.size());
+            if (pos == sql.size()) {
+                break;
+            }
+            const auto first = static_cast<unsigned char>(sql[pos]);
+            // RETURNING can also be an unquoted table name, column name, or alias.
+            if ((std::isalnum(first) || first == '_' || first == '*' || first == '`' || first == '"')
+                && !std::ranges::any_of(std::initializer_list<std::string_view>{"AS", "FROM", "SELECT", "SET", "VALUES", "WHERE",
+                    "WITH", "AND", "OR", "IN", "IS", "LIKE", "JOIN", "ORDER", "GROUP", "LIMIT"},
+                    [&](std::string_view keyword) { return StartsWithKeyword(sql, pos, keyword); })) {
+                return true;
+            }
+        } else {
+            ++pos;
+        }
+    }
+    return false;
+}
+
 SQLSMALLINT CountOdbcParams(std::string_view sql, bool rewriteEscapes) {
     TSqlScanner scanner{sql, nullptr, rewriteEscapes};
     scanner.Scan(0, sql.size(), true, true);
-    return scanner.QuestionCount > 0
-        ? static_cast<SQLSMALLINT>(scanner.QuestionCount)
-        : scanner.MaxDollarIndex;
+    return scanner.ParameterCount();
 }
 
 bool StartsWithSqlStatement(
@@ -675,8 +749,8 @@ std::optional<std::string> BuildParamMetadataQuery(
         const size_t begin = pos;
         SQLUSMALLINT parameter = 0;
         const unsigned char ch = sql[pos++];
-        if (ch == '\'' || ch == '"' || ch == '`') {
-            pos = scanner.SkipQuoted(begin, sql.size());
+        if (const auto literal = scanner.SkipLiteral(begin, sql.size()); literal != begin) {
+            pos = literal;
             if (pos == std::string_view::npos) {
                 return std::nullopt;
             }

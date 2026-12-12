@@ -23,7 +23,8 @@ SQLRETURN ConvertParam(
     TParamValueBuilder& builder,
     bool optional = false);
 SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOINTER targetValue,
-                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr);
+                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr,
+                        const TNumericFormat* numeric = nullptr);
 SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER targetValue,
                         SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset = nullptr,
                         const TNumericFormat* numeric = nullptr);

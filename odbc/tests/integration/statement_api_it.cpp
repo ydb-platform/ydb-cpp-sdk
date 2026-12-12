@@ -895,6 +895,8 @@ TEST(StatementApi, PreparedResultMetadataBeforeExecute) {
     CHECK_ODBC_OK(SQLCopyDesc(apd, explicitApd), apd, SQL_HANDLE_DESC);
     CHECK_ODBC_OK(SQLSetDescField(explicitApd, 1, SQL_DESC_CONCISE_TYPE,
         (SQLPOINTER)SQL_C_LONG, 0), explicitApd, SQL_HANDLE_DESC);
+    CHECK_ODBC_OK(SQLSetDescField(explicitApd, 1, SQL_DESC_DATA_PTR,
+        &parameter, 0), explicitApd, SQL_HANDLE_DESC);
     CHECK_ODBC_OK(SQLSetStmtAttr(stmt, SQL_ATTR_APP_PARAM_DESC, explicitApd, 0),
         stmt, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
@@ -1333,8 +1335,11 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
         "INSERT INTO prepared_insert_nullability_test (id, uid, u, dt, j) VALUES (1, ?, ?, ?, ?)",
         SQL_NTS), stmt, SQL_HANDLE_STMT);
-    for (SQLUSMALLINT i = 1; i <= 4; ++i) {
-        EXPECT_EQ(SQLDescribeParam(stmt, i, &nameType, nullptr, nullptr, nullptr), SQL_ERROR);
+    SQLSMALLINT inferredType = 0;
+    ASSERT_EQ(SQLDescribeParam(stmt, 2, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(inferredType, SQL_BIGINT);
+    for (const SQLUSMALLINT i : {1, 3, 4}) {
+        EXPECT_EQ(SQLDescribeParam(stmt, i, &inferredType, nullptr, nullptr, nullptr), SQL_ERROR);
         EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
     }
     CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
@@ -1878,6 +1883,7 @@ TEST(StatementApi, CoreBoundTypeConversions) {
                                 &describedType, &columnSize, &decimalDigits, &nullable),
                   stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(describedType, SQL_TYPE_TIMESTAMP);
+    EXPECT_EQ(decimalDigits, 6);
     ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
     SQLUBIGINT fetchedU64 = 0;
     SQLWCHAR fetchedText[4] = {};
@@ -1939,6 +1945,19 @@ TEST(StatementApi, CoreBoundTypeConversions) {
     EXPECT_EQ(SQLGetData(stmt, 8, SQL_C_LONG, &integral, sizeof(integral), &indicator), SQL_SUCCESS_WITH_INFO);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "01S07"));
     EXPECT_EQ(integral, 123);
+
+    CHECK_ODBC_OK(SQLCloseCursor(stmt), stmt, SQL_HANDLE_STMT);
+    SQLCHAR parameterQuery[] = "SELECT id FROM test_bound_types WHERE u64 = ?";
+    CHECK_ODBC_OK(SQLPrepare(stmt, parameterQuery, SQL_NTS), stmt, SQL_HANDLE_STMT);
+    SQLSMALLINT parameterType = 0;
+    SQLULEN parameterSize = 0;
+    CHECK_ODBC_OK(SQLDescribeParam(stmt, 1, &parameterType, &parameterSize, nullptr, nullptr), stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(parameterType, SQL_BIGINT);
+    EXPECT_EQ(parameterSize, 20);
+    CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_DEFAULT, SQL_BIGINT,
+                                  parameterSize, 0, &u64, 0, nullptr), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
 
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);

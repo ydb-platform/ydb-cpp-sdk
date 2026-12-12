@@ -1,6 +1,7 @@
 #include "test_utils.h"
 
 #include <array>
+#include <cstdio>
 #include <cstring>
 
 #ifndef SQL_ODBC_INTERFACE_CONFORMANCE
@@ -483,7 +484,11 @@ TEST(CoreApi, SQLGetInfoInterfaceConformance) {
     char driverVersion[64] = {};
     CHECK_ODBC_OK(SQLGetInfo(dbc, SQL_DRIVER_VER, driverVersion, sizeof(driverVersion), &outLen),
                   dbc, SQL_HANDLE_DBC);
-    EXPECT_STREQ(driverVersion, ODBC_DRIVER_VERSION);
+    unsigned major = 0, minor = 0, patch = 0;
+    ASSERT_EQ(std::sscanf(ODBC_DRIVER_VERSION, "%u.%u.%u", &major, &minor, &patch), 3);
+    char expected[32];
+    std::snprintf(expected, sizeof(expected), "%02u.%02u.%04u", major, minor, patch);
+    EXPECT_STREQ(driverVersion, expected);
     SQLDisconnect(dbc);
     SQLFreeHandle(SQL_HANDLE_DBC, dbc);
     SQLFreeHandle(SQL_HANDLE_ENV, env);

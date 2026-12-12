@@ -46,7 +46,7 @@ TEST(EnvironmentApi, GetOdbcVersion) {
     ASSERT_EQ(SQLSetEnvAttr(env, SQL_ATTR_ODBC_VERSION, (void*)SQL_OV_ODBC3, 0), SQL_SUCCESS);
     
     SQLINTEGER version;
-    ASSERT_EQ(SQLGetEnvAttr(env, SQL_ATTR_ODBC_VERSION, &version, sizeof(version), nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLGetEnvAttr(env, SQL_ATTR_ODBC_VERSION, &version, 0, nullptr), SQL_SUCCESS);
     ASSERT_EQ(version, SQL_OV_ODBC3);
     
     SQLFreeHandle(SQL_HANDLE_ENV, env);
@@ -59,7 +59,7 @@ TEST(EnvironmentApi, SetOutputNtsTrue) {
     ASSERT_EQ(SQLSetEnvAttr(env, SQL_ATTR_OUTPUT_NTS, (void*)SQL_TRUE, 0), SQL_SUCCESS);
     
     SQLINTEGER outputNts;
-    ASSERT_EQ(SQLGetEnvAttr(env, SQL_ATTR_OUTPUT_NTS, &outputNts, sizeof(outputNts), nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLGetEnvAttr(env, SQL_ATTR_OUTPUT_NTS, &outputNts, 0, nullptr), SQL_SUCCESS);
     ASSERT_EQ(outputNts, SQL_TRUE);
     
     SQLFreeHandle(SQL_HANDLE_ENV, env);
