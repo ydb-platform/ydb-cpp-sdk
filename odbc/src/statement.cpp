@@ -92,7 +92,7 @@ namespace {
             statement = TrimTrailingSqlTrivia(statement);
         }
         return std::string(prologue) + "SELECT * FROM (\n" + std::string(statement)
-            + "\n) AS __ydb_odbc_result_metadata LIMIT 0";
+            + "\n) AS __ydb_odbc_result_metadata WHERE FALSE";
     }
 
 }
