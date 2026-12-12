@@ -2,6 +2,12 @@
 
 #include <gtest/gtest.h>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 #include <sql.h>
 #include <sqlext.h>
 #ifdef ODBC_TEST_IODBC
@@ -51,11 +57,20 @@ inline void ExpectInfo(SQLHDBC dbc, SQLUSMALLINT type, T expected) {
     EXPECT_EQ(actual, expected) << type;
 }
 
+inline void SetTestEnv(const char* key, const char* value) {
+#ifdef _WIN32
+    _putenv_s(key, value ? value : "");
+#else
+    if (value) setenv(key, value, 1);
+    else unsetenv(key);
+#endif
+}
+
 inline void AllocEnv(SQLHENV* env) {
     static bool configured = false;
     if (!configured) {
-        setenv("ODBCINI", ODBC_TEST_ODBCINI, 1);
-        setenv("ODBCSYSINI", ODBC_TEST_ODBCSYSINI, 1);
+        SetTestEnv("ODBCINI", ODBC_TEST_ODBCINI);
+        SetTestEnv("ODBCSYSINI", ODBC_TEST_ODBCSYSINI);
         configured = true;
     }
     ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, env), SQL_SUCCESS);

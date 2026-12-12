@@ -113,6 +113,11 @@ TEST(MetadataApi, CatalogEnumerationAcceptsNullTableType) {
         empty, SQL_NTS, nullptr, 0), handles.Stmt, SQL_HANDLE_STMT);
     ExpectRow(handles.Stmt, {{1, "local"}, {2, nullptr}, {3, nullptr}, {4, nullptr}});
     FinishResult(handles.Stmt);
+    char catalog[] = "local";
+    ASSERT_EQ(SQLSetConnectAttr(handles.Dbc, SQL_ATTR_CURRENT_CATALOG, catalog, SQL_NTS), SQL_SUCCESS);
+    char actual[32]{};
+    ASSERT_EQ(SQLGetConnectAttr(handles.Dbc, SQL_ATTR_CURRENT_CATALOG, actual, sizeof(actual), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(actual, "/local");
 }
 
 TEST(MetadataApi, ExternalTableColumnsUseSchemaService) {
@@ -365,15 +370,13 @@ TEST(MetadataApi, SQLTablesLikePatternWithMetadataId) {
     }
     ASSERT_EQ(tableRows, 0);
     SQLFreeStmt(stmt, SQL_CLOSE);
-    const std::string exactPath = "/local/test_meta_table_1";
-    CHECK_ODBC_OK(SQLTables(stmt, catalog, SQL_NTS, schema, 0,
-                           (SQLCHAR*)exactPath.c_str(), SQL_NTS, (SQLCHAR*)"TABLE", SQL_NTS),
-                  stmt, SQL_HANDLE_STMT);
-    tableRows = 0;
-    while (SQLFetch(stmt) == SQL_SUCCESS) {
-        ++tableRows;
+    for (const auto path : {"/local/test_meta_table_1", "`/local/test_meta_table_1`  "}) {
+        CHECK_ODBC_OK(SQLTables(stmt, catalog, SQL_NTS, schema, 0,
+                               (SQLCHAR*)path, SQL_NTS, (SQLCHAR*)"TABLE", SQL_NTS), stmt, SQL_HANDLE_STMT);
+        ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+        ASSERT_EQ(SQLFetch(stmt), SQL_NO_DATA);
+        SQLFreeStmt(stmt, SQL_CLOSE);
     }
-    ASSERT_EQ(tableRows, 1);
     CHECK_ODBC_OK(SQLSetStmtAttr(stmt, SQL_ATTR_METADATA_ID, (SQLPOINTER)(uintptr_t)SQL_FALSE, 0),
                   stmt, SQL_HANDLE_STMT);
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
@@ -426,6 +429,8 @@ TEST(MetadataApi, SQLColumnsDescribesViews) {
     CHECK_ODBC_OK(SQLColumns(handles.Stmt, nullptr, 0, nullptr, 0, view, SQL_NTS, nullptr, 0),
                   handles.Stmt, SQL_HANDLE_STMT);
     ExpectRow(handles.Stmt, {{3, "odbc_column_view"}, {4, "value"}, {5, int64_t{SQL_INTEGER}}});
+    FinishResult(handles.Stmt);
+    ASSERT_EQ(SQLPrimaryKeys(handles.Stmt, nullptr, 0, nullptr, 0, view, SQL_NTS), SQL_SUCCESS);
     FinishResult(handles.Stmt);
     ASSERT_NO_FATAL_FAILURE(ExecuteAndClose(handles.Stmt, "DROP VIEW odbc_column_view"));
 }

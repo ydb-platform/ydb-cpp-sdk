@@ -32,15 +32,11 @@ public:
         if (const char* oldValue = std::getenv(Name_.c_str())) {
             OldValue_ = oldValue;
         }
-        setenv(Name_.c_str(), std::string(value).c_str(), 1);
+        SetTestEnv(Name_.c_str(), std::string(value).c_str());
     }
 
     ~TScopedEnvironmentVariable() {
-        if (OldValue_) {
-            setenv(Name_.c_str(), OldValue_->c_str(), 1);
-        } else {
-            unsetenv(Name_.c_str());
-        }
+        SetTestEnv(Name_.c_str(), OldValue_ ? OldValue_->c_str() : nullptr);
     }
 
 private:
@@ -73,9 +69,16 @@ protected:
         ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, Env_, &Dbc_), SQL_SUCCESS);
         std::string connectionString = "Driver=" ODBC_DRIVER_PATH ";Endpoint=" + Endpoint_ +
             ";Database=" + Database_ + ";" + std::string(authenticationAttributes);
+        SQLCHAR completed[1024]{};
         const SQLRETURN rc = SQLDriverConnect(
             Dbc_, nullptr, reinterpret_cast<SQLCHAR*>(connectionString.data()), SQL_NTS,
-            nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
+            completed, sizeof(completed), nullptr, SQL_DRIVER_NOPROMPT);
+        if (SQL_SUCCEEDED(rc)) {
+            const std::string_view output(reinterpret_cast<char*>(completed));
+            EXPECT_EQ(output.find("Password="), std::string_view::npos);
+            EXPECT_EQ(output.find("PWD="), std::string_view::npos);
+            EXPECT_EQ(output.find("Token="), std::string_view::npos);
+        }
         if (expectAuthFailure && rc == SQL_ERROR) {
             const std::string error = GetOdbcError(Dbc_, SQL_HANDLE_DBC);
             EXPECT_TRUE(SqlStatePrefix(error, "28000")) << error;
@@ -129,6 +132,17 @@ protected:
 };
 
 } // namespace
+
+#if defined(__linux__) && !defined(ODBC_TEST_IODBC)
+TEST_F(OdbcAuthentication, FileDsnOmitsAccessToken) {
+    TTempDir directory;
+    const TString path = directory.Path() / "connection.dsn";
+    ASSERT_NO_FATAL_FAILURE(Connect("AccessToken=root@builtin;SAVEFILE=" + std::string(path) + ";"));
+    const auto saved = TFileInput(path).ReadAll();
+    EXPECT_NE(saved.find("Database=/local"), TString::npos);
+    EXPECT_EQ(saved.find("root@builtin"), TString::npos);
+}
+#endif
 
 TEST_F(OdbcAuthentication, TokenAndAccessTokenAlias) {
     ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=Token;Token=root@builtin;"));

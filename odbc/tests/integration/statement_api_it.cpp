@@ -561,8 +561,8 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
     SQL_DATE_STRUCT date{1960, 2, 29};
     SQL_TIMESTAMP_STRUCT timestamp{1960, 2, 29, 12, 0, 0, 123456000};
     SQLLEN dateLength = sizeof(date), timestampLength = sizeof(timestamp);
-    for (const std::string timestampType : {"Timestamp64", "Datetime64", "Timestamp"}) {
-        const bool wide = timestampType != "Timestamp";
+    for (const std::string timestampType : {"Timestamp64", "Datetime64", "Timestamp", "Datetime"}) {
+        const bool wide = timestampType.ends_with("64");
         // YDB 26.2.1.14 caches stale metadata when one table is recreated with different types.
         const std::string table = "temporal_binding_" + timestampType + "_test";
         CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)
@@ -571,7 +571,7 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
             + "(d " + (wide ? "Date32" : "Date") + ", ts " + timestampType + ", PRIMARY KEY(d))").c_str(), SQL_NTS),
             stmt, SQL_HANDLE_STMT);
         date.year = timestamp.year = wide ? 1960 : 2024;
-        timestamp.fraction = timestampType == "Datetime64" ? 0 : 123456000;
+        timestamp.fraction = timestampType.starts_with("Datetime") ? 0 : 123456000;
         const std::string insert = "INSERT INTO " + table + "(d,ts) VALUES(?,?)";
         CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)insert.c_str(), SQL_NTS), stmt, SQL_HANDLE_STMT);
         CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_TYPE_DATE, SQL_TYPE_DATE,
@@ -599,7 +599,7 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
         SQLSMALLINT type = SQL_UNKNOWN_TYPE, scale = -1;
         CHECK_ODBC_OK(SQLDescribeParam(stmt, 2, &type, nullptr, &scale, nullptr), stmt, SQL_HANDLE_STMT);
         EXPECT_EQ(type, SQL_TYPE_TIMESTAMP);
-        EXPECT_EQ(scale, timestampType == "Datetime64" ? 0 : 6);
+        EXPECT_EQ(scale, timestampType.starts_with("Datetime") ? 0 : 6);
         CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)
             ("DROP TABLE " + table).c_str(), SQL_NTS), stmt, SQL_HANDLE_STMT);
     }
@@ -1339,10 +1339,10 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     EXPECT_EQ(inferredType, SQL_BIGINT);
     ASSERT_EQ(SQLDescribeParam(stmt, 1, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
     EXPECT_EQ(inferredType, SQL_GUID);
-    for (const SQLUSMALLINT i : {3, 4}) {
-        EXPECT_EQ(SQLDescribeParam(stmt, i, &inferredType, nullptr, nullptr, nullptr), SQL_ERROR);
-        EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
-    }
+    ASSERT_EQ(SQLDescribeParam(stmt, 3, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(inferredType, SQL_TYPE_TIMESTAMP);
+    EXPECT_EQ(SQLDescribeParam(stmt, 4, &inferredType, nullptr, nullptr, nullptr), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
     CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
         "INSERT INTO prepared_insert_nullability_test (id, name) VALUES (?, ?)", SQL_NTS), stmt, SQL_HANDLE_STMT);
     char ids[][2] = {"1", "2"};
@@ -2332,7 +2332,9 @@ TEST(StatementApi, StaticCursorScrollsRowsets) {
     EXPECT_EQ(values[1], 2);
 
     ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_ABSOLUTE, 6), SQL_SUCCESS);
-    ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_RELATIVE, -6), SQL_SUCCESS_WITH_INFO);
+    ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_RELATIVE, -6), SQL_NO_DATA);
+    ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_ABSOLUTE, 2), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_RELATIVE, -2), SQL_SUCCESS_WITH_INFO);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "01S06"));
     EXPECT_EQ(values[0], 1);
     EXPECT_EQ(values[1], 2);
@@ -2382,6 +2384,11 @@ TEST(StatementApi, StaticCursorHonorsMaxRows) {
                   "($x) -> (AsStruct($x AS value)))) ORDER BY value",
         SQL_NTS), stmt, SQL_HANDLE_STMT);
 
+    EXPECT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_MAX_ROWS, nullptr, 0), SQL_SUCCESS_WITH_INFO);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "01S02"));
+    SQLULEN limit = 0;
+    ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_MAX_ROWS, &limit, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(limit, 5);
     ASSERT_EQ(SQLFetchScroll(stmt, SQL_FETCH_LAST, 0), SQL_SUCCESS);
     EXPECT_EQ(fetched, 3);
     EXPECT_EQ(values[0], 3);

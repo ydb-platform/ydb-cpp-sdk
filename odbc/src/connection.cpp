@@ -41,6 +41,26 @@ SQLRETURN TConnection::DriverConnect(std::string_view connectionString,
         parameters = ReadDsnParameters(dsnIt->second);
     }
     OverlayConnectionParameters(parameters, explicitParameters);
+    std::string completed;
+    if ((outConnectionString || stringLength2Ptr)
+        && (explicitParameters.contains("Password") || explicitParameters.contains("Token"))) {
+        // Driver managers can persist the completed string as a file DSN.
+        for (const auto& [key, value] : explicitParameters) {
+            if (key == "Password" || key == "Token") continue;
+            completed += key + "=";
+            if (value.find_first_of(";{} \t\n\r") == std::string::npos) {
+                completed += value + ";";
+                continue;
+            }
+            completed += '{';
+            for (char c : value) {
+                if (c == '}') completed += '}';
+                completed += c;
+            }
+            completed += "};";
+        }
+        connectionString = completed;
+    }
     ApplyResolvedSettings(ResolveConnectionSettings(std::move(parameters)));
 
     const SQLRETURN outputResult = Diag::WriteOptionalOdbcString(
@@ -161,18 +181,19 @@ SQLRETURN TConnection::Execute(TStatement& statement) {
     if (GetAutocommit()) {
         return statement.ExecuteInternal();
     }
-    auto transaction = LockTransaction(statement.QueryDeadline_);
-    return statement.ExecuteInternal();
-}
-
-std::unique_lock<std::timed_mutex> TConnection::LockTransaction(TDeadline deadline) {
-    std::unique_lock lock(TransactionMutex_, std::defer_lock);
-    if (deadline == TDeadline::Max()) {
-        lock.lock();
-    } else if (!lock.try_lock_until(deadline.GetTimePoint())) {
-        throw TOdbcException("HYT00", 0, "Query timeout expired");
+    std::unique_lock transaction(TransactionMutex_, std::defer_lock);
+    if (!transaction.try_lock()) {
+        const auto deadline = statement.QueryDeadline_.GetTimePoint();
+        for (;;) {
+            statement.CheckCancellation();
+            const auto now = TDeadline::Clock::now();
+            if (now >= deadline) {
+                throw TOdbcException("HYT00", 0, "Query timeout expired");
+            }
+            if (transaction.try_lock_until(std::min(deadline, now + std::chrono::milliseconds(25)))) break;
+        }
     }
-    return lock;
+    return statement.ExecuteInternal();
 }
 
 SQLRETURN TConnection::EndTranFromEnvironment(SQLSMALLINT completionType) {
@@ -298,6 +319,11 @@ SQLRETURN TConnection::EndTx(bool commit) {
                                 "Transaction no longer exists: " + status.GetIssues().ToString());
         }
         return SQL_SUCCESS;
+    }
+    const auto code = status.GetStatus();
+    if (code == EStatus::TRANSPORT_UNAVAILABLE || code == EStatus::UNDETERMINED) {
+        throw TOdbcException(code == EStatus::TRANSPORT_UNAVAILABLE ? "08007" : "25S01",
+            static_cast<SQLINTEGER>(code), "Transaction outcome unknown: " + status.GetIssues().ToString());
     }
     NStatusHelpers::ThrowOnError(status);
     return SQL_SUCCESS;

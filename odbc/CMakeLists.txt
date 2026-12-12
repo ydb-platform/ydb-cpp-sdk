@@ -136,11 +136,6 @@ Setup=$<TARGET_FILE:ydb-odbc>
 
 set(YDB_ODBC_DRIVER_PATH
   "${YDB_ODBC_DRIVER_INSTALL_DIR}/libydb-odbc${CMAKE_SHARED_LIBRARY_SUFFIX}")
-configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/odbcinst.ini.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/ydb-odbc-odbcinst.ini"
-  @ONLY
-)
 
 set(YDB_ODBC_DRIVER_TEMPLATE_PATH
   "${YDB_ODBC_DRIVER_TEMPLATE_DIR}/odbcinst.ini")
@@ -165,6 +160,15 @@ if (WIN32)
     COMPONENT ydb-odbc
   )
 else()
+  if (NOT IS_ABSOLUTE "${YDB_ODBC_INSTALL_LIBDIR}")
+    set(YDB_ODBC_DRIVER_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/${YDB_ODBC_INSTALL_LIBDIR}")
+  endif()
+  install(CODE "
+    set(YDB_ODBC_DRIVER_PATH \"${YDB_ODBC_DRIVER_INSTALL_DIR}/$<TARGET_FILE_NAME:ydb-odbc>\")
+    cmake_path(NORMAL_PATH YDB_ODBC_DRIVER_PATH)
+    configure_file(\"${CMAKE_CURRENT_SOURCE_DIR}/odbcinst.ini.in\"
+                   \"${CMAKE_CURRENT_BINARY_DIR}/ydb-odbc-odbcinst.ini\" @ONLY)
+  " COMPONENT ydb-odbc)
   install(FILES "${CMAKE_CURRENT_BINARY_DIR}/ydb-odbc-odbcinst.ini"
     DESTINATION "${YDB_ODBC_INSTALL_DATADIR}"
     RENAME odbcinst.ini
@@ -181,7 +185,7 @@ if (APPLE)
     if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
       execute_process(
         COMMAND \"$<TARGET_FILE:ydb-odbc-register-macos>\"
-                \"${YDB_ODBC_DRIVER_PATH}\"
+                \"\${YDB_ODBC_DRIVER_PATH}\"
         RESULT_VARIABLE _ydb_odbc_register_result
       )
       if (NOT _ydb_odbc_register_result EQUAL 0)

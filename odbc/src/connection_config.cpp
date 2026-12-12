@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <fstream>
 #include <iterator>
+#include <mutex>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -241,6 +242,11 @@ TConnectionParameters ParseAndNormalizeConnectionString(
 }
 
 TConnectionParameters ReadDsnParameters(std::string_view dsn) {
+#ifdef __APPLE__
+    // iODBC selects the profile through process-wide installer state.
+    static std::mutex profileMutex;
+    const std::lock_guard lock(profileMutex);
+#endif
     TConnectionParameters parameters;
     for (const auto& spec : ConnectionKeys) {
         for (const std::string_view key : {spec.Alias, spec.Canonical}) { // Canonical is read last and wins.
