@@ -16,9 +16,8 @@ bool HasLegacyRowCounts(SQLHDBC dbc) {
         << GetOdbcError(dbc, SQL_HANDLE_DBC);
     // These release series predate logical affected-row statistics.
     const std::string_view serverVersion(reinterpret_cast<const char*>(version));
-    return serverVersion.starts_with("25.") || serverVersion.starts_with("stable-25-") ||
-        serverVersion.starts_with("26.1.") || serverVersion.starts_with("26.2.") ||
-        serverVersion.starts_with("26.3.") || serverVersion.starts_with("stable-26-2-");
+    return serverVersion.starts_with("25.") || serverVersion.starts_with("26.01.") ||
+        serverVersion.starts_with("26.02.") || serverVersion.starts_with("26.03.");
 }
 }
 
@@ -1194,7 +1193,7 @@ TEST(StatementApi, ParameterArrays) {
     SQLINTEGER values[] = {10, 20, 30};
     SQLLEN idLengths[] = {0, 0, 0};
     SQLLEN valueLengths[] = {0, 0, 0};
-    SQLUSMALLINT operations[] = {SQL_PARAM_PROCEED, SQL_PARAM_IGNORE, SQL_PARAM_PROCEED};
+    SQLUSMALLINT operations[] = {SQL_ROW_SUCCESS_WITH_INFO, SQL_ROW_ERROR, SQL_ROW_ADDED};
     SQLUSMALLINT statuses[] = {SQL_PARAM_UNUSED, SQL_PARAM_UNUSED, SQL_PARAM_UNUSED};
     SQLULEN processed = 0;
 
@@ -1344,6 +1343,14 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     EXPECT_EQ(SQLDescribeParam(stmt, 4, &inferredType, nullptr, nullptr, nullptr), SQL_ERROR);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
     CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
+        "UPSERT INTO prepared_insert_nullability_test (id, u) VALUES (10, ?)", SQL_NTS), stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLDescribeParam(stmt, 1, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
+    char maximum[] = "18446744073709551615";
+    CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_CHAR, inferredType, 20, 0,
+                                  maximum, sizeof(maximum), nullptr), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLFreeStmt(stmt, SQL_RESET_PARAMS), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
         "INSERT INTO prepared_insert_nullability_test (id, name) VALUES (?, ?)", SQL_NTS), stmt, SQL_HANDLE_STMT);
     char ids[][2] = {"1", "2"};
     char names[][16] = {"alpha", "ignored"};
@@ -1372,7 +1379,7 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     SQLFreeStmt(stmt, SQL_CLOSE);
 
     CHECK_ODBC_OK(SQLExecDirect(stmt,
-        (SQLCHAR*)"SELECT id, name FROM prepared_insert_nullability_test ORDER BY id",
+        (SQLCHAR*)"SELECT id, name, u FROM prepared_insert_nullability_test ORDER BY id",
         SQL_NTS), stmt, SQL_HANDLE_STMT);
     SQLBIGINT id = 0;
     char name[16] = {};
@@ -1392,6 +1399,10 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     CHECK_ODBC_OK(SQLGetData(stmt, 2, SQL_C_CHAR, name, sizeof(name), &indicator),
         stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(indicator, SQL_NULL_DATA);
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+    char actual[sizeof(maximum)]{};
+    ASSERT_EQ(SQLGetData(stmt, 3, SQL_C_CHAR, actual, sizeof(actual), &indicator), SQL_SUCCESS);
+    EXPECT_STREQ(actual, maximum);
     EXPECT_EQ(SQLFetch(stmt), SQL_NO_DATA);
     SQLFreeStmt(stmt, SQL_CLOSE);
 
@@ -1646,13 +1657,15 @@ TEST(StatementApi, EscapeSequenceDate) {
     CHECK_ODBC_OK(SQLSetStmtAttr(stmt, SQL_ATTR_NOSCAN, (SQLPOINTER)SQL_NOSCAN_OFF, 0),
                   stmt, SQL_HANDLE_STMT);
     
-    SQLCHAR dateQuery[] = "SELECT {d '2024-06-15'} AS value";
+    SQLCHAR dateQuery[] = "SELECT {d '2024-06-15'} AS value, {d '1969-12-31'} AS historical";
     CHECK_ODBC_OK(SQLExecDirect(stmt, dateQuery, SQL_NTS), stmt, SQL_HANDLE_STMT);
     ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
     char buf[32] = {};
     SQLLEN valueInd = 0;
     ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_CHAR, buf, sizeof(buf), &valueInd), SQL_SUCCESS);
     ASSERT_STREQ(buf, "2024-06-15");
+    ASSERT_EQ(SQLGetData(stmt, 2, SQL_C_CHAR, buf, sizeof(buf), &valueInd), SQL_SUCCESS);
+    ASSERT_STREQ(buf, "1969-12-31");
     
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);

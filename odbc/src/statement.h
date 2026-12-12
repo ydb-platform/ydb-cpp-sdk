@@ -201,6 +201,10 @@ private:
     void SetResults(const NQuery::TExecuteQueryResult& result);
 
     void ResetForMetadata();
+    template <class Visitor>
+    void WithTableSession(Visitor&& visitor);
+    template <class Visitor>
+    void DescribeTable(const std::string& path, Visitor&& visitor, bool withTableStatistics = false);
     struct TDescriptorAttribute {
         TDescriptor& Descriptor;
         SQLSMALLINT Field;

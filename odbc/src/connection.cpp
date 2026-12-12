@@ -2,6 +2,7 @@
 #include "statement.h"
 
 #include "utils/escape.h"
+#include "utils/util.h"
 
 #include <ydb-cpp-sdk/client/result/result.h>
 #include <ydb-cpp-sdk/client/types/status/status.h>
@@ -381,7 +382,7 @@ const std::string& TConnection::GetDbmsVersion() {
             }
             TResultSetParser parser(result.GetResultSetParser(0));
             if (parser.TryNextRow()) {
-                fetched = parser.ColumnParser(0).GetString();
+                fetched = FormatDbmsVersion(parser.ColumnParser(0).GetString());
             }
             return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
         });
@@ -398,9 +399,7 @@ const std::string& TConnection::GetDbmsVersion() {
 std::unique_ptr<TConnection::TYdbState> TConnection::OpenDatabase(const TDriverConfig& config) {
     auto state = std::make_unique<TYdbState>(config);
     NQuery::TCreateSessionSettings login;
-    if (const auto seconds = Attributes_.GetLoginTimeout()) {
-        login.ClientTimeout(TDuration::Seconds(*seconds));
-    }
+    login.ClientTimeout(TDuration::Seconds(Attributes_.GetLoginTimeout()));
     // Discovery also consumes the login budget. The session RPC deadline alone
     // does not bound the wait for discovery to return an endpoint.
     auto session = state->QueryClient.GetSession(login);

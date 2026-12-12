@@ -108,8 +108,15 @@ TDescRecord& TDescriptor::Record(SQLSMALLINT number) {
     }
     Changed();
     TDescRecord& record = Records_[static_cast<size_t>(number - 1)];
-    record.Active = true;
+    Activate(record);
     return record;
+}
+
+void TDescriptor::Activate(TDescRecord& record) const {
+    if (!record.Active && Type_ != EDescType::ImpParam && Type_ != EDescType::ImpRow) {
+        record.Type = SQL_C_DEFAULT;
+    }
+    record.Active = true;
 }
 
 const TDescRecord* TDescriptorState::FindRecord(SQLSMALLINT number) const noexcept {
@@ -208,7 +215,7 @@ SQLRETURN TDescriptor::GetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
         case SQL_DESC_DATETIME_INTERVAL_CODE:
             return WriteScalar(value, DateTimeCode(record->Type));
         case SQL_DESC_CASE_SENSITIVE:
-            return WriteScalar(value, static_cast<SQLSMALLINT>(IsCharacter(record->Type)));
+            return WriteScalar(value, static_cast<SQLINTEGER>(IsCharacter(record->Type)));
         case SQL_DESC_FIXED_PREC_SCALE:
             return WriteScalar(value, static_cast<SQLSMALLINT>(
                 record->Type == SQL_DECIMAL || record->Type == SQL_NUMERIC));
@@ -247,7 +254,7 @@ SQLRETURN TDescriptor::GetDescRec(SQLSMALLINT recNumber, SQLCHAR* name, SQLSMALL
     WriteIf(nameLengthPtr, nameLength);
     WriteIf(typePtr, DateTimeCode(record->Type) ? SQL_DATETIME : record->Type);
     WriteIf(subTypePtr, DateTimeCode(record->Type));
-    WriteIf(lengthPtr, record->Length);
+    WriteIf(lengthPtr, record->OctetLength);
     WriteIf(precisionPtr, record->Precision);
     WriteIf(scalePtr, record->Scale);
     WriteIf(nullablePtr, record->Nullable);
@@ -256,6 +263,9 @@ SQLRETURN TDescriptor::GetDescRec(SQLSMALLINT recNumber, SQLCHAR* name, SQLSMALL
 
 SQLRETURN TDescriptor::SetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQLPOINTER value,
                                     SQLINTEGER bufferLength) {
+    if (Type_ == EDescType::ImpRow && field != SQL_DESC_ARRAY_STATUS_PTR && field != SQL_DESC_ROWS_PROCESSED_PTR) {
+        return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
+    }
     switch (field) {
         case SQL_DESC_COUNT: {
             const auto count = static_cast<SQLSMALLINT>(reinterpret_cast<intptr_t>(value));
@@ -265,7 +275,7 @@ SQLRETURN TDescriptor::SetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
             Records_.resize(static_cast<size_t>(count));
             Changed();
             for (auto& record : Records_) {
-                record.Active = true;
+                Activate(record);
             }
             return SQL_SUCCESS;
         }
@@ -283,10 +293,6 @@ SQLRETURN TDescriptor::SetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
     if (THeaderProperties::Set(field, Header_, value)) {
         Changed(false);
         return SQL_SUCCESS;
-    }
-
-    if (Type_ == EDescType::ImpRow) {
-        return AddError("HY016", 0, "Cannot modify an implementation row descriptor");
     }
 
     if (field == SQL_DESC_DATETIME_INTERVAL_CODE) {

@@ -24,6 +24,7 @@ struct TBoundParam {
     bool AtExec = false;
     bool IsNullData = false;
     EWideTemporal WideTemporal = EWideTemporal::None;
+    bool Unsigned = false;
 };
 
 inline bool BoundParamIsNull(const TBoundParam& param) noexcept {

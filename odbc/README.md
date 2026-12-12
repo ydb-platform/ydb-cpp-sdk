@@ -7,7 +7,7 @@ GitHub Releases provide an Ubuntu 24.04 amd64 `.deb`, a Windows x64 Chocolatey `
 The Ubuntu package registers the driver with unixODBC and preserves any existing YDB driver registration.
 
 ```sh
-sudo apt install ./ydb-odbc_*.deb
+sudo apt install unixodbc ./ydb-odbc_*.deb
 ```
 
 On Windows x64, download the `.nupkg` from GitHub Releases. Run these commands from its directory in elevated x64 PowerShell.
@@ -19,7 +19,7 @@ choco upgrade ydb-odbc --source="$PWD"
 choco uninstall ydb-odbc
 ```
 
-Chocolatey registers the driver as `YDB`.
+Chocolatey registers the driver as `YDB`. The Windows driver uses the ANSI ODBC interface. Use UTF-8 bytes with `SQL_C_CHAR` for text and keep connection attributes within the Windows code page.
 
 On macOS, download `ydb-odbc.rb` from GitHub Releases. Homebrew downloads the matching binary archive and verifies its checksum.
 
@@ -125,7 +125,7 @@ LuaSQL's [commit-error handler](https://github.com/lunarmodules/luasql/blob/491f
 
 `?` parameters derive their YDB types from `SQLBindParameter`. Native `$pN` parameters also work. Autocommit DML commits each parameter set independently and reports the sum of available affected-row counts. Earlier sets can remain committed after a later set fails. Use an explicit transaction for atomic execution. Its affected-row count is `-1` because deferred writes cannot be attributed to one statement.
 
-Independent connections and autocommit statements can run concurrently. Calls on one handle and statements in an explicit transaction execute in order. Cross-thread `SQLCancel` stops further attempts. An in-flight query can still succeed, return rows, or commit writes. The driver manager may affect cursor handling. Keep bound buffers alive until calls finish.
+Independent connections and autocommit statements can run concurrently. Calls on one handle and statements in an explicit transaction execute in order. With a nonzero `SQL_ATTR_QUERY_TIMEOUT`, the driver makes one attempt so SDK retry backoff cannot exceed the deadline. Cross-thread `SQLCancel` stops further attempts. An in-flight query can still succeed, return rows, or commit writes. The driver manager may affect cursor handling. Keep bound buffers alive until calls finish.
 
 ## CI coverage
 

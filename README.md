@@ -29,21 +29,21 @@ Ubuntu 24.04:
 ```bash
 sudo apt-get -y update
 sudo apt-get -y install build-essential ca-certificates ccache clang cmake git \
-  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel yasm
+  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel unixodbc-dev yasm
 ```
 
 Fedora 43:
 
 ```bash
 sudo dnf install -y ccache cmake gcc gcc-c++ git libidn-devel \
-  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel yasm
+  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel unixODBC-devel yasm
 ```
 
 macOS 14:
 
 ```bash
 xcode-select --install # if the Command Line Tools are not installed yet
-brew install ccache cmake git libidn ninja openssl@3 python ragel yasm
+brew install ccache cmake git libidn libiodbc ninja openssl@3 python ragel yasm
 ```
 
 Windows x64:

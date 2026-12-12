@@ -228,6 +228,37 @@ TOdbcScalar GetDateTimeSub(SQLSMALLINT type) {
     }
 }
 
+TOdbcScalar ColumnDefault(const Ydb::Table::ColumnMeta& column, SQLSMALLINT type, bool ansi) {
+    if (!column.has_from_literal()) return Null();
+    const auto& literal = column.from_literal();
+    const TValue value(TType(literal.type()), literal.value());
+    TValueParser parser(value);
+    char text[255]{};
+    SQLLEN bytes = 0;
+    if (ConvertColumn(parser, SQL_C_CHAR, text, sizeof(text), &bytes) != SQL_SUCCESS) return "TRUNCATED";
+    if (bytes == SQL_NULL_DATA) return "NULL";
+    if (type == SQL_BIT) return literal.value().bool_value() ? "TRUE" : "FALSE";
+    if (type == SQL_VARBINARY) {
+        // SQL_C_CHAR returns hexadecimal digits for a binary value.
+        if (ansi || bytes > 124) return "TRUNCATED";
+        std::string binary = "'";
+        for (SQLLEN i = 0; i < bytes; i += 2) {
+            binary += "\\x";
+            binary.append(text + i, 2);
+        }
+        return binary + "'s";
+    }
+    if (type != SQL_VARCHAR && type != SQL_GUID && !IsDateTimeType(type)) return std::string(text, bytes);
+    std::string quoted = "'";
+    for (char c : std::string_view(text, bytes)) {
+        if (c == 0) return "TRUNCATED";
+        if (c == '\'' || (!ansi && c == '\\')) quoted += ansi ? '\'' : '\\';
+        quoted += c;
+    }
+    quoted += '\'';
+    return quoted.size() <= 254 ? quoted : "TRUNCATED";
+}
+
 TOdbcScalar GetColumnSize(const TYdbTypeInfo& type) {
     return I(static_cast<SQLINTEGER>(type.ColumnSize));
 }
@@ -269,33 +300,6 @@ std::string GetMetadataCatalogName(const TConnection& connection) {
         catalog.erase(0, 1);
     }
     return catalog;
-}
-
-template <class Visitor>
-void WithTableSession(TConnection& connection, NTable::TRetryOperationSettings retry,
-                      Visitor&& visitor) {
-    auto client = connection.GetTableClient();
-    if (!client) {
-        throw TOdbcException("HY000", 0, "No client connection");
-    }
-    NStatusHelpers::ThrowOnError(client->RetryOperationSync(
-        std::forward<Visitor>(visitor), retry.Idempotent().RetryNotFound(false)));
-}
-
-template <class Visitor>
-void DescribeTable(TConnection& connection, const std::string& path,
-                   TDeadline deadline, NTable::TRetryOperationSettings retry,
-                   Visitor&& visitor, bool withTableStatistics = false) {
-    WithTableSession(connection, retry,
-        [&path, deadline, withTableStatistics, &visitor](NTable::TSession session) -> TStatus {
-            auto settings = NTable::TDescribeTableSettings()
-                .WithTableStatistics(withTableStatistics).Deadline(deadline);
-            auto result = session.DescribeTable(path, settings).ExtractValueSync();
-            if (result.IsSuccess()) {
-                visitor(result.GetTableDescription());
-            }
-            return TStatus(result);
-        });
 }
 
 bool MatchesTableTypeFilter(std::string_view filter, std::string_view entryType) {
@@ -368,6 +372,34 @@ TTable BuildTypeInfoRows(SQLSMALLINT dataType) {
 
 } // namespace
 
+template <class Visitor>
+void TStatement::WithTableSession(Visitor&& visitor) {
+    CheckCancellation();
+    auto client = GetConnection().GetTableClient();
+    if (!client) {
+        throw TOdbcException("HY000", 0, "No client connection");
+    }
+    NStatusHelpers::ThrowOnError(client->RetryOperationSync([&](NTable::TSession session) {
+        CheckCancellation();
+        auto result = visitor(std::move(session));
+        CheckCancellation();
+        return result;
+    }, MakeExecutionRetrySettings().Idempotent().RetryNotFound(false)));
+}
+
+template <class Visitor>
+void TStatement::DescribeTable(const std::string& path, Visitor&& visitor, bool withTableStatistics) {
+    WithTableSession([&](NTable::TSession session) {
+        auto settings = NTable::TDescribeTableSettings()
+            .WithTableStatistics(withTableStatistics).Deadline(QueryDeadline_);
+        auto result = session.DescribeTable(path, settings).ExtractValueSync();
+        if (result.IsSuccess()) {
+            visitor(result.GetTableDescription());
+        }
+        return TStatus(result);
+    });
+}
+
 SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                               const TMetadataArgument& schemaName,
                               const TMetadataArgument& tableName,
@@ -386,7 +418,8 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
     const std::string catalog = GetMetadataCatalogName(GetConnection());
     TTable table;
     for (const auto& entry : GetMetadataEntries(tableName, patternsAllowed)) {
-        const auto appendColumn = [&](size_t index, const std::string& name, const TType& ydbType, bool notNull) {
+        const auto appendColumn = [&](size_t index, const std::string& name, const TType& ydbType, bool notNull,
+                                      const Ydb::Table::ColumnMeta* column = nullptr) {
             if (columnName && !(patternsAllowed ? SqlLikeMatch(name, *columnName) : name == Identifier(*columnName, true))) {
                 return;
             }
@@ -395,7 +428,8 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
             table.push_back({
                 catalog, Null(), GetMetadataTableName(entry.Name), name, I(type.SqlType),
                 type.TypeName, GetColumnSize(type), GetBufferLength(type), Maybe(type.DecimalDigits),
-                Maybe(type.Radix), I(notNull ? SQL_NO_NULLS : SQL_NULLABLE), Null(), Null(),
+                Maybe(type.Radix), I(notNull ? SQL_NO_NULLS : SQL_NULLABLE), Null(),
+                column ? ColumnDefault(*column, type.SqlType, GetConnection().UsesAnsiSql()) : Null(),
                 GetSqlDataType(type.SqlType), GetDateTimeSub(type.SqlType),
                 GetCharOctetLength(type), I(static_cast<SQLINTEGER>(index + 1)),
                 std::string(notNull ? "NO" : "YES"),
@@ -417,7 +451,7 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
             continue;
         }
         if (entry.Type == EEntry::ExternalTable) {
-            WithTableSession(GetConnection(), MakeExecutionRetrySettings(), [&](NTable::TSession session) -> TStatus {
+            WithTableSession([&](NTable::TSession session) -> TStatus {
                 const auto result = session.DescribeExternalTable(entry.Name,
                     NTable::TDescribeExternalTableSettings().Deadline(QueryDeadline_)).ExtractValueSync();
                 if (result.IsSuccess()) {
@@ -435,11 +469,11 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
         if (!IsTable(entry.Type) && entry.Type != EEntry::SysView) {
             continue;
         }
-        DescribeTable(GetConnection(), entry.Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
-            const auto& columns = description.GetTableColumns();
-            for (size_t index = 0; index < columns.size(); ++index) {
+        DescribeTable(entry.Name, [&](const auto& description) {
+            const auto& columns = TProtoAccessor::GetProto(description).columns();
+            for (int index = 0; index < columns.size(); ++index) {
                 const auto& column = columns[index];
-                appendColumn(index, column.Name, column.Type, column.NotNull.value_or(false));
+                appendColumn(index, column.name(), TType(column.type()), column.not_null(), &column);
             }
         });
     }
@@ -504,7 +538,8 @@ SQLRETURN TStatement::Tables(const TMetadataArgument& catalogName,
     const std::string_view typeFilter = tableType ? std::string_view(*tableType) : std::string_view{};
     for (const auto& entry : GetMetadataEntries(tableName, patternsAllowed)) {
         const auto type = GetTableType(entry.Type);
-        if (type && MatchesTableTypeFilter(typeFilter, *type)) {
+        if (type && (MatchesTableTypeFilter(typeFilter, *type)
+            || (entry.Type == EEntry::ColumnTable && MatchesTableTypeFilter(typeFilter, "TABLE")))) {
             table.push_back({catalog, Null(), GetMetadataTableName(entry.Name), *type, Null()});
         }
     }
@@ -551,7 +586,7 @@ SQLRETURN TStatement::Statistics(const TMetadataArgument& catalogName,
         const std::string catalog = GetMetadataCatalogName(GetConnection());
         const std::string tableNameResult = GetMetadataTableName(entry.Name);
         const bool withTableStatistics = accuracy == SQL_ENSURE;
-        DescribeTable(GetConnection(), entry.Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
+        DescribeTable(entry.Name, [&](const auto& description) {
             table.push_back({
                 catalog, Null(), tableNameResult, Null(), Null(), Null(), I(SQL_TABLE_STAT),
                 Null(), Null(), Null(),
@@ -613,7 +648,7 @@ SQLRETURN TStatement::SpecialColumns(const TMetadataArgument& catalogName,
     }
     TTable table;
     if (!entries.empty() && IsTable(entries.front().Type)) {
-        DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
+        DescribeTable(entries.front().Name, [&](const auto& description) {
             const auto& columns = description.GetTableColumns();
             // A partial primary key cannot uniquely identify a row.
             TTable identifierColumns;
@@ -658,7 +693,7 @@ SQLRETURN TStatement::PrimaryKeys(const TMetadataArgument& catalogName,
     TTable table;
     if (!entries.empty() && IsTable(entries.front().Type)) {
         const std::string catalog = GetMetadataCatalogName(GetConnection());
-        DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
+        DescribeTable(entries.front().Name, [&](const auto& description) {
             SQLSMALLINT sequence = 1;
             for (const auto& name : description.GetPrimaryKeyColumns()) {
                 table.push_back({catalog, Null(), GetMetadataTableName(entries.front().Name),
@@ -696,6 +731,14 @@ std::vector<NScheme::TSchemeEntry> TStatement::GetMetadataEntries(
         if (!qualifiedName.starts_with('/')) qualifiedName.insert(0, prefix);
         if (catalog != "/" && qualifiedName != catalog && !qualifiedName.starts_with(prefix)) {
             return entries;
+        }
+        if (patternsAllowed && qualifiedName.starts_with(prefix)) {
+            // Only the table part is a pattern. The selected catalog is literal.
+            for (size_t i = prefix.size(); i > 0; --i) {
+                if (prefix[i - 1] == '_' || prefix[i - 1] == '%' || prefix[i - 1] == '\\') {
+                    qualifiedName.insert(i - 1, 1, '\\');
+                }
+            }
         }
     }
 

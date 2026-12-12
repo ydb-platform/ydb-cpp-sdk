@@ -416,6 +416,34 @@ TEST(MetadataApi, SQLColumnsAll) {
     SQLFreeHandle(SQL_HANDLE_ENV, env);
 }
 
+TEST(MetadataApi, ColumnDefaults) {
+    TMetadataHandles handles;
+    const auto stmt = handles.Stmt;
+    ExecuteAndClose(stmt, "DROP TABLE IF EXISTS odbc_defaults");
+    ExecuteAndClose(stmt, "CREATE TABLE odbc_defaults (id Int32 NOT NULL, num Int32 DEFAULT 42, "
+                    "txt Utf8 DEFAULT 'hello'u, PRIMARY KEY(id))");
+    SQLCHAR name[] = "odbc_defaults";
+    CHECK_ODBC_OK(SQLColumns(stmt, nullptr, 0, nullptr, 0, name, SQL_NTS, nullptr, 0), stmt, SQL_HANDLE_STMT);
+    ExpectRow(stmt, {{4, "id"}, {13, nullptr}});
+    ExpectRow(stmt, {{4, "num"}, {13, "42"}});
+    ExpectRow(stmt, {{4, "txt"}, {13, "'hello'"}});
+    FinishResult(stmt);
+    ExecuteAndClose(stmt, "DROP TABLE odbc_defaults");
+}
+
+TEST(MetadataApi, StandardTableFilterIncludesColumnStore) {
+    TMetadataHandles handles;
+    const auto stmt = handles.Stmt;
+    ExecuteAndClose(stmt, "DROP TABLE IF EXISTS odbc_column_store");
+    ExecuteAndClose(stmt, "CREATE TABLE odbc_column_store (id Int64 NOT NULL, PRIMARY KEY(id)) "
+                    "PARTITION BY HASH(id) WITH (STORE=COLUMN)");
+    SQLCHAR name[] = "odbc_column_store", filter[] = "TABLE";
+    CHECK_ODBC_OK(SQLTables(stmt, nullptr, 0, nullptr, 0, name, SQL_NTS, filter, SQL_NTS), stmt, SQL_HANDLE_STMT);
+    ExpectRow(stmt, {{3, "odbc_column_store"}, {4, "COLUMN_TABLE"}});
+    FinishResult(stmt);
+    ExecuteAndClose(stmt, "DROP TABLE odbc_column_store");
+}
+
 TEST(MetadataApi, SQLColumnsDescribesViews) {
     TMetadataHandles handles;
     ASSERT_NO_FATAL_FAILURE(ExecuteAndClose(handles.Stmt,

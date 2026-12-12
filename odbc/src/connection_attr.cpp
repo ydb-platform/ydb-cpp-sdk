@@ -82,13 +82,6 @@ SQLRETURN TConnectionAttributes::GetConnectAttr(
         *static_cast<SQLUINTEGER*>(value) = Autocommit_ ? SQL_AUTOCOMMIT_ON : SQL_AUTOCOMMIT_OFF;
         return SQL_SUCCESS;
     }
-    if (attr == SQL_ATTR_LOGIN_TIMEOUT && !LoginTimeout_) {
-        *static_cast<SQLUINTEGER*>(value) = 0;
-        if (stringLengthPtr) {
-            *stringLengthPtr = sizeof(SQLUINTEGER);
-        }
-        return SQL_SUCCESS;
-    }
     if (attr == SQL_ATTR_CURRENT_CATALOG) {
         return Diag::WriteString<Diag::EStringWriteMode::ConnectionAttribute>(
             &errors, CurrentCatalog_, value, bufferLength, stringLengthPtr);
@@ -162,7 +155,7 @@ SQLUINTEGER TConnectionAttributes::GetSupportedTxnIsolationOptions() const {
 }
 
 NQuery::TTxSettings TConnectionAttributes::MakeTxSettings() const {
-    return AccessMode_ == SQL_MODE_READ_ONLY
+    return TxnIsolation_ == SQL_TXN_REPEATABLE_READ
         ? NQuery::TTxSettings::SnapshotRO() : NQuery::TTxSettings::SerializableRW();
 }
 
