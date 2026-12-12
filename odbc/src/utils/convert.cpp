@@ -14,6 +14,7 @@
 #include <charconv>
 #include <chrono>
 #include <cmath>
+#include <concepts>
 #include <cstdio>
 #include <cstring>
 #include <limits>
@@ -180,6 +181,19 @@ std::optional<std::string> NormalizeIntegerText(std::string_view text, const cha
     return digits;
 }
 
+template <std::integral T>
+std::string FixedDecimal(T value) {
+    return std::to_string(value);
+}
+
+template <std::floating_point T>
+std::string FixedDecimal(T value) {
+    // The shortest fixed representation of a double needs up to 327 bytes.
+    char text[336];
+    const auto [end, error] = std::to_chars(text, text + sizeof(text), value, std::chars_format::fixed);
+    return error == std::errc{} ? std::string(text, end) : std::string{};
+}
+
 std::string ReadNumericStruct(const SQL_NUMERIC_STRUCT& numeric) {
     unsigned __int128 magnitude = 0;
     for (size_t i = 0; i < SQL_MAX_NUMERIC_LEN; ++i) {
@@ -208,7 +222,7 @@ std::string ReadNumericStruct(const SQL_NUMERIC_STRUCT& numeric) {
 
 std::string FormatInstant(TInstant value, const char* format, bool fraction);
 
-std::optional<std::string> ReadText(const TBoundParam& param) {
+std::optional<std::string> ReadText(const TBoundParam& param, bool decimal = false) {
     if (!param.ParameterValuePtr) {
         return std::nullopt;
     }
@@ -263,6 +277,11 @@ std::optional<std::string> ReadText(const TBoundParam& param) {
         return text;
     }
     if (param.ValueType == SQL_C_FLOAT || param.ValueType == SQL_C_DOUBLE) {
+        if (decimal) {
+            return param.ValueType == SQL_C_DOUBLE
+                ? FixedDecimal(*static_cast<const SQLDOUBLE*>(param.ParameterValuePtr))
+                : FixedDecimal(*static_cast<const SQLREAL*>(param.ParameterValuePtr));
+        }
         const auto text = param.ValueType == SQL_C_FLOAT
             ? FloatToString(*static_cast<const SQLREAL*>(param.ParameterValuePtr))
             : FloatToString(*static_cast<const SQLDOUBLE*>(param.ParameterValuePtr));
@@ -336,7 +355,8 @@ std::optional<SQL_TIMESTAMP_STRUCT> ParseTemporalText(std::string text, bool tim
 std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) {
     if (!param.ParameterValuePtr) return std::nullopt;
     const bool date = type == EParamType::Date || type == EParamType::Date32;
-    const bool time = type == EParamType::Datetime;
+    const bool time = type == EParamType::Datetime && param.ParameterType != SQL_TYPE_TIMESTAMP
+        && param.ParameterType != SQL_TIMESTAMP;
     int year = 1970;
     unsigned month = 1, day = 1, hour = 0, minute = 0, second = 0, fraction = 0;
     if (param.ValueType == SQL_C_CHAR || param.ValueType == SQL_C_WCHAR) {
@@ -346,9 +366,6 @@ std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) 
         if (!fields) return std::nullopt;
         year = fields->year; month = fields->month; day = fields->day;
         hour = fields->hour; minute = fields->minute; second = fields->second; fraction = fields->fraction;
-        if ((date && (hour || minute || second || fraction)) || (time && fraction)) {
-            Error("22008"); return std::nullopt;
-        }
         if (time) { year = 1970; month = day = 1; }
     } else if (!time && (param.ValueType == SQL_C_TYPE_DATE || param.ValueType == SQL_C_DATE)) {
         const auto& v = *static_cast<const SQL_DATE_STRUCT*>(param.ParameterValuePtr);
@@ -356,7 +373,7 @@ std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) 
     } else if (time && (param.ValueType == SQL_C_TYPE_TIME || param.ValueType == SQL_C_TIME)) {
         const auto& v = *static_cast<const SQL_TIME_STRUCT*>(param.ParameterValuePtr);
         hour = v.hour; minute = v.minute; second = v.second;
-    } else if (!date && !time && (param.ValueType == SQL_C_TYPE_TIMESTAMP || param.ValueType == SQL_C_TIMESTAMP)) {
+    } else if (!time && (param.ValueType == SQL_C_TYPE_TIMESTAMP || param.ValueType == SQL_C_TIMESTAMP)) {
         const auto& v = *static_cast<const SQL_TIMESTAMP_STRUCT*>(param.ParameterValuePtr);
         year = v.year; month = v.month; day = v.day;
         hour = v.hour; minute = v.minute; second = v.second; fraction = v.fraction;
@@ -366,7 +383,8 @@ std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) 
         || fraction >= 1000000000) {
         Error("22007"); return std::nullopt;
     }
-    if (fraction % 1000 || (type == EParamType::Datetime64 && fraction)) {
+    if ((date && (hour || minute || second || fraction)) || fraction % 1000
+        || ((type == EParamType::Datetime || type == EParamType::Datetime64) && fraction)) {
         Error("22008"); return std::nullopt;
     }
     const auto value = std::chrono::sys_days(civil) + std::chrono::hours(hour) + std::chrono::minutes(minute)
@@ -631,15 +649,25 @@ SQLRETURN WriteNumericStruct(std::string text, SQLPOINTER target, SQLLEN* indica
 
 SQLRETURN WriteText(std::string_view text, SQLSMALLINT type, SQLPOINTER target,
                     SQLLEN bufferLength, SQLLEN* indicator, SQLLEN* offset, TWideDataCache* wideCache = nullptr) {
-    if (type == SQL_C_CHAR) {
-        return CopyVariable(text.data(), text.size(), 1, 1, target, bufferLength, indicator, offset);
+    if (type == SQL_C_CHAR || type == SQL_C_BINARY) {
+        return CopyVariable(text.data(), text.size(), type == SQL_C_CHAR, 1, target, bufferLength, indicator, offset);
     }
     if (type != SQL_C_WCHAR) {
         return SQL_ERROR;
     }
     const auto copy = [&](const auto& units) {
-        return CopyVariable(units.data(), units.size() * sizeof(SQLWCHAR), sizeof(SQLWCHAR),
-                            sizeof(SQLWCHAR), target, bufferLength, indicator, offset);
+        constexpr SQLLEN unit = sizeof(SQLWCHAR);
+        SQLLEN size = bufferLength;
+        if constexpr (unit == 2) {
+            const SQLLEN start = offset ? *offset : 0;
+            const SQLLEN count = bufferLength / unit - 1;
+            if (target && start >= 0 && count > 0 && start / unit + count < static_cast<SQLLEN>(units.size())
+                && IsW16SurrogateLead(units[start / unit + count - 1])) {
+                if (count == 1) return Error("HY090");
+                size -= unit;
+            }
+        }
+        return CopyVariable(units.data(), units.size() * unit, unit, unit, target, size, indicator, offset);
     };
     if (wideCache && *wideCache) {
         return copy(**wideCache);
@@ -718,11 +746,9 @@ SQLRETURN ConvertDecimal(TValueParser& parser, SQLSMALLINT type, SQLPOINTER targ
     const TDecimalValue decimal = parser.GetDecimal();
     const std::string text = FormatDecimalText(decimal);
     if (type == SQL_C_DOUBLE || type == SQL_C_FLOAT) {
-        try {
-            return WriteReal(std::stod(text), type, target, indicator);
-        } catch (...) {
-            return Error("22003");
-        }
+        double value;
+        return TryFromString(text.data(), text.size(), value)
+            ? WriteReal(value, type, target, indicator) : Error("22003");
     }
     if (type == SQL_C_NUMERIC) {
         const auto precision = numeric && numeric->Precision ? numeric->Precision : decimal.DecimalType_.Precision;
@@ -1103,7 +1129,7 @@ SQLRETURN ConvertParam(
         return SQL_SUCCESS;
     }
     if (type->Type == EParamType::Decimal) {
-        const auto text = ReadText(param);
+        auto text = ReadText(param, true);
         if (!text) {
             return SQL_ERROR;
         }
@@ -1116,6 +1142,9 @@ SQLRETURN ConvertParam(
             && text->find_first_not_of('0', dot + 1 + type->Scale) != std::string::npos;
         if (reduced && (param.ValueType == SQL_C_CHAR || param.ValueType == SQL_C_WCHAR)) {
             return Error("22001");
+        }
+        if (reduced) {
+            text->resize(dot + (type->Scale ? 1 + type->Scale : 0));
         }
         try {
             const TDecimalValue value(*text, static_cast<uint8_t>(type->Precision),
@@ -1134,7 +1163,7 @@ SQLRETURN ConvertParam(
             return Error("22018");
         }
         builder.Build();
-        return FinishNumericConversion(SQL_SUCCESS, reduced && param.ValueType == SQL_C_NUMERIC, nullptr);
+        return FinishNumericConversion(SQL_SUCCESS, reduced, nullptr);
     }
     if (!ConvertParamValue(param, type->Type, builder, optional)) {
         return SQL_ERROR;
@@ -1165,12 +1194,13 @@ SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOI
             } else if constexpr (std::is_same_v<T, std::monostate>) {
                 return SQL_ERROR;
             } else {
-                if constexpr (std::is_integral_v<T>) {
-                    if (targetType == SQL_C_NUMERIC) {
-                        return WriteNumericStruct(std::to_string(scalar), targetValue, strLenOrInd,
-                            numeric && numeric->Precision ? numeric->Precision : 38,
-                            numeric ? numeric->Scale : 0, offset);
+                if (targetType == SQL_C_NUMERIC) {
+                    if constexpr (std::is_floating_point_v<T>) {
+                        if (!std::isfinite(scalar)) return Error("22003");
                     }
+                    return WriteNumericStruct(FixedDecimal(scalar), targetValue, strLenOrInd,
+                        numeric && numeric->Precision ? numeric->Precision : 38,
+                        numeric ? numeric->Scale : 0, offset);
                 }
                 if (IsIntegerTarget(targetType)) {
                     if constexpr (!std::is_floating_point_v<T>) {
@@ -1246,10 +1276,10 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
         return WriteTemporal(parser, type, targetType, targetValue, strLenOrInd, offset);
     }
     if (targetType == SQL_C_BINARY) {
-        if (type != EPrimitiveType::String) {
+        if (type != EPrimitiveType::String && type != EPrimitiveType::Utf8) {
             return SQL_ERROR;
         }
-        const std::string& bytes = parser.GetString();
+        const auto& bytes = type == EPrimitiveType::String ? parser.GetString() : parser.GetUtf8();
         return CopyVariable(bytes.data(), bytes.size(), 0, 1, targetValue, bufferLength,
                             strLenOrInd, offset);
     }

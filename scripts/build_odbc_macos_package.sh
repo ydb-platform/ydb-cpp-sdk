@@ -38,6 +38,7 @@ DESTDIR="$stage/root" cmake --install "$build_dir" --prefix / --component ydb-od
 
 payload="$stage/root/ydb-odbc"
 driver="$payload/libydb-odbc.dylib"
+grep -Fxq 'Driver=/ydb-odbc/libydb-odbc.dylib' "$payload/odbcinst.ini"
 rm "$payload/odbcinst.ini"
 
 # Keep libidn replaceable and load it from beside the driver.
@@ -69,9 +70,11 @@ while IFS='=' read -r key directory; do
     esac
     package="${key#CPM_PACKAGE_}"
     package="${package%_SOURCE_DIR:INTERNAL}"
-    for notice in "$directory"/LICENSE* "$directory"/COPYING* "$directory"/COPYRIGHT* "$directory"/NOTICE*; do
+    for notice in "$directory"/LICENSE* "$directory"/COPYING* "$directory"/COPYRIGHT* "$directory"/NOTICE* \
+                  "$directory"/license.txt "$directory"/lib/LICENSE "$directory"/third_party/utf8_range/LICENSE; do
         if [[ -f "$notice" ]]; then
-            cp "$notice" "$licenses/$package-${notice##*/}"
+            relative="${notice#"$directory"/}"
+            cp "$notice" "$licenses/$package-${relative//\//-}"
         fi
     done
 done < "$build_dir/CMakeCache.txt"

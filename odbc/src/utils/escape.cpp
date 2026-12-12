@@ -39,6 +39,7 @@ struct TSqlScanner {
     bool AnsiQuotes_ = false;
 
     size_t QuestionCount = 0;
+    bool CapturedParameter = false;
     SQLUSMALLINT MinDollarIndex = MaxParameters;
     SQLSMALLINT MaxDollarIndex = 0;
     std::bitset<MaxParameters + 1U> Indices;
@@ -200,25 +201,57 @@ struct TSqlScanner {
         return std::string_view::npos;
     }
 
-    bool IsNamedExpressionAssignment(size_t pos, size_t end) const {
-        if (pos >= end || Sql_[pos++] != '$' || pos >= end
-            || (!std::isalpha(static_cast<unsigned char>(Sql_[pos])) && Sql_[pos] != '_')) {
-            return false;
+    size_t ReadNames(size_t pos, size_t end, std::vector<std::string_view>* names = nullptr) const {
+        for (;;) {
+            const size_t start = pos;
+            if (pos >= end || Sql_[pos++] != '$' || pos >= end
+                || (!std::isalpha(static_cast<unsigned char>(Sql_[pos])) && Sql_[pos] != '_')) {
+                return end;
+            }
+            while (++pos < end
+                && (std::isalnum(static_cast<unsigned char>(Sql_[pos])) || Sql_[pos] == '_')) {
+            }
+            if (names && Sql_.substr(start, 2) == "$p") {
+                names->push_back(Sql_.substr(start, pos - start));
+            }
+            pos = SkipSqlTrivia(pos, end);
+            if (pos == end || Sql_[pos] != ',') return pos;
+            pos = SkipSqlTrivia(pos + 1, end);
         }
-        while (++pos < end
-            && (std::isalnum(static_cast<unsigned char>(Sql_[pos])) || Sql_[pos] == '_')) {
-        }
-        pos = SkipSqlTrivia(pos, end);
-        return pos < end && Sql_[pos] == '=';
+    }
+
+    bool ScanLambda(size_t& pos, size_t end) {
+        const size_t args = SkipSqlTrivia(pos + 1, end);
+        if (args == end || Sql_[args] != '$') return false;
+        std::vector<std::string_view> names;
+        const size_t close = ReadNames(args, end, &names);
+        if (close == end || Sql_[close] != ')') return false;
+        const size_t arrow = SkipSqlTrivia(close + 1, end);
+        if (arrow + 2 > end || Sql_.substr(arrow, 2) != "->") return false;
+        const size_t body = SkipSqlTrivia(arrow + 2, end);
+        if (body == end || (Sql_[body] != '(' && Sql_[body] != '{')) return false;
+        const bool block = Sql_[body] == '{';
+        const size_t last = FindClose(body, end, Sql_[body], block ? '}' : ')');
+        if (last == std::string_view::npos) return false;
+
+        Append(Sql_.substr(pos, body + 1 - pos));
+        const auto outer = LocalNames.size();
+        LocalNames.insert(LocalNames.end(), names.begin(), names.end());
+        Scan(body + 1, last, true, block);
+        LocalNames.resize(outer);
+        Append(Sql_[last]);
+        pos = last + 1;
+        return true;
     }
 
     size_t FindPrologueEnd(size_t pos, size_t end) const {
         if (StartsWithKeyword(Sql_, pos, "DEFINE")) {
             return FindDefineEnd(pos + 6, end);
         }
+        const size_t afterNames = ReadNames(pos, end);
         if (StartsWithKeyword(Sql_, pos, "DECLARE")
             || StartsWithKeyword(Sql_, pos, "PRAGMA")
-            || IsNamedExpressionAssignment(pos, end)) {
+            || (afterNames < end && Sql_[afterNames] == '=')) {
             return FindStatementEnd(pos, end);
         }
         return std::string_view::npos;
@@ -476,21 +509,22 @@ struct TSqlScanner {
                         continue;
                     }
                 }
-                if (Sql_.substr(pos, 2) == "$p" && IsNamedExpressionAssignment(pos, end)) {
-                    size_t nameEnd = pos + 1;
-                    while (nameEnd < end && (std::isalnum(static_cast<unsigned char>(Sql_[nameEnd]))
-                        || Sql_[nameEnd] == '_')) {
-                        ++nameEnd;
+                if (Sql_[pos] == '$') {
+                    std::vector<std::string_view> names;
+                    const size_t equal = ReadNames(pos, end, &names);
+                    if (equal < end && Sql_[equal] == '=') {
+                        Append(Sql_.substr(pos, equal + 1 - pos));
+                        const size_t semicolon = FindStatementEnd(equal + 1, end);
+                        pos = semicolon == std::string_view::npos ? end : semicolon + 1;
+                        Scan(equal + 1, pos, parameters);
+                        LocalNames.insert(LocalNames.end(), names.begin(), names.end());
+                        statementStart = true;
+                        continue;
                     }
-                    const auto name = Sql_.substr(pos, nameEnd - pos);
-                    Append(name);
-                    const size_t semicolon = FindStatementEnd(nameEnd, end);
-                    pos = semicolon == std::string_view::npos ? end : semicolon + 1;
-                    Scan(nameEnd, pos, parameters);
-                    LocalNames.push_back(name);
-                    statementStart = true;
-                    continue;
                 }
+            }
+            if (parameters && Sql_[pos] == '(' && ScanLambda(pos, end)) {
+                continue;
             }
             if (const auto literal = SkipLiteral(pos, end); literal != pos) {
                 const size_t next = std::min(literal, end);
@@ -523,8 +557,11 @@ struct TSqlScanner {
                 const auto index = static_cast<SQLUSMALLINT>(QuestionCount);
                 if (Output_) {
                     Indices.set(index);
-                    Append("$p");
-                    Append(std::to_string(index));
+                    const auto name = "$p" + std::to_string(index);
+                    if (std::ranges::find(LocalNames, name) != LocalNames.end()) {
+                        CapturedParameter = true;
+                    }
+                    Append(name);
                 }
                 ++pos;
                 continue;
@@ -552,8 +589,8 @@ TParamRewriteResult RewriteSql(
     if (scanner.Indices.none()) {
         return {.Sql = std::move(body)};
     }
-    if (scanner.QuestionCount > 0 && scanner.MaxDollarIndex > 0
-        && scanner.MinDollarIndex <= scanner.QuestionCount) {
+    if (scanner.CapturedParameter || (scanner.QuestionCount > 0 && scanner.MaxDollarIndex > 0
+        && scanner.MinDollarIndex <= scanner.QuestionCount)) {
         return {.Success = false, .SqlState = "07002", .Message = "Positional parameter conflicts with a YQL parameter"};
     }
     if (scanner.QuestionCount > 0 && static_cast<size_t>(scanner.ParameterCount()) != boundParams.size()) {

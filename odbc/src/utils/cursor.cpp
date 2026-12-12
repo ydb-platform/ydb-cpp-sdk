@@ -1,3 +1,5 @@
+#include <ydb-cpp-sdk/client/proto/accessor.h>
+
 #include "cursor.h"
 #include "error_manager.h"
 #include "sql_type_map.h"
@@ -18,6 +20,7 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
         const TYdbTypeInfo type = DescribeYdbType(column.Type);
         SQLSMALLINT sqlType = type.SqlType;
         const EWideTemporal wide = type.TypeName == "Date32" ? EWideTemporal::Date32
+            : type.TypeName == "Datetime" ? EWideTemporal::Datetime
             : type.TypeName == "Datetime64" ? EWideTemporal::Datetime64
             : type.TypeName == "Timestamp64" ? EWideTemporal::Timestamp64 : EWideTemporal::None;
         if (parameters) {
@@ -127,7 +130,7 @@ class TStaticCursor final : public ICursor {
 public:
     explicit TStaticCursor(const TResultSet& resultSet)
         : ICursor(MakeColumnMeta(resultSet), resultSet.RowsCount())
-        , Parser_(resultSet)
+        , Result_(resultSet)
     {}
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
@@ -140,26 +143,25 @@ public:
         if (columnNumber < 1 || columnNumber > Columns_.size()) {
             return SQL_ERROR;
         }
-        EnsureRow(*rowIndex);
-        TValueParser parser(Rows_[*rowIndex][columnNumber - 1]);
+        // Retain only the current cell across chunked SQLGetData calls.
+        const auto cell = std::pair{*rowIndex, columnNumber};
+        if (!Value_ || Cell_ != cell) {
+            const auto& data = TProtoAccessor::GetProto(Result_).rows(*rowIndex);
+            if (columnNumber > data.items_size()) {
+                throw TOdbcException("HY000", 0, "Missing result column");
+            }
+            Value_.emplace(Result_.GetColumnsMeta()[columnNumber - 1].Type, data.items(columnNumber - 1));
+            Cell_ = cell;
+        }
+        TValueParser parser(*Value_);
         return ConvertColumn(
             parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
     }
 
 private:
-    void EnsureRow(size_t rowIndex) {
-        while (Rows_.size() <= rowIndex) {
-            if (!Parser_.TryNextRow()) {
-                throw TOdbcException(
-                    "HY000", 0,
-                    "ODBC cursor result ended before its declared row count");
-            }
-            Rows_.push_back(MaterializeRow(Parser_));
-        }
-    }
-
-    TResultSetParser Parser_;
-    TResultRows Rows_;
+    TResultSet Result_;
+    std::pair<size_t, SQLUSMALLINT> Cell_;
+    std::optional<TValue> Value_;
 };
 
 class TVirtualCursor final : public ICursor {
@@ -286,8 +288,7 @@ private:
         if (distance <= origin) {
             return Rowset(origin - static_cast<size_t>(distance));
         }
-        const uintmax_t rowsBeforeStart = distance - origin;
-        return allowOverlap && rowsBeforeStart < RequestedRowsetSize_
+        return allowOverlap && distance <= RequestedRowsetSize_
             ? Rowset(0, true)
             : Boundary(EPosition::Before);
     }

@@ -60,6 +60,16 @@ TEST(CursorWindow, PreservesScrollableRowsetPositioning) {
     EXPECT_FALSE(window.Resolve(1));
 }
 
+TEST(CursorWindow, NegativeAbsoluteOffsetUsesRequestedRowsetSize) {
+    TCursorWindow window(10);
+    EXPECT_EQ(window.Fetch(SQL_FETCH_ABSOLUTE, -11, 3, 0).Rows, 0);
+    EXPECT_EQ(window.Fetch(SQL_FETCH_ABSOLUTE, 11, 3, 0).Rows, 0);
+    EXPECT_EQ(window.Fetch(SQL_FETCH_RELATIVE, -11, 3, 0).Rows, 0);
+    const auto fetch = window.Fetch(SQL_FETCH_ABSOLUTE, -11, 11, 0);
+    EXPECT_EQ(fetch.Rows, 10);
+    EXPECT_TRUE(fetch.OverlappedStart);
+}
+
 TEST(CursorWindow, AppliesLimitBeforePositioning) {
     TCursorWindow window(8);
     auto fetch = window.Fetch(SQL_FETCH_LAST, 0, 3, 5);
@@ -96,8 +106,10 @@ TEST(CursorWindow, DetectsRelativeRowsetsOverlappingTheBeginning) {
     TCursorWindow window(10);
 
     ASSERT_EQ(window.Fetch(SQL_FETCH_ABSOLUTE, 6, 2, 0).Rows, 2);
-    auto fetch = window.Fetch(SQL_FETCH_RELATIVE, -6, 2, 0);
-    EXPECT_EQ(fetch.Rows, 2);
+    EXPECT_EQ(window.Fetch(SQL_FETCH_RELATIVE, -6, 2, 0).Rows, 0);
+    ASSERT_EQ(window.Fetch(SQL_FETCH_ABSOLUTE, 6, 2, 0).Rows, 2);
+    auto fetch = window.Fetch(SQL_FETCH_RELATIVE, -6, 6, 0);
+    EXPECT_EQ(fetch.Rows, 6);
     EXPECT_TRUE(fetch.OverlappedStart);
     EXPECT_EQ(window.Resolve(0), 0);
     EXPECT_EQ(window.Resolve(1), 1);

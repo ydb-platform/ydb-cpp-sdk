@@ -1,6 +1,7 @@
 #include "descriptor.h"
 
 #include "connection.h"
+#include "statement.h"
 #include "utils/diag.h"
 #include "utils/sql_type_map.h"
 
@@ -369,6 +370,17 @@ SQLRETURN TDescriptor::Copy(SQLHDESC source, SQLHDESC target) {
         std::lock(sourceLifecycle, targetLifecycle);
     } else {
         sourceLifecycle.lock();
+    }
+    std::unique_lock<std::mutex> statementLock;
+    if (auto* statement = src->GetResultOwner(); statement && dst->Type_ != EDescType::ImpRow) {
+        statementLock = statement->LockOperation();
+        try {
+            statement->RefreshResultDescriptor();
+        } catch (...) {
+            auto lock = dst->LockOperation();
+            dst->ClearErrors();
+            return RecordCurrentException(*dst);
+        }
     }
     std::unique_lock sourceLock(src->OperationMutex_, std::defer_lock);
     std::unique_lock targetLock(dst->OperationMutex_, std::defer_lock);

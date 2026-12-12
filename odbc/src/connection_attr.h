@@ -26,6 +26,7 @@ public:
         Autocommit_ = value;
         return SQL_SUCCESS;
     }
+    SQLUINTEGER GetMetadataId() const { return MetadataId_; }
     bool GetAutocommit() const { return Autocommit_; }
     std::optional<SQLUINTEGER> GetLoginTimeout() const { return LoginTimeout_; }
 
@@ -64,6 +65,7 @@ private:
     SQLRETURN SetTxnIsolation(SQLPOINTER value, TErrorManager& errors);
     SQLRETURN SetCurrentCatalog(SQLPOINTER value, SQLINTEGER stringLength, TErrorManager& errors);
 
+    SQLUINTEGER MetadataId_ = SQL_FALSE;
     bool Autocommit_ = true;
     std::string CurrentCatalog_;
     std::optional<SQLPOINTER> QuietMode_;
@@ -76,6 +78,7 @@ private:
         TScalarProperty<SQL_ATTR_QUIET_MODE, &TConnectionAttributes::QuietMode_>,
         TScalarProperty<SQL_ATTR_TRANSLATE_OPTION, &TConnectionAttributes::TranslateOption_>>;
     using TReadOnlyProperties = TScalarProperties<
+        TScalarProperty<SQL_ATTR_METADATA_ID, &TConnectionAttributes::MetadataId_>,
         TScalarProperty<SQL_ATTR_ACCESS_MODE, &TConnectionAttributes::AccessMode_>,
         TScalarProperty<SQL_ATTR_TXN_ISOLATION, &TConnectionAttributes::TxnIsolation_>>;
 };
