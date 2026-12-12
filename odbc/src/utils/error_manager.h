@@ -13,6 +13,8 @@ struct TErrorInfo {
     std::string SqlState;
     SQLINTEGER NativeError;
     std::string Message;
+    SQLLEN Row = SQL_ROW_NUMBER_UNKNOWN;
+    SQLINTEGER Column = SQL_COLUMN_NUMBER_UNKNOWN;
 };
 
 class TOdbcException : public std::exception {
@@ -55,7 +57,9 @@ private:
 class TErrorManager {
 public:
     virtual ~TErrorManager() = default;
-    SQLRETURN AddError(const std::string& sqlState, SQLINTEGER nativeError, const std::string& message, SQLRETURN returnCode = SQL_ERROR);
+    SQLRETURN AddError(const std::string& sqlState, SQLINTEGER nativeError, const std::string& message,
+                       SQLRETURN returnCode = SQL_ERROR, SQLLEN row = SQL_ROW_NUMBER_UNKNOWN,
+                       SQLINTEGER column = SQL_COLUMN_NUMBER_UNKNOWN);
     SQLRETURN AddError(const TOdbcException& ex);
     SQLRETURN AddError(const TStatus& status);
 

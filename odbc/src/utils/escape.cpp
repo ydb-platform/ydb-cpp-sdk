@@ -376,8 +376,8 @@ struct TSqlScanner {
                 comma = commentEnd;
                 continue;
             }
-            if (Sql_[comma] == '\'' || Sql_[comma] == '"' || Sql_[comma] == '`') {
-                comma = SkipQuoted(comma, close);
+            if (const auto next = SkipLiteral(comma, close); next != comma) {
+                comma = next;
                 continue;
             }
             if (Sql_[comma] == '(') {

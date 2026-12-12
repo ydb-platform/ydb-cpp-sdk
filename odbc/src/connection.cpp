@@ -21,7 +21,14 @@ void TConnection::DestroyYdbState() {
 SQLRETURN TConnection::DriverConnect(std::string_view connectionString,
                                      SQLCHAR* outConnectionString,
                                      SQLSMALLINT bufferLength,
-                                     SQLSMALLINT* stringLength2Ptr) {
+                                     SQLSMALLINT* stringLength2Ptr,
+                                     SQLUSMALLINT completion) {
+    if (completion == SQL_DRIVER_PROMPT) {
+        return AddError("IM008", 0, "Interactive login is not supported");
+    }
+    if (completion != SQL_DRIVER_NOPROMPT && completion != SQL_DRIVER_COMPLETE && completion != SQL_DRIVER_COMPLETE_REQUIRED) {
+        return AddError("HY110", 0, "Invalid driver completion");
+    }
     if (bufferLength < 0) {
         return Diag::AddInvalidBufferLength(*this);
     }
@@ -241,12 +248,12 @@ SQLRETURN TConnection::SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTE
         if (rebindDatabase && Tx_) {
             return AddError("HY011", 0, "Cannot change the database during a transaction");
         }
-        if (rebindDatabase) {
-            for (auto* child : GetChildren()) {
-                if (const auto* statement = dynamic_cast<TStatement*>(child); statement && statement->HasPendingResults()) {
-                    return AddError("24000", 0, "Cannot change the database while a cursor is open");
-                }
+        for (auto* child : GetChildren()) {
+            if (const auto* statement = dynamic_cast<TStatement*>(child); statement && statement->HasPendingResults()) {
+                return AddError("24000", 0, "Cannot change the catalog while a cursor is open");
             }
+        }
+        if (rebindDatabase) {
             RebindToDatabase(*rebindDatabase);
         }
         Attributes_ = std::move(attributes);

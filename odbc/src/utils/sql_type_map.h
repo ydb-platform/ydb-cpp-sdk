@@ -45,6 +45,7 @@ enum class EParamType {
 #define ODBC_PARAM_TYPE(name, cppType, sqlType, isUnsigned) name,
     YDB_ODBC_SCALAR_TYPES(ODBC_PARAM_TYPE)
 #undef ODBC_PARAM_TYPE
+    Uuid,
     Decimal,
     Utf8,
     String,
@@ -85,6 +86,10 @@ struct TParamTypeSpec {
     SQLULEN Precision{};
     SQLSMALLINT Scale{};
 };
+
+inline bool IsDateTimeType(SQLSMALLINT type) {
+    return type == SQL_TYPE_DATE || type == SQL_TYPE_TIME || type == SQL_TYPE_TIMESTAMP;
+}
 
 std::span<const TSqlTypeSpec> GetSqlTypeSpecs();
 const TSqlTypeSpec* FindSqlTypeSpec(SQLSMALLINT sqlType);

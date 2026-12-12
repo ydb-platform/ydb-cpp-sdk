@@ -163,7 +163,6 @@ private:
     uint64_t ImpParamGeneration_ = 0;
     uint64_t ImpRowGeneration_ = 0;
     std::atomic<EExecutionState> ExecutionState_ = EExecutionState::Idle;
-    TDeadline QueryDeadline_ = TDeadline::Max();
     SQLUSMALLINT NeedDataParam_ = 0;
     bool InAtExec_ = false;
     std::vector<TAtExecValue> AtExecValues_; // indexed by parameter number
@@ -215,6 +214,7 @@ private:
                                   bool schemaPatternsAllowed) const;
 
 protected:
+    TDeadline QueryDeadline_ = TDeadline::Max();
     virtual NQuery::TExecuteQueryResult ExecuteQuery(
         NQuery::TSession& session,
         const NYdb::TParams& params,
@@ -227,7 +227,7 @@ private:
                                                           bool patternsAllowed);
     void VisitEntry(const std::string& path, const std::string& tableName,
                     bool patternsAllowed, std::string_view literalPrefix, bool hasWildcard,
-                    std::vector<NScheme::TSchemeEntry>& resultEntries);
+                    std::vector<NScheme::TSchemeEntry>& resultEntries, bool wildcardDirectory = false);
     std::optional<std::string> GetTableType(NScheme::ESchemeEntryType type);
 };
 

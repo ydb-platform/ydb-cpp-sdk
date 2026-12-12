@@ -80,7 +80,7 @@ public:
                       std::string_view auth);
 
     SQLRETURN DriverConnect(std::string_view connectionString, SQLCHAR* outConnectionString,
-                            SQLSMALLINT bufferLength, SQLSMALLINT* stringLength2Ptr);
+                            SQLSMALLINT bufferLength, SQLSMALLINT* stringLength2Ptr, SQLUSMALLINT completion);
     SQLRETURN Disconnect();
     bool IsConnected() const { return static_cast<bool>(Ydb_); }
 
