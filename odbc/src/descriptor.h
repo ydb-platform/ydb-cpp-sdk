@@ -122,6 +122,7 @@ public:
 
 private:
     friend class TStatement;
+    void Activate(TDescRecord& record) const;
 
     // Callbacks consume or mutate records within this scope; no references escape.
     template<class Fn>

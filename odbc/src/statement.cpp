@@ -44,6 +44,11 @@ namespace {
         }
     }
 
+    bool ShouldExecute(SQLUSMALLINT operation) {
+        // The APD operation array may reuse a row status array from a fetch.
+        return operation == SQL_PARAM_PROCEED || operation == SQL_ROW_SUCCESS_WITH_INFO || operation == SQL_ROW_ADDED;
+    }
+
     SQLULEN ParameterSize(const TDescRecord& parameter) {
         return static_cast<SQLULEN>(parameter.Type == SQL_DECIMAL || parameter.Type == SQL_NUMERIC
             ? parameter.Precision : parameter.Length);
@@ -317,13 +322,14 @@ SQLRETURN TStatement::ExecuteInternal() {
     SQLULEN* const processed = ParamCount_ ? ImpParamBindings_.GetRowsProcessedPtr() : nullptr;
     SQLRETURN result = SQL_SUCCESS;
     for (SQLULEN paramSet = 0; paramSet < paramsetSize; ++paramSet) {
-        if (operations && operations[paramSet] == SQL_PARAM_IGNORE) {
+        if (operations && (operations[paramSet] == SQL_PARAM_IGNORE
+            || operations[paramSet] == SQL_ROW_UPDATED || operations[paramSet] == SQL_ROW_ERROR)) {
             if (processed) {
                 *processed = paramSet + 1;
             }
             continue;
         }
-        if (operations && operations[paramSet] != SQL_PARAM_PROCEED) {
+        if (operations && !ShouldExecute(operations[paramSet])) {
             if (statuses) {
                 statuses[paramSet] = SQL_PARAM_ERROR;
             }
@@ -435,8 +441,7 @@ SQLRETURN TStatement::MoreResults() {
     }
     RowCount_ = -1;
     if (!RemainingResultSets_.empty()) {
-        auto cursor = CreateExecCursor(
-            RemainingResultSets_.front(), Attributes_.CursorType == SQL_CURSOR_STATIC);
+        auto cursor = CreateExecCursor(RemainingResultSets_.front());
         SetCursor(std::move(cursor));
         RemainingResultSets_.pop_front();
         return SQL_SUCCESS;
@@ -447,7 +452,7 @@ SQLRETURN TStatement::MoreResults() {
 
 SQLUSMALLINT TStatement::FindNextNeedDataParam(SQLULEN paramSet) const {
     if (const auto* operations = ParamBindings_.GetArrayStatusPtr();
-        ParamCount_ > 0 && operations && operations[paramSet] != SQL_PARAM_PROCEED) {
+        ParamCount_ > 0 && operations && !ShouldExecute(operations[paramSet])) {
         return 0;
     }
     for (SQLUSMALLINT i = 1; i <= ParamCount_; ++i) {
@@ -471,7 +476,8 @@ NYdb::NRetry::TRetryOperationSettings TStatement::MakeExecutionRetrySettings() c
             throw TOdbcException("HYT00", 0, "Query timeout expired");
         }
         const auto timeout = TDuration::MicroSeconds(std::chrono::ceil<std::chrono::microseconds>(remaining).count());
-        settings.MaxTimeout(timeout).GetSessionClientTimeout(timeout);
+        // Synchronous SDK backoff can outlast the remaining statement deadline.
+        settings.MaxRetries(0).MaxTimeout(timeout).GetSessionClientTimeout(timeout);
     }
     return settings;
 }
@@ -811,7 +817,7 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
             static_cast<SQLUSMALLINT>(number), cType, imp->Type,
             ParameterSize(*imp), imp->Scale, binding.Data, app->OctetLength,
             binding.OctetLength, atExec, isNullData || atExecNullData,
-            imp->WideTemporalType.value_or(EWideTemporal::None)};
+            imp->WideTemporalType.value_or(EWideTemporal::None), imp->Unsigned};
         if (binding.Indicator && *binding.Indicator == SQL_NULL_DATA) {
             param.StrLenOrIndPtr = binding.Indicator;
         }
@@ -1388,8 +1394,7 @@ void TStatement::SetResults(const NQuery::TExecuteQueryResult& result) {
         RemainingResultSets_.insert(RemainingResultSets_.end(), sets.begin(), sets.end());
         return;
     }
-    auto cursor = sets.empty() ? nullptr : CreateExecCursor(
-        sets.front(), Attributes_.CursorType == SQL_CURSOR_STATIC);
+    auto cursor = sets.empty() ? nullptr : CreateExecCursor(sets.front());
     if (IsPrepared_) {
         PreparedColumnMeta_ = cursor ? cursor->GetColumnMeta() : std::vector<TColumnMeta>{};
     }

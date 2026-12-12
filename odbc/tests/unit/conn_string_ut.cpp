@@ -2,6 +2,13 @@
 
 #include <gtest/gtest.h>
 
+TEST(ConnString, DbmsVersionHasOdbcPrefix) {
+    using NYdb::NOdbc::FormatDbmsVersion;
+    EXPECT_EQ(FormatDbmsVersion("stable-25-2-3"), "25.02.0003 stable-25-2-3");
+    EXPECT_EQ(FormatDbmsVersion("26.1.2.3"), "26.01.0002 26.1.2.3");
+    EXPECT_EQ(FormatDbmsVersion("main"), "00.00.0000 main");
+}
+
 TEST(ConnString, ParsesBraceEscapedSemicolons) {
     const auto params = NYdb::NOdbc::ParseConnectionString("Database={path;with;semicolons};Server=host");
     ASSERT_EQ(params.at("Database"), "path;with;semicolons");

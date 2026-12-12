@@ -18,6 +18,8 @@ TEST(OdbcEscapeRewrite, OjUnwraps) {
 
 TEST(OdbcEscapeRewrite, DateLiteral) {
     EXPECT_EQ(RewriteOdbcEscapes("SELECT {d '2024-01-01'}"), "SELECT CAST('2024-01-01's AS Date)");
+    EXPECT_EQ(RewriteOdbcEscapes("{d '1969-12-31'}"), "CAST('1969-12-31's AS Date32)");
+    EXPECT_EQ(RewriteOdbcEscapes("{ts '2106-01-01 00:00:00'}"), "CAST('2106-01-01T00:00:00Z's AS Timestamp64)");
 }
 
 TEST(OdbcEscapeRewrite, TimeLiteral) {

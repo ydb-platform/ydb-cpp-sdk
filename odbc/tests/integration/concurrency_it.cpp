@@ -278,7 +278,9 @@ TEST(Concurrency, AutocommitProgressAndActiveCancel) {
     auto execution = std::async(std::launch::async, [&] { return SQLExecute(slow.Handle); });
     Y_DEFER { paused->Release(); };
     paused->WaitUntilPaused();
-    EXPECT_EQ(SQLSetDescField(descriptor, 0, SQL_DESC_COUNT, nullptr, 0), SQL_SUCCESS);
+    EXPECT_EQ(SQLSetDescField(descriptor, 0, SQL_DESC_COUNT, nullptr, 0), SQL_ERROR);
+    EXPECT_EQ(SqlState(descriptor, SQL_HANDLE_DESC), "HY016");
+    EXPECT_EQ(SQLSetDescField(descriptor, 0, SQL_DESC_ARRAY_STATUS_PTR, nullptr, 0), SQL_SUCCESS);
     EXPECT_EQ(Execute(fast.Handle), SQL_SUCCESS);
     EXPECT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_COMMIT), SQL_SUCCESS);
     CancelActiveExecution(slow.Handle);
@@ -391,6 +393,23 @@ TEST(DirectApi, CopyPreparedResultDescriptor) {
     SQLSMALLINT count = 0;
     ASSERT_EQ(SQLGetDescField(target, 0, SQL_DESC_COUNT, &count, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(count, 1);
+
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    SQLINTEGER value = 0;
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_DATA_PTR, &value, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(value, 42);
+    SQLINTEGER sensitive = -1;
+    ASSERT_EQ(SQLGetDescField(source, 1, SQL_DESC_CASE_SENSITIVE, &sensitive, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(sensitive, SQL_FALSE);
+    SQLLEN length = 0, octets = 0;
+    ASSERT_EQ(SQLGetDescRec(source, 1, nullptr, 0, nullptr, nullptr, nullptr, &length,
+                            nullptr, nullptr, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLGetDescField(source, 1, SQL_DESC_OCTET_LENGTH, &octets, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(length, octets);
+    EXPECT_EQ(octets, sizeof(value));
 }
 
 TEST(DirectApi, GuidAndDecimalParameters) {
@@ -469,6 +488,27 @@ TEST(DirectApi, PreservesBindingsAcrossParameterlessStatements) {
     SQLINTEGER fetched = 0;
     ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_LONG, &fetched, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(fetched, value);
+}
+
+TEST(DirectApi, FiniteDeadlineAvoidsUnboundedSdkBackoff) {
+    struct TOverloadedStatement : TStatement {
+        using TStatement::TStatement;
+        int Attempts = 0;
+        NYdb::NQuery::TExecuteQueryResult ExecuteQuery(NYdb::NQuery::TSession& session,
+            const NYdb::TParams& params, SQLULEN paramSet, NYdb::TDeadline deadline) override {
+            if (++Attempts == 1) {
+                return NYdb::NQuery::TExecuteQueryResult(NYdb::TStatus(NYdb::EStatus::OVERLOADED, {}));
+            }
+            return TStatement::ExecuteQuery(session, params, paramSet, deadline);
+        }
+    };
+    TConnectionHandles connection;
+    auto owned = std::make_unique<TOverloadedStatement>(CheckedHandle<TConnection>(connection.Dbc));
+    auto* observed = owned.get();
+    TStatementHandle statement(std::move(owned));
+    EXPECT_EQ(Execute(statement.Handle), SQL_ERROR);
+    EXPECT_EQ(observed->Attempts, 1);
+    EXPECT_EQ(SqlState(statement.Handle), "HY000");
 }
 
 TEST(DirectApi, QueryTimeoutUsesOneDeadlineAcrossParameterSets) {

@@ -36,12 +36,12 @@ using TTable = std::vector<std::vector<TOdbcScalar>>;
 class ICursor {
 public:
     virtual ~ICursor() = default;
-    virtual TFetchResult Fetch(
+    TFetchResult Fetch(
         SQLSMALLINT orientation,
         SQLLEN offset,
         SQLULEN rowsetSize,
         SQLULEN maxRows);
-    virtual SQLULEN GetRowNumber() const;
+    SQLULEN GetRowNumber() const;
     virtual SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                               SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
                               SQLLEN* offset = nullptr, const TNumericFormat* numeric = nullptr,
@@ -66,7 +66,7 @@ private:
 
 std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters = false);
 
-std::unique_ptr<ICursor> CreateExecCursor(TResultSet resultSet, bool scrollable);
+std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet);
 
 std::unique_ptr<ICursor> CreateVirtualCursor(
     TColumnSchema columns,

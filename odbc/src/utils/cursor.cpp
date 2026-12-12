@@ -44,18 +44,6 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
 
 namespace {
 
-using TResultRow = std::vector<TValue>;
-using TResultRows = std::vector<TResultRow>;
-
-TResultRow MaterializeRow(TResultSetParser& parser) {
-    TResultRow row;
-    row.reserve(parser.ColumnsCount());
-    for (size_t column = 0; column < parser.ColumnsCount(); ++column) {
-        row.push_back(parser.GetValue(column));
-    }
-    return row;
-}
-
 size_t ToSize(SQLULEN value) {
     const uintmax_t wide = static_cast<uintmax_t>(value);
     return wide > std::numeric_limits<size_t>::max()
@@ -67,68 +55,9 @@ uintmax_t NegativeMagnitude(SQLLEN value) {
     return static_cast<uintmax_t>(-(value + 1)) + 1;
 }
 
-class TForwardCursor final : public ICursor {
+class TResultCursor final : public ICursor {
 public:
-    explicit TForwardCursor(const TResultSet& resultSet)
-        : ICursor(MakeColumnMeta(resultSet))
-        , Parser_(resultSet)
-    {}
-
-    TFetchResult Fetch(
-        SQLSMALLINT orientation,
-        SQLLEN,
-        SQLULEN rowsetSize,
-        SQLULEN maxRows) override
-    {
-        CurrentRows_.clear();
-        if (orientation != SQL_FETCH_NEXT) {
-            return {};
-        }
-
-        const size_t wanted = ToSize(rowsetSize);
-        const size_t limit = maxRows == 0
-            ? Parser_.RowsCount()
-            : std::min(Parser_.RowsCount(), ToSize(maxRows));
-        const size_t remaining = limit - std::min(RowsRead_, limit);
-        CurrentRows_.reserve(std::min(wanted, remaining));
-        while (CurrentRows_.size() < wanted && RowsRead_ < limit
-               && Parser_.TryNextRow()) {
-            CurrentRows_.push_back(MaterializeRow(Parser_));
-            ++RowsRead_;
-        }
-        return {static_cast<SQLULEN>(CurrentRows_.size()), false};
-    }
-
-    SQLULEN GetRowNumber() const override {
-        return CurrentRows_.empty()
-            ? 0
-            : static_cast<SQLULEN>(RowsRead_ - CurrentRows_.size() + 1);
-    }
-
-    SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
-                      SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) override {
-        const size_t rowIndex = ToSize(row);
-        if (rowIndex >= CurrentRows_.size()) {
-            return SQL_NO_DATA;
-        }
-        if (columnNumber < 1 || columnNumber > Columns_.size()) {
-            return SQL_ERROR;
-        }
-        TValueParser parser(CurrentRows_[rowIndex][columnNumber - 1]);
-        return ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
-    }
-
-private:
-    TResultSetParser Parser_;
-    TResultRows CurrentRows_;
-    size_t RowsRead_ = 0;
-};
-
-class TStaticCursor final : public ICursor {
-public:
-    explicit TStaticCursor(const TResultSet& resultSet)
+    explicit TResultCursor(const TResultSet& resultSet)
         : ICursor(MakeColumnMeta(resultSet), resultSet.RowsCount())
         , Result_(resultSet)
     {}
@@ -382,11 +311,8 @@ std::optional<size_t> ICursor::CurrentRow(SQLULEN row) const {
     return Window_.Resolve(row);
 }
 
-std::unique_ptr<ICursor> CreateExecCursor(TResultSet resultSet, bool scrollable) {
-    if (scrollable) {
-        return std::make_unique<TStaticCursor>(resultSet);
-    }
-    return std::make_unique<TForwardCursor>(resultSet);
+std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet) {
+    return std::make_unique<TResultCursor>(resultSet);
 }
 
 std::unique_ptr<ICursor> CreateVirtualCursor(TColumnSchema columns, TTable table) {
