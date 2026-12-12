@@ -47,9 +47,6 @@ std::string GetString(SQLWCHAR* str, SQLINTEGER length) {
         }
     } else if (length > 0) {
         size = static_cast<size_t>(length);
-        if (str[size - 1] == 0) {
-            --size;
-        }
     } else {
         return {};
     }
@@ -58,6 +55,10 @@ std::string GetString(SQLWCHAR* str, SQLINTEGER length) {
 }
 
 std::string DecodeWideString(std::span<const SQLWCHAR> text) {
+    // Accept explicit lengths that include the terminating NUL.
+    if (!text.empty() && text.back() == 0) {
+        text = text.first(text.size() - 1);
+    }
     std::string result;
     result.reserve(text.size());
     for (size_t i = 0; i < text.size(); ++i) {

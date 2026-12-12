@@ -76,9 +76,19 @@ TEST(OdbcConvert, WideStringToYdbUtf8) {
     length = sizeof(text);
     TParamsBuilder explicitLength;
     ASSERT_EQ(ConvertParam(param, explicitLength.AddParam("$p1")), SQL_SUCCESS);
-    const auto withNul = explicitLength.Build().GetValue("$p1");
-    ASSERT_TRUE(withNul);
-    EXPECT_EQ(TValueParser(*withNul).GetUtf8(), std::string("hello\0", 6));
+    const auto explicitValue = explicitLength.Build().GetValue("$p1");
+    ASSERT_TRUE(explicitValue);
+    EXPECT_EQ(TValueParser(*explicitValue).GetUtf8(), "hello");
+
+    SQLWCHAR embedded[] = {'a', 0, 'b', 0};
+    length = sizeof(embedded);
+    param.ParameterValuePtr = embedded;
+    param.BufferLength = sizeof(embedded);
+    TParamsBuilder embeddedLength;
+    ASSERT_EQ(ConvertParam(param, embeddedLength.AddParam("$p1")), SQL_SUCCESS);
+    const auto embeddedValue = embeddedLength.Build().GetValue("$p1");
+    ASSERT_TRUE(embeddedValue);
+    EXPECT_EQ(TValueParser(*embeddedValue).GetUtf8(), std::string("a\0b", 3));
 }
 
 TEST(OdbcConvert, NumericStructConvertsToAndFromInteger) {
