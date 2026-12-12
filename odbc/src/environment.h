@@ -15,6 +15,8 @@ public:
     TEnvironment();
     ~TEnvironment();
 
+    SQLINTEGER GetOdbcVersion() const noexcept { return OdbcVersion_; }
+
     SQLRETURN SetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQLINTEGER stringLength);
     SQLRETURN GetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr);
 
