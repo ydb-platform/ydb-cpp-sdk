@@ -154,6 +154,8 @@ std::optional<TParamTypeSpec> ResolveParamType(const TBoundParam& param) {
     }
     if (param.WideTemporal == EWideTemporal::Date32 && sqlType == SQL_TYPE_DATE)
         return TParamTypeSpec{EParamType::Date32, "Date32"};
+    if (param.WideTemporal == EWideTemporal::Datetime && sqlType == SQL_TYPE_TIMESTAMP)
+        return TParamTypeSpec{EParamType::Datetime, "Datetime"};
     if (param.WideTemporal == EWideTemporal::Datetime64 && sqlType == SQL_TYPE_TIMESTAMP)
         return TParamTypeSpec{EParamType::Datetime64, "Datetime64"};
     if (param.WideTemporal == EWideTemporal::Timestamp64 && sqlType == SQL_TYPE_TIMESTAMP)

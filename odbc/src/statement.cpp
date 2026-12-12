@@ -166,7 +166,9 @@ TStatement::TStatement(TConnection* conn)
     , AppRowDesc_(conn, EDescType::AppRow)
     , AppParamDesc_(conn, EDescType::AppParam)
     , ImpRowDesc_(conn, EDescType::ImpRow, this)
-    , ImpParamDesc_(conn, EDescType::ImpParam) {}
+    , ImpParamDesc_(conn, EDescType::ImpParam) {
+    Attributes_.MetadataId = conn->GetMetadataId();
+}
 
 void TStatement::ResetDescriptor(TDescriptor& descriptor) {
     if (AppRowDescPtr_ == &descriptor) {
@@ -254,6 +256,7 @@ SQLRETURN TStatement::Execute() {
     if (!IsPrepared_ || PreparedQuery_.empty()) {
         throw TOdbcException("HY007", 0, "No prepared statement");
     }
+    ResetAtExec();
     RefreshParamBindings();
     for (SQLUSMALLINT number = 1; number <= ParamCount_; ++number) {
         const auto* record = ImpParamBindings_.FindRecord(number);
@@ -291,8 +294,6 @@ SQLRETURN TStatement::Execute() {
             return SQL_NEED_DATA;
         }
     }
-    InAtExec_ = false;
-    NeedDataParam_ = 0;
     return GetConnection().Execute(*this);
 }
 
@@ -966,7 +967,13 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
     return SQL_SUCCESS;
 }
 
-SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) {
+void TStatement::ResetAtExec() noexcept {
+    InAtExec_ = false;
+    NeedDataParam_ = 0;
+    AtExecValues_.clear();
+}
+
+SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) try {
     if (!valuePtr) {
         throw TOdbcException("HY009", 0, "Invalid use of null pointer");
     }
@@ -976,7 +983,7 @@ SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) {
     RefreshParamBindings();
     if (NeedDataParam_ != 0) {
         if (AtExecValues_.size() <= NeedDataParam_ || !AtExecValues_[NeedDataParam_].HasChunk) {
-            return AddError("HY010", 0, "SQLPutData required for the requested parameter");
+            throw TOdbcException("HY010", 0, "SQLPutData required for the requested parameter");
         }
         AtExecValues_[NeedDataParam_].Complete = true;
         NeedDataParam_ = 0;
@@ -987,12 +994,15 @@ SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) {
         *valuePtr = ParamBindings_.FindRecord(static_cast<SQLSMALLINT>(next))->DataPtr;
         return SQL_NEED_DATA;
     }
-    InAtExec_ = false;
-    Y_DEFER { AtExecValues_.clear(); };
-    return GetConnection().Execute(*this);
+    const auto result = GetConnection().Execute(*this);
+    ResetAtExec();
+    return result;
+} catch (...) {
+    ResetAtExec();
+    throw;
 }
 
-SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
+SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) try {
     if (!InAtExec_ || NeedDataParam_ == 0) {
         throw TOdbcException("HY010", 0, "Function sequence error");
     }
@@ -1054,6 +1064,9 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) {
     }
     value.HasChunk = true;
     return SQL_SUCCESS;
+} catch (...) {
+    ResetAtExec();
+    throw;
 }
 
 SQLRETURN TStatement::Cancel() {
@@ -1074,9 +1087,7 @@ SQLRETURN TStatement::Cancel() {
         ClearErrors();
         if (Cursor_ || !RemainingResultSets_.empty() || InAtExec_) {
             ClearResults();
-            InAtExec_ = false;
-            NeedDataParam_ = 0;
-            AtExecValues_.clear();
+            ResetAtExec();
         }
         SetLastReturnCode(SQL_SUCCESS);
         return SQL_SUCCESS;
@@ -1125,9 +1136,7 @@ bool TStatement::FinishExecution(bool succeeded) noexcept {
             // Disposal already cleared the cursor; don't replace the original diagnostics.
             InvalidatePreparedColumnMeta();
         }
-        InAtExec_ = false;
-        NeedDataParam_ = 0;
-        AtExecValues_.clear();
+        ResetAtExec();
     }
     return requested;
 }
@@ -1483,6 +1492,10 @@ SQLRETURN TStatement::SetStmtAttr(
                 value, Attributes_.QueryTimeoutSec, *this, "SQL_ATTR_QUERY_TIMEOUT",
                 [](SQLULEN input) { return input <= std::numeric_limits<SQLUINTEGER>::max(); });
         case SQL_ATTR_MAX_ROWS:
+            if (HasPendingResults() && ReadIntegerAttr<SQLLEN>(value) >= 0
+                && ReadIntegerAttr<SQLULEN>(value) != Attributes_.MaxRows) {
+                return AddError("01S02", 0, "Row limit unchanged while a cursor is open", SQL_SUCCESS_WITH_INFO);
+            }
             return SetCheckedAttribute<SQLLEN>(
                 value, Attributes_.MaxRows, *this, "SQL_ATTR_MAX_ROWS",
                 [](SQLLEN input) { return input >= 0; });

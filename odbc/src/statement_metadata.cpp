@@ -198,6 +198,15 @@ std::pair<std::string, bool> GetLiteralPrefix(std::string_view pattern) {
     return {prefix, false};
 }
 
+std::string_view Identifier(std::string_view value, bool metadataId) {
+    if (!metadataId) return value;
+    while (!value.empty() && value.back() == ' ') value.remove_suffix(1);
+    if (value.size() >= 2 && value.front() == '`' && value.back() == '`') {
+        return value.substr(1, value.size() - 2);
+    }
+    return value;
+}
+
 bool IsExplicitEmpty(const TMetadataArgument& value) {
     return value && value->empty();
 }
@@ -378,7 +387,7 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
     TTable table;
     for (const auto& entry : GetMetadataEntries(tableName, patternsAllowed)) {
         const auto appendColumn = [&](size_t index, const std::string& name, const TType& ydbType, bool notNull) {
-            if (columnName && !(patternsAllowed ? SqlLikeMatch(name, *columnName) : name == *columnName)) {
+            if (columnName && !(patternsAllowed ? SqlLikeMatch(name, *columnName) : name == Identifier(*columnName, true))) {
                 return;
             }
             const auto type = DescribeYdbType(ydbType);
@@ -603,7 +612,7 @@ SQLRETURN TStatement::SpecialColumns(const TMetadataArgument& catalogName,
         throw TOdbcException("HY000", 0, "Ambiguous table name");
     }
     TTable table;
-    if (!entries.empty()) {
+    if (!entries.empty() && IsTable(entries.front().Type)) {
         DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             const auto& columns = description.GetTableColumns();
             // A partial primary key cannot uniquely identify a row.
@@ -647,7 +656,7 @@ SQLRETURN TStatement::PrimaryKeys(const TMetadataArgument& catalogName,
 
     auto entries = GetMetadataEntries(tableName, false);
     TTable table;
-    if (!entries.empty()) {
+    if (!entries.empty() && IsTable(entries.front().Type)) {
         const std::string catalog = GetMetadataCatalogName(GetConnection());
         DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             SQLSMALLINT sequence = 1;
@@ -678,15 +687,13 @@ SQLRETURN TStatement::ColumnPrivileges(const std::string&, const std::string&,
 std::vector<NScheme::TSchemeEntry> TStatement::GetMetadataEntries(
     const TMetadataArgument& tableName, bool patternsAllowed) {
     std::vector<NScheme::TSchemeEntry> entries;
-    if (tableName && tableName->empty()) {
-        return entries;
-    }
-
     const std::string catalog = GetConnection().GetCatalogBinding().Catalog;
     const std::string prefix = catalog.empty() || catalog == "/" ? "/" : catalog + "/";
-    const std::string qualifiedName = tableName
-        ? (tableName->starts_with('/') ? *tableName : prefix + *tableName) : std::string{};
+    std::string qualifiedName;
     if (tableName) {
+        qualifiedName = Identifier(*tableName, Attributes_.GetMetadataId());
+        if (qualifiedName.empty()) return entries;
+        if (!qualifiedName.starts_with('/')) qualifiedName.insert(0, prefix);
         if (catalog != "/" && qualifiedName != catalog && !qualifiedName.starts_with(prefix)) {
             return entries;
         }
@@ -717,11 +724,12 @@ bool TStatement::MetadataNamespaceMatches(
     const auto matches = [](std::string_view value, std::string_view argument, bool patterns) {
         return patterns ? SqlLikeMatch(value, argument) : value == argument;
     };
-    const bool schemaMatches = !schema || matches("", *schema, schemaPatternsAllowed);
+    const bool metadataId = Attributes_.GetMetadataId() == SQL_TRUE;
+    const bool schemaMatches = !schema || matches("", Identifier(*schema, metadataId), schemaPatternsAllowed);
     if (!catalog) {
         return schemaMatches;
     }
-    std::string_view catalogArgument = *catalog;
+    std::string_view catalogArgument = Identifier(*catalog, metadataId);
     if (catalogArgument.starts_with('/')) {
         catalogArgument.remove_prefix(1);
     }

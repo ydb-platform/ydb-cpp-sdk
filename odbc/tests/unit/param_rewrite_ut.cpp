@@ -125,6 +125,14 @@ TEST(OdbcParamRewrite, KeepsNativeNamedExpressionsLocal) {
     constexpr auto sql = "PRAGMA OrderedColumns;\n$p1 /* assignment */ = 42;\nSELECT $p1";
     EXPECT_EQ(CountOdbcParams(sql), 0);
     EXPECT_EQ(RewriteParams(sql, {}).Sql, sql);
+    for (const auto query : {"$f = ($p1) -> ($p1 + 1); SELECT $f(41);",
+                             "$p1, $unused = AsTuple(42, 0); SELECT $p1;",
+                             "$f = ($a, $p1) -> { RETURN $p1 + $a; }; SELECT $f(1, 2);"}) {
+        EXPECT_EQ(CountOdbcParams(query), 0);
+        EXPECT_EQ(RewriteParams(query, {}).Sql, query);
+    }
+    EXPECT_EQ(CountOdbcParams("$f = ($p1) -> ($p1 + 1); SELECT $p1"), 1);
+    EXPECT_FALSE(RewriteParams("$f = ($p1) -> ($p1 + ?); SELECT $f(1)", {IntParam(1)}).Success);
     EXPECT_EQ(CountOdbcParams("$p999999 = $p2; SELECT $p999999"), 2);
     EXPECT_FALSE(RewriteParams("$p1 = 42; SELECT $p1, ?", {IntParam(1)}).Success);
 }

@@ -6,6 +6,7 @@ namespace NYdb::NOdbc {
 
 enum class EWideTemporal {
     None,
+    Datetime,
     Date32,
     Datetime64,
     Timestamp64,

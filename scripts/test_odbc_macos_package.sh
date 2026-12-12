@@ -26,6 +26,9 @@ touch "$driver_dir/obsolete"
 cp "$tmp/ydb-odbc.rb" "$descriptor"
 brew upgrade --cask "$cask"
 test ! -e "$driver_dir/obsolete"
+test -s "$driver_dir/licenses/RapidJSON-license.txt"
+test -s "$driver_dir/licenses/lz4-lib-LICENSE"
+test -s "$driver_dir/licenses/Protobuf-third_party-utf8_range-LICENSE"
 
 driver="$driver_dir/libydb-odbc.dylib"
 test "$(lipo -archs "$driver")" = arm64

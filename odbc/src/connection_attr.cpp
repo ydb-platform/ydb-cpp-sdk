@@ -39,6 +39,14 @@ SQLRETURN TConnectionAttributes::SetConnectAttr(
     SQLPOINTER value,
     TErrorManager& errors) {
     switch (attr) {
+        case SQL_ATTR_METADATA_ID: {
+            const auto mode = ReadIntegerAttr<SQLUINTEGER>(value);
+            if (mode != SQL_TRUE && mode != SQL_FALSE) {
+                return Diag::AddInvalidAttrValue(errors, "SQL_ATTR_METADATA_ID");
+            }
+            MetadataId_ = mode;
+            return SQL_SUCCESS;
+        }
         case SQL_ATTR_ACCESS_MODE:
             return SetAccessMode(value, errors);
         case SQL_ATTR_TXN_ISOLATION:
@@ -139,6 +147,9 @@ SQLRETURN TConnectionAttributes::SetCurrentCatalog(SQLPOINTER value, SQLINTEGER 
     NormalizeCatalogPath(catalog);
     if (catalog.empty()) {
         return Diag::AddInvalidAttrValue(errors, "SQL_ATTR_CURRENT_CATALOG");
+    }
+    if (catalog.front() != '/') {
+        catalog.insert(catalog.begin(), '/');
     }
     CurrentCatalog_ = std::move(catalog);
     return SQL_SUCCESS;

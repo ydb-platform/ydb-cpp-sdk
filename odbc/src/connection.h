@@ -86,7 +86,7 @@ public:
 
     void CloseStatementCursors();
     // Test seam for holding transaction ordering without a server-side operation.
-    std::unique_lock<std::timed_mutex> LockTransaction(TDeadline deadline = TDeadline::Max());
+    auto LockTransaction() { return std::unique_lock(TransactionMutex_); }
     SQLRETURN Execute(TStatement& statement);
     SQLRETURN EndTranFromEnvironment(SQLSMALLINT completionType);
 
@@ -97,6 +97,7 @@ public:
 
     SQLRETURN SetAutocommit(bool value);
     bool GetAutocommit() const;
+    SQLUINTEGER GetMetadataId() const { return Attributes_.GetMetadataId(); }
 
     SQLRETURN SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTEGER stringLength);
     SQLRETURN GetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr);

@@ -113,6 +113,22 @@ TEST(OdbcConvert, NumericStructConvertsToAndFromInteger) {
     EXPECT_EQ(output.val[1], 420 >> 8);
 }
 
+TEST(OdbcConvert, ApproximateNumericToNumericStruct) {
+    const TNumericFormat format{3, 1};
+    SQL_NUMERIC_STRUCT output{};
+    const auto value = TValueBuilder().Double(-42.75).Build();
+    TValueParser parser(value);
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_NUMERIC, &output, sizeof(output), nullptr, nullptr, &format),
+              SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(output.sign, 0);
+    EXPECT_EQ(output.scale, 1);
+    EXPECT_EQ(output.val[0] + 256 * output.val[1], 427);
+    EXPECT_EQ(ConvertColumn(TOdbcScalar{std::numeric_limits<double>::infinity()}, SQL_C_NUMERIC,
+                            &output, sizeof(output), nullptr), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22003");
+}
+
 TEST(OdbcConvert, CharacterResultsConvertToIntegerWithDiagnostics) {
     SQLINTEGER output = 0;
     for (const auto& [text, expected] : {
@@ -159,6 +175,35 @@ TEST(OdbcConvert, WideChunksReuseTranscodedText) {
     EXPECT_EQ(bytes, sizeof(SQLWCHAR));
 }
 
+TEST(OdbcConvert, Utf8ChunksKeepBinaryBytesAndWholeWideCharacters) {
+    const auto value = TValueBuilder().Utf8("A😀").Build();
+    TValueParser parser(value);
+    SQLLEN offset = 0, bytes = 0;
+    char data[5]{};
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_BINARY, data, 2, &bytes, &offset), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(bytes, 5);
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_BINARY, data + 2, 3, &bytes, &offset), SQL_SUCCESS);
+    EXPECT_EQ(bytes, 3);
+    EXPECT_EQ(std::string(data, 5), "A😀");
+
+    offset = 0;
+    SQLWCHAR part[3]{};
+    if constexpr (sizeof(SQLWCHAR) == 2) {
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset), SQL_SUCCESS_WITH_INFO);
+        EXPECT_EQ(part[0], 'A');
+        EXPECT_EQ(part[1], 0);
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, 2 * sizeof(SQLWCHAR), &bytes, &offset), SQL_ERROR);
+        EXPECT_STREQ(ConsumeLastConvertSqlState(), "HY090");
+        EXPECT_EQ(offset, sizeof(SQLWCHAR));
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset), SQL_SUCCESS);
+        EXPECT_EQ(part[0], 0xd83d);
+        EXPECT_EQ(part[1], 0xde00);
+    } else {
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset), SQL_SUCCESS);
+        EXPECT_EQ(part[1], 0x1f600);
+    }
+}
+
 TEST(OdbcConvert, WideDatesKeepTheFullYearAsText) {
     for (const auto& [days, expected] : {std::pair{13890172, "40000-01-01"}, {-719528, "-0001-01-01"}}) {
         const auto value = TValueBuilder().Date32(std::chrono::sys_time<TWideDays>(TWideDays(days))).Build();
@@ -180,6 +225,16 @@ TEST(OdbcConvert, TimestampConversionsReportDiscardedFields) {
     const auto midnight = builder.Build().GetValue("$p1");
     ASSERT_TRUE(midnight);
     EXPECT_EQ(TValueParser(*midnight).GetTimestamp(), TInstant::ParseIso8601("2025-01-02T00:00:00Z"));
+
+    SQL_TIMESTAMP_STRUCT ts{2025, 1, 2, 0, 0, 0, 0};
+    const TBoundParam asDate{1, SQL_C_TYPE_TIMESTAMP, SQL_TYPE_DATE, 0, 0, &ts, sizeof(ts), nullptr};
+    TParamsBuilder dates;
+    ASSERT_EQ(ConvertParam(asDate, dates.AddParam("$p1")), SQL_SUCCESS);
+    EXPECT_EQ(TValueParser(*dates.Build().GetValue("$p1")).GetDate(), TInstant::ParseIso8601("2025-01-02T00:00:00Z"));
+    ts.second = 1;
+    TParamsBuilder invalid;
+    EXPECT_EQ(ConvertParam(asDate, invalid.AddParam("$p1")), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22008");
 
     const auto timestamp = TValueBuilder().Timestamp(TInstant::ParseIso8601("2025-01-02T03:04:05.123456Z")).Build();
     TValueParser parser(timestamp);
@@ -318,6 +373,15 @@ TEST(OdbcConvert, DoubleToYdbDecimalPreservesPrecisionAndScale) {
     ASSERT_EQ(ConvertColumn(parser, SQL_C_CHAR, text, sizeof(text), &textLength), SQL_SUCCESS);
     EXPECT_EQ(textLength, 9);
     EXPECT_STREQ(text, "123.45600");
+    SQLDOUBLE output = 0;
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_DOUBLE, &output, sizeof(output), nullptr), SQL_SUCCESS);
+    EXPECT_DOUBLE_EQ(output, v);
+
+    v = 1e-12;
+    param.DecimalDigits = 12;
+    TParamsBuilder small;
+    ASSERT_EQ(ConvertParam(param, small.AddParam("$p1")), SQL_SUCCESS);
+    EXPECT_EQ(TValueParser(*small.Build().GetValue("$p1")).GetDecimal().ToString(), "0.000000000001");
 }
 
 TEST(OdbcConvert, DecimalConversionDiagnostics) {
