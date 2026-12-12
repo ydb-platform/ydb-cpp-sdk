@@ -54,13 +54,17 @@ std::string GetString(SQLWCHAR* str, SQLINTEGER length) {
         return {};
     }
 
+    return DecodeWideString({str, size});
+}
+
+std::string DecodeWideString(std::span<const SQLWCHAR> text) {
     std::string result;
-    result.reserve(size);
-    for (size_t i = 0; i < size; ++i) {
-        uint32_t codePoint = str[i];
+    result.reserve(text.size());
+    for (size_t i = 0; i < text.size(); ++i) {
+        uint32_t codePoint = text[i];
         if (codePoint >= 0xd800 && codePoint <= 0xdbff) {
-            if (i + 1 < size && str[i + 1] >= 0xdc00 && str[i + 1] <= 0xdfff) {
-                codePoint = 0x10000 + ((codePoint - 0xd800) << 10) + (str[++i] - 0xdc00);
+            if (i + 1 < text.size() && text[i + 1] >= 0xdc00 && text[i + 1] <= 0xdfff) {
+                codePoint = 0x10000 + ((codePoint - 0xd800) << 10) + (text[++i] - 0xdc00);
             } else {
                 codePoint = 0xfffd;
             }

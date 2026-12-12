@@ -78,8 +78,11 @@ TYdbTypeInfo DescribeYdbType(const TType& type) {
         if (it != PrimitiveSpecs.end()) {
             info.SqlType = it->SqlType;
             info.ColumnSize = type == EPrimitiveType::Uint64 ? 20 : GetColumnSize(info.SqlType);
-            if (type == EPrimitiveType::Datetime) {
-                info.ColumnSize = 19;
+            if (info.SqlType == SQL_TYPE_TIMESTAMP) {
+                const bool fractional = type == EPrimitiveType::Timestamp
+                    || type == EPrimitiveType::Timestamp64 || type == EPrimitiveType::TzTimestamp;
+                info.ColumnSize = fractional ? 26 : 19;
+                info.DecimalDigits = fractional ? 6 : 0;
             }
             if (it->Integer) {
                 info.Unsigned = it->Unsigned;

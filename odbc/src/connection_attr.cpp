@@ -13,19 +13,8 @@ bool IsKnownTxnIsolation(SQLUINTEGER txnIsolation) {
         || txnIsolation == SQL_TXN_SERIALIZABLE;
 }
 
-std::optional<NQuery::TTxSettings::ETransactionMode> ResolveTxMode(SQLUINTEGER accessMode, SQLUINTEGER txnIsolation) {
-    if (accessMode == SQL_MODE_READ_ONLY) {
-        return NQuery::TTxSettings::TS_SNAPSHOT_RO;
-    }
-
-    switch (txnIsolation) {
-        case SQL_TXN_REPEATABLE_READ:
-            return NQuery::TTxSettings::TS_SNAPSHOT_RW;
-        case SQL_TXN_SERIALIZABLE:
-            return NQuery::TTxSettings::TS_SERIALIZABLE_RW;
-        default:
-            return std::nullopt;
-    }
+bool IsSupportedTxnIsolation(SQLUINTEGER accessMode, SQLUINTEGER txnIsolation) {
+    return accessMode == SQL_MODE_READ_ONLY || txnIsolation == SQL_TXN_SERIALIZABLE;
 }
 
 } // namespace Tx
@@ -84,6 +73,13 @@ SQLRETURN TConnectionAttributes::GetConnectAttr(
         *static_cast<SQLUINTEGER*>(value) = Autocommit_ ? SQL_AUTOCOMMIT_ON : SQL_AUTOCOMMIT_OFF;
         return SQL_SUCCESS;
     }
+    if (attr == SQL_ATTR_LOGIN_TIMEOUT && !LoginTimeout_) {
+        *static_cast<SQLUINTEGER*>(value) = 0;
+        if (stringLengthPtr) {
+            *stringLengthPtr = sizeof(SQLUINTEGER);
+        }
+        return SQL_SUCCESS;
+    }
     if (attr == SQL_ATTR_CURRENT_CATALOG) {
         return Diag::WriteString<Diag::EStringWriteMode::ConnectionAttribute>(
             &errors, CurrentCatalog_, value, bufferLength, stringLengthPtr);
@@ -105,8 +101,7 @@ SQLRETURN TConnectionAttributes::SetAccessMode(SQLPOINTER value, TErrorManager& 
     if (mode != SQL_MODE_READ_WRITE && mode != SQL_MODE_READ_ONLY) {
         return Diag::AddInvalidAttrValue(errors, "SQL_ATTR_ACCESS_MODE");
     }
-    auto txMode = Tx::ResolveTxMode(mode, TxnIsolation_);
-    if (!txMode) {
+    if (!Tx::IsSupportedTxnIsolation(mode, TxnIsolation_)) {
         return errors.AddError(
             "HYC00",
             0,
@@ -123,8 +118,11 @@ SQLRETURN TConnectionAttributes::SetTxnIsolation(SQLPOINTER value, TErrorManager
     if (!Tx::IsKnownTxnIsolation(isolation)) {
         return Diag::AddInvalidAttrValue(errors, "SQL_ATTR_TXN_ISOLATION");
     }
-    auto txMode = Tx::ResolveTxMode(AccessMode_, isolation);
-    if (!txMode) {
+    if (AccessMode_ == SQL_MODE_READ_WRITE && isolation == SQL_TXN_REPEATABLE_READ) {
+        TxnIsolation_ = SQL_TXN_SERIALIZABLE;
+        return errors.AddError("01S02", 0, "Using SERIALIZABLE for read-write transactions", SQL_SUCCESS_WITH_INFO);
+    }
+    if (!Tx::IsSupportedTxnIsolation(AccessMode_, isolation)) {
         return errors.AddError("HYC00", 0, "SQL_ATTR_TXN_ISOLATION value is not supported");
     }
     TxnIsolation_ = isolation;
@@ -148,18 +146,12 @@ SQLUINTEGER TConnectionAttributes::GetSupportedTxnIsolationOptions() const {
     return AccessMode_ == SQL_MODE_READ_ONLY
         ? SQL_TXN_READ_UNCOMMITTED | SQL_TXN_READ_COMMITTED
             | SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE
-        : SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE;
+        : SQL_TXN_SERIALIZABLE;
 }
 
 NQuery::TTxSettings TConnectionAttributes::MakeTxSettings() const {
-    const auto mode = Tx::ResolveTxMode(AccessMode_, TxnIsolation_);
-    if (mode == NQuery::TTxSettings::TS_SNAPSHOT_RO) {
-        return NQuery::TTxSettings::SnapshotRO();
-    }
-    if (mode == NQuery::TTxSettings::TS_SNAPSHOT_RW) {
-        return NQuery::TTxSettings::SnapshotRW();
-    }
-    return NQuery::TTxSettings::SerializableRW();
+    return AccessMode_ == SQL_MODE_READ_ONLY
+        ? NQuery::TTxSettings::SnapshotRO() : NQuery::TTxSettings::SerializableRW();
 }
 
 TConnectionAttributes::TCatalogBinding TConnectionAttributes::BuildCatalogBinding(const std::string& database) const {

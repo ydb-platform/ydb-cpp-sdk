@@ -371,6 +371,36 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
     const std::string catalog = GetMetadataCatalogName(GetConnection());
     TTable table;
     for (const auto& entry : GetMetadataEntries(tableName, patternsAllowed)) {
+        const auto appendColumn = [&](size_t index, const std::string& name, const TType& ydbType, bool notNull) {
+            if (columnName && !(patternsAllowed ? SqlLikeMatch(name, *columnName) : name == *columnName)) {
+                return;
+            }
+            const auto type = DescribeYdbType(ydbType);
+            notNull = notNull || type.Nullable == SQL_NO_NULLS;
+            table.push_back({
+                catalog, Null(), GetMetadataTableName(entry.Name), name, I(type.SqlType),
+                type.TypeName, GetColumnSize(type), GetBufferLength(type), Maybe(type.DecimalDigits),
+                Maybe(type.Radix), I(notNull ? SQL_NO_NULLS : SQL_NULLABLE), Null(), Null(),
+                GetSqlDataType(type.SqlType), GetDateTimeSub(type.SqlType),
+                GetCharOctetLength(type), I(static_cast<SQLINTEGER>(index + 1)),
+                std::string(notNull ? "NO" : "YES"),
+            });
+        };
+        if (entry.Type == EEntry::View) {
+            std::string query = "SELECT * FROM `";
+            for (const char ch : entry.Name) {
+                if (ch == '`' || ch == '\\') {
+                    query.push_back('\\');
+                }
+                query.push_back(ch);
+            }
+            const auto schema = ReadQuerySchema(query + "` LIMIT 0");
+            const auto& columns = schema.GetColumnsMeta();
+            for (size_t index = 0; index < columns.size(); ++index) {
+                appendColumn(index, columns[index].Name, columns[index].Type, false);
+            }
+            continue;
+        }
         if (!IsTable(entry.Type) && entry.Type != EEntry::SysView) {
             continue;
         }
@@ -378,23 +408,7 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
             const auto& columns = description.GetTableColumns();
             for (size_t index = 0; index < columns.size(); ++index) {
                 const auto& column = columns[index];
-                const bool matches = !columnName
-                    || (patternsAllowed ? SqlLikeMatch(column.Name, *columnName)
-                                        : column.Name == *columnName);
-                if (!matches) {
-                    continue;
-                }
-                const TYdbTypeInfo type = DescribeYdbType(column.Type);
-                const TOdbcScalar size = GetColumnSize(type);
-                const bool notNull = ColumnIsNotNull(column, type);
-                table.push_back({
-                    catalog, Null(), GetMetadataTableName(entry.Name), column.Name, I(type.SqlType),
-                    type.TypeName, size, GetBufferLength(type), Maybe(type.DecimalDigits),
-                    Maybe(type.Radix), I(notNull ? SQL_NO_NULLS : SQL_NULLABLE), Null(), Null(),
-                    GetSqlDataType(type.SqlType), GetDateTimeSub(type.SqlType),
-                    GetCharOctetLength(type), I(static_cast<SQLINTEGER>(index + 1)),
-                    std::string(notNull ? "NO" : "YES"),
-                });
+                appendColumn(index, column.Name, column.Type, column.NotNull.value_or(false));
             }
         });
     }

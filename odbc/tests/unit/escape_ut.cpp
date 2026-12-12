@@ -54,7 +54,13 @@ TEST(OdbcEscapeRewrite, OutputCallBecomesPlainCall) {
 }
 
 TEST(OdbcEscapeRewrite, EscapeClause) {
-    EXPECT_EQ(RewriteOdbcEscapes("LIKE 'a%' {escape '\\'}"), "LIKE 'a%'  ESCAPE '\\'");
+    EXPECT_EQ(RewriteOdbcEscapes("LIKE 'a%' {escape '\\'}"), "LIKE 'a%'  ESCAPE '\\\\'");
+}
+
+TEST(OdbcEscapeRewrite, QuotesLikeEscapeForTheActiveLexer) {
+    EXPECT_EQ(RewriteOdbcEscapes("--!ansi_lexer\n" R"(SELECT x LIKE y {escape '\'})"),
+              "--!ansi_lexer\n" R"(SELECT x LIKE y  ESCAPE '\')");
+    EXPECT_EQ(RewriteOdbcEscapes("SELECT x LIKE y {escape ''''}"), "SELECT x LIKE y  ESCAPE ''''");
 }
 
 TEST(OdbcEscapeRewrite, ConvertOdbcToYqlCast) {

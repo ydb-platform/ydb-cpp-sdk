@@ -5,6 +5,7 @@
 #include "odbc_compat.h"
 
 #include <map>
+#include <span>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -15,6 +16,7 @@ namespace NYdb::NOdbc {
 std::string GetString(SQLCHAR* str, SQLINTEGER length);
 
 std::string GetString(SQLWCHAR* str, SQLINTEGER length);
+std::string DecodeWideString(std::span<const SQLWCHAR> text);
 
 bool StartsWithPrefix(const char* s, size_t sLen, const char* prefix, size_t prefixLen);
 

@@ -46,11 +46,7 @@ int main(int argc, char** argv) {
     Check(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_HANDLE_ENV, env, "SQLAllocHandle(DBC)");
     if (loadOnly) {
         // Verify that the driver manager loaded our driver without contacting YDB.
-        std::string connection(argv[1]);
-        if (!connection.empty() && connection.back() != ';') {
-            connection += ';';
-        }
-        connection += "AuthMode=odbc-smoke-invalid";
+        std::string connection = std::string("AuthMode=odbc-smoke-invalid;") + argv[1];
         const auto result = SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(&connection.front()),
                                               SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
         SQLCHAR state[6]{};

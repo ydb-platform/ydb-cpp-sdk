@@ -235,7 +235,7 @@ TConnectionParameters ParseAndNormalizeConnectionString(
             ignoredAttributes.push_back(key);
             continue;
         }
-        parameters[std::string(spec->Canonical)] = value;
+        parameters.try_emplace(std::string(spec->Canonical), value);
     }
     return parameters;
 }
