@@ -245,6 +245,7 @@ struct TSqlScanner {
     }
 
     size_t FindPrologueEnd(size_t pos, size_t end) const {
+        if (pos < end && Sql_[pos] == ';') return pos;
         if (StartsWithKeyword(Sql_, pos, "DEFINE")) {
             return FindDefineEnd(pos + 6, end);
         }
@@ -453,7 +454,9 @@ struct TSqlScanner {
         if (type < end && (Sql_[type] == '<' || Sql_[type] == '(')) {
             const size_t close = FindClose(type, end, Sql_[type], Sql_[type] == '<' ? '>' : ')');
             if (close == std::string_view::npos) return pos;
+            const bool composite = Sql_[type] == '<';
             type = SkipSqlTrivia(close + 1, end);
+            if (composite && (type == end || Sql_[type] != '?')) return close + 1;
         }
         return type < end && Sql_[type] == '?' ? type + 1 : pos;
     }
@@ -699,7 +702,7 @@ std::optional<bool> GetDeclaredParamOptionality(
         if (semicolon == std::string_view::npos) {
             break;
         }
-        size_t token = scanner.SkipSqlTrivia(pos + (isDeclare ? 7 : 6), semicolon);
+        size_t token = isDeclare ? scanner.SkipSqlTrivia(pos + 7, semicolon) : semicolon;
         if (isDeclare && semicolon - token >= param.size()
             && sql.substr(token, param.size()) == param
             && (token + param.size() == semicolon
@@ -941,6 +944,10 @@ std::optional<std::string> BuildParamMetadataQuery(
                 }
                 if (!clause(tail)) return std::nullopt;
             }
+        }
+        if (is(i, "CAST") && is(i + 1, "(") && is(i + 3, "AS") && is(i + 5, ")")
+            && (is(i + 4, "Date32") || is(i + 4, "Datetime64") || is(i + 4, "Timestamp64"))) {
+            assign(tokens[i + 2].Parameter, "CAST(NULL AS " + std::string(tokens[i + 4].Text) + ")");
         }
         if (is(i, "JOIN") || (is(i, "SELECT") && i != body)) {
             return std::nullopt;

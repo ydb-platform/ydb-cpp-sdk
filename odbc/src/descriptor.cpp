@@ -197,6 +197,7 @@ SQLRETURN TDescriptor::GetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
         case SQL_DESC_DISPLAY_SIZE:
             return WriteScalar(value, GetDisplaySize(record->Type, record->Length, record->Unsigned));
         case SQL_DESC_BASE_COLUMN_NAME:
+            return Diag::WriteString<Diag::EStringWriteMode::Descriptor>(this, "", value, bufferLength, lengthPtr);
         case SQL_DESC_NAME:
             return Diag::WriteString<Diag::EStringWriteMode::Descriptor>(
                 this, record->Name, value, bufferLength, lengthPtr);

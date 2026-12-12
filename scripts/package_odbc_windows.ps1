@@ -25,6 +25,7 @@ try {
     cmake --install "$repo/build" --prefix $stage --component ydb-odbc
     Copy-Item "$repo/LICENSE" $stage
     Copy-Item "$repo/odbc/packaging/register_windows.ps1" "$stage/register.ps1"
+    Copy-Item "$repo/odbc/packaging/add-dsn.ps1" $stage
     @'
 # YDB ODBC driver for Windows x64
 
@@ -127,14 +128,7 @@ contains the driver, SDK and build recipes needed to relink with changes.
             throw 'The failed upgrade changed the installed driver.'
         }
 
-        New-Item -Path $dsnKey -Force | Out-Null
-        if (-not (Test-Path -LiteralPath $dsnList)) {
-            New-Item -Path $dsnList | Out-Null
-        }
-        Set-ItemProperty -LiteralPath $dsnKey -Name Driver -Value $dll
-        Set-ItemProperty -LiteralPath $dsnKey -Name Endpoint -Value $endpoint
-        Set-ItemProperty -LiteralPath $dsnKey -Name Database -Value $database
-        Set-ItemProperty -LiteralPath $dsnList -Name $name -Value 'YDB'
+        & (Join-Path $installed 'add-dsn.ps1') -Name $name -Endpoint $endpoint -Database $database
 
         choco upgrade ydb-odbc "--version=$version" "--source=$work" --yes --no-progress
         if (Test-Path -LiteralPath $obsolete) {

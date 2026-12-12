@@ -571,7 +571,8 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
             stmt, SQL_HANDLE_STMT);
         date.year = timestamp.year = wide ? 1960 : 2024;
         timestamp.fraction = timestampType.starts_with("Datetime") ? 0 : 123456000;
-        const std::string insert = "INSERT INTO " + table + "(d,ts) VALUES(?,?)";
+        const std::string insert = "INSERT INTO " + table + "(d,ts) VALUES("
+            + (timestampType == "Timestamp64" ? "CAST(? AS Date32),CAST(? AS Timestamp64))" : "?,?)");
         CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)insert.c_str(), SQL_NTS), stmt, SQL_HANDLE_STMT);
         CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_TYPE_DATE, SQL_TYPE_DATE,
             10, 0, &date, sizeof(date), &dateLength), stmt, SQL_HANDLE_STMT);

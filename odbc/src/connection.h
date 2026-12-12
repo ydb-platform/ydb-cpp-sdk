@@ -46,6 +46,7 @@ private:
     std::unique_ptr<TYdbState> Ydb_;
     std::optional<TDriverConfig> DriverConfig_;
     std::optional<NQuery::TTransaction> Tx_;
+    bool TxOutcomeUnknown_ = false;
 
     std::string Database_;
     std::string ServerName_;
