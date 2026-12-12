@@ -1,6 +1,6 @@
 # YDB ODBC driver
 
-Release assets include an Ubuntu 24.04 amd64 `.deb`, a Windows x64 `.zip`, and a macOS arm64 `.pkg`.
+Release assets include an Ubuntu 24.04 amd64 `.deb`, a Windows x64 Chocolatey `.nupkg` and `.zip`, and a macOS arm64 `.pkg`.
 
 ## Install and build
 
@@ -10,7 +10,16 @@ The Ubuntu package registers the driver with unixODBC.
 sudo apt install ./ydb-odbc_*.deb
 ```
 
-On Windows, extract the ZIP to its installation directory and run `.\register.ps1` from an elevated x64 PowerShell. Use `Driver={YDB}` in the connection string. Run the script with `-Unregister` before removing the extracted files.
+On Windows x64, download the `.nupkg` from GitHub Releases. Run these commands from its directory in elevated x64 PowerShell.
+
+```powershell
+choco install ydb-odbc --source="$PWD"
+# After downloading a newer .nupkg:
+choco upgrade ydb-odbc --source="$PWD"
+choco uninstall ydb-odbc
+```
+
+Chocolatey registers the driver as `YDB`. For manual installation, extract the ZIP and run `.\register.ps1`. Run it with `-Unregister` before deleting the ZIP installation or switching it to Chocolatey.
 
 On macOS, the installer registers the driver with iODBC and creates the `YDB` system DSN.
 
@@ -27,18 +36,6 @@ driver="$(brew --prefix ydb-platform/ydb-cpp-sdk/ydb-odbc)/lib/libydb-odbc.dylib
 "$(brew --prefix libiodbc)/bin/iodbctest" \
   "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local;AuthMode=Anonymous"
 ```
-
-On Windows x64, the vcpkg overlay builds the DLL from the SDK checkout. Use Visual Studio 2022 with the C++ and Clang tools and run these commands from the repository root in elevated x64 PowerShell.
-
-```powershell
-$root = "$PWD/build/vcpkg-odbc"
-vcpkg install ydb-odbc:x64-windows-static --classic `
-  "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
-$prefix = "$root/x64-windows-static"
-& "$prefix/share/ydb-odbc/register.ps1" -DriverPath "$prefix/bin/ydb-odbc.dll"
-```
-
-Run the registration command with `-Unregister` before removing the port. Use a fresh install directory when switching source versions.
 
 For managed Windows deployment, IT can install the ZIP through an [App Control managed installer](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/configure-authorized-apps-deployed-with-a-managed-installer) or create [hash allow rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-path-based-rules) for the extracted DLL and any registration script governed by policy. Regenerate hash rules when the files change.
 
@@ -126,7 +123,7 @@ Independent connections and autocommit statements can run concurrently. Calls on
 
 ## CI coverage
 
-[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. Linux runs a query against YDB. Windows and macOS check driver loading through the platform driver manager.
+[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. Linux runs a query against YDB. Windows tests Chocolatey install, upgrade, uninstall, and driver loading by name and DSN. macOS checks driver loading through iODBC.
 
 [Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 25.2–25.4, 26.1–26.3 and trunk. Authentication runs on 26.3 and trunk.
 
