@@ -380,8 +380,15 @@ struct TSqlScanner {
                 Append("1970-01-01T");
             }
             AppendDecoded(valueBegin, valueEnd, !EqualNoCase(keyword, "d"));
-            Append(EqualNoCase(keyword, "d") ? "'s AS Date)"
-                : EqualNoCase(keyword, "t") ? "'s AS Datetime)" : "'s AS Timestamp)");
+            const auto year = Sql_.substr(valueBegin, 4);
+            const bool wide = year < "1970" || year >= "2106";
+            if (EqualNoCase(keyword, "d")) {
+                Append(wide ? "'s AS Date32)" : "'s AS Date)");
+            } else if (EqualNoCase(keyword, "t")) {
+                Append("'s AS Datetime)");
+            } else {
+                Append(wide ? "'s AS Timestamp64)" : "'s AS Timestamp)");
+            }
         }
         pos = close + 1;
         return true;
@@ -434,6 +441,21 @@ struct TSqlScanner {
         Append(')');
         pos = close + 1;
         return true;
+    }
+
+    // Only skip a postfix '?' in a type position. A comparison such as x > ? still binds.
+    size_t SkipOptionalType(size_t pos, size_t end) const {
+        if (!StartsWithKeyword(Sql_, pos, "AS")) return pos;
+        size_t type = SkipSqlTrivia(pos + 2, end);
+        if (type >= end || !std::isalpha(static_cast<unsigned char>(Sql_[type]))) return pos;
+        while (type < end && (std::isalnum(static_cast<unsigned char>(Sql_[type])) || Sql_[type] == '_')) ++type;
+        type = SkipSqlTrivia(type, end);
+        if (type < end && (Sql_[type] == '<' || Sql_[type] == '(')) {
+            const size_t close = FindClose(type, end, Sql_[type], Sql_[type] == '<' ? '>' : ')');
+            if (close == std::string_view::npos) return pos;
+            type = SkipSqlTrivia(close + 1, end);
+        }
+        return type < end && Sql_[type] == '?' ? type + 1 : pos;
     }
 
     bool IsQuestionMark(size_t pos) const {
@@ -521,6 +543,14 @@ struct TSqlScanner {
                         statementStart = true;
                         continue;
                     }
+                }
+            }
+            if (parameters && (Sql_[pos] == 'A' || Sql_[pos] == 'a')) {
+                const auto next = SkipOptionalType(pos, end);
+                if (next != pos) {
+                    Append(Sql_.substr(pos, next - pos));
+                    pos = next;
+                    continue;
                 }
             }
             if (parameters && Sql_[pos] == '(' && ScanLambda(pos, end)) {

@@ -15,6 +15,20 @@ protected:
     std::unique_lock<std::mutex> Lock_ = Descriptor_.LockOperation();
 };
 
+TEST(OdbcConnection, EffectiveLoginTimeoutAndIsolation) {
+    TConnection connection;
+    SQLUINTEGER timeout = 0;
+    ASSERT_EQ(connection.GetConnectAttr(SQL_ATTR_LOGIN_TIMEOUT, &timeout, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(timeout, NQuery::TCreateSessionSettings{}.ClientTimeout_.Seconds());
+    ASSERT_EQ(connection.SetConnectAttr(SQL_ATTR_LOGIN_TIMEOUT, nullptr, 0), SQL_SUCCESS);
+    ASSERT_EQ(connection.GetConnectAttr(SQL_ATTR_LOGIN_TIMEOUT, &timeout, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(timeout, 0);
+    ASSERT_EQ(connection.SetConnectAttr(SQL_ATTR_ACCESS_MODE, (SQLPOINTER)SQL_MODE_READ_ONLY, 0), SQL_SUCCESS);
+    EXPECT_EQ(connection.MakeTxSettings().GetMode(), NQuery::TTxSettings::TS_SERIALIZABLE_RW);
+    ASSERT_EQ(connection.SetConnectAttr(SQL_ATTR_TXN_ISOLATION, (SQLPOINTER)SQL_TXN_REPEATABLE_READ, 0), SQL_SUCCESS);
+    EXPECT_EQ(connection.MakeTxSettings().GetMode(), NQuery::TTxSettings::TS_SNAPSHOT_RO);
+}
+
 TEST_F(TOdbcDescriptor, BindTypeUsesDescriptorFieldWidth) {
     alignas(SQLULEN) SQLUINTEGER fields[] = {99, 123};
     ASSERT_EQ(Descriptor_.SetDescField(0, SQL_DESC_BIND_TYPE, reinterpret_cast<SQLPOINTER>(64), 0), SQL_SUCCESS);
@@ -182,9 +196,9 @@ TEST(OdbcStatement, TimeoutAndSkippedExecutionDiscardStreamedData) {
     ASSERT_EQ(statement.Execute(), SQL_NEED_DATA);
     ASSERT_EQ(statement.ParamData(&token), SQL_NEED_DATA);
     ASSERT_EQ(statement.PutData(data, SQL_NTS), SQL_SUCCESS);
-    operation = SQL_PARAM_IGNORE;
+    operation = SQL_ROW_UPDATED;
     ASSERT_EQ(statement.ParamData(&token), SQL_SUCCESS);
-    operation = SQL_PARAM_PROCEED;
+    operation = SQL_ROW_SUCCESS_WITH_INFO;
     EXPECT_EQ(statement.Execute(), SQL_NEED_DATA);
 }
 

@@ -2,6 +2,7 @@
 
 #include <cctype>
 #include <cstdint>
+#include <cstdio>
 
 namespace NYdb::NOdbc {
 
@@ -17,6 +18,17 @@ void TrimInPlace(std::string& value) {
 }
 
 } // namespace
+
+std::string FormatDbmsVersion(const std::string& version) {
+    unsigned major = 0, minor = 0, patch = 0;
+    const auto format = version.starts_with("stable-") ? "stable-%2u-%2u-%4u" : "%2u.%2u.%4u";
+    if (std::sscanf(version.c_str(), format, &major, &minor, &patch) < 2) {
+        return "00.00.0000 " + version;
+    }
+    char prefix[32];
+    std::snprintf(prefix, sizeof(prefix), "%02u.%02u.%04u", major, minor, patch);
+    return std::string(prefix) + " " + version;
+}
 
 std::string GetString(SQLCHAR* str, SQLINTEGER length) {
     if (!str) {

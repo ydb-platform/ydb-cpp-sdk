@@ -33,8 +33,9 @@ constexpr std::array TypeSpecs{
     TSqlTypeSpec{SQL_TYPE_TIMESTAMP, "TIMESTAMP", EParamType::Timestamp, "Timestamp", 26, true},
 };
 
-std::optional<TParamTypeSpec> UnsignedType(SQLSMALLINT sqlType, SQLSMALLINT cType) {
-    if (cType != SQL_C_UTINYINT && cType != SQL_C_USHORT
+std::optional<TParamTypeSpec> UnsignedType(SQLSMALLINT sqlType, const TBoundParam& param) {
+    const auto cType = param.ValueType;
+    if (!param.Unsigned && cType != SQL_C_UTINYINT && cType != SQL_C_USHORT
         && cType != SQL_C_ULONG && cType != SQL_C_UBIGINT) {
         return std::nullopt;
     }
@@ -160,7 +161,7 @@ std::optional<TParamTypeSpec> ResolveParamType(const TBoundParam& param) {
         return TParamTypeSpec{EParamType::Datetime64, "Datetime64"};
     if (param.WideTemporal == EWideTemporal::Timestamp64 && sqlType == SQL_TYPE_TIMESTAMP)
         return TParamTypeSpec{EParamType::Timestamp64, "Timestamp64"};
-    if (auto type = UnsignedType(sqlType, param.ValueType)) {
+    if (auto type = UnsignedType(sqlType, param)) {
         return type;
     }
     if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC) {

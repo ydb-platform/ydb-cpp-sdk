@@ -13,6 +13,7 @@
 
 namespace NYdb::NOdbc {
 
+std::string FormatDbmsVersion(const std::string& version);
 std::string GetString(SQLCHAR* str, SQLINTEGER length);
 
 std::string GetString(SQLWCHAR* str, SQLINTEGER length);

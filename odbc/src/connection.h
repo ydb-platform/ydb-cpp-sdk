@@ -104,6 +104,7 @@ public:
     NQuery::TTxSettings MakeTxSettings() const;
 
     std::string WrapQueryForCurrentCatalog(const std::string& sql) const;
+    bool UsesAnsiSql() const { return AnsiSql_; }
     std::string PrepareSql(std::string sql) const;
     TConnectionAttributes::TCatalogBinding GetCatalogBinding() const;
     const std::string& GetDbmsVersion();

@@ -201,8 +201,17 @@ jobs:
       - name: Publish report to GitHub Pages
         id: pages
         working-directory: pages
-        env: {DESTINATION: 'reports/odbc/pr-${{ github.event.pull_request.number }}'}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT_SHA: ${{ needs.build.outputs.target_sha }}
         run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq 'if .merged then .merge_commit_sha else .head.sha end')
+          if [[ "$REPORT_SHA" != "$current" ]]; then
+            echo stale=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DESTINATION="reports/odbc/pr-$PR"
           if test -d "$GITHUB_WORKSPACE/report/html"; then
             rm -rf "$DESTINATION" && mkdir -p "$DESTINATION"
             cp -a "$GITHUB_WORKSPACE/report/html/." "$DESTINATION/"
@@ -214,6 +223,7 @@ jobs:
             echo available=true >> "$GITHUB_OUTPUT"
           fi
       - name: Add report link to pull request
+        if: steps.pages.outputs.stale != 'true'
         continue-on-error: true
         uses: actions/github-script@v7
         env:
