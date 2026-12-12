@@ -117,6 +117,38 @@ TEST(OdbcConvert, CharacterResultsConvertToIntegerWithDiagnostics) {
     EXPECT_EQ(output, 42);
 }
 
+TEST(OdbcConvert, CharacterResultsConvertToTemporalStructs) {
+    const auto value = TValueBuilder().Utf8("2026-01-02 03:04:05.123456789").Build();
+    TValueParser parser(value);
+    SQL_TIMESTAMP_STRUCT timestamp{};
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_TYPE_TIMESTAMP, &timestamp, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(timestamp.fraction, 123456789U);
+    SQL_DATE_STRUCT date{};
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_TYPE_DATE, &date, 0, nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(date.year, 2026);
+    EXPECT_EQ(date.month, 1);
+    EXPECT_EQ(date.day, 2);
+    const auto invalid = TValueBuilder().Utf8("2026-02-31").Build();
+    TValueParser invalidParser(invalid);
+    EXPECT_EQ(ConvertColumn(invalidParser, SQL_C_TYPE_DATE, &date, 0, nullptr), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22018");
+}
+
+TEST(OdbcConvert, WideChunksReuseTranscodedText) {
+    const auto value = TValueBuilder().Utf8("A中B").Build();
+    TValueParser parser(value);
+    SQLLEN offset = 0, bytes = 0;
+    SQLWCHAR part[3] = {};
+    TWideDataCache cache;
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset, nullptr, &cache), SQL_SUCCESS_WITH_INFO);
+    ASSERT_TRUE(cache);
+    EXPECT_EQ(part[1], 0x4e2d);
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset, nullptr, &cache), SQL_SUCCESS);
+    EXPECT_EQ(part[0], 'B');
+    EXPECT_EQ(bytes, sizeof(SQLWCHAR));
+}
+
 TEST(OdbcConvert, TimestampConversionsReportDiscardedFields) {
     SQL_DATE_STRUCT input{2025, 1, 2};
     TParamsBuilder builder;
@@ -287,6 +319,17 @@ TEST(OdbcConvert, DecimalConversionDiagnostics) {
     EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
     EXPECT_EQ(integer, 12);
     EXPECT_EQ(offset, -1);
+}
+
+TEST(OdbcConvert, DecimalSpecialValuesDoNotGetFractionalPadding) {
+    for (const char* text : {"nan", "inf", "-inf"}) {
+        SCOPED_TRACE(text);
+        const auto value = TValueBuilder().Decimal(TDecimalValue(text, 5, 2)).Build();
+        TValueParser parser(value);
+        char output[16] = {};
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_CHAR, output, sizeof(output), nullptr), SQL_SUCCESS);
+        EXPECT_STREQ(output, text);
+    }
 }
 
 TEST(OdbcConvert, UnindicatedCharacterParametersAreNullTerminated) {

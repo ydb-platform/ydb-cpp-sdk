@@ -807,12 +807,6 @@ TEST(StatementApi, PreparedResultMetadataBeforeExecute) {
     CHECK_ODBC_OK(SQLPrepare(stmt,
         (SQLCHAR*)"select * from (select 1 as value);", SQL_NTS),
         stmt, SQL_HANDLE_STMT);
-    // iODBC caches the implicit descriptor handle at statement allocation and
-    // answers SQLGetStmtAttr from that proxy without calling the driver again.
-    // Discover the lazy schema through SQLNumResultCols before inspecting the
-    // same driver's implementation descriptor through the proxy.
-    CHECK_ODBC_OK(SQLNumResultCols(stmt, &columnCount), stmt, SQL_HANDLE_STMT);
-    ASSERT_EQ(columnCount, 1);
     SQLHDESC ird = SQL_NULL_HDESC;
     CHECK_ODBC_OK(SQLGetStmtAttr(stmt, SQL_ATTR_IMP_ROW_DESC, &ird, 0, nullptr),
         stmt, SQL_HANDLE_STMT);
@@ -820,6 +814,11 @@ TEST(StatementApi, PreparedResultMetadataBeforeExecute) {
     CHECK_ODBC_OK(SQLGetDescField(
         ird, 0, SQL_DESC_COUNT, &descriptorCount, 0, nullptr), ird, SQL_HANDLE_DESC);
     EXPECT_EQ(descriptorCount, 1);
+    SQLLEN transferLength = 0;
+    CHECK_ODBC_OK(SQLGetDescField(ird, 1, SQL_DESC_OCTET_LENGTH, &transferLength, 0, nullptr), ird, SQL_HANDLE_DESC);
+    EXPECT_EQ(transferLength, sizeof(SQLINTEGER));
+    CHECK_ODBC_OK(SQLNumResultCols(stmt, &columnCount), stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(columnCount, 1);
     std::memset(columnName, 0, sizeof(columnName));
     CHECK_ODBC_OK(SQLDescribeCol(
         stmt, 1, reinterpret_cast<SQLCHAR*>(columnName), sizeof(columnName), &nameLength,
@@ -1072,16 +1071,16 @@ TEST(StatementApi, RowCount) {
     EXPECT_EQ(rowCount, legacyCounts ? -1 : 1);
     SQLFreeStmt(stmt, SQL_CLOSE);
 
-    CHECK_ODBC_OK(SQLExecDirect(stmt,
+    EXPECT_EQ(SQLExecDirect(stmt,
         (SQLCHAR*)"DELETE FROM row_count_test WHERE id = 100",
-        SQL_NTS), stmt, SQL_HANDLE_STMT);
+        SQL_NTS), legacyCounts ? SQL_SUCCESS : SQL_NO_DATA);
     CHECK_ODBC_OK(SQLRowCount(stmt, &rowCount), stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(rowCount, legacyCounts ? -1 : 0);
     SQLFreeStmt(stmt, SQL_CLOSE);
 
-    CHECK_ODBC_OK(SQLExecDirect(stmt,
+    EXPECT_EQ(SQLExecDirect(stmt,
         (SQLCHAR*)"UPDATE row_count_test SET value = 0 WHERE id = 100",
-        SQL_NTS), stmt, SQL_HANDLE_STMT);
+        SQL_NTS), legacyCounts ? SQL_SUCCESS : SQL_NO_DATA);
     CHECK_ODBC_OK(SQLRowCount(stmt, &rowCount), stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(rowCount, legacyCounts ? -1 : 0);
     SQLFreeStmt(stmt, SQL_CLOSE);
@@ -1089,7 +1088,7 @@ TEST(StatementApi, RowCount) {
     for (const char* query : {
             "UPDATE row_count_test SET value = 0 WHERE NOT(1 = 1)",
             "DELETE FROM row_count_test WHERE NOT(1 = 1)"}) {
-        CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)query, SQL_NTS), stmt, SQL_HANDLE_STMT);
+        EXPECT_EQ(SQLExecDirect(stmt, (SQLCHAR*)query, SQL_NTS), SQL_NO_DATA);
         CHECK_ODBC_OK(SQLRowCount(stmt, &rowCount), stmt, SQL_HANDLE_STMT);
         EXPECT_EQ(rowCount, 0);
         SQLFreeStmt(stmt, SQL_CLOSE);
@@ -1445,10 +1444,17 @@ TEST(StatementApi, AttrMaxRows) {
     SQLULEN maxRowsOut;
     ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_MAX_ROWS, &maxRowsOut, 0, nullptr), SQL_SUCCESS);
     ASSERT_EQ(maxRowsOut, maxRows);
-    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"SELECT id FROM test_max_rows ORDER BY id", SQL_NTS),
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)
+        "SELECT id FROM test_max_rows ORDER BY id DESC; SELECT id FROM test_max_rows ORDER BY id", SQL_NTS),
                   stmt, SQL_HANDLE_STMT);
-    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
-    ASSERT_EQ(SQLFetch(stmt), SQL_NO_DATA);
+    for (SQLINTEGER expected : {2, 1}) {
+        ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+        SQLINTEGER id = 0;
+        ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_SLONG, &id, sizeof(id), nullptr), SQL_SUCCESS);
+        EXPECT_EQ(id, expected);
+        ASSERT_EQ(SQLFetch(stmt), SQL_NO_DATA);
+        EXPECT_EQ(SQLMoreResults(stmt), expected == 2 ? SQL_SUCCESS : SQL_NO_DATA);
+    }
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);
     SQLFreeHandle(SQL_HANDLE_DBC, dbc);

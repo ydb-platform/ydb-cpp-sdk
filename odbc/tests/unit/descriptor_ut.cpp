@@ -3,6 +3,7 @@
 #include "statement.h"
 
 #include <gtest/gtest.h>
+#include <future>
 
 namespace NYdb::NOdbc {
 namespace {
@@ -13,6 +14,28 @@ protected:
     TDescriptor Descriptor_{&Connection_};
     std::unique_lock<std::mutex> Lock_ = Descriptor_.LockOperation();
 };
+
+TEST_F(TOdbcDescriptor, BindTypeUsesDescriptorFieldWidth) {
+    alignas(SQLULEN) SQLUINTEGER fields[] = {99, 123};
+    ASSERT_EQ(Descriptor_.SetDescField(0, SQL_DESC_BIND_TYPE, reinterpret_cast<SQLPOINTER>(64), 0), SQL_SUCCESS);
+    ASSERT_EQ(Descriptor_.GetDescField(0, SQL_DESC_BIND_TYPE, fields, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(fields[0], 64);
+    EXPECT_EQ(fields[1], 123);
+}
+
+TEST(OdbcConnection, ExpiredTransactionLockReportsTimeout) {
+    TConnection connection;
+    auto lock = connection.LockTransaction();
+    auto outcome = std::async(std::launch::async, [&] {
+        try {
+            connection.LockTransaction(TDeadline::Now());
+            return std::string{};
+        } catch (const TOdbcException& error) {
+            return error.GetSqlState();
+        }
+    });
+    EXPECT_EQ(outcome.get(), "HYT00");
+}
 
 TEST_F(TOdbcDescriptor, TypeUpdateUnbindsDataAndPreservesOtherFields) {
     std::string name(256, 'x');

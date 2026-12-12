@@ -479,11 +479,78 @@ TEST(DirectApi, FailedCatalogChangePreservesCursor) {
     ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
     SQLCHAR missing[] = "/missing_odbc_catalog_db";
     EXPECT_EQ(SQLSetConnectAttr(connection.Dbc, SQL_ATTR_CURRENT_CATALOG, missing, SQL_NTS), SQL_ERROR);
+    EXPECT_EQ(SqlState(connection.Dbc, SQL_HANDLE_DBC), "24000");
     SQLCHAR catalog[64]{};
     ASSERT_EQ(SQLGetConnectAttr(connection.Dbc, SQL_ATTR_CURRENT_CATALOG, catalog, sizeof(catalog), nullptr), SQL_SUCCESS);
     EXPECT_STREQ(reinterpret_cast<char*>(catalog), "/local");
     EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
     EXPECT_EQ(Execute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+}
+
+TEST(DirectApi, InvalidConnectionBufferDoesNotOpenConnection) {
+    SQLHENV env = SQL_NULL_HENV;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &env), SQL_SUCCESS);
+    Y_DEFER { SQLFreeHandle(SQL_HANDLE_ENV, env); };
+    ASSERT_EQ(SQLSetEnvAttr(env, SQL_ATTR_ODBC_VERSION, reinterpret_cast<SQLPOINTER>(SQL_OV_ODBC3), 0), SQL_SUCCESS);
+    SQLHDBC dbc = SQL_NULL_HDBC;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_SUCCESS);
+    Y_DEFER { SQLDisconnect(dbc); SQLFreeHandle(SQL_HANDLE_DBC, dbc); };
+    char catalog[] = "/local/before_connect";
+    ASSERT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_CURRENT_CATALOG, catalog, SQL_NTS), SQL_SUCCESS);
+    SQLCHAR connectionString[] = "Server=localhost:2136;Database=/local;";
+    ASSERT_EQ(SQLDriverConnect(dbc, nullptr, connectionString, SQL_NTS,
+        nullptr, -1, nullptr, SQL_DRIVER_NOPROMPT), SQL_ERROR);
+    EXPECT_EQ(SqlState(dbc, SQL_HANDLE_DBC), "HY090");
+    ASSERT_EQ(SQLDriverConnect(dbc, nullptr, connectionString, SQL_NTS,
+        nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT), SQL_SUCCESS);
+    char actual[64] = {};
+    ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_CURRENT_CATALOG, actual, sizeof(actual), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(actual, catalog);
+}
+
+TEST(DirectApi, DecimalBindingUsesImplementationDescriptorPrecision) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR sql[] = "SELECT ? AS amount";
+    ASSERT_EQ(SQLPrepare(statement.Handle, sql, SQL_NTS), SQL_SUCCESS);
+    char text[] = "12345.67";
+    SQLLEN length = SQL_NTS;
+    ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_DECIMAL,
+        5, 2, text, sizeof(text), &length), SQL_SUCCESS);
+    SQLHDESC ipd = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_IMP_PARAM_DESC, &ipd, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(ipd, 1, SQL_DESC_PRECISION, reinterpret_cast<SQLPOINTER>(8), 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    char actual[16] = {};
+    ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_CHAR, actual, sizeof(actual), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(actual, text);
+}
+
+TEST(DirectApi, FetchConversionDiagnosticsAndNullLength) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    SQLGUID guid{};
+    EXPECT_EQ(SQLGetData(statement.Handle, 1, SQL_C_GUID, &guid, sizeof(guid), nullptr), SQL_ERROR);
+    EXPECT_EQ(SqlState(statement.Handle), "07006");
+    ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindCol(statement.Handle, 1, SQL_C_GUID, &guid, sizeof(guid), nullptr), SQL_SUCCESS);
+    EXPECT_EQ(SQLFetch(statement.Handle), SQL_ERROR);
+    EXPECT_EQ(SqlState(statement.Handle), "07006");
+
+    ASSERT_EQ(Execute(statement.Handle, "SELECT CAST(NULL AS Int32) AS value"), SQL_SUCCESS);
+    SQLINTEGER value = 42;
+    SQLLEN indicator = 0, length = 123;
+    ASSERT_EQ(SQLBindCol(statement.Handle, 1, SQL_C_SLONG, &value, sizeof(value), &indicator), SQL_SUCCESS);
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_OCTET_LENGTH_PTR, &length, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(indicator, SQL_NULL_DATA);
+    EXPECT_EQ(length, 123);
+    EXPECT_EQ(value, 42);
 }
 
 TEST(DirectApi, MetadataOutputsAndNumericDescriptor) {

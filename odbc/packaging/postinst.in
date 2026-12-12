@@ -8,7 +8,9 @@ case "${1:-}" in
                 echo "Keeping the existing YDB ODBC driver registration." >&2
             fi
         else
+            install -d /var/lib/ydb-odbc
             odbcinst -i -d -f "@YDB_ODBC_DRIVER_TEMPLATE_PATH@"
+            touch /var/lib/ydb-odbc/registered
         fi
         ;;
 esac

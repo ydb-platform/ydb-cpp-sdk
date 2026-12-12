@@ -1,4 +1,4 @@
-add_library(ydb-odbc SHARED
+add_library(ydb-odbc-objects OBJECT
   src/utils/escape.cpp
   src/utils/sql_type_map.cpp
   src/utils/cursor.cpp
@@ -18,14 +18,16 @@ add_library(ydb-odbc SHARED
   src/metadata.cpp
   src/descriptor.cpp
 )
+add_library(ydb-odbc SHARED)
+target_link_libraries(ydb-odbc PRIVATE ydb-odbc-objects)
 
 if (WIN32)
   set(YDB_ODBCINST_LIBRARY odbccp32 CACHE STRING "Windows ODBC installer library")
   target_sources(ydb-odbc PRIVATE packaging/ydb-odbc.def)
-  target_compile_definitions(ydb-odbc PRIVATE SQL_NOUNICODEMAP)
+  target_compile_definitions(ydb-odbc-objects PUBLIC SQL_NOUNICODEMAP)
   if (MSVC)
     # The Windows SDK's ODBC installer library references legacy stdio symbols.
-    target_link_libraries(ydb-odbc PRIVATE legacy_stdio_definitions)
+    target_link_libraries(ydb-odbc-objects PUBLIC legacy_stdio_definitions)
   endif()
 else()
   get_filename_component(_ydb_odbc_library_dir "${ODBC_LIBRARY}" DIRECTORY)
@@ -45,20 +47,20 @@ else()
   unset(_ydb_odbcinst_name)
 endif()
 
-target_include_directories(ydb-odbc
+target_include_directories(ydb-odbc-objects
   PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${ODBC_INCLUDE_DIRS}
 )
 
-target_compile_definitions(ydb-odbc
+target_compile_definitions(ydb-odbc-objects
   PRIVATE
     YDB_ODBC_DRIVER_VERSION="${YDB_SDK_VERSION}"
 )
 
-target_link_libraries(ydb-odbc
-  PRIVATE
+target_link_libraries(ydb-odbc-objects
+  PUBLIC
     YDB-CPP-SDK::Query
     YDB-CPP-SDK::Table
     YDB-CPP-SDK::Scheme
@@ -84,7 +86,7 @@ if (APPLE)
   add_dependencies(ydb-odbc ydb-odbc-register-macos)
 endif()
 
-set_target_properties(ydb-odbc PROPERTIES
+set_target_properties(ydb-odbc-objects PROPERTIES
   POSITION_INDEPENDENT_CODE ON
 )
 

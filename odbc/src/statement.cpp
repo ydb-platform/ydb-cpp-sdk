@@ -1,3 +1,5 @@
+#include <ydb-cpp-sdk/client/proto/accessor.h>
+
 #include "statement.h"
 
 #include "utils/convert.h"
@@ -34,10 +36,70 @@ namespace {
         if (result == SQL_SUCCESS_WITH_INFO) {
             errors.AddError(state ? state : "01004", 0,
                 state ? "Fractional truncation" : "String data, right truncated", result);
-        } else if (state) {
-            errors.AddError(state, 0,
-                std::strcmp(state, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
+        } else if (result == SQL_ERROR) {
+            errors.AddError(state ? state : "07006", 0,
+                state && std::strcmp(state, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
         }
+    }
+
+    SQLULEN ParameterSize(const TDescRecord& parameter) {
+        return static_cast<SQLULEN>(parameter.Type == SQL_DECIMAL || parameter.Type == SQL_NUMERIC
+            ? parameter.Precision : parameter.Length);
+    }
+
+    NQuery::TExecuteQueryResult CollectLimitedResults(NQuery::TExecuteQueryIterator stream, SQLULEN maxRows) {
+        if (!stream.IsSuccess()) {
+            return NQuery::TExecuteQueryResult(std::move(stream));
+        }
+        std::vector<Ydb::ResultSet> results;
+        std::optional<NQuery::TExecStats> stats;
+        std::optional<NQuery::TTransaction> transaction;
+        std::optional<NScheme::TVirtualTimestamp> commitTimestamp;
+        NYdb::NIssue::TIssues issues;
+        // Drain the stream to receive its final transaction status and statistics.
+        while (true) {
+            auto part = stream.ReadNext().ExtractValueSync();
+            if (part.HasStats()) {
+                stats = part.GetStats();
+            }
+            if (part.EOS()) {
+                break;
+            }
+            if (!part.IsSuccess()) {
+                return {std::move(part), {}, std::move(stats), {}};
+            }
+            issues.AddIssues(part.GetIssues());
+            if (part.GetTransaction()) {
+                transaction = part.GetTransaction();
+            }
+            if (part.GetCommitTimestamp()) {
+                commitTimestamp = part.GetCommitTimestamp();
+            }
+            if (!part.HasResultSet()) {
+                continue;
+            }
+            const auto index = part.GetResultSetIndex();
+            if (index >= results.size()) {
+                results.resize(index + 1);
+            }
+            const auto& chunk = TProtoAccessor::GetProto(part.GetResultSet());
+            auto& result = results[index];
+            if (result.columns().empty()) {
+                result.mutable_columns()->CopyFrom(chunk.columns());
+            }
+            const auto rows = std::min<SQLULEN>(chunk.rows_size(), maxRows - result.rows_size());
+            for (SQLULEN row = 0; row < rows; ++row) {
+                *result.add_rows() = chunk.rows(static_cast<int>(row));
+            }
+            result.set_truncated(result.truncated() || chunk.truncated());
+        }
+        std::vector<TResultSet> sets;
+        sets.reserve(results.size());
+        for (auto& result : results) {
+            sets.emplace_back(std::move(result));
+        }
+        return {TStatus(EStatus::SUCCESS, std::move(issues)), std::move(sets),
+            std::move(stats), std::move(transaction), std::move(commitTimestamp)};
     }
 
     std::optional<SQLLEN> ExtractAffectedRows(
@@ -87,7 +149,7 @@ namespace {
         query = TrimTrailingSqlTrivia(query);
         std::string_view statement = GetSqlStatement(query);
         const std::string_view prologue = query.substr(0, query.size() - statement.size());
-        if (!statement.empty() && statement.back() == ';') {
+        while (!statement.empty() && statement.back() == ';') {
             statement.remove_suffix(1);
             statement = TrimTrailingSqlTrivia(statement);
         }
@@ -101,7 +163,7 @@ TStatement::TStatement(TConnection* conn)
     : THandle(conn)
     , AppRowDesc_(conn, EDescType::AppRow)
     , AppParamDesc_(conn, EDescType::AppParam)
-    , ImpRowDesc_(conn, EDescType::ImpRow)
+    , ImpRowDesc_(conn, EDescType::ImpRow, this)
     , ImpParamDesc_(conn, EDescType::ImpParam) {}
 
 void TStatement::ResetDescriptor(TDescriptor& descriptor) {
@@ -312,6 +374,10 @@ SQLRETURN TStatement::ExecuteInternal() {
         }
     }
     completed = true;
+    if (result == SQL_SUCCESS && paramsetSize == 1 && RowCount_ == 0 && hasSuccessfulParamSet
+        && StartsWithSqlStatement(PreparedQuery_, {"UPDATE", "INSERT", "DELETE"})) {
+        return SQL_NO_DATA;
+    }
     return result;
 }
 
@@ -428,27 +494,19 @@ NQuery::TExecuteQueryResult TStatement::ExecuteQuery(
     NQuery::TExecuteQuerySettings execSettings;
     execSettings.StatsMode(NQuery::EStatsMode::Basic).CollectAffectedRows(true);
     execSettings.Deadline(deadline);
-    const auto txSettings = GetConnection().MakeTxSettings();
-    if (GetConnection().GetAutocommit()) {
-        // DDL must use NoTx() per YDB documentation
-        if (isDdl) {
-            return session.ExecuteQuery(
-                queryText,
-                NQuery::TTxControl::NoTx(),
-                params,
-                execSettings).ExtractValueSync();
+    const auto execute = [&](const NQuery::TTxControl& tx) {
+        if (const auto maxRows = Attributes_.GetMaxRows()) {
+            execSettings.Format(TResultSet::EFormat::Value).ConcurrentResultSets(true);
+            return CollectLimitedResults(
+                session.StreamExecuteQuery(queryText, tx, params, execSettings).ExtractValueSync(), maxRows);
         }
-        return session.ExecuteQuery(
-            queryText,
-            NQuery::TTxControl::BeginTx(txSettings).CommitTx(),
-            params,
-            execSettings).ExtractValueSync();
+        return session.ExecuteQuery(queryText, tx, params, execSettings).ExtractValueSync();
+    };
+    if (!GetConnection().GetAutocommit()) {
+        return execute(NQuery::TTxControl::Tx(*GetConnection().GetTx()).CommitTx(false));
     }
-    return session.ExecuteQuery(
-        queryText,
-        NQuery::TTxControl::Tx(*GetConnection().GetTx()).CommitTx(false),
-        params,
-        execSettings).ExtractValueSync();
+    return execute(isDdl ? NQuery::TTxControl::NoTx()
+        : NQuery::TTxControl::BeginTx(GetConnection().MakeTxSettings()).CommitTx());
 }
 
 
@@ -507,6 +565,7 @@ SQLRETURN TStatement::FetchRows(SQLSMALLINT orientation, SQLLEN offset, SQLULEN 
         orientation, offset, rowArraySize, Attributes_.GetMaxRows());
     if (fetch.Rows == 0) {
         GetDataColumn_ = 0;
+        GetDataWide_.reset();
         return SQL_NO_DATA;
     }
 
@@ -536,6 +595,7 @@ SQLRETURN TStatement::FetchRows(SQLSMALLINT orientation, SQLLEN offset, SQLULEN 
         result = SQL_SUCCESS_WITH_INFO;
     }
     GetDataColumn_ = 0;
+    GetDataWide_.reset();
     if (fetch.OverlappedStart) {
         AddError("01S06", 0, "Attempt to fetch before the result set returned the first rowset",
                  SQL_SUCCESS_WITH_INFO);
@@ -560,6 +620,7 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
     if (columnNumber != GetDataColumn_) {
         GetDataColumn_ = columnNumber;
         GetDataOffset_ = 0;
+        GetDataWide_.reset();
     }
     if (GetDataOffset_ < 0) {
         return SQL_NO_DATA;
@@ -580,9 +641,13 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
     SQLLEN offset = GetDataOffset_;
     const SQLRETURN rc = Cursor_->GetData(
         0, columnNumber, targetType, targetValue, bufferLength, strLenOrInd,
-        &offset, targetType == SQL_C_NUMERIC ? &numeric : nullptr);
+        &offset, targetType == SQL_C_NUMERIC ? &numeric : nullptr,
+        targetType == SQL_C_WCHAR ? &GetDataWide_ : nullptr);
     if (targetValue && SQL_SUCCEEDED(rc)) {
         GetDataOffset_ = rc == SQL_SUCCESS ? -1 : offset;
+        if (GetDataOffset_ < 0) {
+            GetDataWide_.reset();
+        }
     }
     AddConversionDiagnostic(*this, rc);
     return rc;
@@ -622,9 +687,6 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
                 rc = SQL_ERROR;
             } else {
                 *indicator = SQL_NULL_DATA;
-                if (length && length != indicator) {
-                    *length = 0;
-                }
             }
         } else {
             if (length) {
@@ -754,7 +816,7 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
             && AtExecValues_[number].Indicator == SQL_NULL_DATA;
         TBoundParam param{
             static_cast<SQLUSMALLINT>(number), cType, imp->Type,
-            static_cast<SQLULEN>(imp->Length), imp->Scale, binding.Data, app->OctetLength,
+            ParameterSize(*imp), imp->Scale, binding.Data, app->OctetLength,
             binding.OctetLength, atExec, isNullData || atExecNullData,
             imp->WideTemporalType.value_or(EWideTemporal::None)};
         if (binding.Indicator && *binding.Indicator == SQL_NULL_DATA) {
@@ -1150,6 +1212,14 @@ const std::vector<TColumnMeta>& TStatement::GetColumnMeta() {
     return *PreparedColumnMeta_;
 }
 
+void TStatement::RefreshResultDescriptor() {
+    if (IsPrepared_ && !Cursor_) {
+        StartExecution();
+        Y_DEFER { FinishExecution(true); };
+        EnsurePreparedColumnMeta();
+    }
+}
+
 void TStatement::EnsurePreparedColumnMeta() {
     RefreshParamBindings();
     if (PreparedColumnMeta_) {
@@ -1193,7 +1263,7 @@ void TStatement::EnsurePreparedColumnMeta() {
             throw TOdbcException("HYC00", 0, "Result metadata requires known, nullable parameter types");
         }
         activeParams.push_back({static_cast<SQLUSMALLINT>(number),
-            static_cast<SQLSMALLINT>(app ? app->Type : SQL_C_DEFAULT), imp->Type, static_cast<SQLULEN>(imp->Length),
+            static_cast<SQLSMALLINT>(app ? app->Type : SQL_C_DEFAULT), imp->Type, ParameterSize(*imp),
             imp->Scale, nullptr, 0, nullptr, false, true,
             imp->WideTemporalType.value_or(EWideTemporal::None)});
         if (ConvertParam(activeParams.back(), builder.AddParam("$p" + std::to_string(number))) != SQL_SUCCESS) {
@@ -1282,6 +1352,7 @@ void TStatement::InvalidatePreparedColumnMeta() {
 void TStatement::SetCursor(std::unique_ptr<ICursor> cursor) {
     Cursor_ = std::move(cursor);
     GetDataColumn_ = 0;
+    GetDataWide_.reset();
     static const std::vector<TColumnMeta> EmptyColumns;
     SetImpRowDesc(Cursor_ ? Cursor_->GetColumnMeta()
                          : PreparedColumnMeta_ ? *PreparedColumnMeta_ : EmptyColumns);
@@ -1296,7 +1367,7 @@ void TStatement::SetImpRowDesc(const std::vector<TColumnMeta>& columns) {
             record.Name = column.Name;
             record.Type = column.SqlType;
             record.Length = static_cast<SQLLEN>(column.Size);
-            record.OctetLength = static_cast<SQLLEN>(column.Size);
+            record.OctetLength = static_cast<SQLLEN>(column.OctetLength());
             record.Precision = static_cast<SQLSMALLINT>(column.Size);
             record.Scale = column.DecimalDigits;
             record.Nullable = column.Nullable;
@@ -1538,6 +1609,10 @@ SQLRETURN TStatement::GetStmtAttr(
     }
     if (auto descriptorAttr = ResolveDescriptorAttribute(attr)) {
         return descriptorAttr->Descriptor.WithLock([&](TDescriptor& desc) {
+            if (descriptorAttr->Field == SQL_DESC_BIND_TYPE) {
+                *static_cast<SQLULEN*>(value) = desc.GetBindType();
+                return static_cast<SQLRETURN>(SQL_SUCCESS);
+            }
             return desc.GetDescField(0, descriptorAttr->Field, value, 0, nullptr);
         });
     }

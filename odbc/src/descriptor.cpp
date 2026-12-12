@@ -71,9 +71,10 @@ using TRecordProperties = TScalarProperties<
 
 } // namespace
 
-TDescriptor::TDescriptor(TConnection* conn, EDescType type)
+TDescriptor::TDescriptor(TConnection* conn, EDescType type, TStatement* resultOwner)
     : THandle(conn)
-    , Type_(type) {}
+    , Type_(type)
+    , ResultOwner_(resultOwner) {}
 
 void TDescriptor::Snapshot(TDescriptorState& state, uint64_t& generation) const {
     std::lock_guard lock(OperationMutex_);
@@ -167,6 +168,9 @@ SQLRETURN TDescriptor::GetDescField(SQLSMALLINT recNumber, SQLSMALLINT field, SQ
     }
     if (field == SQL_DESC_COUNT) {
         return WriteScalar(value, GetRecordCount());
+    }
+    if (field == SQL_DESC_BIND_TYPE) {
+        return WriteScalar(value, static_cast<SQLUINTEGER>(GetBindType()));
     }
     if (auto result = THeaderProperties::Get(field, Header_, value)) {
         return *result;

@@ -110,6 +110,23 @@ contains the driver, SDK and build recipes needed to relink with changes.
         $obsolete = Join-Path $installed 'obsolete-driver-file.txt'
         Set-Content -LiteralPath $obsolete -Value 'obsolete'
 
+        $installScript = Join-Path (Split-Path -Parent $installed) 'chocolateyInstall.ps1'
+        $installedHash = (Get-FileHash -LiteralPath $dll).Hash
+        & {
+            function Get-ChecksumValid {}
+            function Get-ChocolateyUnzip { throw 'Simulated extraction failure' }
+            try {
+                & $installScript
+                throw 'Expected extraction to fail.'
+            } catch {
+                if ($_.Exception.Message -ne 'Simulated extraction failure') { throw }
+            }
+        }
+        if ((Get-FileHash -LiteralPath $dll).Hash -ne $installedHash -or
+                (Get-ItemPropertyValue -LiteralPath $driverKey -Name Driver) -ne $dll) {
+            throw 'The failed upgrade changed the installed driver.'
+        }
+
         New-Item -Path $dsnKey -Force | Out-Null
         if (-not (Test-Path -LiteralPath $dsnList)) {
             New-Item -Path $dsnList | Out-Null

@@ -564,18 +564,28 @@ ODBC_FORWARD(SQLColumnPrivileges, TStatement, TStatement::ColumnPrivileges,
     (statementHandle, Text(catalogName, nameLength1), Text(schemaName, nameLength2),
      Text(tableName, nameLength3), Text(columnName, nameLength4)))
 
-ODBC_FORWARD(SQLGetDescField, TDescriptor, TDescriptor::GetDescField,
-    (SQLHDESC descriptorHandle, SQLSMALLINT recNumber, SQLSMALLINT fieldIdentifier,
-     SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr),
-    (descriptorHandle, recNumber, fieldIdentifier, value, bufferLength, stringLengthPtr))
+SQLRETURN SQL_API SQLGetDescField(SQLHDESC descriptorHandle, SQLSMALLINT recNumber,
+     SQLSMALLINT fieldIdentifier, SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr) {
+    const bool resultMetadata = fieldIdentifier == SQL_DESC_COUNT || (recNumber > 0
+        && fieldIdentifier != SQL_DESC_ALLOC_TYPE && fieldIdentifier != SQL_DESC_ARRAY_SIZE
+        && fieldIdentifier != SQL_DESC_BIND_TYPE && fieldIdentifier != SQL_DESC_BIND_OFFSET_PTR
+        && fieldIdentifier != SQL_DESC_ARRAY_STATUS_PTR && fieldIdentifier != SQL_DESC_ROWS_PROCESSED_PTR);
+    return Odbc::CallOdbc<Odbc::ECallMode::Ordinary, TDescriptor>(descriptorHandle,
+        [&](TDescriptor* descriptor) {
+            return descriptor->GetDescField(recNumber, fieldIdentifier, value, bufferLength, stringLengthPtr);
+        }, resultMetadata);
+}
 
-ODBC_FORWARD(SQLGetDescRec, TDescriptor, TDescriptor::GetDescRec,
-    (SQLHDESC descriptorHandle, SQLSMALLINT recNumber, SQLCHAR* name,
+SQLRETURN SQL_API SQLGetDescRec(SQLHDESC descriptorHandle, SQLSMALLINT recNumber, SQLCHAR* name,
      SQLSMALLINT bufferLength, SQLSMALLINT* stringLengthPtr, SQLSMALLINT* typePtr,
      SQLSMALLINT* subTypePtr, SQLLEN* lengthPtr, SQLSMALLINT* precisionPtr,
-     SQLSMALLINT* scalePtr, SQLSMALLINT* nullablePtr),
-    (descriptorHandle, recNumber, name, bufferLength, stringLengthPtr, typePtr, subTypePtr,
-     lengthPtr, precisionPtr, scalePtr, nullablePtr))
+     SQLSMALLINT* scalePtr, SQLSMALLINT* nullablePtr) {
+    return Odbc::CallOdbc<Odbc::ECallMode::Ordinary, TDescriptor>(descriptorHandle,
+        [&](TDescriptor* descriptor) {
+            return descriptor->GetDescRec(recNumber, name, bufferLength, stringLengthPtr, typePtr,
+                subTypePtr, lengthPtr, precisionPtr, scalePtr, nullablePtr);
+        }, recNumber > 0);
+}
 
 ODBC_FORWARD(SQLSetDescField, TDescriptor, TDescriptor::SetDescField,
     (SQLHDESC descriptorHandle, SQLSMALLINT recNumber, SQLSMALLINT fieldIdentifier,

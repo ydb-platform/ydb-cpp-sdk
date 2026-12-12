@@ -76,7 +76,7 @@ add_ydb_test(NAME odbc-cursor_ut GTEST
   INCLUDE_DIRS
     ${YDB_ODBC_UNIT_INCLUDE_DIRS}
   LINK_LIBRARIES
-    ydb-odbc
+    ydb-odbc-objects
   LABELS
     unit
 )
@@ -87,7 +87,7 @@ add_ydb_test(NAME odbc-descriptor_ut GTEST
   INCLUDE_DIRS
     ${YDB_ODBC_UNIT_INCLUDE_DIRS}
   LINK_LIBRARIES
-    ydb-odbc
+    ydb-odbc-objects
   LABELS
     unit
 )
