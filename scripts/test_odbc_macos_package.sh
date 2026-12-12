@@ -7,20 +7,32 @@ if [[ "$(uname -sm)" != 'Darwin arm64' || $# != 1 ]]; then
 fi
 
 shopt -s nullglob
-packages=("$1"/ydb-odbc-*-macos-arm64.pkg)
+packages=("$(cd "$1" && pwd)"/ydb-odbc-*-macos-arm64.tar.gz)
 test "${#packages[@]}" -eq 1
 source_dir="$(cd "$(dirname "$0")/.." && pwd)"
 iodbc_root="$(brew --prefix libiodbc)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-sudo installer -pkg "${packages[0]}" -target /
-pkgutil --pkg-info tech.ydb.odbc
-driver=/Library/ODBC/YDB/libydb-odbc.dylib
+cask=ydb-platform/odbc/ydb-odbc
+brew tap-new --no-git ydb-platform/odbc
+descriptor="$(brew --repository ydb-platform/odbc)/Casks/ydb-odbc.rb"
+# Use the built archive while the release URL is still unavailable.
+sed -E "s|^  url .*|  url \"file://${packages[0]}\"|" "$1/ydb-odbc.rb" > "$tmp/ydb-odbc.rb"
+sed -E 's/^  version .*/  version "0.0.1"/' "$tmp/ydb-odbc.rb" > "$descriptor"
+brew install --cask "$cask"
+driver_dir="$(brew --prefix)/lib/ydb-odbc"
+touch "$driver_dir/obsolete"
+cp "$tmp/ydb-odbc.rb" "$descriptor"
+brew upgrade --cask "$cask"
+test ! -e "$driver_dir/obsolete"
+
+driver="$driver_dir/libydb-odbc.dylib"
 test "$(lipo -archs "$driver")" = arm64
 codesign --verify "$driver"
 
 c++ -std=c++20 -arch arm64 -I"$iodbc_root/include" "$source_dir/odbc/packaging/smoke.cpp" \
     "$iodbc_root/lib/libiodbc.dylib" -o "$tmp/odbc-smoke"
-"$tmp/odbc-smoke" 'DSN=YDB' --load-only
-"$tmp/odbc-smoke" 'DRIVER={YDB ODBC Driver};Endpoint=grpc://localhost:2136;Database=/local' --load-only
+"$tmp/odbc-smoke" "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local" --load-only
+brew uninstall --cask "$cask"
+test ! -e "$driver_dir"
