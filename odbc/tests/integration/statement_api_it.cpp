@@ -660,9 +660,12 @@ TEST(StatementApi, FreeStmtResetParams) {
         CHECK_ODBC_OK(SQLGetStmtAttr(stmt, attr, &desc, sizeof(desc), nullptr), stmt, SQL_HANDLE_STMT);
         SQLSMALLINT count = -1;
         CHECK_ODBC_OK(SQLGetDescField(desc, 0, SQL_DESC_COUNT, &count, 0, nullptr), desc, SQL_HANDLE_DESC);
-        EXPECT_EQ(count, 0);
+        EXPECT_EQ(count, attr == SQL_ATTR_APP_PARAM_DESC ? 0 : 1);
     }
-    CHECK_ODBC_OK(BindIntParam(stmt, 1, &param), stmt, SQL_HANDLE_STMT);
+    SQLHDESC apd = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_APP_PARAM_DESC, &apd, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(apd, 1, SQL_DESC_CONCISE_TYPE, (SQLPOINTER)SQL_C_LONG, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(apd, 1, SQL_DESC_DATA_PTR, &param, 0), SQL_SUCCESS);
     CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(FetchIntResult(stmt), param);
 
@@ -881,8 +884,11 @@ TEST(StatementApi, PreparedResultMetadataBeforeExecute) {
         stmt, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLSetDescField(apd, 1, SQL_DESC_CONCISE_TYPE,
         (SQLPOINTER)SQL_C_ULONG, 0), apd, SQL_HANDLE_DESC);
-    EXPECT_EQ(SQLNumResultCols(stmt, &columnCount), SQL_ERROR);
-    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
+    // The IPD survives SQL_RESET_PARAMS and the new APD type refreshes the result.
+    SQLLEN isUnsigned = 0;
+    CHECK_ODBC_OK(SQLColAttribute(stmt, 1, SQL_DESC_UNSIGNED, nullptr, 0, nullptr, &isUnsigned),
+        stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(isUnsigned, SQL_TRUE);
 
     SQLUINTEGER unsignedParameter = 1;
     CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,
@@ -2164,6 +2170,8 @@ TEST(StatementApi, ExtendedFetchKeepsLegacyRowsetsSeparate) {
     EXPECT_EQ(indicators[1], sizeof(SQLINTEGER));
     EXPECT_EQ(indicators[2], 0);
     EXPECT_EQ(statuses[1], SQL_ROW_SUCCESS);
+    SQLINTEGER unsupported = 0;
+    EXPECT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &unsupported, 0, nullptr), SQL_ERROR);
     EXPECT_EQ(SQLExtendedFetch(stmt, SQL_FETCH_NEXT, 0, &fetched, statuses), SQL_NO_DATA);
     EXPECT_EQ(fetched, 0);
     EXPECT_EQ(statuses[0], SQL_ROW_NOROW);
@@ -2295,8 +2303,8 @@ TEST(StatementApi, StaticCursorScrollsRowsets) {
     EXPECT_EQ(rowNumber, 1);
     SQLINTEGER current = 0;
     SQLLEN currentIndicator = 0;
-    ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &current, 0, &currentIndicator), SQL_SUCCESS);
-    EXPECT_EQ(current, 1);
+    ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &current, 0, &currentIndicator), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
 
     CHECK_ODBC_OK(SQLSetStmtAttr(stmt, SQL_ATTR_ROW_ARRAY_SIZE,
                                 (SQLPOINTER)(uintptr_t)2, 0),
@@ -2360,8 +2368,8 @@ TEST(StatementApi, StaticCursorScrollsRowsets) {
     EXPECT_EQ(statuses[1], SQL_ROW_NOROW);
     ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_ROW_NUMBER, &rowNumber, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(rowNumber, 7);
-    ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &current, 0, &currentIndicator), SQL_SUCCESS);
-    EXPECT_EQ(current, 7);
+    ASSERT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &current, 0, &currentIndicator), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
 
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);

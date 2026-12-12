@@ -5,6 +5,7 @@
 #include "utils/attr.h"
 #include "utils/bindings.h"
 #include "utils/cursor.h"
+#include "utils/param_rewrite.h"
 
 #include <ydb-cpp-sdk/client/query/client.h>
 
@@ -142,6 +143,7 @@ private:
     std::deque<TResultSet> RemainingResultSets_;
     std::optional<std::vector<TColumnMeta>> PreparedColumnMeta_;
     std::string PreparedQuery_;
+    TParamDeclarations Declarations_;
     bool IsPrepared_ = false;
     SQLSMALLINT ParamCount_ = 0;
 
@@ -198,7 +200,7 @@ private:
     void CheckExecutionStatus(const TStatus& status);
     void SetCursor(std::unique_ptr<ICursor> cursor);
     void ClearResults();
-    void SetResults(const NQuery::TExecuteQueryResult& result);
+    bool SetResults(const NQuery::TExecuteQueryResult& result);
 
     void ResetForMetadata();
     template <class Visitor>

@@ -264,6 +264,9 @@ TEST(ConnectionApi, ConnAttrAccessMode) {
                   dbc, SQL_HANDLE_DBC);
     ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_ACCESS_MODE, &mode, sizeof(mode), nullptr), SQL_SUCCESS);
     ASSERT_EQ(mode, SQL_MODE_READ_ONLY);
+    char readOnly[2]{};
+    ASSERT_EQ(SQLGetInfo(dbc, SQL_DATA_SOURCE_READ_ONLY, readOnly, sizeof(readOnly), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(readOnly, "N");
     CHECK_ODBC_OK(SQLSetConnectAttr(dbc, SQL_ATTR_ACCESS_MODE, (SQLPOINTER)SQL_MODE_READ_WRITE, 0),
                   dbc, SQL_HANDLE_DBC);
     ASSERT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_ACCESS_MODE, (SQLPOINTER)9999, 0), SQL_ERROR);

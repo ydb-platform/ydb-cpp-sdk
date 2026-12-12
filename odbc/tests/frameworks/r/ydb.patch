@@ -35,7 +35,7 @@
    withr::defer(dbRemoveTable(con, name), envir = envir)
  
    name
-@@ -97,7 +98,8 @@
+@@ -97,8 +98,14 @@
      }
      if (force_sorted) sent$id <- seq_len(NROW(iris))
  
@@ -43,8 +43,14 @@
 +    DBI::dbWriteTable(con, "test_table", sent, overwrite = TRUE,
 +                      field.types = DBItest:::ydb_field_types(con, sent))
      received <- DBI::dbReadTable(con, "test_table")
++    # YDB stores TIME in Datetime. Check the timestamp type and compare every time of day.
++    if ("time" %in% names(sent)) {
++      testthat::expect_s3_class(received$time, "POSIXct")
++      received$time <- hms::as_hms(received$time)
++    }
      if (force_sorted) received <- received[order(received$id), ]
      row.names(received) <- NULL
+     testthat::expect_equal(sent, received)
 --- a/tests/testthat/test-dbi-connection.R
 +++ b/tests/testthat/test-dbi-connection.R
 @@ -1,6 +1,6 @@

@@ -20,7 +20,6 @@ permissions:
 jobs:
   linux:
     name: ODBC package (Linux amd64)
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -55,7 +54,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends unixodbc odbcinst
           mkdir -p "$RUNNER_TEMP/existing-odbc"
           dpkg-deb --control ./artifacts/ydb-odbc_*.deb "$RUNNER_TEMP/odbc-control"
-          for driver in /usr/local/lib/libydb-odbc.so "/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libydb-odbc.so"; do
+          library="/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libydb-odbc.so"
+          sudo ln -s /usr/local/lib/libydb-odbc.so "$library"
+          if sudo dpkg --unpack ./artifacts/ydb-odbc_*.deb 2>"$RUNNER_TEMP/unpack.log"; then exit 1; fi
+          grep -F "Refusing to overwrite unmanaged driver $library" "$RUNNER_TEMP/unpack.log"
+          test "$(readlink "$library")" = /usr/local/lib/libydb-odbc.so
+          sudo rm "$library"
+          for driver in /usr/local/lib/libydb-odbc.so "$library"; do
             printf '[YDB]\nDriver=%s\nUsageCount=1\n' "$driver" > "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
             cp "$RUNNER_TEMP/existing-odbc/odbcinst.ini" "$RUNNER_TEMP/original-odbcinst.ini"
             ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/postinst" configure

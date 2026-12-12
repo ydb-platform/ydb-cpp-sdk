@@ -58,7 +58,6 @@ public:
         TErrorManager& errors);
     static void NormalizeCatalogPath(std::string& path);
     SQLUINTEGER GetSupportedTxnIsolationOptions() const;
-    SQLUINTEGER GetAccessMode() const { return AccessMode_; }
 
 private:
     SQLRETURN SetAccessMode(SQLPOINTER value, TErrorManager& errors);

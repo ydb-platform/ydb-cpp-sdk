@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+driver="@YDB_ODBC_DRIVER_PATH@"
+if [ "$1" = install ] && { [ -e "$driver" ] || [ -L "$driver" ]; } && ! dpkg-query -S "$driver" >/dev/null 2>&1; then
+    echo "Refusing to overwrite unmanaged driver $driver" >&2
+    exit 1
+fi

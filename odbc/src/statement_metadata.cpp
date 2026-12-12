@@ -456,56 +456,57 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                 std::string(notNull ? "NO" : "YES"),
             });
         };
-        if (entry.Type == EEntry::View) {
-            std::string query = "SELECT * FROM `";
-            for (const char ch : entry.Name) {
-                if (ch == '`' || ch == '\\') {
-                    query.push_back('\\');
+        try {
+            if (entry.Type == EEntry::View) {
+                std::string query = "SELECT * FROM `";
+                for (const char ch : entry.Name) {
+                    if (ch == '`' || ch == '\\') {
+                        query.push_back('\\');
+                    }
+                    query.push_back(ch);
                 }
-                query.push_back(ch);
-            }
-            try {
                 const auto schema = ReadQuerySchema(query + "` WHERE FALSE");
                 const auto& columns = schema.GetColumnsMeta();
                 for (size_t index = 0; index < columns.size(); ++index) {
                     appendColumn(index, columns[index].Name, columns[index].Type, false);
                 }
-            } catch (const NStatusHelpers::TYdbErrorException& error) {
-                // YDB also reports hidden view dependencies as missing tables.
-                const auto code = error.GetStatus().GetStatus();
-                if ((code != EStatus::UNAUTHORIZED && code != EStatus::SCHEME_ERROR)
-                    || (tableName && (!patternsAllowed || !GetLiteralPrefix(*tableName).second))) {
-                    throw;
-                }
+                continue;
             }
-            continue;
-        }
-        if (entry.Type == EEntry::ExternalTable) {
-            WithTableSession([&](NTable::TSession session) -> TStatus {
-                const auto result = session.DescribeExternalTable(entry.Name,
-                    NTable::TDescribeExternalTableSettings().Deadline(QueryDeadline_)).ExtractValueSync();
-                if (result.IsSuccess()) {
-                    const auto description = result.GetExternalTableDescription();
-                    const auto& columns = TProtoAccessor::GetProto(description).columns();
-                    for (int index = 0; index < columns.size(); ++index) {
-                        const auto& column = columns[index];
-                        appendColumn(index, column.name(), TType(column.type()), column.not_null());
+            if (entry.Type == EEntry::ExternalTable) {
+                WithTableSession([&](NTable::TSession session) -> TStatus {
+                    const auto result = session.DescribeExternalTable(entry.Name,
+                        NTable::TDescribeExternalTableSettings().Deadline(QueryDeadline_)).ExtractValueSync();
+                    if (result.IsSuccess()) {
+                        const auto description = result.GetExternalTableDescription();
+                        const auto& columns = TProtoAccessor::GetProto(description).columns();
+                        for (int index = 0; index < columns.size(); ++index) {
+                            const auto& column = columns[index];
+                            appendColumn(index, column.name(), TType(column.type()), column.not_null());
+                        }
                     }
-                }
-                return TStatus(result);
-            });
-            continue;
-        }
-        if (!IsTable(entry.Type) && entry.Type != EEntry::SysView) {
-            continue;
-        }
-        DescribeTable(entry.Name, [&](const auto& description) {
-            const auto& columns = TProtoAccessor::GetProto(description).columns();
-            for (int index = 0; index < columns.size(); ++index) {
-                const auto& column = columns[index];
-                appendColumn(index, column.name(), TType(column.type()), column.not_null(), &column);
+                    return TStatus(result);
+                });
+                continue;
             }
-        });
+            if (!IsTable(entry.Type) && entry.Type != EEntry::SysView) {
+                continue;
+            }
+            DescribeTable(entry.Name, [&](const auto& description) {
+                const auto& columns = TProtoAccessor::GetProto(description).columns();
+                for (int index = 0; index < columns.size(); ++index) {
+                    const auto& column = columns[index];
+                    appendColumn(index, column.name(), TType(column.type()), column.not_null(), &column);
+                }
+            });
+        } catch (const NStatusHelpers::TYdbErrorException& error) {
+            // YDB also reports hidden view dependencies as missing tables.
+            const auto code = error.GetStatus().GetStatus();
+            const bool hiddenView = entry.Type == EEntry::View && code == EStatus::SCHEME_ERROR;
+            if ((code != EStatus::UNAUTHORIZED && !hiddenView)
+                || (tableName && (!patternsAllowed || !GetLiteralPrefix(*tableName).second))) {
+                throw;
+            }
+        }
     }
     SetCursor(CreateVirtualCursor(kColumnsSchema, std::move(table)));
     return SQL_SUCCESS;
@@ -673,9 +674,6 @@ SQLRETURN TStatement::SpecialColumns(const TMetadataArgument& catalogName,
     }
 
     auto entries = GetMetadataEntries(tableName, false);
-    if (entries.size() > 1) {
-        throw TOdbcException("HY000", 0, "Ambiguous table name");
-    }
     TTable table;
     if (!entries.empty() && IsTable(entries.front().Type)) {
         DescribeTable(entries.front().Name, [&](const auto& description) {
@@ -777,6 +775,9 @@ std::vector<NScheme::TSchemeEntry> TStatement::GetMetadataEntries(
         ? GetLiteralPrefix(qualifiedName) : std::pair{qualifiedName, false};
     filter.Name = qualifiedName;
     VisitEntry(catalog.empty() ? "/" : catalog, filter, literalPrefix, hasWildcard, entries);
+    if (!patternsAllowed && entries.size() > 1) {
+        throw TOdbcException("HY000", 0, "Ambiguous table name");
+    }
     std::ranges::sort(entries, {}, &NScheme::TSchemeEntry::Name);
     return entries;
 }

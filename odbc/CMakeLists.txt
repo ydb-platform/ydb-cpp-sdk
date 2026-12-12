@@ -140,18 +140,16 @@ set(YDB_ODBC_DRIVER_PATH
 set(YDB_ODBC_DRIVER_TEMPLATE_PATH
   "${YDB_ODBC_DRIVER_TEMPLATE_DIR}/odbcinst.ini")
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/debian")
-configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/packaging/postinst.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/debian/postinst"
-  @ONLY
-)
-configure_file(
-  "${CMAKE_CURRENT_SOURCE_DIR}/packaging/prerm.in"
-  "${CMAKE_CURRENT_BINARY_DIR}/debian/prerm"
-  @ONLY
-)
-set(YDB_ODBC_DEBIAN_CONTROL_EXTRA
-  "${CMAKE_CURRENT_BINARY_DIR}/debian/postinst;${CMAKE_CURRENT_BINARY_DIR}/debian/prerm"
+set(odbc_control_scripts)
+foreach(script preinst postinst prerm)
+  configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/packaging/${script}.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/debian/${script}"
+    @ONLY
+  )
+  list(APPEND odbc_control_scripts "${CMAKE_CURRENT_BINARY_DIR}/debian/${script}")
+endforeach()
+set(YDB_ODBC_DEBIAN_CONTROL_EXTRA "${odbc_control_scripts}"
   CACHE INTERNAL "Debian control scripts for the ydb-odbc package")
 
 if (WIN32)

@@ -23,6 +23,7 @@ public:
         SQLULEN maxRows);
     std::optional<size_t> Resolve(SQLULEN row) const;
     SQLULEN RowNumber() const;
+    bool IsBlockFetch() const { return Position_ == EPosition::Rowset && PreviousRowsetSize_ > 1; }
 
 private:
     enum class EPosition {

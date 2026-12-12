@@ -113,7 +113,6 @@ public:
     const std::string& GetServerName() const;
     const std::string& GetDataSourceName() const;
     SQLUINTEGER GetSupportedTxnIsolationOptions() const;
-    bool IsDataSourceReadOnly() const;
 
     const std::optional<NQuery::TTransaction>& GetTx();
 
