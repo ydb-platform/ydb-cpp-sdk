@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
             connection += ';';
         }
         connection += "AuthMode=odbc-smoke-invalid";
-        const auto result = SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(connection.data()),
+        const auto result = SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(&connection.front()),
                                               SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
         SQLCHAR state[6]{};
         SQLCHAR message[512]{};
