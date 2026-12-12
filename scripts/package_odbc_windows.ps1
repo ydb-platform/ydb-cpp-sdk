@@ -65,7 +65,9 @@ contains the driver, SDK and build recipes needed to relink with changes.
     if (Test-Path -LiteralPath $cachedSource) {
         Copy-Item -LiteralPath $cachedSource -Destination $iconvSource
     } else {
-        curl.exe -fsSL --retry 3 "https://ftpmirror.gnu.org/gnu/libiconv/$iconvFile" --output $iconvSource
+        & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" x-download $iconvSource "--sha512=$iconvHash" `
+            "--url=https://ftp.gnu.org/gnu/libiconv/$iconvFile" `
+            "--url=https://www.mirrorservice.org/sites/ftp.gnu.org/gnu/libiconv/$iconvFile"
     }
     if ((Get-FileHash -LiteralPath $iconvSource -Algorithm SHA512).Hash -ne $iconvHash) {
         throw 'GNU libiconv source hash did not match the vcpkg recipe.'
