@@ -1,0 +1,103 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Loading driver-specific test file (tests/odbc.lua).
+LuaSQL 2.8.0 (for Lua 5.4) odbc driver test.  Copyright (C) 2003-2026 Lunar Modules Project
+@YDB_INVENTORY	basic checking
+@YDB_INVENTORY	create table
+@YDB_INVENTORY	fetch two values
+@YDB_INVENTORY	fetch new table
+@YDB_INVENTORY	fetch many
+@YDB_INVENTORY	unicode values
+@YDB_INVENTORY	rollback
+@YDB_INVENTORY	get column information
+@YDB_INVENTORY	extensions
+@YDB_INVENTORY	close objects
+@YDB_INVENTORY	to-be-closed support
+@YDB_INVENTORY	drop table
+@YDB_INVENTORY	close connection
+@YDB_INVENTORY	finalization
+[New Thread 0x7fdcb766c6c0 (LWP 886)]
+[New Thread 0x7fdcb666b6c0 (LWP 887)]
+[New Thread 0x7fdcb566a6c0 (LWP 888)]
+[New Thread 0x7fdca7fff6c0 (LWP 889)]
+[New Thread 0x7fdc9edff6c0 (LWP 890)]
+[New Thread 0x7fdca6ffe6c0 (LWP 891)]
+[New Thread 0x7fdca5ffd6c0 (LWP 892)]
+[New Thread 0x7fdc9ffff6c0 (LWP 893)]
+[New Thread 0x7fdc9ddfe6c0 (LWP 894)]
+[New Thread 0x7fdc8ffff6c0 (LWP 895)]
+[New Thread 0x7fdc8effe6c0 (LWP 896)]
+[New Thread 0x7fdc8dffd6c0 (LWP 897)]
+[New Thread 0x7fdc7bfff6c0 (LWP 898)]
+[Thread 0x7fdca6ffe6c0 (LWP 891) exited]
+[Thread 0x7fdc9edff6c0 (LWP 890) exited]
+[Thread 0x7fdca7fff6c0 (LWP 889) exited]
+[Thread 0x7fdc7bfff6c0 (LWP 898) exited]
+[Thread 0x7fdc8effe6c0 (LWP 896) exited]
+[Thread 0x7fdc9ddfe6c0 (LWP 894) exited]
+[Thread 0x7fdc8ffff6c0 (LWP 895) exited]
+[Thread 0x7fdc9ffff6c0 (LWP 893) exited]
+[Thread 0x7fdc8dffd6c0 (LWP 897) exited]
+[Thread 0x7fdca5ffd6c0 (LWP 892) exited]
+[Thread 0x7fdcb566a6c0 (LWP 888) exited]
+[Thread 0x7fdcb766c6c0 (LWP 886) exited]
+[Thread 0x7fdcb666b6c0 (LWP 887) exited]
+[New Thread 0x7fdcb666b6c0 (LWP 899)]
+[New Thread 0x7fdcb766c6c0 (LWP 900)]
+[New Thread 0x7fdcb566a6c0 (LWP 901)]
+[New Thread 0x7fdca7fff6c0 (LWP 902)]
+[New Thread 0x7fdca6ffe6c0 (LWP 903)]
+[New Thread 0x7fdca5ffd6c0 (LWP 904)]
+[New Thread 0x7fdc9ffff6c0 (LWP 905)]
+[New Thread 0x7fdc9effe6c0 (LWP 906)]
+[New Thread 0x7fdc9dffd6c0 (LWP 907)]
+[New Thread 0x7fdc8ffff6c0 (LWP 908)]
+[New Thread 0x7fdc8effe6c0 (LWP 909)]
+[New Thread 0x7fdc8dffd6c0 (LWP 910)]
+[New Thread 0x7fdc7bfff6c0 (LWP 911)]
+[Thread 0x7fdca5ffd6c0 (LWP 904) exited]
+[Thread 0x7fdca7fff6c0 (LWP 902) exited]
+[Thread 0x7fdca6ffe6c0 (LWP 903) exited]
+[Thread 0x7fdc7bfff6c0 (LWP 911) exited]
+[Thread 0x7fdc8effe6c0 (LWP 909) exited]
+[Thread 0x7fdc9dffd6c0 (LWP 907) exited]
+[Thread 0x7fdc9effe6c0 (LWP 906) exited]
+[Thread 0x7fdc9ffff6c0 (LWP 905) exited]
+[Thread 0x7fdc8ffff6c0 (LWP 908) exited]
+[Thread 0x7fdc8dffd6c0 (LWP 910) exited]
+[Thread 0x7fdcb566a6c0 (LWP 901) exited]
+[Thread 0x7fdcb666b6c0 (LWP 899) exited]
+[Thread 0x7fdcb766c6c0 (LWP 900) exited]
+[New Thread 0x7fdcb766c6c0 (LWP 912)]
+[New Thread 0x7fdcb666b6c0 (LWP 913)]
+[New Thread 0x7fdcb566a6c0 (LWP 914)]
+[New Thread 0x7fdca7fff6c0 (LWP 915)]
+[New Thread 0x7fdca6ffe6c0 (LWP 916)]
+[New Thread 0x7fdca5ffd6c0 (LWP 917)]
+[New Thread 0x7fdc9ffff6c0 (LWP 918)]
+[New Thread 0x7fdc9effe6c0 (LWP 919)]
+[New Thread 0x7fdc9dffd6c0 (LWP 920)]
+[New Thread 0x7fdc8ffff6c0 (LWP 921)]
+[New Thread 0x7fdc8effe6c0 (LWP 922)]
+[New Thread 0x7fdc8dffd6c0 (LWP 923)]
+[New Thread 0x7fdc7bfff6c0 (LWP 924)]
+[Thread 0x7fdca5ffd6c0 (LWP 917) exited]
+[Thread 0x7fdca6ffe6c0 (LWP 916) exited]
+[Thread 0x7fdca7fff6c0 (LWP 915) exited]
+[Thread 0x7fdc7bfff6c0 (LWP 924) exited]
+[Thread 0x7fdc8dffd6c0 (LWP 923) exited]
+[Thread 0x7fdc8effe6c0 (LWP 922) exited]
+[Thread 0x7fdc8ffff6c0 (LWP 921) exited]
+[Thread 0x7fdc9dffd6c0 (LWP 920) exited]
+[Thread 0x7fdc9effe6c0 (LWP 919) exited]
+[Thread 0x7fdc9ffff6c0 (LWP 918) exited]
+[Thread 0x7fdcb566a6c0 (LWP 914) exited]
+[Thread 0x7fdcb666b6c0 (LWP 913) exited]
+[Thread 0x7fdcb766c6c0 (LWP 912) exited]
+close connection ...
+@YDB_CASE	close connection	passed	
+ OK !
+The test passed!
+[Inferior 1 (process 883) exited normally]
+No stack.

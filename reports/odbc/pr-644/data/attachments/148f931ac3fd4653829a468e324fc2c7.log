@@ -1,0 +1,116 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Loading driver-specific test file (tests/odbc.lua).
+LuaSQL 2.8.0 (for Lua 5.4) odbc driver test.  Copyright (C) 2003-2026 Lunar Modules Project
+@YDB_INVENTORY	basic checking
+@YDB_INVENTORY	create table
+@YDB_INVENTORY	fetch two values
+@YDB_INVENTORY	fetch new table
+@YDB_INVENTORY	fetch many
+@YDB_INVENTORY	unicode values
+@YDB_INVENTORY	rollback
+@YDB_INVENTORY	get column information
+@YDB_INVENTORY	extensions
+@YDB_INVENTORY	close objects
+@YDB_INVENTORY	to-be-closed support
+@YDB_INVENTORY	drop table
+@YDB_INVENTORY	close connection
+@YDB_INVENTORY	finalization
+[New Thread 0x7f2679b5d6c0 (LWP 678)]
+[New Thread 0x7f2673fff6c0 (LWP 679)]
+[New Thread 0x7f2672ffe6c0 (LWP 680)]
+[New Thread 0x7f2671ffd6c0 (LWP 681)]
+[New Thread 0x7f2663fff6c0 (LWP 682)]
+[New Thread 0x7f2662ffe6c0 (LWP 683)]
+[New Thread 0x7f2661ffd6c0 (LWP 684)]
+[New Thread 0x7f2653fff6c0 (LWP 685)]
+[New Thread 0x7f2652ffe6c0 (LWP 686)]
+[New Thread 0x7f2651ffd6c0 (LWP 687)]
+[New Thread 0x7f2643fff6c0 (LWP 688)]
+[New Thread 0x7f2642ffe6c0 (LWP 689)]
+[New Thread 0x7f2641ffd6c0 (LWP 690)]
+[Thread 0x7f2662ffe6c0 (LWP 683) exited]
+[Thread 0x7f2663fff6c0 (LWP 682) exited]
+[Thread 0x7f2671ffd6c0 (LWP 681) exited]
+[Thread 0x7f2641ffd6c0 (LWP 690) exited]
+[Thread 0x7f2643fff6c0 (LWP 688) exited]
+[Thread 0x7f2652ffe6c0 (LWP 686) exited]
+[Thread 0x7f2661ffd6c0 (LWP 684) exited]
+[Thread 0x7f2653fff6c0 (LWP 685) exited]
+[Thread 0x7f2651ffd6c0 (LWP 687) exited]
+[Thread 0x7f2642ffe6c0 (LWP 689) exited]
+[Thread 0x7f2672ffe6c0 (LWP 680) exited]
+[Thread 0x7f2679b5d6c0 (LWP 678) exited]
+[Thread 0x7f2673fff6c0 (LWP 679) exited]
+[New Thread 0x7f2673fff6c0 (LWP 691)]
+[New Thread 0x7f2679b5d6c0 (LWP 692)]
+[New Thread 0x7f2672ffe6c0 (LWP 693)]
+[New Thread 0x7f2671ffd6c0 (LWP 694)]
+[New Thread 0x7f2663fff6c0 (LWP 695)]
+[New Thread 0x7f2662ffe6c0 (LWP 696)]
+[New Thread 0x7f2661ffd6c0 (LWP 697)]
+[New Thread 0x7f2653fff6c0 (LWP 698)]
+[New Thread 0x7f2652ffe6c0 (LWP 699)]
+[New Thread 0x7f2651ffd6c0 (LWP 700)]
+[New Thread 0x7f2643fff6c0 (LWP 701)]
+[New Thread 0x7f2642ffe6c0 (LWP 702)]
+[New Thread 0x7f2641ffd6c0 (LWP 703)]
+[Thread 0x7f2662ffe6c0 (LWP 696) exited]
+[Thread 0x7f2663fff6c0 (LWP 695) exited]
+[Thread 0x7f2641ffd6c0 (LWP 703) exited]
+[Thread 0x7f2671ffd6c0 (LWP 694) exited]
+[Thread 0x7f2643fff6c0 (LWP 701) exited]
+[Thread 0x7f2653fff6c0 (LWP 698) exited]
+[Thread 0x7f2652ffe6c0 (LWP 699) exited]
+[Thread 0x7f2651ffd6c0 (LWP 700) exited]
+[Thread 0x7f2661ffd6c0 (LWP 697) exited]
+[Thread 0x7f2642ffe6c0 (LWP 702) exited]
+[Thread 0x7f2672ffe6c0 (LWP 693) exited]
+[Thread 0x7f2679b5d6c0 (LWP 692) exited]
+[Thread 0x7f2673fff6c0 (LWP 691) exited]
+[New Thread 0x7f2679b5d6c0 (LWP 704)]
+[New Thread 0x7f2673fff6c0 (LWP 705)]
+[New Thread 0x7f2672ffe6c0 (LWP 706)]
+[New Thread 0x7f2671ffd6c0 (LWP 707)]
+[New Thread 0x7f2663fff6c0 (LWP 708)]
+[New Thread 0x7f2662ffe6c0 (LWP 709)]
+[New Thread 0x7f2661ffd6c0 (LWP 710)]
+[New Thread 0x7f2653fff6c0 (LWP 711)]
+[New Thread 0x7f2652ffe6c0 (LWP 712)]
+[New Thread 0x7f2651ffd6c0 (LWP 713)]
+[New Thread 0x7f2643fff6c0 (LWP 714)]
+[New Thread 0x7f2642ffe6c0 (LWP 715)]
+[New Thread 0x7f2641ffd6c0 (LWP 716)]
+extensions ...
+@YDB_CASE	extensions	failed	74657374732f746573742e6c75613a35393a2057726f6e67206e756d62657220726570726573656e746174696f6e0a77726f6e672076616c7565202831343037323033303834383631353420696e7374656164206f66203130290a737461636b2074726163656261636b3a0a095b435d3a20696e2066756e6374696f6e2027617373657274270a0974657374732f746573742e6c75613a35393a20696e2066756e6374696f6e202761737365727432270a0974657374732f6f6462632e6c75613a32353a20696e206c6f63616c202766270a0974657374732f746573742e6c75613a3731383a20696e2066756e6374696f6e2027657874656e73696f6e735f74657374270a095b435d3a20696e2066756e6374696f6e2027787063616c6c270a0974657374732f746573742e6c75613a3836313a20696e206d61696e206368756e6b0a095b435d3a20696e203f
+[Thread 0x7f2662ffe6c0 (LWP 709) exited]
+[Thread 0x7f2663fff6c0 (LWP 708) exited]
+[Thread 0x7f2671ffd6c0 (LWP 707) exited]
+[Thread 0x7f2641ffd6c0 (LWP 716) exited]
+[Thread 0x7f2643fff6c0 (LWP 714) exited]
+[Thread 0x7f2661ffd6c0 (LWP 710) exited]
+[Thread 0x7f2652ffe6c0 (LWP 712) exited]
+[Thread 0x7f2651ffd6c0 (LWP 713) exited]
+[Thread 0x7f2653fff6c0 (LWP 711) exited]
+[Thread 0x7f2672ffe6c0 (LWP 706) exited]
+[Thread 0x7f2642ffe6c0 (LWP 715) exited]
+[Thread 0x7f2679b5d6c0 (LWP 704) exited]
+[Thread 0x7f2673fff6c0 (LWP 705) exited]
+
+tests/test.lua:59: Wrong number representation
+wrong value (140720308486154 instead of 10)
+stack traceback:
+	[C]: in function 'assert'
+	tests/test.lua:59: in function 'assert2'
+	tests/odbc.lua:25: in local 'f'
+	tests/test.lua:718: in function 'extensions_test'
+	[C]: in function 'xpcall'
+	tests/test.lua:861: in main chunk
+	[C]: in ?
+... trying to drop test table ... OK !
+... and to close the connection ... failed: tests/test.lua:59: There are open cursors
+wrong value (false instead of true)
+The test failed!
+[Inferior 1 (process 675) exited normally]
+No stack.

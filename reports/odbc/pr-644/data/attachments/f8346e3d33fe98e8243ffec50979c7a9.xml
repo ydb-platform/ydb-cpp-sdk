@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuite name="tst_QSqlRelationalDelegate" timestamp="2026&#x002D;12&#x002D;12T21:39:56" hostname="odbc&#x002D;test" tests="3" failures="1" errors="0" skipped="0" time="0.488">
+  <properties>
+    <property name="QTestVersion" value="6.4.2"/>
+    <property name="QtVersion" value="6.4.2"/>
+    <property name="QtBuild" value="Qt 6.4.2 (x86_64&#x002D;little_endian&#x002D;lp64 shared (dynamic) release build; by GCC 13.2.0)"/>
+  </properties>
+  <testcase name="initTestCase" classname="tst_QSqlRelationalDelegate" time="0.264">
+    <system-out>
+      <![CDATA[Opening: "0_QODBC@YDB_qt"]]>
+    </system-out>
+    <system-err>
+      <![CDATA[Driver "QSQLITE" is not installed]]>
+    </system-err>
+  </testcase>
+  <testcase name="comboBoxEditor" classname="tst_QSqlRelationalDelegate" time="0.187">
+    <failure type="fail" message="&apos;(model).submitAll()&apos; returned FALSE. (QODBC@YDB_qt: (400080) &apos;QODBC: Unable to execute statement&apos; || &apos;General error: &lt;main&gt;: Info: Compilation with the new RBO failed: { &lt;main&gt;: Error: Type annotation, code: 1030 subissue: { &lt;main&gt;:5:1: Error: At function: RemovePrefixMembers, At function: YqlSelect, At tuple, At tuple, At tuple, At function: YqlSetItem subissue: { &lt;main&gt;:5:495: Error: No such column: dbtstQODBC_reltest1d9271f727072294b } } }">
+      <![CDATA[<main>: Error: Type annotation, code: 1030
+    <main>:5:1: Error: At function: RemovePrefixMembers, At function: OrderedMap, At function: Sort, At function: PersistableRepr, At function: SqlProject, At tuple, At function: SqlProjectItem
+        <main>:5:495: Error: At lambda, At function: SqlColumn
+            <main>:5:495: Error: Member not found: dbtstQODBC_reltest1d9271f727072294b.dbtstQODBC_reltest1d9271f727072294b
+')]]>
+    </failure>
+  </testcase>
+  <testcase name="cleanupTestCase" classname="tst_QSqlRelationalDelegate" time="0.036"/>
+</testsuite>
