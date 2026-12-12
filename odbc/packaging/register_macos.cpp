@@ -80,7 +80,7 @@ int main(int argc, char** argv) {
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "Driver", driverPath},
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "Setup", driverPath},
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "APILevel", "1"},
-        TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "ConnectFunctions", "YYY"},
+        TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "ConnectFunctions", "YYN"},
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "DriverODBCVer", "03.00"},
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "FileUsage", "0"},
         TProfileEntry{"odbc.ini", "ODBC Data Sources", "YDB", "YDB ODBC Driver"},

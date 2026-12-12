@@ -230,6 +230,7 @@ SQLRETURN TStatement::Prepare(const std::string& statementText) {
     PreparedColumnMeta_.reset();
     ClearResults();
     PreparedQuery_ = GetConnection().PrepareSql(statementText);
+    Declarations_ = TParamDeclarations(PreparedQuery_);
     ResetPreparedParamMetadata(
         CountOdbcParams(PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON));
     IsPrepared_ = true;
@@ -237,15 +238,17 @@ SQLRETURN TStatement::Prepare(const std::string& statementText) {
 }
 
 void TStatement::ResetPreparedParamMetadata(SQLSMALLINT paramCount) {
-    ImpParamDesc_.WithLock([&](TDescriptor& desc) {
+    GetAppParamDesc().WithLock(ImpParamDesc_, [&](const TDescriptor& app, TDescriptor& desc) {
+        // Unbound SQL types belong to the previous prepared statement.
         for (SQLSMALLINT i = desc.GetRecordCount(); i > paramCount; --i) {
             const auto* record = desc.FindRecord(i);
-            if (record && (record->Inferred || record->Type == SQL_UNKNOWN_TYPE)) {
+            if (record && (!app.FindRecord(i) || record->Inferred || record->Type == SQL_UNKNOWN_TYPE)) {
                 desc.RemoveRecord(i);
             }
         }
         for (SQLUSMALLINT i = 1; i <= paramCount; ++i) {
-            desc.RemoveInferredRecord(i);
+            if (!app.FindRecord(i)) desc.RemoveRecord(i);
+            else desc.RemoveInferredRecord(i);
             auto& record = desc.Record(i);
             if (record.Type == SQL_UNKNOWN_TYPE) {
                 record.Nullable = SQL_NULLABLE_UNKNOWN;
@@ -265,6 +268,9 @@ SQLRETURN TStatement::Execute() {
     RefreshParamBindings();
     for (SQLUSMALLINT number = 1; number <= ParamCount_; ++number) {
         const auto* record = ImpParamBindings_.FindRecord(number);
+        if (record && record->ParameterType != SQL_PARAM_INPUT) {
+            throw TOdbcException("HYC00", 0, "Only input parameters are supported");
+        }
         if (record && !record->WideTemporalType
             && (record->Type == SQL_TYPE_DATE || record->Type == SQL_TYPE_TIMESTAMP)) {
             try {
@@ -401,6 +407,7 @@ SQLRETURN TStatement::ExecuteParamSet(
     }
     NYdb::TParams params = NYdb::TParamsBuilder().Build();
     const SQLRETURN buildRc = BuildParams(params, paramSet);
+    bool truncated = false;
     if (buildRc == SQL_ERROR) {
         return buildRc;
     }
@@ -409,14 +416,14 @@ SQLRETURN TStatement::ExecuteParamSet(
         const auto retrySettings = MakeExecutionRetrySettings();
 
         const auto execute = WithSession<NQuery::TQueryClient>(
-            [this, &params, &affectedRows, paramSet](NQuery::TSession session) -> NYdb::TStatus {
+            [this, &params, &affectedRows, &truncated, paramSet](NQuery::TSession session) -> NYdb::TStatus {
                 NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet, QueryDeadline_);
                 CheckExecutionStatus(result);
                 if (!result.IsSuccess()) {
                     return StatusFrom(result);
                 }
                 affectedRows = ExtractAffectedRows(result, PreparedQuery_);
-                SetResults(result);
+                truncated = SetResults(result);
                 return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
             });
         NStatusHelpers::ThrowOnError(client->RetryQuerySync(execute, retrySettings));
@@ -427,9 +434,9 @@ SQLRETURN TStatement::ExecuteParamSet(
         NStatusHelpers::ThrowOnError(result);
         // Statistics may include deferred writes from earlier statements in this
         // transaction, so they cannot determine this statement's affected rows.
-        SetResults(result);
+        truncated = SetResults(result);
     }
-    return buildRc;
+    return truncated ? AddError("01000", 0, "YDB truncated the result set", SQL_SUCCESS_WITH_INFO) : buildRc;
 }
 
 SQLRETURN TStatement::MoreResults() {
@@ -440,8 +447,9 @@ SQLRETURN TStatement::MoreResults() {
     if (!RemainingResultSets_.empty()) {
         auto cursor = CreateExecCursor(RemainingResultSets_.front());
         SetCursor(std::move(cursor));
+        const bool truncated = RemainingResultSets_.front().Truncated();
         RemainingResultSets_.pop_front();
-        return SQL_SUCCESS;
+        return truncated ? AddError("01000", 0, "YDB truncated the result set", SQL_SUCCESS_WITH_INFO) : SQL_SUCCESS;
     }
     ClearResults();
     return SQL_NO_DATA;
@@ -487,7 +495,7 @@ NQuery::TExecuteQueryResult TStatement::ExecuteQuery(
 {
     const std::vector<TBoundParam> activeParams = GetBoundParams(paramSet);
     const TParamRewriteResult rewritten = RewriteOdbcSql(
-        PreparedQuery_, activeParams, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON);
+        PreparedQuery_, activeParams, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON, Declarations_);
     if (!rewritten.Success) {
         throw TOdbcException(rewritten.SqlState, 0, rewritten.Message);
     }
@@ -613,6 +621,10 @@ SQLRETURN TStatement::GetData(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                               SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd) {
     if (!Cursor_) {
         return SQL_NO_DATA;
+    }
+    if (Cursor_->IsBlockFetch()) {
+        return AddError(Attributes_.CursorType == SQL_CURSOR_FORWARD_ONLY ? "HY109" : "HYC00", 0,
+                        "SQLGetData is not supported after a block fetch");
     }
     if (columnNumber < 1 || columnNumber > Cursor_->GetColumnMeta().size()) {
         return AddError("07009", 0, "Invalid descriptor index");
@@ -803,6 +815,11 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
         }
         const auto cType = ResolveCType(app->Type, imp->Type, imp->Unsigned);
         const TResolvedBinding binding = ParamBindings_.ResolveBinding(*app, paramSet, true, cType);
+        if ((binding.Indicator && *binding.Indicator == SQL_DEFAULT_PARAM)
+            || ((!binding.Indicator || *binding.Indicator != SQL_NULL_DATA)
+                && binding.OctetLength && *binding.OctetLength == SQL_DEFAULT_PARAM)) {
+            throw TOdbcException("07S01", 0, "Default parameters require a procedure call");
+        }
         const bool isNullData = binding.Indicator
             && *binding.Indicator == SQL_NULL_DATA;
         const bool atExec = binding.IsDataAtExec();
@@ -828,7 +845,7 @@ SQLRETURN TStatement::BuildParams(NYdb::TParams& out, SQLULEN paramSet) {
     NYdb::TParamsBuilder paramsBuilder;
     const auto convert = [&](const TBoundParam& param) -> SQLRETURN {
         const bool optional = BoundParamIsNull(param)
-            || GetDeclaredParamOptionality(PreparedQuery_, param.ParamNumber).value_or(false);
+            || Declarations_[param.ParamNumber].value_or(false);
         const auto rc = ConvertParam(param, paramsBuilder.AddParam("$p" + std::to_string(param.ParamNumber)), optional);
         if (rc == SQL_SUCCESS_WITH_INFO) {
             AddConversionDiagnostic(*this, rc, paramSet + 1, param.ParamNumber);
@@ -1181,11 +1198,9 @@ void TStatement::UnbindColumns() {
 void TStatement::ResetParams() {
     RefreshParamBindings();
     // Resetting bindings keeps the result schema learned by execution.
-    GetAppParamDesc().WithLock(ImpParamDesc_, [&](TDescriptor& app, TDescriptor& imp) {
+    GetAppParamDesc().WithLock([&](TDescriptor& app) {
         app.ClearRecords();
-        imp.ClearRecords();
         app.SnapshotUnlocked(ParamBindings_, ParamGeneration_);
-        imp.SnapshotUnlocked(ImpParamBindings_, ImpParamGeneration_);
     });
     AtExecValues_.clear();
 }
@@ -1263,7 +1278,7 @@ void TStatement::EnsurePreparedColumnMeta() {
         const auto* imp = ImpParamBindings_.FindRecord(number);
         const auto* app = ParamBindings_.FindRecord(number);
         if (!imp || imp->Type == SQL_UNKNOWN_TYPE
-            || GetDeclaredParamOptionality(PreparedQuery_, number) == false) {
+            || Declarations_[number] == false) {
             throw TOdbcException("HYC00", 0, "Result metadata requires known, nullable parameter types");
         }
         activeParams.push_back({static_cast<SQLUSMALLINT>(number),
@@ -1277,7 +1292,7 @@ void TStatement::EnsurePreparedColumnMeta() {
 
     const TParamRewriteResult rewritten = RewriteOdbcSql(
         BuildResultMetadataQuery(PreparedQuery_), activeParams,
-        Attributes_.GetNoScanMode() != SQL_NOSCAN_ON);
+        Attributes_.GetNoScanMode() != SQL_NOSCAN_ON, Declarations_);
     if (!rewritten.Success) {
         throw TOdbcException(rewritten.SqlState, 0, rewritten.Message);
     }
@@ -1382,11 +1397,11 @@ void TStatement::ClearResults() {
     SetCursor(nullptr);
 }
 
-void TStatement::SetResults(const NQuery::TExecuteQueryResult& result) {
+bool TStatement::SetResults(const NQuery::TExecuteQueryResult& result) {
     const auto& sets = result.GetResultSets();
     if (Cursor_) {
         RemainingResultSets_.insert(RemainingResultSets_.end(), sets.begin(), sets.end());
-        return;
+        return false;
     }
     auto cursor = sets.empty() ? nullptr : CreateExecCursor(sets.front());
     if (IsPrepared_) {
@@ -1396,6 +1411,7 @@ void TStatement::SetResults(const NQuery::TExecuteQueryResult& result) {
         RemainingResultSets_.assign(sets.begin() + 1, sets.end());
     }
     SetCursor(std::move(cursor));
+    return !sets.empty() && sets.front().Truncated();
 }
 
 std::optional<TStatement::TDescriptorAttribute> TStatement::ResolveDescriptorAttribute(
@@ -1624,7 +1640,8 @@ SQLRETURN TStatement::GetStmtAttr(
         *stringLengthPtr = 0;
     }
     if (attr == SQL_ATTR_ROW_NUMBER) {
-        *static_cast<SQLULEN*>(value) = Cursor_ ? Cursor_->GetRowNumber() : 0;
+        if (!Cursor_ || !Cursor_->GetRowNumber()) return AddError("24000", 0, "Cursor is not positioned on a row");
+        *static_cast<SQLULEN*>(value) = Cursor_->GetRowNumber();
         return SQL_SUCCESS;
     }
     if (attr == SQL_ATTR_CURSOR_SCROLLABLE) {

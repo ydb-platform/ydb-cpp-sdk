@@ -495,6 +495,22 @@ TEST(MetadataApi, SQLColumnsWithPattern) {
     SQLFreeHandle(SQL_HANDLE_ENV, env);
 }
 
+TEST(MetadataApi, AmbiguousTableIdentifiers) {
+    TMetadataHandles handles;
+    const auto stmt = handles.Stmt;
+    ExecuteAndClose(stmt, "CREATE TABLE IF NOT EXISTS CaseTest (a Int32, PRIMARY KEY(a))");
+    ExecuteAndClose(stmt, "CREATE TABLE IF NOT EXISTS casetest (b Int32, PRIMARY KEY(b))");
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_METADATA_ID, (SQLPOINTER)SQL_TRUE, 0), SQL_SUCCESS);
+    SQLCHAR catalog[] = "local", schema[] = "", name[] = "CASETEST", exact[] = "`casetest`";
+    EXPECT_EQ(SQLPrimaryKeys(stmt, catalog, SQL_NTS, schema, 0, name, SQL_NTS), SQL_ERROR);
+    EXPECT_EQ(SQLStatistics(stmt, catalog, SQL_NTS, schema, 0, name, SQL_NTS, SQL_INDEX_ALL, SQL_QUICK), SQL_ERROR);
+    ASSERT_EQ(SQLPrimaryKeys(stmt, catalog, SQL_NTS, schema, 0, exact, SQL_NTS), SQL_SUCCESS);
+    ExpectRow(stmt, {{3, "casetest"}, {4, "b"}});
+    FinishResult(stmt);
+    ExecuteAndClose(stmt, "DROP TABLE casetest");
+    ExecuteAndClose(stmt, "DROP TABLE CaseTest");
+}
+
 TEST(MetadataApi, SQLColumnsMetadataId) {
     SQLHENV env;
     SQLHDBC dbc;

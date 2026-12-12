@@ -462,8 +462,14 @@ struct TSqlScanner {
     }
 
     bool IsQuestionMark(size_t pos) const {
-        const unsigned char previous = pos == 0 ? 0 : Sql_[pos - 1];
-        return Sql_[pos] == '?' && (pos == 0 || ((!std::isalnum(previous) && previous != '_') && previous != ')'));
+        if (Sql_[pos] != '?') return false;
+        size_t start = pos;
+        while (start && (std::isalnum(static_cast<unsigned char>(Sql_[start - 1])) || Sql_[start - 1] == '_')) --start;
+        if (start == pos) return !pos || Sql_[pos - 1] != ')';
+        if (start && Sql_[start - 1] == '$') return false;
+        const auto keyword = Sql_.substr(start, pos - start);
+        return EqualNoCase(keyword, "LIMIT") || EqualNoCase(keyword, "OFFSET") || EqualNoCase(keyword, "SELECT")
+            || EqualNoCase(keyword, "WHERE") || EqualNoCase(keyword, "THEN") || EqualNoCase(keyword, "ELSE");
     }
 
     bool ReadDollar(size_t pos, size_t end, SQLUSMALLINT& index) const {
@@ -611,10 +617,10 @@ struct TSqlScanner {
 
 };
 
-TParamRewriteResult RewriteSql(
-    std::string_view sql,
-    const std::vector<TBoundParam>& boundParams,
-    bool escapes) {
+} // namespace
+
+TParamRewriteResult RewriteOdbcSql(std::string_view sql, const std::vector<TBoundParam>& boundParams,
+                                   bool escapes, const TParamDeclarations& declared) {
     std::string body;
     body.reserve(sql.size());
     TSqlScanner scanner{sql, &body, escapes};
@@ -643,11 +649,10 @@ TParamRewriteResult RewriteSql(
             continue;
         }
         const auto index = static_cast<SQLUSMALLINT>(rawIndex);
+        if (declared[index].has_value()) continue;
         const std::string prefix = "DECLARE $p" + std::to_string(index) + " AS";
-        if (GetDeclaredParamOptionality(sql, index).has_value()) {
-            continue;
-        }
-        const auto bound = std::ranges::find(boundParams, index, &TBoundParam::ParamNumber);
+        const auto bound = index && index <= boundParams.size() && boundParams[index - 1].ParamNumber == index
+            ? boundParams.begin() + (index - 1) : std::ranges::find(boundParams, index, &TBoundParam::ParamNumber);
         if (bound == boundParams.end()) {
             return {.Success = false, .SqlState = "07002", .Message = "COUNT field incorrect"};
         }
@@ -660,8 +665,6 @@ TParamRewriteResult RewriteSql(
     }
     return {.Sql = declarations.empty() ? std::move(body) : AddSqlPreamble(body, declarations)};
 }
-
-} // namespace
 
 std::string AddSqlPreamble(std::string_view sql, std::string_view preamble) {
     // Lexer directives must precede generated statements.
@@ -683,18 +686,7 @@ std::string RewriteOdbcEscapes(const std::string& sql) {
     return result;
 }
 
-TParamRewriteResult RewriteOdbcSql(
-    std::string_view sql,
-    const std::vector<TBoundParam>& boundParams,
-    bool rewriteEscapes) {
-    return RewriteSql(sql, boundParams, rewriteEscapes);
-}
-
-std::optional<bool> GetDeclaredParamOptionality(
-    std::string_view sql,
-    SQLUSMALLINT paramNumber)
-{
-    const std::string param = "$p" + std::to_string(paramNumber);
+TParamDeclarations::TParamDeclarations(std::string_view sql) {
     const TSqlScanner scanner{sql, nullptr, false};
     for (size_t pos = scanner.SkipSqlTrivia(0, sql.size()); pos < sql.size();) {
         const bool isDeclare = StartsWithKeyword(sql, pos, "DECLARE");
@@ -703,28 +695,23 @@ std::optional<bool> GetDeclaredParamOptionality(
             break;
         }
         size_t token = isDeclare ? scanner.SkipSqlTrivia(pos + 7, semicolon) : semicolon;
-        if (isDeclare && semicolon - token >= param.size()
-            && sql.substr(token, param.size()) == param
-            && (token + param.size() == semicolon
-                || (!std::isalnum(static_cast<unsigned char>(sql[token + param.size()]))
-                    && sql[token + param.size()] != '_'))) {
-            token = scanner.SkipSqlTrivia(token + param.size(), semicolon);
+        SQLUSMALLINT index = 0;
+        if (isDeclare && scanner.ReadDollar(token, semicolon, index) && index && sql[token + 2] != '0') {
+            token += 2;
+            while (token < semicolon && std::isdigit(static_cast<unsigned char>(sql[token]))) ++token;
+            token = scanner.SkipSqlTrivia(token, semicolon);
             if (StartsWithKeyword(sql, token, "AS")) {
                 const size_t start = scanner.SkipSqlTrivia(token + 2, semicolon);
-                const std::string_view type = TrimTrailingSqlTrivia(sql.substr(start, semicolon - start));
+                const auto type = TrimTrailingSqlTrivia(sql.substr(start, semicolon - start));
                 constexpr std::string_view optional = "Optional";
-                if (StartsWithKeyword(type, 0, optional)) {
-                    const size_t angle = scanner.SkipSqlTrivia(start + optional.size(), semicolon);
-                    if (angle < semicolon && sql[angle] == '<') {
-                        return true;
-                    }
-                }
-                return !type.empty() && type.back() == '?';
+                const bool wrapped = StartsWithKeyword(type, 0, optional)
+                    && sql[scanner.SkipSqlTrivia(start + optional.size(), semicolon)] == '<';
+                if (Optional_.size() <= index) Optional_.resize(index + 1);
+                Optional_[index] = type.ends_with('?') || wrapped;
             }
         }
         pos = scanner.SkipSqlTrivia(semicolon + 1, sql.size());
     }
-    return std::nullopt;
 }
 
 std::string_view TrimTrailingSqlTrivia(std::string_view sql) {

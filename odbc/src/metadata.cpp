@@ -230,7 +230,7 @@ SQLRETURN NMetadata::GetInfo(TConnection* connection, SQLUSMALLINT infoType,
             return Diag::WriteOptionalOdbcString(
                 *connection, connection->GetDbmsVersion(), infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATA_SOURCE_READ_ONLY:
-            return Diag::WriteOptionalOdbcString(*connection, connection->IsDataSourceReadOnly() ? "Y" : "N",
+            return Diag::WriteOptionalOdbcString(*connection, "N",
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATA_SOURCE_NAME:
             return Diag::WriteOptionalOdbcString(*connection, connection->GetDataSourceName(),

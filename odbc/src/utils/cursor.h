@@ -42,6 +42,7 @@ public:
         SQLULEN rowsetSize,
         SQLULEN maxRows);
     SQLULEN GetRowNumber() const;
+    bool IsBlockFetch() const { return Window_.IsBlockFetch(); }
     virtual SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                               SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
                               SQLLEN* offset = nullptr, const TNumericFormat* numeric = nullptr,

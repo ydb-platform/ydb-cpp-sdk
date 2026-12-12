@@ -1,3 +1,5 @@
+#include <ydb-cpp-sdk/client/proto/accessor.h>
+
 #include "connection.h"
 #include "environment.h"
 #include "descriptor.h"
@@ -503,6 +505,71 @@ TEST(DirectApi, ResultLabelIsNotBaseColumnName) {
     EXPECT_STREQ(text, "");
 }
 
+TEST(DirectApi, TruncationIsReportedOnTheAffectedResult) {
+    struct TTruncated : TStatement {
+        using TStatement::TStatement;
+        NYdb::NQuery::TExecuteQueryResult ExecuteQuery(NYdb::NQuery::TSession& session,
+            const NYdb::TParams& params, SQLULEN paramSet, NYdb::TDeadline deadline) override {
+            auto result = TStatement::ExecuteQuery(session, params, paramSet, deadline);
+            if (!result.IsSuccess()) return result;
+            auto proto = NYdb::TProtoAccessor::GetProto(result.GetResultSet(0));
+            proto.set_truncated(true);
+            return {NYdb::TStatus(NYdb::EStatus::SUCCESS, {}),
+                    {NYdb::TResultSet(proto), result.GetResultSet(0), NYdb::TResultSet(proto)}, {}, {}};
+        }
+    };
+    TConnectionHandles connection;
+    TStatementHandle statement(std::make_unique<TTruncated>(CheckedHandle<TConnection>(connection.Dbc)));
+    EXPECT_EQ(Execute(statement.Handle), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(SqlState(statement.Handle), "01000");
+    EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(SQLMoreResults(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(SQLMoreResults(statement.Handle), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(SqlState(statement.Handle), "01000");
+    EXPECT_EQ(SQLMoreResults(statement.Handle), SQL_NO_DATA);
+}
+
+TEST(DirectApi, RejectUnsupportedParameterInputs) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    const auto stmt = statement.Handle;
+    SQLCHAR sql[] = "SELECT ? AS value";
+    ASSERT_EQ(SQLPrepare(stmt, sql, SQL_NTS), SQL_SUCCESS);
+    char value[] = "42.75";
+    SQLLEN indicator = SQL_DEFAULT_PARAM;
+    ASSERT_EQ(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_INTEGER, 0, 0,
+                               value, sizeof(value), &indicator), SQL_SUCCESS);
+    EXPECT_EQ(SQLExecute(stmt), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "07S01");
+    indicator = SQL_NTS;
+    EXPECT_EQ(SQLExecute(stmt), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "22001");
+    SQLHDESC ipd = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_IMP_PARAM_DESC, &ipd, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(ipd, 1, SQL_DESC_PARAMETER_TYPE, (SQLPOINTER)SQL_PARAM_OUTPUT, 0), SQL_SUCCESS);
+    EXPECT_EQ(SQLExecute(stmt), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "HYC00");
+}
+
+TEST(DirectApi, BlockFetchHasNoCurrentRowForGetData) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    const auto stmt = statement.Handle;
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)2, 0), SQL_SUCCESS);
+    ASSERT_EQ(Execute(stmt, "SELECT 1 AS id UNION ALL SELECT 2 AS id"), SQL_SUCCESS);
+    SQLULEN row = 0;
+    EXPECT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_ROW_NUMBER, &row, 0, nullptr), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "24000");
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(stmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)1, 0), SQL_SUCCESS);
+    SQLINTEGER value = 0;
+    EXPECT_EQ(SQLGetData(stmt, 1, SQL_C_LONG, &value, 0, nullptr), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "HY109");
+    EXPECT_EQ(SQLFetch(stmt), SQL_NO_DATA);
+    EXPECT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_ROW_NUMBER, &row, 0, nullptr), SQL_ERROR);
+    EXPECT_EQ(SqlState(stmt), "24000");
+}
+
 TEST(DirectApi, CancelDuringSessionAcquisition) {
     struct TClient {
         using TCreateSessionSettings = NYdb::NQuery::TCreateSessionSettings;
@@ -936,6 +1003,7 @@ TEST(Concurrency, FailedTransactionCompletionReleasesSession) {
     }
     for (const auto& [status, expected] : {std::pair{NYdb::EStatus::OVERLOADED, "HY000"},
                                           {NYdb::EStatus::UNDETERMINED, "25S01"},
+                                          {NYdb::EStatus::CLIENT_DEADLINE_EXCEEDED, "08007"},
                                           {NYdb::EStatus::TRANSPORT_UNAVAILABLE, "08007"}}) {
         ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
         auto tx = *owner->GetTx();

@@ -20,14 +20,24 @@ struct TParamRewriteResult {
 std::string RewriteOdbcEscapes(const std::string& sql);
 std::string AddSqlPreamble(std::string_view sql, std::string_view preamble);
 
-TParamRewriteResult RewriteOdbcSql(
-    std::string_view sql,
-    const std::vector<TBoundParam>& boundParams,
-    bool rewriteEscapes);
+class TParamDeclarations {
+public:
+    TParamDeclarations() = default;
+    explicit TParamDeclarations(std::string_view sql);
+    std::optional<bool> operator[](SQLUSMALLINT index) const {
+        return index < Optional_.size() ? Optional_[index] : std::nullopt;
+    }
+private:
+    std::vector<std::optional<bool>> Optional_;
+};
 
-std::optional<bool> GetDeclaredParamOptionality(
-    std::string_view sql,
-    SQLUSMALLINT paramNumber);
+TParamRewriteResult RewriteOdbcSql(std::string_view sql, const std::vector<TBoundParam>& boundParams,
+                                   bool rewriteEscapes, const TParamDeclarations& declared);
+
+inline TParamRewriteResult RewriteOdbcSql(std::string_view sql, const std::vector<TBoundParam>& boundParams,
+                                          bool rewriteEscapes) {
+    return RewriteOdbcSql(sql, boundParams, rewriteEscapes, TParamDeclarations(sql));
+}
 
 std::optional<std::string> BuildParamMetadataQuery(
     std::string_view sql, bool rewriteEscapes, SQLUSMALLINT paramNumber, SQLSMALLINT paramCount);
