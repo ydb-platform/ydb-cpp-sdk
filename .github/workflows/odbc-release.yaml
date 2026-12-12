@@ -3,6 +3,15 @@ name: ODBC release packages
 on:
   release:
     types: [published]
+  pull_request:
+    paths:
+      - .github/workflows/odbc-release.yaml
+      - .github/actions/build_windows/**
+      - odbc/**
+      - scripts/*odbc*package*.sh
+      - scripts/package_odbc_windows.ps1
+      - cmake/**
+      - CMakeLists.txt
   workflow_dispatch:
 
 permissions:
@@ -11,6 +20,7 @@ permissions:
 jobs:
   linux:
     name: ODBC package (Linux amd64)
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -76,13 +86,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: odbc-release-windows-x64
-          path: |
-            artifacts/ydb-odbc-*-windows-x64.zip
-            artifacts/ydb-odbc.*.nupkg
+          path: artifacts/ydb-odbc.*.nupkg
           if-no-files-found: error
 
   macos:
-    name: ODBC package (macOS arm64)
+    name: ODBC Homebrew cask (macOS arm64)
     runs-on: macos-26
     timeout-minutes: 120
     env:
@@ -90,6 +98,7 @@ jobs:
       CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
       CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -106,14 +115,16 @@ jobs:
       - uses: lukka/get-cmake@v3.27.7
       - name: Install build dependencies
         run: brew install ccache libidn libiodbc libidn2 libnghttp2 openssl@3 ragel yasm
-      - name: Build installer
+      - name: Build Homebrew cask
         run: ./scripts/build_odbc_macos_package.sh artifacts
       - name: Test installed driver
         run: ./scripts/test_odbc_macos_package.sh artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: odbc-release-macos-arm64
-          path: artifacts/ydb-odbc-*-macos-arm64.pkg
+          path: |
+            artifacts/ydb-odbc.rb
+            artifacts/ydb-odbc-*-macos-arm64.tar.gz
           if-no-files-found: error
 
   publish:
@@ -142,6 +153,6 @@ jobs:
           test "$RELEASE_TAG" = "v$version"
           gh release upload "$RELEASE_TAG" --clobber \
             "artifacts/ydb-odbc_${version}_amd64.deb" \
-            "artifacts/ydb-odbc-${version}-windows-x64.zip" \
             "artifacts/ydb-odbc.${version}.nupkg" \
-            "artifacts/ydb-odbc-${version}-macos-arm64.pkg"
+            "artifacts/ydb-odbc.rb" \
+            "artifacts/ydb-odbc-${version}-macos-arm64.tar.gz"
