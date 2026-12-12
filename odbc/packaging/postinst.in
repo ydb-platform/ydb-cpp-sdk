@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    configure|abort-upgrade|abort-remove|abort-deconfigure)
+        if registration=$(odbcinst -q -d -n YDB 2>/dev/null); then
+            if ! printf '%s\n' "$registration" | grep -Fxq "Driver=@YDB_ODBC_DRIVER_PATH@"; then
+                echo "Keeping the existing YDB ODBC driver registration." >&2
+            fi
+        else
+            install -d /var/lib/ydb-odbc
+            odbcinst -i -d -f "@YDB_ODBC_DRIVER_TEMPLATE_PATH@"
+            touch /var/lib/ydb-odbc/registered
+        fi
+        ;;
+esac
+
+exit 0
