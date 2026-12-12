@@ -15,7 +15,7 @@
 
 inline std::string GetOdbcError(SQLHANDLE handle, SQLSMALLINT type) {
     SQLCHAR sqlState[6] = {0};
-    SQLCHAR message[256] = {0};
+    SQLCHAR message[1024] = {0};
     SQLINTEGER nativeError = 0;
     SQLSMALLINT textLength = 0;
     SQLRETURN rc = SQLGetDiagRec(type, handle, 1, sqlState, &nativeError, message, sizeof(message), &textLength);
