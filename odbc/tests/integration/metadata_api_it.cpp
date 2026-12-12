@@ -105,6 +105,46 @@ TEST(MetadataApi, SQLTablesAll) {
     SQLFreeHandle(SQL_HANDLE_ENV, env);
 }
 
+TEST(MetadataApi, CatalogEnumerationAcceptsNullTableType) {
+    TMetadataHandles handles;
+    SQLCHAR allCatalogs[] = SQL_ALL_CATALOGS;
+    SQLCHAR empty[] = "";
+    CHECK_ODBC_OK(SQLTables(handles.Stmt, allCatalogs, SQL_NTS, empty, SQL_NTS,
+        empty, SQL_NTS, nullptr, 0), handles.Stmt, SQL_HANDLE_STMT);
+    ExpectRow(handles.Stmt, {{1, "local"}, {2, nullptr}, {3, nullptr}, {4, nullptr}});
+    FinishResult(handles.Stmt);
+}
+
+TEST(MetadataApi, ExternalTableColumnsUseSchemaService) {
+    TMetadataHandles handles;
+    const SQLHSTMT stmt = handles.Stmt;
+    SQLCHAR dropTable[] = "DROP EXTERNAL TABLE IF EXISTS odbc_external_columns";
+    const SQLRETURN dropResult = SQLExecDirect(stmt, dropTable, SQL_NTS);
+    if (dropResult == SQL_ERROR) {
+        const auto error = GetOdbcError(stmt, SQL_HANDLE_STMT);
+        if (error.find("External table are disabled") != std::string::npos
+                || error.find("External tables are disabled") != std::string::npos) {
+            GTEST_SKIP() << error;
+        }
+    }
+    CHECK_ODBC_OK(dropResult, stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
+    ExecuteAndClose(stmt, "DROP EXTERNAL DATA SOURCE IF EXISTS odbc_external_source");
+    ExecuteAndClose(stmt,
+        "CREATE EXTERNAL DATA SOURCE odbc_external_source WITH (SOURCE_TYPE=\"ObjectStorage\", "
+        "LOCATION=\"http://127.0.0.1:1/\", AUTH_METHOD=\"NONE\")");
+    ExecuteAndClose(stmt,
+        "CREATE EXTERNAL TABLE odbc_external_columns (id Int64 NOT NULL) "
+        "WITH (DATA_SOURCE=\"odbc_external_source\", LOCATION=\"/\", FORMAT=\"csv_with_names\")");
+    SQLCHAR tableName[] = "odbc_external_columns";
+    CHECK_ODBC_OK(SQLColumns(stmt, nullptr, 0, nullptr, 0, tableName, SQL_NTS,
+        nullptr, 0), stmt, SQL_HANDLE_STMT);
+    ExpectRow(stmt, {{4, "id"}, {5, SQL_BIGINT}, {8, static_cast<int64_t>(sizeof(SQLBIGINT))}, {11, SQL_NO_NULLS}});
+    FinishResult(stmt);
+    ExecuteAndClose(stmt, "DROP EXTERNAL TABLE odbc_external_columns");
+    ExecuteAndClose(stmt, "DROP EXTERNAL DATA SOURCE odbc_external_source");
+}
+
 TEST(MetadataApi, SQLTablesWithPattern) {
     SQLHENV env;
     SQLHDBC dbc;

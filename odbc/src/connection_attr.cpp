@@ -14,7 +14,8 @@ bool IsKnownTxnIsolation(SQLUINTEGER txnIsolation) {
 }
 
 bool IsSupportedTxnIsolation(SQLUINTEGER accessMode, SQLUINTEGER txnIsolation) {
-    return accessMode == SQL_MODE_READ_ONLY || txnIsolation == SQL_TXN_SERIALIZABLE;
+    return txnIsolation == SQL_TXN_SERIALIZABLE
+        || (accessMode == SQL_MODE_READ_ONLY && txnIsolation == SQL_TXN_REPEATABLE_READ);
 }
 
 } // namespace Tx
@@ -118,9 +119,10 @@ SQLRETURN TConnectionAttributes::SetTxnIsolation(SQLPOINTER value, TErrorManager
     if (!Tx::IsKnownTxnIsolation(isolation)) {
         return Diag::AddInvalidAttrValue(errors, "SQL_ATTR_TXN_ISOLATION");
     }
-    if (AccessMode_ == SQL_MODE_READ_WRITE && isolation == SQL_TXN_REPEATABLE_READ) {
+    if (!Tx::IsSupportedTxnIsolation(AccessMode_, isolation)
+        && (AccessMode_ == SQL_MODE_READ_ONLY || isolation == SQL_TXN_REPEATABLE_READ)) {
         TxnIsolation_ = SQL_TXN_SERIALIZABLE;
-        return errors.AddError("01S02", 0, "Using SERIALIZABLE for read-write transactions", SQL_SUCCESS_WITH_INFO);
+        return errors.AddError("01S02", 0, "Using SERIALIZABLE transaction isolation", SQL_SUCCESS_WITH_INFO);
     }
     if (!Tx::IsSupportedTxnIsolation(AccessMode_, isolation)) {
         return errors.AddError("HYC00", 0, "SQL_ATTR_TXN_ISOLATION value is not supported");
@@ -144,8 +146,7 @@ SQLRETURN TConnectionAttributes::SetCurrentCatalog(SQLPOINTER value, SQLINTEGER 
 
 SQLUINTEGER TConnectionAttributes::GetSupportedTxnIsolationOptions() const {
     return AccessMode_ == SQL_MODE_READ_ONLY
-        ? SQL_TXN_READ_UNCOMMITTED | SQL_TXN_READ_COMMITTED
-            | SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE
+        ? SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE
         : SQL_TXN_SERIALIZABLE;
 }
 

@@ -104,7 +104,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset, const TNumericFormat* numeric) override {
+                      SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) override {
         const size_t rowIndex = ToSize(row);
         if (rowIndex >= CurrentRows_.size()) {
             return SQL_NO_DATA;
@@ -114,7 +114,7 @@ public:
         }
         TValueParser parser(CurrentRows_[rowIndex][columnNumber - 1]);
         return ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
     }
 
 private:
@@ -132,7 +132,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset, const TNumericFormat* numeric) override {
+                      SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) override {
         const auto rowIndex = CurrentRow(row);
         if (!rowIndex) {
             return SQL_NO_DATA;
@@ -143,7 +143,7 @@ public:
         EnsureRow(*rowIndex);
         TValueParser parser(Rows_[*rowIndex][columnNumber - 1]);
         return ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
     }
 
 private:
@@ -171,7 +171,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset, const TNumericFormat* numeric) override {
+                      SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) override {
         const auto rowIndex = CurrentRow(row);
         if (!rowIndex) {
             return SQL_NO_DATA;
@@ -180,7 +180,7 @@ public:
             return SQL_ERROR;
         }
         return ConvertColumn(Table_[*rowIndex][columnNumber - 1], targetType,
-                             targetValue, bufferLength, strLenOrInd, offset, numeric);
+                             targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
     }
 
 private:

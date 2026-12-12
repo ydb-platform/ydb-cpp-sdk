@@ -2,6 +2,7 @@
 
 #include "convert.h"
 #include "cursor_window.h"
+#include "sql_type_map.h"
 
 #include <ydb-cpp-sdk/client/result/result.h>
 #include "odbc_compat.h"
@@ -23,6 +24,10 @@ struct TColumnMeta {
     SQLSMALLINT DecimalDigits = 0;
     bool Unsigned = false;
     EWideTemporal WideTemporal = EWideTemporal::None;
+
+    SQLULEN OctetLength() const {
+        return GetCTypeSize(ResolveCType(SQL_C_DEFAULT, SqlType, Unsigned), static_cast<SQLLEN>(Size));
+    }
 };
 
 using TColumnSchema = std::span<const TColumnMeta>;
@@ -39,7 +44,8 @@ public:
     virtual SQLULEN GetRowNumber() const;
     virtual SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                               SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                              SQLLEN* offset = nullptr, const TNumericFormat* numeric = nullptr) = 0;
+                              SQLLEN* offset = nullptr, const TNumericFormat* numeric = nullptr,
+                              TWideDataCache* wideCache = nullptr) = 0;
     const std::vector<TColumnMeta>& GetColumnMeta() const {
         return Columns_;
     }

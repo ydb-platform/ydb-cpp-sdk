@@ -92,6 +92,8 @@ public:
     SQLRETURN RowCount(SQLLEN* rowCount);
     SQLRETURN NumResultCols(SQLSMALLINT* colCount);
     const std::vector<TColumnMeta>& GetColumnMeta();
+    void RefreshResultDescriptor();
+    bool HasPendingResults() const noexcept { return Cursor_ || !RemainingResultSets_.empty(); }
     SQLRETURN SetStmtAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTEGER stringLength);
     SQLRETURN GetStmtAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr);
 
@@ -101,7 +103,7 @@ public:
 private:
     friend class TConnection;
     template <ECallMode Mode, typename Handle, bool Exclusive, class Fn>
-    friend SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func);
+    friend SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func, bool resultMetadata);
 
     enum class EExecutionState : unsigned char { Idle, Executing, CancelRequested };
 
@@ -167,6 +169,7 @@ private:
     std::vector<TAtExecValue> AtExecValues_; // indexed by parameter number
     SQLUSMALLINT GetDataColumn_ = 0;
     SQLLEN GetDataOffset_ = 0;
+    TWideDataCache GetDataWide_;
 
     SQLRETURN BuildParams(NYdb::TParams& out, SQLULEN paramSet);
     SQLRETURN ExecuteParamSet(SQLULEN paramSet, std::optional<SQLLEN>& affectedRows);

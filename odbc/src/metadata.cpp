@@ -337,9 +337,10 @@ SQLRETURN NMetadata::ColAttribute(TStatement* statement, SQLUSMALLINT columnNumb
         case SQL_DESC_TYPE:
         case SQL_DESC_CONCISE_TYPE:
             return WriteAttributeNumber(statement, column.SqlType, numericAttributePtr);
-        case SQL_DESC_LENGTH:
         case SQL_DESC_OCTET_LENGTH:
         case SQL_COLUMN_LENGTH:
+            return WriteAttributeNumber(statement, static_cast<SQLLEN>(column.OctetLength()), numericAttributePtr);
+        case SQL_DESC_LENGTH:
         case SQL_DESC_PRECISION:
         case SQL_COLUMN_PRECISION:
             return WriteAttributeNumber(statement, static_cast<SQLLEN>(column.Size), numericAttributePtr);

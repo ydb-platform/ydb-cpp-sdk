@@ -23,7 +23,7 @@ class TStatement;
 class TConnection : public THandle {
 private:
     std::shared_mutex Lifecycle_; // Shared by calls; exclusive for connection-state changes and child invalidation.
-    std::mutex TransactionMutex_; // Tx_; also protected by exclusive Lifecycle_.
+    std::timed_mutex TransactionMutex_; // Tx_; also protected by exclusive Lifecycle_.
     struct TYdbState {
         // Declared first: constructed before clients, destroyed after them.
         TDriver Driver;
@@ -51,6 +51,7 @@ private:
     std::string ServerName_;
     std::string DataSourceName_;
     bool AnsiSql_ = false;
+    bool CatalogSetByApplication_ = false;
 
     TConnectionAttributes Attributes_;
     mutable std::optional<std::string> DbmsVersionCache_;
@@ -80,7 +81,7 @@ public:
 
     void CloseStatementCursors();
     // Test seam for holding transaction ordering without a server-side operation.
-    std::unique_lock<std::mutex> LockTransaction() { return std::unique_lock(TransactionMutex_); }
+    std::unique_lock<std::timed_mutex> LockTransaction(TDeadline deadline = TDeadline::Max());
     SQLRETURN Execute(TStatement& statement);
     SQLRETURN EndTranFromEnvironment(SQLSMALLINT completionType);
 

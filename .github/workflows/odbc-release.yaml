@@ -52,15 +52,18 @@ jobs:
       - name: Test installed driver
         shell: bash
         run: |
-          sudo apt-get install -y --no-install-recommends unixodbc ./artifacts/ydb-odbc_*.deb
+          sudo apt-get install -y --no-install-recommends unixodbc odbcinst
           mkdir -p "$RUNNER_TEMP/existing-odbc"
-          printf '[YDB]\nDriver=/usr/local/lib/libydb-odbc.so\nUsageCount=1\n' > "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
-          cp "$RUNNER_TEMP/existing-odbc/odbcinst.ini" "$RUNNER_TEMP/original-odbcinst.ini"
           dpkg-deb --control ./artifacts/ydb-odbc_*.deb "$RUNNER_TEMP/odbc-control"
-          ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/postinst" configure
-          ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/prerm" remove
-          cmp "$RUNNER_TEMP/original-odbcinst.ini" "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
+          for driver in /usr/local/lib/libydb-odbc.so "/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libydb-odbc.so"; do
+            printf '[YDB]\nDriver=%s\nUsageCount=1\n' "$driver" > "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
+            cp "$RUNNER_TEMP/existing-odbc/odbcinst.ini" "$RUNNER_TEMP/original-odbcinst.ini"
+            ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/postinst" configure
+            ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/prerm" remove
+            cmp "$RUNNER_TEMP/original-odbcinst.ini" "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
+          done
 
+          sudo apt-get install -y --no-install-recommends ./artifacts/ydb-odbc_*.deb
           odbcinst -q -d -n YDB
           export ODBCINI="$RUNNER_TEMP/odbc.ini"
           cat > "$ODBCINI" <<'EOF'

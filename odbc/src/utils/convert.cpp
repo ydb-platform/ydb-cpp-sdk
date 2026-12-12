@@ -272,6 +272,9 @@ std::optional<std::string> ReadText(const TBoundParam& param) {
 
 std::string FormatDecimalText(const TDecimalValue& decimal) {
     std::string text = decimal.ToString();
+    if (text == "nan" || text == "inf" || text == "-inf") {
+        return text;
+    }
     const size_t point = text.find('.');
     const size_t fraction = point == std::string::npos ? 0 : text.size() - point - 1;
     if (decimal.DecimalType_.Scale > fraction) {
@@ -285,6 +288,50 @@ std::string FormatDecimalText(const TDecimalValue& decimal) {
 
 using TSqlTime = std::chrono::sys_time<std::chrono::microseconds>;
 
+std::optional<SQL_TIMESTAMP_STRUCT> ParseTemporalText(std::string text, bool timeOnly, bool allowTimeOnly = true) {
+    unsigned fraction = 0;
+    const auto first = text.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) { Error("22018"); return std::nullopt; }
+    text.erase(text.find_last_not_of(" \t\r\n") + 1);
+    text.erase(0, first);
+    if (text.size() >= 8 && text[2] == ':' && text[5] == ':') {
+        if (!allowTimeOnly) {
+            Error("22018");
+            return std::nullopt;
+        }
+        text = (timeOnly ? "1970-01-01T" : FormatInstant(TInstant::Now(), "%Y-%m-%dT", false)) + text;
+    }
+    std::tm parts = {};
+    std::istringstream input(text);
+    const auto next = [&] { return input.eof() ? EOF : input.peek(); };
+    input >> std::get_time(&parts, "%Y-%m-%d");
+    if (!input.fail() && next() != EOF && (next() == 'T' || next() == ' ')) {
+        input.get();
+        input >> std::get_time(&parts, "%H:%M:%S");
+    } else if (timeOnly) {
+        Error("22018"); return std::nullopt;
+    }
+    if (input.fail()) { Error("22018"); return std::nullopt; }
+    if (next() == '.') {
+        input.get();
+        unsigned digits = 0;
+        while (next() >= '0' && next() <= '9') {
+            const unsigned digit = input.get() - '0';
+            if (digits < 9) fraction = fraction * 10 + digit;
+            else if (digit != 0) { Error("22008"); return std::nullopt; }
+            ++digits;
+        }
+        if (!digits) { Error("22018"); return std::nullopt; }
+        while (digits++ < 9) fraction *= 10;
+    }
+    if (next() == 'Z') input.get();
+    if (next() != EOF) { Error("22018"); return std::nullopt; }
+    return SQL_TIMESTAMP_STRUCT{static_cast<SQLSMALLINT>(parts.tm_year + 1900),
+        static_cast<SQLUSMALLINT>(parts.tm_mon + 1), static_cast<SQLUSMALLINT>(parts.tm_mday),
+        static_cast<SQLUSMALLINT>(parts.tm_hour), static_cast<SQLUSMALLINT>(parts.tm_min),
+        static_cast<SQLUSMALLINT>(parts.tm_sec), fraction};
+}
+
 std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) {
     if (!param.ParameterValuePtr) return std::nullopt;
     const bool date = type == EParamType::Date || type == EParamType::Date32;
@@ -292,43 +339,12 @@ std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) 
     int year = 1970;
     unsigned month = 1, day = 1, hour = 0, minute = 0, second = 0, fraction = 0;
     if (param.ValueType == SQL_C_CHAR || param.ValueType == SQL_C_WCHAR) {
-        auto text = ReadCharacterText(param);
+        const auto text = ReadCharacterText(param);
         if (!text) return std::nullopt;
-        const auto first = text->find_first_not_of(" \t\r\n");
-        if (first == std::string::npos) { Error("22018"); return std::nullopt; }
-        text->erase(text->find_last_not_of(" \t\r\n") + 1);
-        text->erase(0, first);
-        if (text->size() >= 8 && (*text)[2] == ':' && (*text)[5] == ':') {
-            *text = (time ? "1970-01-01T" : FormatInstant(TInstant::Now(), "%Y-%m-%dT", false)) + *text;
-        }
-        std::tm parts = {};
-        std::istringstream input(*text);
-        const auto next = [&] { return input.eof() ? EOF : input.peek(); };
-        input >> std::get_time(&parts, "%Y-%m-%d");
-        if (!input.fail() && next() != EOF && (next() == 'T' || next() == ' ')) {
-            input.get();
-            input >> std::get_time(&parts, "%H:%M:%S");
-        } else if (time) {
-            Error("22018"); return std::nullopt;
-        }
-        if (input.fail()) { Error("22018"); return std::nullopt; }
-        if (next() == '.') {
-            input.get();
-            unsigned digits = 0;
-            while (next() >= '0' && next() <= '9') {
-                const unsigned digit = input.get() - '0';
-                if (digits < 6) fraction = fraction * 10 + digit;
-                else if (digit != 0) { Error("22008"); return std::nullopt; }
-                ++digits;
-            }
-            if (!digits) { Error("22018"); return std::nullopt; }
-            while (digits++ < 6) fraction *= 10;
-            fraction *= 1000;
-        }
-        if (next() == 'Z') input.get();
-        if (next() != EOF) { Error("22018"); return std::nullopt; }
-        year = parts.tm_year + 1900; month = parts.tm_mon + 1; day = parts.tm_mday;
-        hour = parts.tm_hour; minute = parts.tm_min; second = parts.tm_sec;
+        const auto fields = ParseTemporalText(*text, time);
+        if (!fields) return std::nullopt;
+        year = fields->year; month = fields->month; day = fields->day;
+        hour = fields->hour; minute = fields->minute; second = fields->second; fraction = fields->fraction;
         if ((date && (hour || minute || second || fraction)) || (time && fraction)) {
             Error("22008"); return std::nullopt;
         }
@@ -509,6 +525,30 @@ std::optional<TSqlTime> GetAsTime(TValueParser& parser, EPrimitiveType type) {
 
 SQLRETURN WriteTemporal(TValueParser& parser, EPrimitiveType type, SQLSMALLINT targetType,
                         SQLPOINTER target, SQLLEN* indicator, SQLLEN* offset) {
+    if (type == EPrimitiveType::Utf8) {
+        const bool date = targetType == SQL_C_TYPE_DATE || targetType == SQL_C_DATE;
+        const bool time = targetType == SQL_C_TYPE_TIME || targetType == SQL_C_TIME;
+        const auto value = ParseTemporalText(std::string(parser.GetUtf8()), time, !date);
+        if (!value) {
+            return SQL_ERROR;
+        }
+        const std::chrono::year_month_day civil{std::chrono::year(value->year),
+            std::chrono::month(value->month), std::chrono::day(value->day)};
+        if (value->year < 1 || !civil.ok() || value->second > 59) {
+            return Error("22018");
+        }
+        if (date) {
+            return FinishNumericConversion(
+                WriteScalar(SQL_DATE_STRUCT{value->year, value->month, value->day}, target, indicator),
+                value->hour || value->minute || value->second || value->fraction, offset);
+        }
+        if (time) {
+            return FinishNumericConversion(
+                WriteScalar(SQL_TIME_STRUCT{value->hour, value->minute, value->second}, target, indicator),
+                value->fraction != 0, offset);
+        }
+        return WriteScalar(*value, target, indicator);
+    }
     const auto instant = GetAsTime(parser, type);
     struct tm value = {};
     if (!instant) {
@@ -589,19 +629,32 @@ SQLRETURN WriteNumericStruct(std::string text, SQLPOINTER target, SQLLEN* indica
 }
 
 SQLRETURN WriteText(std::string_view text, SQLSMALLINT type, SQLPOINTER target,
-                    SQLLEN bufferLength, SQLLEN* indicator, SQLLEN* offset) {
+                    SQLLEN bufferLength, SQLLEN* indicator, SQLLEN* offset, TWideDataCache* wideCache = nullptr) {
     if (type == SQL_C_CHAR) {
         return CopyVariable(text.data(), text.size(), 1, 1, target, bufferLength, indicator, offset);
     }
     if (type != SQL_C_WCHAR) {
         return SQL_ERROR;
     }
+    const auto copy = [&](const auto& units) {
+        return CopyVariable(units.data(), units.size() * sizeof(SQLWCHAR), sizeof(SQLWCHAR),
+                            sizeof(SQLWCHAR), target, bufferLength, indicator, offset);
+    };
+    if (wideCache && *wideCache) {
+        return copy(**wideCache);
+    }
+    const auto write = [&](const auto& units) {
+        const auto result = copy(units);
+        if (wideCache && result == SQL_SUCCESS_WITH_INFO) {
+            wideCache->emplace(units.begin(), units.end());
+        }
+        return result;
+    };
     try {
         const TUtf16String wide = UTF8ToWide(text);
         static_assert(sizeof(SQLWCHAR) == 2 || sizeof(SQLWCHAR) == 4);
         if constexpr (sizeof(TUtf16String::value_type) == sizeof(SQLWCHAR)) {
-            return CopyVariable(wide.data(), wide.size() * sizeof(SQLWCHAR), sizeof(SQLWCHAR),
-                                sizeof(SQLWCHAR), target, bufferLength, indicator, offset);
+            return write(wide);
         } else {
             std::basic_string<SQLWCHAR> odbcWide;
             odbcWide.reserve(wide.size());
@@ -1053,7 +1106,7 @@ SQLRETURN ConvertParam(
 }
 
 SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOINTER targetValue,
-                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset, const TNumericFormat* numeric) {
+                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) {
     LastConvertSqlState = nullptr;
     if (bufferLength < 0) {
         return Error("HY090");
@@ -1070,7 +1123,7 @@ SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOI
             using T = std::decay_t<decltype(scalar)>;
             if constexpr (std::is_same_v<T, std::string>) {
                 return WriteText(
-                    scalar, targetType, targetValue, bufferLength, strLenOrInd, offset);
+                    scalar, targetType, targetValue, bufferLength, strLenOrInd, offset, wideCache);
             } else if constexpr (std::is_same_v<T, std::monostate>) {
                 return SQL_ERROR;
             } else {
@@ -1109,7 +1162,7 @@ SQLRETURN ConvertColumn(const TOdbcScalar& value, SQLSMALLINT targetType, SQLPOI
 }
 
 SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER targetValue,
-                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset, const TNumericFormat* numeric) {
+                        SQLLEN bufferLength, SQLLEN* strLenOrInd, SQLLEN* offset, const TNumericFormat* numeric, TWideDataCache* wideCache) {
     LastConvertSqlState = nullptr;
     if (bufferLength < 0) {
         return Error("HY090");
@@ -1124,7 +1177,7 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
     if (parser.GetKind() == TTypeParser::ETypeKind::Optional) {
         parser.OpenOptional();
         const SQLRETURN result = ConvertColumn(
-            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric);
+            parser, targetType, targetValue, bufferLength, strLenOrInd, offset, numeric, wideCache);
         parser.CloseOptional();
         return result;
     }
@@ -1210,7 +1263,7 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
                     numeric ? numeric->Scale : 0, offset);
             }
         }
-        return WriteText(*text, targetType, targetValue, bufferLength, strLenOrInd, offset);
+        return WriteText(*text, targetType, targetValue, bufferLength, strLenOrInd, offset, wideCache);
     }
     if (type == EPrimitiveType::Float && (targetType == SQL_C_CHAR || targetType == SQL_C_WCHAR)) {
         return WriteNumberText(parser.GetFloat(), targetType, targetValue, bufferLength, strLenOrInd, offset);

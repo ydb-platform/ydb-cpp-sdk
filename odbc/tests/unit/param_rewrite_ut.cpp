@@ -49,9 +49,16 @@ TEST(OdbcParamRewrite, KeepsNativeMarkersAndDeclarations) {
     EXPECT_EQ(CountOdbcParams("SELECT ? + $p2"), 2);
     EXPECT_EQ(RewriteParams("SELECT ? + $p2", {IntParam(1), IntParam(2)}).Sql,
         "DECLARE $p1 AS Int32;\nDECLARE $p2 AS Int32;\nSELECT $p1 + $p2");
-    const std::string sql = "$x = 1; DECLARE $p1 AS Int32; SELECT $p1 + $x";
-    EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), false);
+    const auto collision = RewriteParams("INSERT INTO t (id, quantity) VALUES ($p1, ?)", {IntParam(1)});
+    EXPECT_FALSE(collision.Success);
+    EXPECT_EQ(collision.SqlState, "07002");
+    const std::string sql = "$x = 1; DECLARE $p1 AS Int32 /* optional */ ?; SELECT $p1 + $x";
+    EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), true);
     EXPECT_EQ(RewriteParams(sql, {IntParam(1)}).Sql, sql);
+    EXPECT_EQ(CountOdbcParams("SELECT (x ?? 0) + ? FROM t"), 1);
+    EXPECT_EQ(RewriteParams("SELECT (x ?? 0) + ? FROM t", {IntParam(1)}).Sql,
+        "DECLARE $p1 AS Int32;\nSELECT (x ?? 0) + $p1 FROM t");
+    EXPECT_FALSE(HasMultipleSqlStatements("SELECT 1; /* comment */ ; -- trailing\n;"));
 }
 
 TEST(OdbcParamRewrite, SkipsMultilineStringsAndAnsiNestedComments) {
@@ -82,6 +89,8 @@ TEST(OdbcParamRewrite, ParameterMetadataProbes) {
         {"SELECT (? = -1)", "SELECT Just(-1) AS __p1"},
         {"--!ansi_lexer\nPRAGMA UnicodeLiterals;\nINSERT INTO t (id) VALUES (?)",
          "--!ansi_lexer\nPRAGMA UnicodeLiterals;\nSELECT id AS __p1 FROM t WHERE FALSE"},
+        {"--!ansi_lexer\nINSERT INTO \"t\" (\"d\") VALUES (?)",
+         "--!ansi_lexer\nSELECT \"d\" AS __p1 FROM \"t\" WHERE FALSE"},
     };
     for (const auto& [sql, expected] : cases) {
         SCOPED_TRACE(sql);
