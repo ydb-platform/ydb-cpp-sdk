@@ -127,6 +127,7 @@ SQLRETURN TConnection::Disconnect() {
     DbmsVersionCache_.reset();
     Database_.clear();
     ServerName_.clear();
+    UserName_.clear();
     DataSourceName_.clear();
     return SQL_SUCCESS;
 }
@@ -286,6 +287,12 @@ SQLRETURN TConnection::SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTE
 
 SQLRETURN TConnection::GetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTEGER bufferLength,
                                       SQLINTEGER* stringLengthPtr) {
+    if (attr == SQL_ATTR_CONNECTION_DEAD) {
+        if (!value) return Diag::AddNullPointer(*this);
+        if (stringLengthPtr) *stringLengthPtr = 0;
+        *static_cast<SQLUINTEGER*>(value) = IsConnected() ? SQL_CD_FALSE : SQL_CD_TRUE;
+        return SQL_SUCCESS;
+    }
     return Attributes_.GetConnectAttr(attr, value, bufferLength, stringLengthPtr, *this);
 }
 
@@ -426,6 +433,7 @@ void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) 
 
     Database_ = std::move(settings.Database);
     ServerName_ = std::move(settings.Endpoint);
+    UserName_ = std::move(settings.UserName);
     DataSourceName_ = std::move(settings.DataSourceName);
     AnsiSql_ = settings.AnsiSql;
     DriverConfig_.emplace(std::move(settings.DriverConfig));

@@ -74,6 +74,15 @@ int main(int argc, char** argv) {
         "YDB", nullptr, "", dsnKeys, sizeof(dsnKeys), "odbc.ini") > 0;
 
     const char* driverPath = argv[1];
+    for (const char* key : {"Driver", "Setup"}) {
+        if (!SelectSystemConfiguration()) return 1;
+        char path[4096]{};
+        if (SQLGetPrivateProfileString("YDB ODBC Driver", key, "", path, sizeof(path), "odbcinst.ini") > 0
+            && std::string_view(path) != driverPath) {
+            std::fprintf(stderr, "Existing YDB ODBC Driver %s points to %s\n", key, path);
+            return 1;
+        }
+    }
     const std::array entries = {
         TProfileEntry{"odbcinst.ini", "ODBC Drivers", "YDB ODBC Driver", "Installed"},
         TProfileEntry{"odbcinst.ini", "YDB ODBC Driver", "Description", "YDB ODBC Driver"},

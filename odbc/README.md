@@ -106,9 +106,9 @@ DSN=YDB;AuthMode=Token;Token=...
 
 On macOS, use the absolute `.dylib` path or a driver name you registered with iODBC. Connection-string attributes override DSN values. `Server` aliases `Endpoint`; `grpc://` uses plaintext and `grpcs://` enables TLS.
 
-`AuthMode` also accepts `Static` (`UID`/`PWD`), `Metadata`, `ServiceAccount` (`ServiceAccountKeyFile`), `OAuth2` (`OAuth2KeyFile`) and `Environment` (SDK credential environment variables). Without credentials, authentication defaults to `Anonymous`. `RootCertificate` accepts a PEM file path; `ClientCertificate` and `ClientPrivateKey` must be supplied together. Certificates require TLS. Add `AnsiSQL=1` for SQL-generating clients that need the ANSI lexer and Unicode literals.
+`AuthMode` also accepts `Static` (`UID`/`PWD`), `Metadata`, `ServiceAccount` (`ServiceAccountKeyFile`), `OAuth2` (`OAuth2KeyFile`) and `Environment` (SDK credential environment variables). Without credentials, authentication defaults to `Anonymous`. Authenticated endpoints without a scheme use TLS. Use `grpc://` to explicitly select plaintext. `RootCertificate` accepts a PEM file path; `ClientCertificate` and `ClientPrivateKey` must be supplied together. Certificates require TLS. Add `AnsiSQL=1` for SQL-generating clients that need the ANSI lexer and Unicode literals.
 
-On unixODBC, pass long tokens in the connection string or via SDK credential environment variables. The unixODBC INI parser limits DSN line length.
+On unixODBC, pass long tokens in the connection string or set `AuthMode=Environment` and export `YDB_ACCESS_TOKEN_CREDENTIALS`. The unixODBC INI parser limits DSN line length.
 
 ## Examples
 

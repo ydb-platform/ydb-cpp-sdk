@@ -50,6 +50,7 @@ private:
 
     std::string Database_;
     std::string ServerName_;
+    std::string UserName_;
     std::string DataSourceName_;
     bool AnsiSql_ = false;
     bool CatalogSetByApplication_ = false;
@@ -111,6 +112,7 @@ public:
     const std::string& GetDbmsVersion();
     const std::string& GetDatabaseName() const;
     const std::string& GetServerName() const;
+    const std::string& GetUserName() const { return UserName_; }
     const std::string& GetDataSourceName() const;
     SQLUINTEGER GetSupportedTxnIsolationOptions() const;
 

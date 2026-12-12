@@ -200,6 +200,10 @@ TEST(OdbcParamRewrite, SkipsLiteralAndYqlOptionalSyntax) {
 }
 
 TEST(OdbcParamRewrite, KeywordMarkersAndNativeDeclarations) {
+    EXPECT_EQ(CountOdbcParams("SELECT DISTINCT?"), 1);
+    EXPECT_EQ(CountOdbcParams("SELECT DISTINCT ?"), 1);
+    EXPECT_EQ(CountOdbcParams("SELECT $p01, $p0"), 0);
+    EXPECT_EQ(RewriteParams("SELECT $p01, ?", {IntParam(1)}).Sql, "DECLARE $p1 AS Int32;\nSELECT $p01, $p1");
     const std::string sql = "DECLARE $p3 AS Int32?; SELECT $p3 LIMIT? OFFSET?";
     const TParamDeclarations declarations(sql);
     EXPECT_EQ(declarations[3], true);

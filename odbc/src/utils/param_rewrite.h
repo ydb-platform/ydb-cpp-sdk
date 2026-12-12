@@ -25,10 +25,17 @@ public:
     TParamDeclarations() = default;
     explicit TParamDeclarations(std::string_view sql);
     std::optional<bool> operator[](SQLUSMALLINT index) const {
-        return index < Optional_.size() ? Optional_[index] : std::nullopt;
+        return index < Params_.size() ? Params_[index].Optional : std::nullopt;
+    }
+    EWideTemporal Temporal(SQLUSMALLINT index) const {
+        return index < Params_.size() ? Params_[index].Temporal : EWideTemporal::None;
     }
 private:
-    std::vector<std::optional<bool>> Optional_;
+    struct TDeclaration {
+        std::optional<bool> Optional;
+        EWideTemporal Temporal = EWideTemporal::None;
+    };
+    std::vector<TDeclaration> Params_;
 };
 
 TParamRewriteResult RewriteOdbcSql(std::string_view sql, const std::vector<TBoundParam>& boundParams,

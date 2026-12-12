@@ -1,5 +1,6 @@
 #include "error_manager.h"
 #include "diag.h"
+#include <ydb-cpp-sdk/client/types/status/status.h>
 
 #include <algorithm>
 #include <limits>

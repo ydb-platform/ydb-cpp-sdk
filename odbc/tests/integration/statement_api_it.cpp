@@ -560,6 +560,16 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
     SQL_DATE_STRUCT date{1960, 2, 29};
     SQL_TIMESTAMP_STRUCT timestamp{1960, 2, 29, 12, 0, 0, 123456000};
     SQLLEN dateLength = sizeof(date), timestampLength = sizeof(timestamp);
+    CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)"DECLARE $p1 AS Date32; DECLARE $p2 AS Optional<Timestamp64>; SELECT $p1, $p2",
+        SQL_NTS), stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_TYPE_DATE, SQL_TYPE_DATE,
+        10, 0, &date, sizeof(date), &dateLength), SQL_SUCCESS);
+    ASSERT_EQ(SQLBindParameter(stmt, 2, SQL_PARAM_INPUT, SQL_C_TYPE_TIMESTAMP, SQL_TYPE_TIMESTAMP,
+        26, 6, &timestamp, sizeof(timestamp), &timestampLength), SQL_SUCCESS);
+    CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+    SQLFreeStmt(stmt, SQL_CLOSE);
+    SQLFreeStmt(stmt, SQL_RESET_PARAMS);
     for (const std::string timestampType : {"Timestamp64", "Datetime64", "Timestamp", "Datetime"}) {
         const bool wide = timestampType.ends_with("64");
         // YDB 26.2.1.14 caches stale metadata when one table is recreated with different types.
@@ -571,7 +581,7 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
             stmt, SQL_HANDLE_STMT);
         date.year = timestamp.year = wide ? 1960 : 2024;
         timestamp.fraction = timestampType.starts_with("Datetime") ? 0 : 123456000;
-        const std::string insert = "INSERT INTO " + table + "(d,ts) VALUES("
+        const std::string insert = "PRAGMA OrderedColumns; INSERT INTO " + table + "(d,ts) VALUES("
             + (timestampType == "Timestamp64" ? "CAST(? AS Date32),CAST(? AS Timestamp64))" : "?,?)");
         CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)insert.c_str(), SQL_NTS), stmt, SQL_HANDLE_STMT);
         CHECK_ODBC_OK(SQLBindParameter(stmt, 1, SQL_PARAM_INPUT, SQL_C_TYPE_DATE, SQL_TYPE_DATE,
@@ -593,6 +603,11 @@ TEST(StatementApi, TemporalBindingsWithoutDescribeParam) {
         EXPECT_EQ(actualDate.day, date.day);
         EXPECT_EQ(actualTimestamp.year, timestamp.year);
         EXPECT_EQ(actualTimestamp.fraction, timestamp.fraction);
+        SQLHDESC ird = SQL_NULL_HDESC;
+        ASSERT_EQ(SQLGetStmtAttr(stmt, SQL_ATTR_IMP_ROW_DESC, &ird, 0, nullptr), SQL_SUCCESS);
+        SQLSMALLINT precision = -1;
+        ASSERT_EQ(SQLGetDescField(ird, 2, SQL_DESC_PRECISION, &precision, 0, nullptr), SQL_SUCCESS);
+        EXPECT_EQ(precision, timestampType.starts_with("Datetime") ? 0 : 6);
         SQLFreeStmt(stmt, SQL_CLOSE);
         CHECK_ODBC_OK(SQLFreeStmt(stmt, SQL_RESET_PARAMS), stmt, SQL_HANDLE_STMT);
         CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)insert.c_str(), SQL_NTS), stmt, SQL_HANDLE_STMT);
@@ -1357,6 +1372,13 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
                                   maximum, sizeof(maximum), nullptr), stmt, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLExecute(stmt), stmt, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLFreeStmt(stmt, SQL_RESET_PARAMS), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
+        "SELECT $p1 AS value FROM prepared_insert_nullability_test WHERE u = $p1", SQL_NTS), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLDescribeParam(stmt, 1, &inferredType, nullptr, nullptr, nullptr), stmt, SQL_HANDLE_STMT);
+    SQLLEN unsignedResult = 0;
+    CHECK_ODBC_OK(SQLColAttribute(stmt, 1, SQL_DESC_UNSIGNED, nullptr, 0, nullptr, &unsignedResult),
+        stmt, SQL_HANDLE_STMT);
+    EXPECT_EQ(unsignedResult, SQL_TRUE);
     CHECK_ODBC_OK(SQLPrepare(stmt, (SQLCHAR*)
         "INSERT INTO prepared_insert_nullability_test (id, name) VALUES (?, ?)", SQL_NTS), stmt, SQL_HANDLE_STMT);
     char ids[][2] = {"1", "2"};

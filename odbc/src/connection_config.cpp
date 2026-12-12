@@ -9,6 +9,7 @@
 #include <ydb-cpp-sdk/client/types/credentials/oauth2_token_exchange/from_file.h>
 
 #include <odbcinst.h>
+#include <util/generic/scope.h>
 
 #include <algorithm>
 #include <array>
@@ -128,8 +129,8 @@ std::string ReadDsnValue(std::string_view dsn, std::string_view key, SQLUSMALLIN
     const std::string attribute(key);
     std::vector<char> buffer(256);
     while (buffer.size() <= 1024 * 1024) {
-#ifdef __APPLE__
-        // iODBC resets the mode after each installer call.
+#ifndef _WIN32
+        // iODBC resets the mode and unixODBC can leave a previous DSN's mode selected.
         if (!SQLSetConfigMode(mode)) throw TOdbcException("08001", 0, "Cannot select DSN profile");
 #else
         (void)mode;
@@ -248,10 +249,14 @@ TConnectionParameters ParseAndNormalizeConnectionString(
 }
 
 TConnectionParameters ReadDsnParameters(std::string_view dsn) {
-#ifdef __APPLE__
-    // iODBC selects the profile through process-wide installer state.
+#ifndef _WIN32
     static std::mutex profileMutex;
     const std::lock_guard lock(profileMutex);
+    SQLUSMALLINT previous;
+    if (!SQLGetConfigMode(&previous)) throw TOdbcException("08001", 0, "Cannot read DSN profile mode");
+    Y_DEFER { SQLSetConfigMode(previous); };
+#endif
+#ifdef __APPLE__
     if (!SQLSetConfigMode(ODBC_USER_DSN)) throw TOdbcException("08001", 0, "Cannot select DSN profile");
     char keys[256]{};
     const auto mode = SQLGetPrivateProfileString(std::string(dsn).c_str(), nullptr, "", keys, sizeof(keys), nullptr)
@@ -305,7 +310,8 @@ TResolvedConnectionSettings ResolveConnectionSettings(TConnectionParameters para
         throw TOdbcException("08001", 0, "Missing Endpoint (or Server) or Database");
     }
 
-    const TEndpointSettings endpoint = ParseEndpoint(endpointValue, "Endpoint", false);
+    const EAuthenticationMode authMode = ResolveAuthMode(parameters);
+    const TEndpointSettings endpoint = ParseEndpoint(endpointValue, "Endpoint", authMode != EAuthenticationMode::Anonymous);
     const bool hasRoot = Has(parameters, "RootCertificate");
     const bool hasClientCert = Has(parameters, "ClientCertificate");
     const bool hasClientKey = Has(parameters, "ClientPrivateKey");
@@ -318,7 +324,6 @@ TResolvedConnectionSettings ResolveConnectionSettings(TConnectionParameters para
         ThrowInvalidAttribute("Endpoint", "grpc:// cannot be combined with TLS certificate attributes");
     }
 
-    const EAuthenticationMode authMode = ResolveAuthMode(parameters);
     TDriverConfig driverConfig = authMode == EAuthenticationMode::Environment
         ? CreateFromEnvironment()
         : TDriverConfig();
@@ -399,6 +404,7 @@ TResolvedConnectionSettings ResolveConnectionSettings(TConnectionParameters para
         .Endpoint = endpoint.Endpoint,
         .Database = database,
         .DataSourceName = std::move(dataSourceName),
+        .UserName = std::string(Get(parameters, "User")),
         .DriverConfig = std::move(driverConfig),
         .AnsiSql = ansiSql == "1",
     };

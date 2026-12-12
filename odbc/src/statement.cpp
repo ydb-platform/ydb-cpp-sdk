@@ -302,6 +302,7 @@ SQLRETURN TStatement::Execute() {
             }
             NeedDataParam_ = 0;
             InAtExec_ = true;
+            if (auto* processed = ImpParamBindings_.GetRowsProcessedPtr()) *processed = 1;
             return SQL_NEED_DATA;
         }
     }
@@ -792,7 +793,7 @@ SQLRETURN TStatement::BindParameter(SQLUSMALLINT paramNumber,
         imp.Inferred = false;
         imp.Length = static_cast<SQLLEN>(columnSize);
         imp.OctetLength = static_cast<SQLLEN>(columnSize);
-        imp.Precision = static_cast<SQLSMALLINT>(columnSize);
+        imp.Precision = IsDateTimeType(parameterType) ? decimalDigits : static_cast<SQLSMALLINT>(columnSize);
         imp.Scale = decimalDigits;
         imp.Nullable = SQL_NULLABLE;
         imp.ParameterType = inputOutputType;
@@ -933,7 +934,12 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
     const bool temporal = record && !record->WideTemporalType
         && (record->Type == SQL_TYPE_DATE || record->Type == SQL_TYPE_TIMESTAMP);
     if (!record || (record->Type == SQL_UNKNOWN_TYPE && !record->Inferred) || temporal) {
-        if (const auto query = BuildParamMetadataQuery(
+        if (Declarations_[paramNumber].has_value()) {
+            ImpParamDesc_.WithLock([&](TDescriptor& desc) {
+                desc.Record(paramNumber).WideTemporalType = Declarations_.Temporal(paramNumber);
+                desc.SnapshotUnlocked(ImpParamBindings_, ImpParamGeneration_);
+            });
+        } else if (const auto query = BuildParamMetadataQuery(
                 PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON, paramNumber, ParamCount_)) {
             auto columns = ReadQueryMetadata(*query, true);
             // Column nullability constrains insert targets, not predicate parameters.
@@ -953,7 +959,7 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
                     }
                     parameter.Type = column.SqlType;
                     parameter.Length = parameter.OctetLength = column.Size;
-                    parameter.Precision = static_cast<SQLSMALLINT>(column.Size);
+                    parameter.Precision = IsDateTimeType(column.SqlType) ? column.DecimalDigits : static_cast<SQLSMALLINT>(column.Size);
                     parameter.Scale = column.DecimalDigits;
                     parameter.Nullable = column.Nullable;
                     parameter.Unsigned = column.Unsigned;
@@ -987,7 +993,10 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
     return SQL_SUCCESS;
 }
 
-void TStatement::ResetAtExec() noexcept {
+void TStatement::ResetAtExec(bool failed) noexcept {
+    if (failed && InAtExec_) {
+        if (auto* status = ImpParamBindings_.GetArrayStatusPtr()) *status = SQL_PARAM_ERROR;
+    }
     InAtExec_ = false;
     NeedDataParam_ = 0;
     AtExecValues_.clear();
@@ -1018,7 +1027,7 @@ SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) try {
     ResetAtExec();
     return result;
 } catch (...) {
-    ResetAtExec();
+    ResetAtExec(true);
     throw;
 }
 
@@ -1085,7 +1094,7 @@ SQLRETURN TStatement::PutData(SQLPOINTER data, SQLLEN strLenOrInd) try {
     value.HasChunk = true;
     return SQL_SUCCESS;
 } catch (...) {
-    ResetAtExec();
+    ResetAtExec(true);
     throw;
 }
 
@@ -1284,7 +1293,7 @@ void TStatement::EnsurePreparedColumnMeta() {
         activeParams.push_back({static_cast<SQLUSMALLINT>(number),
             static_cast<SQLSMALLINT>(app ? app->Type : SQL_C_DEFAULT), imp->Type, ParameterSize(*imp),
             imp->Scale, nullptr, 0, nullptr, false, true,
-            imp->WideTemporalType.value_or(EWideTemporal::None)});
+            imp->WideTemporalType.value_or(EWideTemporal::None), imp->Unsigned});
         if (ConvertParam(activeParams.back(), builder.AddParam("$p" + std::to_string(number))) != SQL_SUCCESS) {
             throw TOdbcException("HYC00", 0, "Result metadata requires supported parameter types");
         }
@@ -1384,7 +1393,7 @@ void TStatement::SetImpRowDesc(const std::vector<TColumnMeta>& columns) {
             record.Type = column.SqlType;
             record.Length = static_cast<SQLLEN>(column.Size);
             record.OctetLength = static_cast<SQLLEN>(column.OctetLength());
-            record.Precision = static_cast<SQLSMALLINT>(column.Size);
+            record.Precision = IsDateTimeType(column.SqlType) ? column.DecimalDigits : static_cast<SQLSMALLINT>(column.Size);
             record.Scale = column.DecimalDigits;
             record.Nullable = column.Nullable;
             record.Unsigned = column.Unsigned;

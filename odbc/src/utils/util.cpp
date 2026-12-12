@@ -121,9 +121,11 @@ TConnectionStringEntries ParseConnectionStringEntries(std::string_view connectio
     TConnectionStringEntries entries;
     size_t pos = 0;
     while (pos < connectionString.size()) {
-        const size_t eq = connectionString.find('=', pos);
-        if (eq == std::string::npos) {
-            break;
+        const size_t eq = connectionString.find_first_of("=;", pos);
+        if (eq == std::string::npos) break;
+        if (connectionString[eq] == ';') {
+            pos = eq + 1;
+            continue;
         }
         std::string key(connectionString.substr(pos, eq - pos));
         TrimInPlace(key);

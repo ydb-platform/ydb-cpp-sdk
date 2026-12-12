@@ -13,6 +13,7 @@ struct TResolvedConnectionSettings {
     std::string Endpoint;
     std::string Database;
     std::string DataSourceName;
+    std::string UserName;
     TDriverConfig DriverConfig;
     bool AnsiSql = false;
 };

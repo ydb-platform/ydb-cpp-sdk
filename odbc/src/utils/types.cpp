@@ -33,7 +33,7 @@ constexpr std::array PrimitiveSpecs{
     TPrimitiveSpec{EPrimitiveType::TzTimestamp, SQL_TYPE_TIMESTAMP},
     TPrimitiveSpec{EPrimitiveType::String, SQL_VARBINARY},
     TPrimitiveSpec{EPrimitiveType::Utf8, SQL_VARCHAR},
-    TPrimitiveSpec{EPrimitiveType::Yson, SQL_VARCHAR},
+    TPrimitiveSpec{EPrimitiveType::Yson, SQL_VARBINARY},
     TPrimitiveSpec{EPrimitiveType::Json, SQL_VARCHAR},
     TPrimitiveSpec{EPrimitiveType::JsonDocument, SQL_VARCHAR},
     TPrimitiveSpec{EPrimitiveType::DyNumber, SQL_VARCHAR},

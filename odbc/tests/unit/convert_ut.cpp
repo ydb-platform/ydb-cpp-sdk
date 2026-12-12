@@ -59,6 +59,17 @@ TEST(OdbcConvert, UnsignedCSelectsYdbUnsignedType) {
     EXPECT_EQ(DescribeYdbType(value->GetType()).ColumnSize, 20);
 }
 
+TEST(OdbcConvert, VarcharSizeCountsCharacters) {
+    char text[] = "A😀B";
+    TBoundParam param{1, SQL_C_CHAR, SQL_VARCHAR, 3, 0, text, sizeof(text), nullptr};
+    TParamsBuilder builder;
+    EXPECT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+    param.ColumnSize = 2;
+    TParamsBuilder invalid;
+    EXPECT_EQ(ConvertParam(param, invalid.AddParam("$p1")), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22001");
+}
+
 TEST(OdbcConvert, WideStringToYdbUtf8) {
     SQLWCHAR text[] = {'h', 'e', 'l', 'l', 'o', 0};
     SQLLEN length = SQL_NTS;
@@ -175,6 +186,17 @@ TEST(OdbcConvert, WideChunksReuseTranscodedText) {
     EXPECT_EQ(bytes, sizeof(SQLWCHAR));
 }
 
+TEST(OdbcConvert, BinaryYsonPreservesBytes) {
+    const std::string yson("\x01\x04\xff\x00", 4);
+    const auto value = TValueBuilder().Yson(yson).Build();
+    EXPECT_EQ(DescribeYdbType(value.GetType()).SqlType, SQL_VARBINARY);
+    TValueParser parser(value);
+    char bytes[4]{};
+    SQLLEN length = 0;
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_BINARY, bytes, sizeof(bytes), &length), SQL_SUCCESS);
+    EXPECT_EQ(std::string(bytes, length), yson);
+}
+
 TEST(OdbcConvert, Utf8ChunksKeepBinaryBytesAndWholeWideCharacters) {
     const auto value = TValueBuilder().Utf8("A😀").Build();
     TValueParser parser(value);
@@ -192,8 +214,9 @@ TEST(OdbcConvert, Utf8ChunksKeepBinaryBytesAndWholeWideCharacters) {
         ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset), SQL_SUCCESS_WITH_INFO);
         EXPECT_EQ(part[0], 'A');
         EXPECT_EQ(part[1], 0);
-        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, 2 * sizeof(SQLWCHAR), &bytes, &offset), SQL_ERROR);
-        EXPECT_STREQ(ConsumeLastConvertSqlState(), "HY090");
+        ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, 2 * sizeof(SQLWCHAR), &bytes, &offset), SQL_SUCCESS_WITH_INFO);
+        EXPECT_EQ(bytes, 2 * sizeof(SQLWCHAR));
+        EXPECT_EQ(part[0], 0);
         EXPECT_EQ(offset, sizeof(SQLWCHAR));
         ASSERT_EQ(ConvertColumn(parser, SQL_C_WCHAR, part, sizeof(part), &bytes, &offset), SQL_SUCCESS);
         EXPECT_EQ(part[0], 0xd83d);
