@@ -76,7 +76,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: odbc-release-windows-x64
-          path: artifacts/ydb-odbc-*-windows-x64.zip
+          path: |
+            artifacts/ydb-odbc-*-windows-x64.zip
+            artifacts/ydb-odbc.*.nupkg
           if-no-files-found: error
 
   macos:
@@ -141,4 +143,5 @@ jobs:
           gh release upload "$RELEASE_TAG" --clobber \
             "artifacts/ydb-odbc_${version}_amd64.deb" \
             "artifacts/ydb-odbc-${version}-windows-x64.zip" \
+            "artifacts/ydb-odbc.${version}.nupkg" \
             "artifacts/ydb-odbc-${version}-macos-arm64.pkg"

@@ -1,13 +1,13 @@
-name: ODBC source packages
+name: ODBC packages
 
 on:
   pull_request:
     paths:
       - .github/workflows/odbc-source-packages.yaml
-      - .github/actions/build_windows/libidn/**
+      - .github/actions/build_windows/**
       - Formula/**
-      - packaging/vcpkg/**
       - odbc/**
+      - scripts/package_odbc_windows.ps1
       - cmake/**
       - CMakeLists.txt
   workflow_dispatch:
@@ -35,34 +35,21 @@ jobs:
           brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
           brew test --HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
 
-  vcpkg:
-    name: vcpkg (Windows x64)
+  chocolatey:
+    name: Chocolatey (Windows x64)
     runs-on: windows-2022
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and test the port
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          $root = "$env:RUNNER_TEMP/vcpkg-odbc"
-          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install ydb-odbc:x64-windows-static --classic `
-            "--overlay-ports=$PWD/packaging/vcpkg/ports" "--x-install-root=$root" --binarysource=clear
-          $prefix = "$root/x64-windows-static"
-          $register = "$prefix/share/ydb-odbc/register.ps1"
-          $dll = "$prefix/bin/ydb-odbc.dll"
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vs = & $vswhere -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
-          $smoke = "$env:RUNNER_TEMP/odbc-smoke.exe"
-          clang-cl /nologo /EHsc /MT "/Fe$smoke" odbc/packaging/smoke.cpp /link odbc32.lib legacy_stdio_definitions.lib
-          $name = 'YDB ODBC vcpkg CI'
-          & $register -DriverName $name -DriverPath $dll
-          try {
-              & $smoke "Driver={$name};Endpoint=grpc://localhost:2136;Database=/local" --load-only
-          } finally {
-              & $register -DriverName $name -DriverPath $dll -Unregister
-          }
+      - uses: ./.github/actions/build_windows
+        with:
+          configure-args: -DYDB_SDK_ODBC=ON
+          build-targets: ydb-odbc
+          post-build-script: ./scripts/package_odbc_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: odbc-chocolatey-windows-x64
+          path: artifacts/ydb-odbc.*.nupkg
+          if-no-files-found: error
