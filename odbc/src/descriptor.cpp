@@ -40,7 +40,7 @@ SQLSMALLINT DateTimeType(SQLSMALLINT code) {
 
 std::string TypeName(SQLSMALLINT type) {
     const TSqlTypeSpec* spec = FindSqlTypeSpec(type);
-    return spec ? std::string(spec->Name) : type == SQL_GUID ? "GUID" : "";
+    return spec ? std::string(spec->Name) : "";
 }
 
 template<typename T>

@@ -335,6 +335,10 @@ SQLRETURN NMetadata::ColAttribute(TStatement* statement, SQLUSMALLINT columnNumb
                 bufferLength, stringLengthAttributePtr);
         }
         case SQL_DESC_TYPE:
+            if (IsDateTimeType(column.SqlType)) {
+                return WriteAttributeNumber(statement, SQL_DATETIME, numericAttributePtr);
+            }
+            [[fallthrough]];
         case SQL_DESC_CONCISE_TYPE:
             return WriteAttributeNumber(statement, column.SqlType, numericAttributePtr);
         case SQL_DESC_OCTET_LENGTH:

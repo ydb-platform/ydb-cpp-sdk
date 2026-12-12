@@ -79,8 +79,9 @@ SQLRETURN RecordCurrentException(TErrorManager& errors) {
     }
 }
 
-SQLRETURN TErrorManager::AddError(const std::string& sqlState, SQLINTEGER nativeError, const std::string& message, SQLRETURN returnCode) {
-    Errors_.push_back({sqlState, nativeError, message});
+SQLRETURN TErrorManager::AddError(const std::string& sqlState, SQLINTEGER nativeError, const std::string& message,
+                                  SQLRETURN returnCode, SQLLEN row, SQLINTEGER column) {
+    Errors_.push_back({sqlState, nativeError, message, row, column});
     LastReturnCode_ = returnCode;
     return returnCode;
 }
@@ -169,10 +170,10 @@ SQLRETURN TErrorManager::GetDiagField(SQLSMALLINT recNumber, SQLSMALLINT diagIde
         case SQL_DIAG_SERVER_NAME:
             return WriteDiagCStr("", diagInfoPtr, bufferLength, stringLengthPtr);
         case SQL_DIAG_COLUMN_NUMBER:
-            *static_cast<SQLINTEGER*>(diagInfoPtr) = SQL_COLUMN_NUMBER_UNKNOWN;
+            *static_cast<SQLINTEGER*>(diagInfoPtr) = err.Column;
             return SQL_SUCCESS;
         case SQL_DIAG_ROW_NUMBER:
-            *static_cast<SQLLEN*>(diagInfoPtr) = SQL_ROW_NUMBER_UNKNOWN;
+            *static_cast<SQLLEN*>(diagInfoPtr) = err.Row;
             return SQL_SUCCESS;
         default:
             return SQL_ERROR;

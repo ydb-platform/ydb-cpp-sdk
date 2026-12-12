@@ -3,6 +3,7 @@
 #include "util.h"
 
 #include <src/library/decimal/yql_decimal.h>
+#include <ydb-cpp-sdk/client/types/exceptions/exceptions.h>
 #include <util/charset/wide.h>
 #include <util/datetime/base.h>
 #include <util/string/cast.h>
@@ -673,9 +674,7 @@ SQLRETURN WriteText(std::string_view text, SQLSMALLINT type, SQLPOINTER target,
                 }
                 odbcWide.push_back(static_cast<SQLWCHAR>(codePoint));
             }
-            return CopyVariable(odbcWide.data(), odbcWide.size() * sizeof(SQLWCHAR),
-                                sizeof(SQLWCHAR), sizeof(SQLWCHAR), target, bufferLength,
-                                indicator, offset);
+            return write(odbcWide);
         }
     } catch (...) {
         return Error("22018");
@@ -875,6 +874,7 @@ std::optional<EPrimitiveType> ParamPrimitive(EParamType type) {
             return EPrimitiveType::Datetime;
         case EParamType::Timestamp:
             return EPrimitiveType::Timestamp;
+        case EParamType::Uuid: return EPrimitiveType::Uuid;
         case EParamType::Date32: return EPrimitiveType::Date32;
         case EParamType::Datetime64: return EPrimitiveType::Datetime64;
         case EParamType::Timestamp64: return EPrimitiveType::Timestamp64;
@@ -934,14 +934,22 @@ std::optional<std::string> TemporalText(TValueParser& parser, EPrimitiveType typ
         case EPrimitiveType::Date32:
         case EPrimitiveType::Datetime64:
         case EPrimitiveType::Timestamp64: {
-            SQL_TIMESTAMP_STRUCT value;
-            if (WriteTemporal(parser, type, SQL_C_TYPE_TIMESTAMP, &value, nullptr, nullptr) != SQL_SUCCESS) return std::nullopt;
+            using namespace std::chrono;
+            const auto instant = *GetAsTime(parser, type);
+            const auto day = floor<days>(instant);
+            // Shift by complete Gregorian cycles to stay within chrono::year's range.
+            constexpr days cycle{146097};
+            const auto cycles = day.time_since_epoch() / cycle;
+            const year_month_day date{day - cycles * cycle};
+            const int year = int(date.year()) + 400 * cycles;
             char text[48];
-            if (type == EPrimitiveType::Date32) {
-                std::snprintf(text, sizeof(text), "%04d-%02u-%02u", value.year, value.month, value.day);
-            } else {
-                std::snprintf(text, sizeof(text), "%04d-%02u-%02u %02u:%02u:%02u.%06u", value.year, value.month,
-                    value.day, value.hour, value.minute, value.second, value.fraction / 1000);
+            const int length = std::snprintf(text, sizeof(text), "%s%04d-%02u-%02u",
+                year > 0 ? "" : "-", year > 0 ? year : 1 - year, unsigned(date.month()), unsigned(date.day()));
+            if (type != EPrimitiveType::Date32) {
+                const hh_mm_ss time{instant - day};
+                std::snprintf(text + length, sizeof(text) - length, " %02u:%02u:%02u.%06u",
+                    unsigned(time.hours().count()), unsigned(time.minutes().count()),
+                    unsigned(time.seconds().count()), unsigned(time.subseconds().count()));
             }
             return text;
         }
@@ -975,6 +983,30 @@ bool ConvertParamValue(
         return *converted;
     }
     switch (type) {
+        case EParamType::Uuid: {
+            if (param.ValueType == SQL_C_GUID && param.ParameterValuePtr) {
+                const auto& guid = *static_cast<const SQLGUID*>(param.ParameterValuePtr);
+                const uint64_t low = guid.Data1 | (uint64_t{guid.Data2} << 32) | (uint64_t{guid.Data3} << 48);
+                uint64_t high = 0;
+                for (size_t i = 0; i < 8; ++i) {
+                    high |= uint64_t{guid.Data4[i]} << (8 * i);
+                }
+                PutParamValue(builder, optional, [&](TParamValueBuilder& item) { item.Uuid(TUuidValue(low, high)); });
+                return true;
+            }
+            const auto text = ReadCharacterText(param);
+            if (!text) {
+                return false;
+            }
+            try {
+                const TUuidValue uuid(*text);
+                PutParamValue(builder, optional, [&](TParamValueBuilder& item) { item.Uuid(uuid); });
+                return true;
+            } catch (const TContractViolation&) {
+                Error("22018");
+                return false;
+            }
+        }
         case EParamType::Bool: {
             const auto value = ReadScalar<double>(param);
             if (!value) {
@@ -1079,6 +1111,12 @@ SQLRETURN ConvertParam(
             || !NDecimal::IsValid(*text)) {
             return Error("22018");
         }
+        const auto dot = text->find('.');
+        const bool reduced = dot != std::string::npos
+            && text->find_first_not_of('0', dot + 1 + type->Scale) != std::string::npos;
+        if (reduced && (param.ValueType == SQL_C_CHAR || param.ValueType == SQL_C_WCHAR)) {
+            return Error("22001");
+        }
         try {
             const TDecimalValue value(*text, static_cast<uint8_t>(type->Precision),
                                       static_cast<uint8_t>(type->Scale));
@@ -1096,7 +1134,7 @@ SQLRETURN ConvertParam(
             return Error("22018");
         }
         builder.Build();
-        return SQL_SUCCESS;
+        return FinishNumericConversion(SQL_SUCCESS, reduced && param.ValueType == SQL_C_NUMERIC, nullptr);
     }
     if (!ConvertParamValue(param, type->Type, builder, optional)) {
         return SQL_ERROR;

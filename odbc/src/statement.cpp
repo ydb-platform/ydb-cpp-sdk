@@ -31,14 +31,16 @@ namespace NYdb::NOdbc {
 
 namespace {
 
-    void AddConversionDiagnostic(TErrorManager& errors, SQLRETURN result) {
+    void AddConversionDiagnostic(TErrorManager& errors, SQLRETURN result,
+                                 SQLLEN row = SQL_ROW_NUMBER_UNKNOWN, SQLINTEGER column = SQL_COLUMN_NUMBER_UNKNOWN) {
         const char* state = ConsumeLastConvertSqlState();
         if (result == SQL_SUCCESS_WITH_INFO) {
             errors.AddError(state ? state : "01004", 0,
-                state ? "Fractional truncation" : "String data, right truncated", result);
+                state ? "Fractional truncation" : "String data, right truncated", result, row, column);
         } else if (result == SQL_ERROR) {
             errors.AddError(state ? state : "07006", 0,
-                state && std::strcmp(state, "22003") == 0 ? "Numeric value out of range" : "Conversion error");
+                state && std::strcmp(state, "22003") == 0 ? "Numeric value out of range" : "Conversion error",
+                result, row, column);
         }
     }
 
@@ -298,7 +300,6 @@ SQLRETURN TStatement::ExecuteInternal() {
     bool completed = false;
     Y_DEFER {
         if (!completed) {
-            AtExecValues_.clear();
             try {
                 ClearResults();
             } catch (const std::bad_alloc&) {
@@ -393,7 +394,7 @@ SQLRETURN TStatement::ExecuteParamSet(
     }
     NYdb::TParams params = NYdb::TParamsBuilder().Build();
     const SQLRETURN buildRc = BuildParams(params, paramSet);
-    if (buildRc != SQL_SUCCESS) {
+    if (buildRc == SQL_ERROR) {
         return buildRc;
     }
 
@@ -424,10 +425,7 @@ SQLRETURN TStatement::ExecuteParamSet(
         // transaction, so they cannot determine this statement's affected rows.
         SetResults(result);
     }
-    InAtExec_ = false;
-    NeedDataParam_ = 0;
-    AtExecValues_.clear();
-    return SQL_SUCCESS;
+    return buildRc;
 }
 
 SQLRETURN TStatement::MoreResults() {
@@ -586,7 +584,7 @@ SQLRETURN TStatement::FetchRows(SQLSMALLINT orientation, SQLLEN offset, SQLULEN 
         if (rowResult == SQL_ERROR) {
             ++failedRows;
             result = extended
-                ? AddError("01S01", 0, "Error in row", SQL_SUCCESS_WITH_INFO)
+                ? AddError("01S01", 0, "Error in row", SQL_SUCCESS_WITH_INFO, rows)
                 : SQL_ERROR;
         } else if (rowResult == SQL_SUCCESS_WITH_INFO && result == SQL_SUCCESS) {
             result = SQL_SUCCESS_WITH_INFO;
@@ -666,7 +664,7 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
         }
         if (static_cast<size_t>(number) > Cursor_->GetColumnMeta().size()) {
             if (row == 0) {
-                AddError("07009", 0, "Invalid descriptor index");
+                AddError("07009", 0, "Invalid descriptor index", SQL_ERROR, SQL_ROW_NUMBER_UNKNOWN, number);
             }
             result = SQL_ERROR;
             continue;
@@ -684,8 +682,8 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
             targetType == SQL_C_NUMERIC ? &numeric : nullptr);
         if (convertedLength == SQL_NULL_DATA) {
             if (!indicator) {
-                AddError("22002", 0, "Indicator variable required but not supplied");
-                rc = SQL_ERROR;
+                result = AddError("22002", 0, "Indicator variable required but not supplied", SQL_ERROR, row + 1, number);
+                continue;
             } else {
                 *indicator = SQL_NULL_DATA;
             }
@@ -697,7 +695,7 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
                 *indicator = 0;
             }
         }
-        AddConversionDiagnostic(*this, rc);
+        AddConversionDiagnostic(*this, rc, row + 1, number);
         if (rc == SQL_SUCCESS_WITH_INFO) {
             if (result == SQL_SUCCESS) {
                 result = SQL_SUCCESS_WITH_INFO;
@@ -783,14 +781,7 @@ SQLRETURN TStatement::BindParameter(SQLUSMALLINT paramNumber,
         imp.Nullable = SQL_NULLABLE;
         imp.ParameterType = inputOutputType;
     });
-    if (!parameterValuePtr && !strLenOrIndPtr) {
-        if (AtExecValues_.size() > paramNumber) {
-            AtExecValues_[paramNumber] = {};
-        }
-    } else {
-        if (AtExecValues_.size() <= paramNumber) {
-            AtExecValues_.resize(paramNumber + 1);
-        }
+    if (AtExecValues_.size() > paramNumber) {
         AtExecValues_[paramNumber] = {};
     }
 
@@ -829,9 +820,19 @@ std::vector<TBoundParam> TStatement::GetBoundParams(SQLULEN paramSet) const {
 }
 
 SQLRETURN TStatement::BuildParams(NYdb::TParams& out, SQLULEN paramSet) {
-    ClearErrors();
+    SQLRETURN result = SQL_SUCCESS;
     NYdb::TParamsBuilder paramsBuilder;
-    const auto conversionError = [&](const TBoundParam& param) {
+    const auto convert = [&](const TBoundParam& param) -> SQLRETURN {
+        const bool optional = BoundParamIsNull(param)
+            || GetDeclaredParamOptionality(PreparedQuery_, param.ParamNumber).value_or(false);
+        const auto rc = ConvertParam(param, paramsBuilder.AddParam("$p" + std::to_string(param.ParamNumber)), optional);
+        if (rc == SQL_SUCCESS_WITH_INFO) {
+            AddConversionDiagnostic(*this, rc, paramSet + 1, param.ParamNumber);
+            result = rc;
+        }
+        if (rc != SQL_ERROR) {
+            return rc;
+        }
         const char* state = ConsumeLastConvertSqlState();
         return AddError(
             state ? state : "07006",
@@ -839,10 +840,10 @@ SQLRETURN TStatement::BuildParams(NYdb::TParams& out, SQLULEN paramSet) {
             "Invalid ODBC parameter " + std::to_string(param.ParamNumber)
                 + " in parameter set " + std::to_string(paramSet + 1)
                 + " (C type " + std::to_string(static_cast<int>(param.ValueType))
-                + ", SQL type " + std::to_string(static_cast<int>(param.ParameterType)) + ")");
+                + ", SQL type " + std::to_string(static_cast<int>(param.ParameterType)) + ")",
+            SQL_ERROR, paramSet + 1, param.ParamNumber);
     };
     for (const TBoundParam& param : GetBoundParams(paramSet)) {
-        const std::string paramName = "$p" + std::to_string(param.ParamNumber);
         if (param.AtExec) {
             if (AtExecValues_.size() <= param.ParamNumber
                 || !AtExecValues_[param.ParamNumber].Complete) {
@@ -864,25 +865,15 @@ SQLRETURN TStatement::BuildParams(NYdb::TParams& out, SQLULEN paramSet) {
                 std::memcpy(fixedData, value.Data.data(), fixedSize);
                 tmp.ParameterValuePtr = fixedData;
             }
-            const bool optional = BoundParamIsNull(tmp)
-                || GetDeclaredParamOptionality(PreparedQuery_, param.ParamNumber).value_or(false);
-            const SQLRETURN convRc = ConvertParam(
-                tmp, paramsBuilder.AddParam(paramName), optional);
-            if (convRc != SQL_SUCCESS) {
-                return conversionError(param);
+            if (convert(tmp) == SQL_ERROR) {
+                return SQL_ERROR;
             }
-            continue;
-        }
-        const bool optional = BoundParamIsNull(param)
-            || GetDeclaredParamOptionality(PreparedQuery_, param.ParamNumber).value_or(false);
-        const SQLRETURN convRc = ConvertParam(
-            param, paramsBuilder.AddParam(paramName), optional);
-        if (convRc != SQL_SUCCESS) {
-            return conversionError(param);
+        } else if (convert(param) == SQL_ERROR) {
+            return SQL_ERROR;
         }
     }
     out = paramsBuilder.Build();
-    return SQL_SUCCESS;
+    return result;
 }
 
 
@@ -984,8 +975,8 @@ SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) {
     }
     RefreshParamBindings();
     if (NeedDataParam_ != 0) {
-        if (AtExecValues_.size() <= NeedDataParam_) {
-            AtExecValues_.resize(NeedDataParam_ + 1);
+        if (AtExecValues_.size() <= NeedDataParam_ || !AtExecValues_[NeedDataParam_].HasChunk) {
+            return AddError("HY010", 0, "SQLPutData required for the requested parameter");
         }
         AtExecValues_[NeedDataParam_].Complete = true;
         NeedDataParam_ = 0;
@@ -997,7 +988,7 @@ SQLRETURN TStatement::ParamData(SQLPOINTER* valuePtr) {
         return SQL_NEED_DATA;
     }
     InAtExec_ = false;
-    NeedDataParam_ = 0;
+    Y_DEFER { AtExecValues_.clear(); };
     return GetConnection().Execute(*this);
 }
 

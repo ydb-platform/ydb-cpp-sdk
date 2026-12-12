@@ -206,10 +206,6 @@ bool IsSpecialValue(const TMetadataArgument& value, std::string_view special) {
     return value && *value == special;
 }
 
-bool IsDateTimeType(SQLSMALLINT type) {
-    return type == SQL_TYPE_DATE || type == SQL_TYPE_TIME || type == SQL_TYPE_TIMESTAMP;
-}
-
 TOdbcScalar GetSqlDataType(SQLSMALLINT type) {
     return I(IsDateTimeType(type) ? SQL_DATETIME : type);
 }
@@ -736,24 +732,25 @@ bool TStatement::MetadataNamespaceMatches(
 void TStatement::VisitEntry(const std::string& path, const std::string& tableName,
                             bool patternsAllowed, std::string_view literalPrefix,
                             bool hasWildcard,
-                            std::vector<NScheme::TSchemeEntry>& result) {
+                            std::vector<NScheme::TSchemeEntry>& result, bool wildcardDirectory) {
     auto client = GetConnection().GetSchemeClient();
     if (!client) {
         throw TOdbcException("HY000", 0, "No client connection");
     }
     CheckCancellation();
     auto listing = client->ListDirectory(path, NScheme::TListDirectorySettings().Deadline(QueryDeadline_)).ExtractValueSync();
+    if (wildcardDirectory && listing.GetStatus() == EStatus::UNAUTHORIZED) {
+        return;
+    }
     NStatusHelpers::ThrowOnError(listing);
     for (const auto& entry : listing.GetChildren()) {
         const std::string fullPath = path == "/" ? path + entry.Name : path + "/" + entry.Name;
         if (entry.Type == NScheme::ESchemeEntryType::Directory
             || entry.Type == NScheme::ESchemeEntryType::SubDomain) {
-            if (tableName.empty()
-                || (literalPrefix.size() > fullPath.size()
-                    && literalPrefix.starts_with(fullPath)
-                    && literalPrefix[fullPath.size()] == '/')
-                || (hasWildcard && fullPath.starts_with(literalPrefix))) {
-                VisitEntry(fullPath, tableName, patternsAllowed, literalPrefix, hasWildcard, result);
+            const bool wildcard = tableName.empty() || (hasWildcard && fullPath.starts_with(literalPrefix));
+            if (wildcard || (literalPrefix.size() > fullPath.size()
+                && literalPrefix.starts_with(fullPath) && literalPrefix[fullPath.size()] == '/')) {
+                VisitEntry(fullPath, tableName, patternsAllowed, literalPrefix, hasWildcard, result, wildcard);
             }
         } else if (tableName.empty()
                    || (patternsAllowed ? SqlLikeMatch(fullPath, tableName)

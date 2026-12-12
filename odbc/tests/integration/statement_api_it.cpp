@@ -1337,7 +1337,9 @@ TEST(StatementApi, PreparedInsertUsesPerSetParameterNullability) {
     SQLSMALLINT inferredType = 0;
     ASSERT_EQ(SQLDescribeParam(stmt, 2, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
     EXPECT_EQ(inferredType, SQL_BIGINT);
-    for (const SQLUSMALLINT i : {1, 3, 4}) {
+    ASSERT_EQ(SQLDescribeParam(stmt, 1, &inferredType, nullptr, nullptr, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(inferredType, SQL_GUID);
+    for (const SQLUSMALLINT i : {3, 4}) {
         EXPECT_EQ(SQLDescribeParam(stmt, i, &inferredType, nullptr, nullptr, nullptr), SQL_ERROR);
         EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "HYC00"));
     }
@@ -2221,6 +2223,12 @@ TEST(StatementApi, MixedRowsetPreservesResultsAndIndicators) {
     EXPECT_EQ(small[0], 1);
     EXPECT_EQ(statuses[0], SQL_ROW_SUCCESS);
     EXPECT_EQ(statuses[1], SQL_ROW_ERROR);
+    SQLLEN row = 0;
+    SQLINTEGER column = 0;
+    ASSERT_EQ(SQLGetDiagField(SQL_HANDLE_STMT, stmt, 1, SQL_DIAG_ROW_NUMBER, &row, 0, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(SQLGetDiagField(SQL_HANDLE_STMT, stmt, 1, SQL_DIAG_COLUMN_NUMBER, &column, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(row, 2);
+    EXPECT_EQ(column, 3);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "22003"));
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);

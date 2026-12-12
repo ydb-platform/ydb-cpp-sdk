@@ -57,7 +57,8 @@ TEST(CoreApi, SQLGetTypeInfoAll) {
         SQLSMALLINT DataType;
         const char* TypeName;
     };
-    constexpr std::array<TExpectedType, 14> expected{{
+    constexpr std::array<TExpectedType, 15> expected{{
+        {SQL_GUID, "Uuid"},
         {SQL_BIT, "Bool"},
         {SQL_TINYINT, "Int8"},
         {SQL_BIGINT, "Int64"},
@@ -297,11 +298,16 @@ TEST(CoreApi, SQLColAttributeType) {
     SQLHSTMT stmt;
     AllocEnvAndConnect(&env, &dbc);
     ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_STMT, dbc, &stmt), SQL_SUCCESS);
-    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"SELECT 1 AS col", SQL_NTS), stmt, SQL_HANDLE_STMT);
+    CHECK_ODBC_OK(SQLExecDirect(stmt, (SQLCHAR*)"SELECT 1 AS col, CurrentUtcTimestamp() AS ts", SQL_NTS),
+                  stmt, SQL_HANDLE_STMT);
     SQLLEN dataType = 0;
     CHECK_ODBC_OK(SQLColAttribute(stmt, 1, SQL_DESC_TYPE, nullptr, 0, nullptr, &dataType),
                   stmt, SQL_HANDLE_STMT);
     EXPECT_EQ(dataType, SQL_INTEGER);
+    ASSERT_EQ(SQLColAttribute(stmt, 2, SQL_DESC_TYPE, nullptr, 0, nullptr, &dataType), SQL_SUCCESS);
+    EXPECT_EQ(dataType, SQL_DATETIME);
+    ASSERT_EQ(SQLColAttribute(stmt, 2, SQL_DESC_CONCISE_TYPE, nullptr, 0, nullptr, &dataType), SQL_SUCCESS);
+    EXPECT_EQ(dataType, SQL_TYPE_TIMESTAMP);
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);
     SQLDisconnect(dbc);
     SQLFreeHandle(SQL_HANDLE_DBC, dbc);

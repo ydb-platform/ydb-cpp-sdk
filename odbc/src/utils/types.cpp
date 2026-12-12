@@ -42,7 +42,7 @@ constexpr std::array PrimitiveSpecs{
 
 SQLULEN GetColumnSize(SQLSMALLINT sqlType) {
     const TSqlTypeSpec* spec = FindSqlTypeSpec(sqlType);
-    return spec ? spec->ColumnSize : sqlType == SQL_GUID ? 36 : 4096;
+    return spec ? spec->ColumnSize : 4096;
 }
 
 } // namespace

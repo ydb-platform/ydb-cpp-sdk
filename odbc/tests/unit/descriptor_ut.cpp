@@ -23,20 +23,6 @@ TEST_F(TOdbcDescriptor, BindTypeUsesDescriptorFieldWidth) {
     EXPECT_EQ(fields[1], 123);
 }
 
-TEST(OdbcConnection, ExpiredTransactionLockReportsTimeout) {
-    TConnection connection;
-    auto lock = connection.LockTransaction();
-    auto outcome = std::async(std::launch::async, [&] {
-        try {
-            connection.LockTransaction(TDeadline::Now());
-            return std::string{};
-        } catch (const TOdbcException& error) {
-            return error.GetSqlState();
-        }
-    });
-    EXPECT_EQ(outcome.get(), "HYT00");
-}
-
 TEST_F(TOdbcDescriptor, TypeUpdateUnbindsDataAndPreservesOtherFields) {
     std::string name(256, 'x');
     ASSERT_EQ(Descriptor_.SetDescField(1, SQL_DESC_NAME, name.data(), SQL_NTS), SQL_SUCCESS);
@@ -159,6 +145,47 @@ TEST(OdbcStatement, NoOpUnbindPreservesDescriptorGenerations) {
     EXPECT_NE(nextGeneration, generation);
     EXPECT_NE(after.GetSchemaGeneration(), before.GetSchemaGeneration());
     EXPECT_EQ(after.GetRecordCount(), 0);
+}
+
+TEST(OdbcStatement, TimeoutAndSkippedExecutionDiscardStreamedData) {
+    struct TExpiredStatement : TStatement {
+        explicit TExpiredStatement(TConnection* connection) : TStatement(connection) {
+            QueryDeadline_ = TDeadline::Now();
+        }
+    };
+    TConnection connection;
+    TExpiredStatement statement(&connection);
+    ASSERT_EQ(statement.Prepare("SELECT ?"), SQL_SUCCESS);
+    SQLUSMALLINT operation = SQL_PARAM_PROCEED;
+    ASSERT_EQ(statement.SetStmtAttr(SQL_ATTR_PARAM_OPERATION_PTR, &operation, 0), SQL_SUCCESS);
+    char data[] = "old";
+    SQLLEN indicator = SQL_DATA_AT_EXEC;
+    ASSERT_EQ(statement.BindParameter(1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR,
+        16, 0, data, 0, &indicator), SQL_SUCCESS);
+    ASSERT_EQ(statement.Execute(), SQL_NEED_DATA);
+    SQLPOINTER token = nullptr;
+    ASSERT_EQ(statement.ParamData(&token), SQL_NEED_DATA);
+    ASSERT_EQ(statement.PutData(data, SQL_NTS), SQL_SUCCESS);
+    ASSERT_EQ(connection.SetAutocommit(false), SQL_SUCCESS);
+    auto lock = connection.LockTransaction();
+    auto outcome = std::async(std::launch::async, [&] {
+        try {
+            statement.ParamData(&token);
+            return std::string{};
+        } catch (const TOdbcException& error) {
+            return error.GetSqlState();
+        }
+    });
+    EXPECT_EQ(outcome.get(), "HYT00");
+    lock.unlock();
+
+    ASSERT_EQ(statement.Execute(), SQL_NEED_DATA);
+    ASSERT_EQ(statement.ParamData(&token), SQL_NEED_DATA);
+    ASSERT_EQ(statement.PutData(data, SQL_NTS), SQL_SUCCESS);
+    operation = SQL_PARAM_IGNORE;
+    ASSERT_EQ(statement.ParamData(&token), SQL_SUCCESS);
+    operation = SQL_PARAM_PROCEED;
+    EXPECT_EQ(statement.Execute(), SQL_NEED_DATA);
 }
 
 TEST(OdbcStatement, CancelClearsNeedDataAndAllowsReuse) {
