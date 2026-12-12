@@ -87,8 +87,7 @@ contains the driver, SDK and build recipes needed to relink with changes.
     (Get-Content "$templates/chocolateyInstall.ps1.in" -Raw).Replace('@ARCHIVE_SHA256@', $sha256) |
         Set-Content -LiteralPath "$tools/chocolateyInstall.ps1"
     @(
-        "Official ZIP: https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v$version/$(Split-Path -Leaf $zip)"
-        "SHA-256: $sha256"
+        "Embedded ydb-odbc.zip SHA-256: $sha256"
         'Third-party notices and GNU Libidn/libiconv sources are included in the ZIP.'
     ) | Set-Content -LiteralPath "$tools/VERIFICATION.txt"
 
@@ -135,7 +134,7 @@ contains the driver, SDK and build recipes needed to relink with changes.
         throw 'Chocolatey did not remove the driver registration and files.'
     }
     New-Item -ItemType Directory -Force $artifacts | Out-Null
-    Copy-Item -LiteralPath $zip, "$work/ydb-odbc.$version.nupkg" -Destination $artifacts
+    Copy-Item -LiteralPath "$work/ydb-odbc.$version.nupkg" -Destination $artifacts
 } finally {
     Remove-ItemProperty -LiteralPath $dsnList -Name $name -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $dsnKey -ErrorAction SilentlyContinue

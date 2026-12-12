@@ -1,6 +1,6 @@
 # YDB ODBC driver
 
-Release assets include an Ubuntu 24.04 amd64 `.deb`, a Windows x64 Chocolatey `.nupkg` and `.zip`, and a macOS arm64 `.pkg`.
+GitHub Releases provide an Ubuntu 24.04 amd64 `.deb`, a Windows x64 Chocolatey `.nupkg`, and a Homebrew cask for macOS 26+ on Apple Silicon.
 
 ## Install and build
 
@@ -19,25 +19,25 @@ choco upgrade ydb-odbc --source="$PWD"
 choco uninstall ydb-odbc
 ```
 
-Chocolatey registers the driver as `YDB`. For manual installation, extract the ZIP and run `.\register.ps1`. Run it with `-Unregister` before deleting the ZIP installation or switching it to Chocolatey.
+Chocolatey registers the driver as `YDB`.
 
-On macOS, the installer registers the driver with iODBC and creates the `YDB` system DSN.
+On macOS, download `ydb-odbc.rb` from GitHub Releases. Homebrew downloads the matching binary archive and verifies its checksum.
 
 ```sh
-sudo installer -pkg ./ydb-odbc-*-macos-arm64.pkg -target /
+brew tap-new --no-git ydb-platform/odbc
+cp ydb-odbc.rb "$(brew --repository ydb-platform/odbc)/Casks/"
+brew install --cask ydb-platform/odbc/ydb-odbc
 ```
 
-On macOS ARM64, Homebrew can build the driver from `main` and install it for iODBC.
+To upgrade, replace the cask file with the new release's file and run `brew upgrade --cask ydb-platform/odbc/ydb-odbc`. Connect through iODBC using the installed driver path.
 
 ```sh
-brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
-brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
-driver="$(brew --prefix ydb-platform/ydb-cpp-sdk/ydb-odbc)/lib/libydb-odbc.dylib"
+driver="$(brew --prefix)/lib/ydb-odbc/libydb-odbc.dylib"
 "$(brew --prefix libiodbc)/bin/iodbctest" \
   "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local;AuthMode=Anonymous"
 ```
 
-For managed Windows deployment, IT can install the ZIP through an [App Control managed installer](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/configure-authorized-apps-deployed-with-a-managed-installer) or create [hash allow rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-path-based-rules) for the extracted DLL and any registration script governed by policy. Regenerate hash rules when the files change.
+For managed Windows deployment, IT can use an [App Control managed installer](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/configure-authorized-apps-deployed-with-a-managed-installer) or create [hash allow rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-path-based-rules) for the installed DLL and any scripts governed by policy.
 
 For a source build, use CMake 3.22+, Ninja and a C11/C++20 compiler. CPM fetches pinned SDK dependencies. On Ubuntu:
 
@@ -85,7 +85,7 @@ Database=/local
 AuthMode=Anonymous
 ```
 
-Run `isql -v YDB`, or call `SQLConnect` with `YDB`. On macOS, the installer creates this DSN with the absolute driver path; connect with `"$(brew --prefix libiodbc)/bin/iodbctest" "DSN=YDB"`.
+Run `isql -v YDB`, or call `SQLConnect` with `YDB`.
 
 For `SQLDriverConnect`, pass a full connection string or a DSN with overrides:
 
@@ -95,7 +95,7 @@ Driver=YDB;Endpoint=grpcs://ydb.example.net:2135;Database=/production;AuthMode=T
 DSN=YDB;AuthMode=Token;Token=...
 ```
 
-On macOS, use `Driver=YDB ODBC Driver` or the absolute `.dylib` path. Connection-string attributes override DSN values. `Server` aliases `Endpoint`; `grpc://` uses plaintext and `grpcs://` enables TLS.
+On macOS, use the absolute `.dylib` path or a driver name you registered with iODBC. Connection-string attributes override DSN values. `Server` aliases `Endpoint`; `grpc://` uses plaintext and `grpcs://` enables TLS.
 
 `AuthMode` also accepts `Static` (`UID`/`PWD`), `Metadata`, `ServiceAccount` (`ServiceAccountKeyFile`), `OAuth2` (`OAuth2KeyFile`) and `Environment` (SDK credential environment variables). Without credentials, authentication defaults to `Anonymous`. `RootCertificate` accepts a PEM file path; `ClientCertificate` and `ClientPrivateKey` must be supplied together. Certificates require TLS. Add `AnsiSQL=1` for SQL-generating clients that need the ANSI lexer and Unicode literals.
 
@@ -123,7 +123,7 @@ Independent connections and autocommit statements can run concurrently. Calls on
 
 ## CI coverage
 
-[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver on Linux amd64, Windows x64, and macOS arm64. Linux runs a query against YDB. Windows tests Chocolatey install, upgrade, uninstall, and driver loading by name and DSN. macOS checks driver loading through iODBC.
+[Release packaging](../.github/workflows/odbc-release.yaml) tests the installed driver with a YDB query on Linux, Chocolatey on Windows, and Homebrew with iODBC on macOS. The Windows and macOS jobs test install, upgrade, and uninstall.
 
 [Native tests](../.github/workflows/tests.yaml) build with Clang and GCC and run ODBC integration tests on YDB 25.2–25.4, 26.1–26.3 and trunk. Authentication runs on 26.3 and trunk.
 

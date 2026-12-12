@@ -17,12 +17,12 @@ iodbc_root="$(brew --prefix libiodbc)"
 idn_root="$(brew --prefix libidn)"
 openssl_root="$(brew --prefix openssl@3)"
 idn_library="$idn_root/lib/libidn.dylib"
-install_dir=/Library/ODBC/YDB
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
 cmake --preset release-clang -S "$source_dir" -B "$build_dir" \
     -DCMAKE_OSX_ARCHITECTURES=arm64 \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0 \
     -DYDB_SDK_ODBC=ON -DYDB_SDK_EXAMPLES=OFF \
     -DCMAKE_PREFIX_PATH="$idn_root;$(brew --prefix libidn2);$(brew --prefix libnghttp2);$openssl_root" \
     -DCURL_USE_PKGCONFIG=OFF \
@@ -32,14 +32,13 @@ cmake --preset release-clang -S "$source_dir" -B "$build_dir" \
     -DYDB_ODBCINST_LIBRARY="$iodbc_root/lib/libiodbcinst.a" \
     -DIDN_INCLUDE_DIR="$idn_root/include" -DIDN_LIBRARIES="$idn_library" \
     -DOPENSSL_ROOT_DIR="$openssl_root" -DOPENSSL_USE_STATIC_LIBS=ON \
-    -DYDB_ODBC_INSTALL_LIBDIR="$install_dir" -DYDB_ODBC_INSTALL_DATADIR="$install_dir"
+    -DYDB_ODBC_INSTALL_LIBDIR=ydb-odbc -DYDB_ODBC_INSTALL_DATADIR=ydb-odbc
 cmake --build "$build_dir" --target ydb-odbc --parallel 3
-DESTDIR="$stage/root" cmake --install "$build_dir" --component ydb-odbc
+DESTDIR="$stage/root" cmake --install "$build_dir" --prefix / --component ydb-odbc
 
-payload="$stage/root$install_dir"
+payload="$stage/root/ydb-odbc"
 driver="$payload/libydb-odbc.dylib"
-register="$payload/ydb-odbc-register-macos"
-install -m 755 "$build_dir/odbc/ydb-odbc-register-macos" "$register"
+rm "$payload/odbcinst.ini"
 
 # Keep libidn replaceable and load it from beside the driver.
 idn_install_name="$(otool -D "$idn_library" | sed -n '2p')"
@@ -47,7 +46,7 @@ idn_name="${idn_install_name##*/}"
 install -m 755 "$idn_library" "$payload/$idn_name"
 install_name_tool -id "@loader_path/$idn_name" "$payload/$idn_name"
 install_name_tool -change "$idn_install_name" "@loader_path/$idn_name" "$driver"
-for binary in "$driver" "$payload/$idn_name" "$register"; do
+for binary in "$driver" "$payload/$idn_name"; do
     test "$(lipo -archs "$binary")" = arm64
     otool -L "$binary" | awk -v idn="@loader_path/$idn_name" '
         NR > 1 && $1 !~ /^\/(usr\/lib|System\/Library)\// &&
@@ -99,3 +98,8 @@ cp "$(brew --cache --build-from-source libidn)" "$payload/libidn-${idn_version%%
 cmake -S "$source_dir/odbc/packaging/cpack" -B "$stage/package" -G Ninja \
     -DYDB_ODBC_PACKAGE_STAGE="$stage/root" -DYDB_ODBC_PACKAGE_VERSION="$version"
 cpack --config "$stage/package/CPackConfig.cmake" -B "$output_dir"
+
+archive="$output_dir/ydb-odbc-$version-macos-arm64.tar.gz"
+sha256="$(shasum -a 256 "$archive" | cut -d ' ' -f 1)"
+sed -e "s/@VERSION@/$version/" -e "s/@ARCHIVE_SHA256@/$sha256/" \
+    "$source_dir/odbc/packaging/homebrew/ydb-odbc.rb.in" > "$output_dir/ydb-odbc.rb"
