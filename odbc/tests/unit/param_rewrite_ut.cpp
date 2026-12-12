@@ -56,7 +56,8 @@ TEST(OdbcParamRewrite, KeepsNativeMarkersAndDeclarations) {
     EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), true);
     EXPECT_EQ(RewriteParams(sql, {IntParam(1)}).Sql, sql);
     EXPECT_EQ(CountOdbcParams("SELECT (x ?? 0) + ? FROM t"), 1);
-    const auto casts = "SELECT CAST(1 AS Int32 ?), CAST(AsList(1) AS List<Int32>?)";
+    EXPECT_EQ(GetDeclaredParamOptionality("; DECLARE $p1 AS Int32?; SELECT $p1", 1), true);
+    const auto casts = "SELECT CAST(1 AS Int32 ?), CAST(AsList(1) AS List<Int32>?), CAST(AsList(1) AS List<Int32 ?>)";
     EXPECT_EQ(CountOdbcParams(casts), 0);
     EXPECT_EQ(RewriteParams(casts, {}).Sql, casts);
     EXPECT_EQ(CountOdbcParams("SELECT CAST(? AS Int32 ?) > ?"), 2);

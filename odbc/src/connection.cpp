@@ -16,6 +16,7 @@ namespace NYdb::NOdbc {
 
 void TConnection::DestroyYdbState() {
     Tx_.reset();
+    TxOutcomeUnknown_ = false;
     Ydb_.reset();
 }
 
@@ -114,7 +115,7 @@ SQLRETURN TConnection::Disconnect() {
             return AddError("HY010", 0, "Statement still needs parameter data");
         }
     }
-    if (Tx_) {
+    if (Tx_ && !TxOutcomeUnknown_) {
         return AddError("25000", 0, "Transaction must be committed or rolled back before disconnecting");
     }
     // The exclusive lifecycle gate has drained all child calls.
@@ -131,18 +132,12 @@ SQLRETURN TConnection::Disconnect() {
 }
 
 NQuery::TTransaction& TConnection::GetOrCreateTx(TStatement& statement) {
+    if (TxOutcomeUnknown_) {
+        throw TOdbcException("25S01", 0, "Transaction outcome unknown. Roll back or disconnect");
+    }
     if (!Tx_) {
         // Retry only transaction creation; never replay statements in an existing transaction.
-        // A retry that supplies a session propagates its deadline into that session.
-        auto status = Ydb_->QueryClient.RetryQuerySync([&](NQuery::TQueryClient& client) {
-            statement.CheckCancellation();
-            auto created = client.GetSession(
-                NQuery::TCreateSessionSettings().Deadline(statement.QueryDeadline_)).ExtractValueSync();
-            statement.CheckExecutionStatus(created);
-            if (!created.IsSuccess()) {
-                return TStatus(created);
-            }
-            auto session = created.GetSession();
+        auto begin = statement.WithSession<NQuery::TQueryClient>([&](NQuery::TSession session) {
             auto result = session.BeginTransaction(MakeTxSettings(),
                 NQuery::TBeginTxSettings().Deadline(statement.QueryDeadline_)).ExtractValueSync();
             statement.CheckExecutionStatus(result);
@@ -150,8 +145,8 @@ NQuery::TTransaction& TConnection::GetOrCreateTx(TStatement& statement) {
                 Tx_.emplace(result.GetTransaction());
             }
             return TStatus(result);
-        }, statement.MakeExecutionRetrySettings());
-        NStatusHelpers::ThrowOnError(status);
+        });
+        NStatusHelpers::ThrowOnError(Ydb_->QueryClient.RetryQuerySync(begin, statement.MakeExecutionRetrySettings()));
     }
     return *Tx_;
 }
@@ -306,12 +301,16 @@ SQLRETURN TConnection::EndTx(bool commit) {
     if (!Tx_) {
         return SQL_SUCCESS;
     }
+    if (commit && TxOutcomeUnknown_) {
+        throw TOdbcException("25S01", 0, "Transaction outcome unknown. Roll back or disconnect");
+    }
     auto status = commit ? TStatus(Tx_->Commit().ExtractValueSync()) : Tx_->Rollback().ExtractValueSync();
     const bool missing = status.GetStatus() == EStatus::NOT_FOUND || status.GetStatus() == EStatus::BAD_SESSION
         || status.GetStatus() == EStatus::SESSION_EXPIRED;
     // Keep uncertain or still-active transactions available for rollback.
     if (status.IsSuccess() || missing || status.GetStatus() == EStatus::ABORTED) {
         Tx_.reset();
+        TxOutcomeUnknown_ = false;
         CloseStatementCursors();
     }
     if (missing) {
@@ -322,6 +321,9 @@ SQLRETURN TConnection::EndTx(bool commit) {
         return SQL_SUCCESS;
     }
     const auto code = status.GetStatus();
+    if (status.IsTransportError() || code == EStatus::UNDETERMINED) {
+        TxOutcomeUnknown_ = true;
+    }
     if (code == EStatus::TRANSPORT_UNAVAILABLE || code == EStatus::UNDETERMINED) {
         throw TOdbcException(code == EStatus::TRANSPORT_UNAVAILABLE ? "08007" : "25S01",
             static_cast<SQLINTEGER>(code), "Transaction outcome unknown: " + status.GetIssues().ToString());

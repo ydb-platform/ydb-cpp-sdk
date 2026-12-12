@@ -49,8 +49,13 @@ try {
             break;
         } catch (PDOException $error) {
             $state = $error->errorInfo[0];
-            if ($connection->inTransaction()) $connection->rollBack();
             if ($state !== '40001' || $attempt === 3) throw $error;
+            try {
+                if ($connection->inTransaction()) $connection->rollBack();
+            } catch (PDOException $cleanup) {
+                fwrite(STDERR, 'Rollback: ' . $cleanup->getMessage() . "\n");
+                throw $error;
+            }
             usleep(10000 * $attempt);
         }
     }

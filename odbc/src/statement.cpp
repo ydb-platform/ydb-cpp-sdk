@@ -408,9 +408,8 @@ SQLRETURN TStatement::ExecuteParamSet(
     if (GetConnection().GetAutocommit()) {
         const auto retrySettings = MakeExecutionRetrySettings();
 
-        const NYdb::TStatus execStatus = client->RetryQuerySync(
+        const auto execute = WithSession<NQuery::TQueryClient>(
             [this, &params, &affectedRows, paramSet](NQuery::TSession session) -> NYdb::TStatus {
-                CheckCancellation();
                 NQuery::TExecuteQueryResult result = ExecuteQuery(session, params, paramSet, QueryDeadline_);
                 CheckExecutionStatus(result);
                 if (!result.IsSuccess()) {
@@ -419,10 +418,8 @@ SQLRETURN TStatement::ExecuteParamSet(
                 affectedRows = ExtractAffectedRows(result, PreparedQuery_);
                 SetResults(result);
                 return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
-            },
-            retrySettings);
-
-        NStatusHelpers::ThrowOnError(execStatus);
+            });
+        NStatusHelpers::ThrowOnError(client->RetryQuerySync(execute, retrySettings));
     } else {
         auto session = GetConnection().GetOrCreateTx(*this).GetSession();
         CheckCancellation();
@@ -1306,10 +1303,8 @@ TResultSet TStatement::ReadQuerySchema(const std::string& sql, const NYdb::TPara
     retrySettings.Idempotent(true);
 
     std::optional<TResultSet> schema;
-    const NYdb::TStatus execStatus = client->RetryQuerySync(
-        [this, &queryText, &params, &schema](
-            NQuery::TSession session) -> NYdb::TStatus {
-            CheckCancellation();
+    const auto read = WithSession<NQuery::TQueryClient>(
+        [this, &queryText, &params, &schema](NQuery::TSession session) -> NYdb::TStatus {
             NQuery::TExecuteQuerySettings execSettings;
             execSettings.SchemaInclusionMode(NQuery::ESchemaInclusionMode::Always);
             execSettings.Deadline(QueryDeadline_);
@@ -1330,9 +1325,8 @@ TResultSet TStatement::ReadQuerySchema(const std::string& sql, const NYdb::TPara
             }
             schema = result.GetResultSet(0);
             return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
-        },
-        retrySettings);
-    NStatusHelpers::ThrowOnError(execStatus);
+        });
+    NStatusHelpers::ThrowOnError(client->RetryQuerySync(read, retrySettings));
     if (!schema) {
         throw TOdbcException("HY000", 0, "Result metadata is unavailable");
     }

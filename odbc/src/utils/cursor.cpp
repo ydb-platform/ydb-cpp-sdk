@@ -32,9 +32,7 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
                 sqlType = SQL_UNKNOWN_TYPE;
             }
         }
-        // YQL qualifies unaliased JOIN projections; dots are forbidden in SQL aliases.
-        const size_t dot = column.Name.rfind('.');
-        columns.push_back({dot == std::string::npos ? column.Name : column.Name.substr(dot + 1),
+        columns.push_back({column.Name,
                            sqlType, type.ColumnSize, type.Nullable,
                            type.DecimalDigits.value_or(0),
                            type.Unsigned, wide});

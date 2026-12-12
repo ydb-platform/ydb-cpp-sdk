@@ -180,21 +180,6 @@ else()
   )
 endif()
 
-if (APPLE)
-  install(CODE "
-    if (\"\$ENV{DESTDIR}\" STREQUAL \"\")
-      execute_process(
-        COMMAND \"$<TARGET_FILE:ydb-odbc-register-macos>\"
-                \"\${YDB_ODBC_DRIVER_PATH}\"
-        RESULT_VARIABLE _ydb_odbc_register_result
-      )
-      if (NOT _ydb_odbc_register_result EQUAL 0)
-        message(FATAL_ERROR \"Failed to register the YDB ODBC driver with iODBC\")
-      endif()
-    endif()
-  " COMPONENT ydb-odbc)
-endif()
-
 if (YDB_SDK_EXAMPLES)
   add_subdirectory(examples)
 endif()

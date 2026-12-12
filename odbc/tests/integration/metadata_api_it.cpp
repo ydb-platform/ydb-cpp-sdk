@@ -512,6 +512,14 @@ TEST(MetadataApi, SQLColumnsMetadataId) {
                   stmt, SQL_HANDLE_STMT);
     SQLCHAR catalog[] = "local";
     SQLCHAR schema[] = "";
+    for (const auto& [column, expected] : {std::pair{"VALUE_X", SQL_SUCCESS},
+                                           std::pair{"`VALUE_X`", SQL_NO_DATA}}) {
+        CHECK_ODBC_OK(SQLColumns(stmt, (SQLCHAR*)"LOCAL", SQL_NTS, schema, 0,
+                                (SQLCHAR*)"/LOCAL/TEST_COLUMNS_METADATA", SQL_NTS,
+                                (SQLCHAR*)column, SQL_NTS), stmt, SQL_HANDLE_STMT);
+        EXPECT_EQ(SQLFetch(stmt), expected);
+        SQLFreeStmt(stmt, SQL_CLOSE);
+    }
     ASSERT_EQ(SQLColumns(stmt, catalog, SQL_NTS, schema, 0,
                         (SQLCHAR*)exactTable.c_str(), SQL_NTS,
                         (SQLCHAR*)"val%", SQL_NTS),
