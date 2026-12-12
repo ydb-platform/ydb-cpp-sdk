@@ -323,9 +323,7 @@ SQLRETURN TConnection::EndTx(bool commit) {
     const auto code = status.GetStatus();
     if (status.IsTransportError() || code == EStatus::UNDETERMINED) {
         TxOutcomeUnknown_ = true;
-    }
-    if (code == EStatus::TRANSPORT_UNAVAILABLE || code == EStatus::UNDETERMINED) {
-        throw TOdbcException(code == EStatus::TRANSPORT_UNAVAILABLE ? "08007" : "25S01",
+        throw TOdbcException(status.IsTransportError() ? "08007" : "25S01",
             static_cast<SQLINTEGER>(code), "Transaction outcome unknown: " + status.GetIssues().ToString());
     }
     NStatusHelpers::ThrowOnError(status);
@@ -346,10 +344,6 @@ const std::string& TConnection::GetServerName() const {
 
 SQLUINTEGER TConnection::GetSupportedTxnIsolationOptions() const {
     return Attributes_.GetSupportedTxnIsolationOptions();
-}
-
-bool TConnection::IsDataSourceReadOnly() const {
-    return Attributes_.GetAccessMode() == SQL_MODE_READ_ONLY;
 }
 
 const std::string& TConnection::GetDbmsVersion() {

@@ -96,7 +96,10 @@ int main(int argc, char** argv) {
                 check(connection.commit(), connection);
                 break;
             } catch (const QSqlError& error) {
-                check(connection.rollback(), connection);
+                if (!connection.rollback()) {
+                    std::cerr << connection.lastError().text().toStdString() << '\n';
+                    throw;
+                }
                 // QODBC exposes the native YDB ABORTED code rather than SQLSTATE 40001.
                 if (error.nativeErrorCode() != "400040" || attempt == 3) throw;
             }

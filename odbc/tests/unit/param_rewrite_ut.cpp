@@ -6,13 +6,17 @@
 
 using NYdb::NOdbc::RewriteOdbcSql;
 using NYdb::NOdbc::CountOdbcParams;
-using NYdb::NOdbc::GetDeclaredParamOptionality;
+using NYdb::NOdbc::TParamDeclarations;
 using NYdb::NOdbc::HasMultipleSqlStatements;
 using NYdb::NOdbc::StartsWithSqlStatement;
 using NYdb::NOdbc::TBoundParam;
 using NYdb::NOdbc::BuildParamMetadataQuery;
 
 namespace {
+
+std::optional<bool> GetDeclaredParamOptionality(std::string_view sql, SQLUSMALLINT n) {
+    return TParamDeclarations(sql)[n];
+}
 
 TBoundParam IntParam(SQLUSMALLINT n) {
     static SQLINTEGER value = 0;
@@ -193,6 +197,17 @@ TEST(OdbcParamRewrite, SkipsLiteralAndYqlOptionalSyntax) {
     EXPECT_EQ(CountOdbcParams("--!ansi_lexer\nSELECT '\\', ?"), 1);
     EXPECT_EQ(RewriteParams("SELECT $p1 + 10", params).Sql,
         "DECLARE $p1 AS Int32;\nSELECT $p1 + 10");
+}
+
+TEST(OdbcParamRewrite, KeywordMarkersAndNativeDeclarations) {
+    const std::string sql = "DECLARE $p3 AS Int32?; SELECT $p3 LIMIT? OFFSET?";
+    const TParamDeclarations declarations(sql);
+    EXPECT_EQ(declarations[3], true);
+    EXPECT_FALSE(declarations[1].has_value());
+    EXPECT_EQ(CountOdbcParams(sql), 3);
+    const auto result = RewriteOdbcSql(sql, {IntParam(1), IntParam(2), IntParam(3)}, false, declarations);
+    ASSERT_TRUE(result.Success);
+    EXPECT_EQ(result.Sql, "DECLARE $p1 AS Int32;\nDECLARE $p2 AS Int32;\nDECLARE $p3 AS Int32?; SELECT $p3 LIMIT$p1 OFFSET$p2");
 }
 
 TEST(OdbcParamRewrite, DetectsOptionalDeclarationsBeforeComments) {

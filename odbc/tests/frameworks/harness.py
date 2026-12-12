@@ -57,6 +57,10 @@ def load_classifications(data, consumers):
         require(isinstance(match, str) and match.strip(),
                 f"classification {index}: a diagnostic match is required")
         re.compile(match)
+        error_call = group.get("error_call")
+        if error_call is not None:
+            require(isinstance(error_call, str) and error_call.strip() and outcome != "skipped",
+                    f"classification {index}: error_call requires a named operation and a failure")
         followup_match = group.get("followup_match")
         if followup_match is not None:
             require(isinstance(followup_match, str) and followup_match.strip(),
@@ -84,7 +88,7 @@ def load_classifications(data, consumers):
                 require(pattern not in grouped[consumer][outcome],
                         f"duplicate classification: {consumer}: {pattern}")
                 grouped[consumer][outcome][pattern] = {
-                    "reason": reason, "match": match,
+                    "reason": reason, "match": match, "error_call": error_call,
                     "followup_match": followup_match, "allow_pass": allow_pass,
                 }
     return grouped
@@ -463,9 +467,15 @@ def expected_result(test, expectations):
     followup_match = rule.get("followup_match")
     matched_primary = False
     for problem in problems:
-        if problem.get("kind", status) not in allowed_kinds:
-            return None
+        kind = problem.get("kind", status)
         diagnostic = "\n".join(str(problem.get(key, "")) for key in ("message", "trace", "location"))
+        if kind == "skipped" and matched_primary and followup_match and re.search(followup_match, diagnostic):
+            continue
+        if kind == "error":
+            if not rule.get("error_call") or rule["error_call"] not in problem.get("calls", []):
+                return None
+        elif kind not in allowed_kinds:
+            return None
         if re.search(rule["match"], diagnostic):
             matched_primary = True
         elif not (matched_primary and followup_match and re.search(followup_match, diagnostic)):

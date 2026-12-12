@@ -249,6 +249,23 @@ TEST(OdbcConvert, TimestampConversionsReportDiscardedFields) {
     EXPECT_EQ(DescribeYdbType(timestamp.GetType()).DecimalDigits, 6);
 }
 
+TEST(OdbcConvert, TimeStructToYdbTimestamp) {
+    SQL_TIME_STRUCT time{12, 34, 56};
+    const TBoundParam param{1, SQL_C_TYPE_TIME, SQL_TYPE_TIMESTAMP, 0, 0, &time, sizeof(time), nullptr};
+    TParamsBuilder builder;
+    ASSERT_EQ(ConvertParam(param, builder.AddParam("$p1")), SQL_SUCCESS);
+    const auto value = builder.Build().GetValue("$p1");
+    ASSERT_TRUE(value);
+    const auto timestamp = TValueParser(*value).GetTimestamp();
+    EXPECT_EQ(timestamp.MicroSeconds() % 86400000000ULL, 45296000000ULL);
+    EXPECT_GT(timestamp.Days(), 0u);
+
+    time.hour = 24;
+    TParamsBuilder invalid;
+    EXPECT_EQ(ConvertParam(param, invalid.AddParam("$p1")), SQL_ERROR);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "22007");
+}
+
 TEST(OdbcConvert, TimestampStructToYdbTimestamp) {
     SQL_TIMESTAMP_STRUCT timestamp{2024, 6, 15, 14, 30, 20, 123456000};
     TBoundParam param{

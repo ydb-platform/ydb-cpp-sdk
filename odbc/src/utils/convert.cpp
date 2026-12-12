@@ -370,7 +370,14 @@ std::optional<TSqlTime> ReadTemporal(const TBoundParam& param, EParamType type) 
     } else if (!time && (param.ValueType == SQL_C_TYPE_DATE || param.ValueType == SQL_C_DATE)) {
         const auto& v = *static_cast<const SQL_DATE_STRUCT*>(param.ParameterValuePtr);
         year = v.year; month = v.month; day = v.day;
-    } else if (time && (param.ValueType == SQL_C_TYPE_TIME || param.ValueType == SQL_C_TIME)) {
+    } else if (!date && (param.ValueType == SQL_C_TYPE_TIME || param.ValueType == SQL_C_TIME)) {
+        if (!time) {
+            // ODBC supplies the current date for TIME -> TIMESTAMP. YDB timestamps are UTC.
+            const std::chrono::year_month_day today{std::chrono::floor<std::chrono::days>(std::chrono::system_clock::now())};
+            year = int(today.year());
+            month = unsigned(today.month());
+            day = unsigned(today.day());
+        }
         const auto& v = *static_cast<const SQL_TIME_STRUCT*>(param.ParameterValuePtr);
         hour = v.hour; minute = v.minute; second = v.second;
     } else if (!time && (param.ValueType == SQL_C_TYPE_TIMESTAMP || param.ValueType == SQL_C_TIMESTAMP)) {

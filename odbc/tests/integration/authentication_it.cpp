@@ -172,7 +172,7 @@ TEST_F(OdbcAuthentication, TemporalBindingsWithWriteOnlyPermissions) {
     ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=Token;Token=root@builtin;"));
     ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE IF EXISTS odbc_temporal_write_only"));
     ASSERT_NO_FATAL_FAILURE(Execute(
-        "CREATE TABLE odbc_temporal_write_only (id Int32 NOT NULL, d Date, ts Timestamp, PRIMARY KEY (id))"));
+        "CREATE TABLE odbc_temporal_write_only (id Int32 NOT NULL, d Date, ts Timestamp, wd Date32, wts Timestamp64, PRIMARY KEY (id))"));
     Y_DEFER {
         ASSERT_NO_FATAL_FAILURE(Connect("AuthMode=Token;Token=root@builtin;"));
         ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE odbc_temporal_write_only"));
@@ -209,6 +209,10 @@ TEST_F(OdbcAuthentication, TemporalBindingsWithWriteOnlyPermissions) {
     CHECK_ODBC_OK(SQLBindParameter(statement, 2, SQL_PARAM_INPUT, SQL_C_TYPE_TIMESTAMP, SQL_TYPE_TIMESTAMP,
         26, 6, &timestamp, sizeof(timestamp), &timestampLength), statement, SQL_HANDLE_STMT);
     CHECK_ODBC_OK(SQLExecute(statement), statement, SQL_HANDLE_STMT);
+    SQLCHAR wide[] = "INSERT INTO odbc_temporal_write_only (id, wd, wts) VALUES (3, ?, ?)";
+    ASSERT_EQ(SQLPrepare(statement, wide, SQL_NTS), SQL_SUCCESS);
+    date.year = timestamp.year = 1960;
+    CHECK_ODBC_OK(SQLExecute(statement), statement, SQL_HANDLE_STMT);
 }
 
 TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
@@ -225,9 +229,13 @@ TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
         ASSERT_NO_FATAL_FAILURE(Connect("Token=root@builtin;"));
         ASSERT_NO_FATAL_FAILURE(Execute("DROP VIEW IF EXISTS odbcview"));
         ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE IF EXISTS `odbchidden/data`"));
+        ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE IF EXISTS odbcviopaque"));
         ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE odbcvisible"));
         ASSERT_NO_FATAL_FAILURE(Execute("REVOKE CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` FROM `odbclist@builtin`"));
     };
+    ASSERT_NO_FATAL_FAILURE(Execute("CREATE TABLE odbcviopaque (id Int32, PRIMARY KEY (id))"));
+    ASSERT_TRUE(scheme.ModifyPermissions(Database_ + "/odbcviopaque", NYdb::NScheme::TModifyPermissionsSettings()
+        .AddInterruptInheritance(true)).GetValueSync().IsSuccess());
     ASSERT_NO_FATAL_FAILURE(Execute("CREATE TABLE `odbchidden/data` (id Int32, PRIMARY KEY (id))"));
     ASSERT_NO_FATAL_FAILURE(Execute("CREATE VIEW odbcview WITH (security_invoker = TRUE) AS SELECT * FROM `odbchidden/data`"));
     ASSERT_NO_FATAL_FAILURE(Execute("GRANT CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` TO `odbclist@builtin`"));
@@ -246,6 +254,9 @@ TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
     }
     EXPECT_TRUE(found);
     ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
+    SQLCHAR opaque[] = "odbcviopaque";
+    EXPECT_EQ(SQLColumns(stmt, nullptr, 0, nullptr, 0, opaque, SQL_NTS, nullptr, 0), SQL_ERROR);
+    EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "28000"));
     SQLCHAR columns[] = "odbcvi%";
     ASSERT_EQ(SQLColumns(stmt, nullptr, 0, nullptr, 0, columns, SQL_NTS, nullptr, 0), SQL_SUCCESS)
         << GetOdbcError(stmt, SQL_HANDLE_STMT);
@@ -253,6 +264,7 @@ TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
     char table[32]{};
     ASSERT_EQ(SQLGetData(stmt, 3, SQL_C_CHAR, table, sizeof(table), nullptr), SQL_SUCCESS);
     EXPECT_STREQ(table, "odbcvisible");
+    EXPECT_EQ(SQLFetch(stmt), SQL_NO_DATA);
     ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
     SQLCHAR view[] = "odbcview";
     EXPECT_EQ(SQLColumns(stmt, nullptr, 0, nullptr, 0, view, SQL_NTS, nullptr, 0), SQL_ERROR);

@@ -28,6 +28,15 @@ class HarnessTests(unittest.TestCase):
             broken = dict(test, status="broken", message=f"{assertion}\n{crash}")
             self.assertIsNone(harness.expected_result(broken, expected))
 
+    def test_r_runtime_error_requires_the_expected_operation(self):
+        expected = next(c["expected"] for c in harness.load_registry()["consumers"] if c["id"] == "r")
+        error = {"kind": "error", "message": "Function sequence error", "calls": ["result_rows_affected"]}
+        test = {"id": "r.dsn.rows_affected_query", "status": "failed", "problems": [error]}
+        self.assertEqual(harness.expected_result(test, expected)[0], "upstream_failure")
+        for other in (dict(error, calls=[]), dict(error, calls=["dbSendQuery"]), dict(error, kind="warning")):
+            self.assertIsNone(harness.expected_result(dict(test, problems=[other]), expected))
+        self.assertIsNone(harness.expected_result(dict(test, phase="setup"), expected))
+
     def test_r_missing_table_requires_a_prior_parser_error(self):
         consumer = next(c for c in harness.load_registry()["consumers"] if c["id"] == "r")
         expected = consumer["expected"]

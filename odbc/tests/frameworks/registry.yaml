@@ -68,18 +68,21 @@ classifications:
   - outcome: unsupported
     reason: YDB column names cannot contain the whitespace, dots or quote characters exercised by these cases.
     match: 'Invalid (?:column name|name for user column)'
+    error_call: dbCreateTable
     tests:
       r:
         - r.*.{quote_identifier_special,read_table_check_names,read_table_check_names_false,create_roundtrip_quotes,append_roundtrip_quotes_column_names,roundtrip_quotes_column_names}
   - outcome: unsupported
     reason: YDB table path components cannot contain the whitespace and punctuation exercised by these cases.
     match: 'symbol .* is not allowed in the path part'
+    error_call: dbCreateTable
     tests:
       r:
         - r.*.{read_table_name,create_table_name,create_table_name_quoted,append_table_name,append_table_name_quoted,write_table_name,write_table_name_quoted,list_tables_quote,exists_table_name,remove_table_name,remove_table_name_quoted,list_objects_quote}
   - outcome: unsupported
     reason: The Query Service pool does not provide connection-scoped temporary tables.
     match: 'Creating temporary table is not supported'
+    error_call: dbCreateTable
     tests:
       r:
         - r.*.{create_temporary_table...171,temporary_table...239,list_tables_temporary,exists_table_temporary,remove_table_temporary_arg,remove_table_temporary,list_objects_temporary,list_fields_temporary}
@@ -274,6 +277,7 @@ classifications:
     match: missing value where TRUE/FALSE needed
     reference: https://github.com/r-dbi/odbc/blob/v1.4.2/R/dbi-result.R
     reproducer: repros/r-contract.R
+    error_call: check_n
     tests:
       r:
       - r.*.fetch_na_rows
@@ -302,8 +306,8 @@ classifications:
       r:
       - r.*.append_roundtrip_factor
   - outcome: upstream_failure
-    reason: R odbc treats difftime minutes as seconds.
-    match: (?s)actual\[1, \]\s+00:00:01.*expected\[1, \]\s+00:01:00
+    reason: YDB stores TIME as Datetime, returned as POSIXct. R odbc also treats difftime minutes as seconds.
+    match: (?s)^tbl_out\$[ab] inherits from 'POSIXct'/'POSIXt' not 'difftime'\.\s*$|actual\[1, \]\s+00:00:01.*expected\[1, \]\s+00:01:00
     reference: https://github.com/r-dbi/odbc/blob/v1.4.2/src/odbc_result.cpp
     reproducer: repros/r-contract.R
     tests:
@@ -328,7 +332,8 @@ classifications:
   - outcome: upstream_failure
     reason: DBI identifier unquoting loses the named Id component used by dbListObjects; an empty catalog hides this
       defect.
-    match: '(?s)names\(actual\[\[1\]\]@name\).*names\(expected\[\[1\]\]@name\)|Reason: No schemas available'
+    match: '(?s)names\(actual\[\[1\]\]@name\).*names\(expected\[\[1\]\]@name\)'
+    followup_match: '^Reason: No schemas available\s*$'
     reference: https://dbi.r-dbi.org/reference/dbUnquoteIdentifier.html
     reproducer: repros/r-contract.R
     tests:
@@ -371,6 +376,7 @@ classifications:
     match: (?s)`batch_rows` is not a valid size:.*Must be a positive integer
     reference: https://github.com/r-dbi/odbc/blob/v1.4.2/R/utils.R
     reproducer: repros/r-contract.R
+    error_call: parse_size
     tests:
       r:
       - r.*.bind_multi_row_zero_length
@@ -396,6 +402,7 @@ classifications:
     match: RAW\(\) can only be applied to a 'raw', not a 'double'
     reference: https://github.com/r-dbi/odbc/blob/v1.4.2/src/odbc_result.cpp
     reproducer: repros/r-contract.R
+    error_call: result_bind
     tests:
       r:
       - r.*.bind_timestamp_lt
@@ -404,6 +411,7 @@ classifications:
     match: Function sequence error
     reference: https://github.com/r-dbi/odbc/blob/v1.4.2/src/nanodbc/nanodbc.cpp
     reproducer: repros/r-contract.R
+    error_call: result_rows_affected
     tests:
       r:
       - r.*.rows_affected_query
@@ -447,6 +455,7 @@ classifications:
     reason: R generic dbDataType emits BIT, DOUBLE PRECISION and bounded VARCHAR/VARBINARY instead of the native types
       advertised by SQLGetTypeInfo. YDB has no such type aliases or length parameters.
     match: Unknown simple type 'BIT'|no viable alternative at input 'PRECISION'|mismatched input '255'
+    error_call: dbCreateTable
     tests:
       r:
       - r.*.{data_type_create_table,roundtrip_field_types}
@@ -455,6 +464,7 @@ classifications:
       reports that the table was not created.
     match: mismatched input '255'
     followup_match: Cannot find table .*because it does not exist
+    error_call: dbReadTable
     tests:
       r: [r.*.append_table_new]
 consumers:

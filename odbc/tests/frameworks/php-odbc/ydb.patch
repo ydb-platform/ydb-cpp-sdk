@@ -637,13 +637,13 @@
 +array(19) {
    ["TYPE_NAME"]=>
 -  string(14) "datetimeoffset"
-+  string(4) "Bool"
++  string(4) "Uuid"
    ["DATA_TYPE"]=>
 -  string(4) "-155"
-+  string(2) "-7"
++  string(3) "-11"
    ["COLUMN_SIZE"]=>
 -  string(2) "34"
-+  string(1) "1"
++  string(2) "36"
    ["LITERAL_PREFIX"]=>
 -  string(1) "'"
 +  NULL
@@ -662,7 +662,7 @@
    ["AUTO_UNIQUE_VALUE"]=>
 +  string(1) "0"
 +  ["LOCAL_TYPE_NAME"]=>
-+  string(4) "Bool"
++  string(4) "Uuid"
 +  ["MINIMUM_SCALE"]=>
    NULL
 -  ["LOCAL_TYPE_NAME"]=>
@@ -674,7 +674,7 @@
 +  NULL
    ["SQL_DATA_TYPE"]=>
 -  string(4) "-155"
-+  string(2) "-7"
++  string(3) "-11"
    ["SQL_DATETIME_SUB"]=>
 -  string(1) "0"
 +  NULL
