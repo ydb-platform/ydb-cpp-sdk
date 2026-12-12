@@ -394,7 +394,7 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                 }
                 query.push_back(ch);
             }
-            const auto schema = ReadQuerySchema(query + "` LIMIT 0");
+            const auto schema = ReadQuerySchema(query + "` WHERE FALSE");
             const auto& columns = schema.GetColumnsMeta();
             for (size_t index = 0; index < columns.size(); ++index) {
                 appendColumn(index, columns[index].Name, columns[index].Type, false);

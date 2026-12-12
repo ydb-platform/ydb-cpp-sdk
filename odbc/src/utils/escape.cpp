@@ -919,7 +919,7 @@ std::optional<std::string> BuildParamMetadataQuery(
         query += (sources[i].empty() ? "NULL" : sources[i]) + " AS __p" + std::to_string(i + 1);
     }
     return (scanner.AnsiQuotes_ ? sql.substr(0, bodyOffset) : std::string{})
-        + query + (table.empty() ? "" : " FROM " + table) + " LIMIT 0";
+        + query + (table.empty() ? "" : " FROM " + table + " WHERE FALSE");
 }
 
 } // namespace NYdb::NOdbc
