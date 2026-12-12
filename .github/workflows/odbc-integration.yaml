@@ -1,8 +1,14 @@
 name: ODBC consumer integration
 on:
   pull_request:
-    branches: [odbc-driver-feature]
+    branches: [main, odbc-driver-feature]
     types: [labeled, synchronize, reopened, ready_for_review, closed]
+    paths:
+      - odbc/**
+      - .github/workflows/odbc-integration.yaml
+      - scripts/build_cpack_deb_packages.sh
+      - cmake/**
+      - CMakeLists.txt
 permissions: {contents: read}
 concurrency: {group: "odbc-integration-${{ github.event.pull_request.number }}-${{ github.event.action == 'closed' && 'merged' || 'pr' }}", cancel-in-progress: true}
 jobs:
