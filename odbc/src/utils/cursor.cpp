@@ -24,7 +24,8 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
             const auto* spec = FindSqlTypeSpec(sqlType);
             // YDB Datetime contains a date, unlike SQL_TYPE_TIME.
             if (!spec || sqlType == SQL_TYPE_TIME
-                || (sqlType != SQL_DECIMAL && spec->YqlType != type.TypeName && wide == EWideTemporal::None)) {
+                || (sqlType != SQL_DECIMAL && spec->YqlType != type.TypeName
+                    && !type.Unsigned && wide == EWideTemporal::None)) {
                 sqlType = SQL_UNKNOWN_TYPE;
             }
         }
@@ -32,8 +33,7 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
         const size_t dot = column.Name.rfind('.');
         columns.push_back({dot == std::string::npos ? column.Name : column.Name.substr(dot + 1),
                            sqlType, type.ColumnSize, type.Nullable,
-                           type.DecimalDigits.value_or(parameters && sqlType == SQL_TYPE_TIMESTAMP
-                               && wide != EWideTemporal::Datetime64 ? 6 : 0),
+                           type.DecimalDigits.value_or(0),
                            type.Unsigned, wide});
     }
     return columns;
@@ -171,7 +171,7 @@ public:
 
     SQLRETURN GetData(SQLULEN row, SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
                       SQLPOINTER targetValue, SQLLEN bufferLength, SQLLEN* strLenOrInd,
-                      SQLLEN* offset, const TNumericFormat*) override {
+                      SQLLEN* offset, const TNumericFormat* numeric) override {
         const auto rowIndex = CurrentRow(row);
         if (!rowIndex) {
             return SQL_NO_DATA;
@@ -180,7 +180,7 @@ public:
             return SQL_ERROR;
         }
         return ConvertColumn(Table_[*rowIndex][columnNumber - 1], targetType,
-                             targetValue, bufferLength, strLenOrInd, offset);
+                             targetValue, bufferLength, strLenOrInd, offset, numeric);
     }
 
 private:

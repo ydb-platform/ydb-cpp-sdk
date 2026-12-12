@@ -53,6 +53,14 @@ jobs:
         shell: bash
         run: |
           sudo apt-get install -y --no-install-recommends unixodbc ./artifacts/ydb-odbc_*.deb
+          mkdir -p "$RUNNER_TEMP/existing-odbc"
+          printf '[YDB]\nDriver=/usr/local/lib/libydb-odbc.so\nUsageCount=1\n' > "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
+          cp "$RUNNER_TEMP/existing-odbc/odbcinst.ini" "$RUNNER_TEMP/original-odbcinst.ini"
+          dpkg-deb --control ./artifacts/ydb-odbc_*.deb "$RUNNER_TEMP/odbc-control"
+          ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/postinst" configure
+          ODBCSYSINI="$RUNNER_TEMP/existing-odbc" "$RUNNER_TEMP/odbc-control/prerm" remove
+          cmp "$RUNNER_TEMP/original-odbcinst.ini" "$RUNNER_TEMP/existing-odbc/odbcinst.ini"
+
           odbcinst -q -d -n YDB
           export ODBCINI="$RUNNER_TEMP/odbc.ini"
           cat > "$ODBCINI" <<'EOF'

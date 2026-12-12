@@ -106,8 +106,16 @@ SQLRETURN TConnection::Disconnect() {
 NQuery::TTransaction& TConnection::GetOrCreateTx(TStatement& statement) {
     if (!Tx_) {
         // Retry only transaction creation; never replay statements in an existing transaction.
-        auto status = Ydb_->QueryClient.RetryQuerySync([&](NQuery::TSession session) {
+        // A retry that supplies a session propagates its deadline into that session.
+        auto status = Ydb_->QueryClient.RetryQuerySync([&](NQuery::TQueryClient& client) {
             statement.CheckCancellation();
+            auto created = client.GetSession(
+                NQuery::TCreateSessionSettings().Deadline(statement.QueryDeadline_)).ExtractValueSync();
+            statement.CheckExecutionStatus(created);
+            if (!created.IsSuccess()) {
+                return TStatus(created);
+            }
+            auto session = created.GetSession();
             auto result = session.BeginTransaction(MakeTxSettings(),
                 NQuery::TBeginTxSettings().Deadline(statement.QueryDeadline_)).ExtractValueSync();
             statement.CheckExecutionStatus(result);
@@ -339,15 +347,15 @@ std::unique_ptr<TConnection::TYdbState> TConnection::OpenDatabase(const TDriverC
     auto state = std::make_unique<TYdbState>(config);
     NQuery::TCreateSessionSettings login;
     if (const auto seconds = Attributes_.GetLoginTimeout()) {
-        login.ClientTimeout(TDuration::Seconds(seconds));
+        login.ClientTimeout(TDuration::Seconds(*seconds));
     }
     // Discovery also consumes the login budget. The session RPC deadline alone
     // does not bound the wait for discovery to return an endpoint.
     auto session = state->QueryClient.GetSession(login);
-    if (!session.Wait(login.ClientTimeout_)) {
+    if (login.ClientTimeout_ && !session.Wait(login.ClientTimeout_)) {
         throw TOdbcException("HYT00", 0, "Login timeout expired");
     }
-    const auto status = session.ExtractValue();
+    const auto status = session.ExtractValueSync();
     if (!status.IsSuccess()) {
         const auto code = status.GetStatus();
         const char* state = code == EStatus::UNAUTHORIZED || code == EStatus::CLIENT_UNAUTHENTICATED

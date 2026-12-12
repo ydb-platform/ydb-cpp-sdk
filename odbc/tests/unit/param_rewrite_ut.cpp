@@ -45,6 +45,26 @@ TEST(OdbcParamRewrite, RewritesQuestionMarks) {
         "--!ansi_lexer\n/* header */ DECLARE $p1 AS Int32;\nSELECT $p1 AS \"result\"");
 }
 
+TEST(OdbcParamRewrite, KeepsNativeMarkersAndDeclarations) {
+    EXPECT_EQ(CountOdbcParams("SELECT ? + $p2"), 2);
+    EXPECT_EQ(RewriteParams("SELECT ? + $p2", {IntParam(1), IntParam(2)}).Sql,
+        "DECLARE $p1 AS Int32;\nDECLARE $p2 AS Int32;\nSELECT $p1 + $p2");
+    const std::string sql = "$x = 1; DECLARE $p1 AS Int32; SELECT $p1 + $x";
+    EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), false);
+    EXPECT_EQ(RewriteParams(sql, {IntParam(1)}).Sql, sql);
+}
+
+TEST(OdbcParamRewrite, SkipsMultilineStringsAndAnsiNestedComments) {
+    const std::string sql = "SELECT @@?; @@@@ $p9@@, ?";
+    EXPECT_EQ(CountOdbcParams(sql), 1);
+    EXPECT_FALSE(HasMultipleSqlStatements(sql));
+    EXPECT_EQ(RewriteParams(sql, {IntParam(1)}).Sql,
+        "DECLARE $p1 AS Int32;\nSELECT @@?; @@@@ $p9@@, $p1");
+    constexpr auto nested = "--!ansi_lexer\nSELECT 42 /* outer /* inner */ ? $p7 */";
+    EXPECT_EQ(CountOdbcParams(nested), 0);
+    EXPECT_EQ(RewriteParams(nested, {}).Sql, nested);
+}
+
 TEST(OdbcParamRewrite, ParameterMetadataProbes) {
     const std::pair<const char*, const char*> cases[] = {
         {"/* ? */ INSERT INTO `test` (`id`, str) VALUES (?, ?)",

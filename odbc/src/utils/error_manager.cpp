@@ -1,6 +1,8 @@
 #include "error_manager.h"
 #include "diag.h"
 
+#include <algorithm>
+#include <limits>
 #include <string>
 
 namespace NYdb::NOdbc {
@@ -28,7 +30,7 @@ namespace {
             ODBC_STATUS(BAD_SESSION, "08003", "Connection does not exist", SQL_ERROR);
             ODBC_STATUS(PRECONDITION_FAILED, "23000", "Integrity constraint violation", SQL_ERROR);
             ODBC_STATUS(ALREADY_EXISTS, "23000", "Integrity constraint violation", SQL_ERROR);
-            ODBC_STATUS(NOT_FOUND, "02000", "No data found", SQL_NO_DATA);
+            ODBC_STATUS(NOT_FOUND, "HY000", "YDB resource not found", SQL_ERROR);
             ODBC_STATUS(SESSION_EXPIRED, "08003", "Connection does not exist", SQL_ERROR);
             ODBC_STATUS(CANCELLED, "HY008", "Operation canceled", SQL_ERROR);
             ODBC_STATUS(UNDETERMINED, "40003", "Statement completion unknown", SQL_ERROR);
@@ -106,7 +108,7 @@ void TErrorManager::ClearErrors() {
 
 SQLRETURN TErrorManager::GetDiagRec(SQLSMALLINT recNumber, SQLCHAR* sqlState, SQLINTEGER* nativeError, 
                                    SQLCHAR* messageText, SQLSMALLINT bufferLength, SQLSMALLINT* textLength) {
-    if (recNumber < 1 || recNumber > (SQLSMALLINT)Errors_.size()) {
+    if (recNumber < 1 || static_cast<size_t>(recNumber) > Errors_.size()) {
         return SQL_NO_DATA;
     }
 
@@ -125,7 +127,6 @@ SQLRETURN TErrorManager::GetDiagRec(SQLSMALLINT recNumber, SQLCHAR* sqlState, SQ
 
 SQLRETURN TErrorManager::GetDiagField(SQLSMALLINT recNumber, SQLSMALLINT diagIdentifier, SQLPOINTER diagInfoPtr,
     SQLSMALLINT bufferLength, SQLSMALLINT* stringLengthPtr) {
-    const SQLSMALLINT count = static_cast<SQLSMALLINT>(Errors_.size());
     if (diagInfoPtr == nullptr) {
         return SQL_ERROR;
     }
@@ -135,7 +136,8 @@ SQLRETURN TErrorManager::GetDiagField(SQLSMALLINT recNumber, SQLSMALLINT diagIde
                 *static_cast<SQLRETURN*>(diagInfoPtr) = LastReturnCode_;
                 return SQL_SUCCESS;
             case SQL_DIAG_NUMBER: {
-                *static_cast<SQLINTEGER*>(diagInfoPtr) = static_cast<SQLINTEGER>(count);
+                *static_cast<SQLINTEGER*>(diagInfoPtr) = static_cast<SQLINTEGER>(
+                    std::min<size_t>(Errors_.size(), std::numeric_limits<SQLINTEGER>::max()));
                 return SQL_SUCCESS;
             }
             case SQL_DIAG_ROW_COUNT:
@@ -145,7 +147,7 @@ SQLRETURN TErrorManager::GetDiagField(SQLSMALLINT recNumber, SQLSMALLINT diagIde
         }
     }
 
-    if (recNumber < 1 || recNumber > count) {
+    if (recNumber < 1 || static_cast<size_t>(recNumber) > Errors_.size()) {
         return SQL_NO_DATA;
     }
 

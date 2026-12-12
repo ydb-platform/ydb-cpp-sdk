@@ -72,6 +72,71 @@ TEST(OdbcConvert, WideStringToYdbUtf8) {
     ASSERT_TRUE(value);
     CheckProto(value->GetType().GetProto(), "type_id: UTF8\n");
     CheckProto(value->GetProto(), "text_value: \"hello\"\n");
+
+    length = sizeof(text);
+    TParamsBuilder explicitLength;
+    ASSERT_EQ(ConvertParam(param, explicitLength.AddParam("$p1")), SQL_SUCCESS);
+    const auto withNul = explicitLength.Build().GetValue("$p1");
+    ASSERT_TRUE(withNul);
+    EXPECT_EQ(TValueParser(*withNul).GetUtf8(), std::string("hello\0", 6));
+}
+
+TEST(OdbcConvert, NumericStructConvertsToAndFromInteger) {
+    SQL_NUMERIC_STRUCT input{};
+    input.precision = 2;
+    input.sign = 1;
+    input.val[0] = 42;
+    TParamsBuilder builder;
+    const TBoundParam parameter{1, SQL_C_NUMERIC, SQL_INTEGER, 0, 0, &input, sizeof(input), nullptr};
+    ASSERT_EQ(ConvertParam(parameter, builder.AddParam("$p1")), SQL_SUCCESS);
+    const auto value = builder.Build().GetValue("$p1");
+    ASSERT_TRUE(value);
+    TValueParser parser(*value);
+    EXPECT_EQ(parser.GetInt32(), 42);
+
+    const TNumericFormat format{3, 1};
+    SQL_NUMERIC_STRUCT output{};
+    ASSERT_EQ(ConvertColumn(parser, SQL_C_NUMERIC, &output, sizeof(output), nullptr, nullptr, &format), SQL_SUCCESS);
+    EXPECT_EQ(output.precision, 3);
+    EXPECT_EQ(output.scale, 1);
+    EXPECT_EQ(output.val[0], 420 & 0xff);
+    EXPECT_EQ(output.val[1], 420 >> 8);
+}
+
+TEST(OdbcConvert, CharacterResultsConvertToIntegerWithDiagnostics) {
+    SQLINTEGER output = 0;
+    for (const auto& [text, expected] : {
+            std::pair{" 42.75 ", "01S07"}, {"2147483648", "22003"}, {"4 cats", "22018"}}) {
+        SCOPED_TRACE(text);
+        const auto value = TValueBuilder().Utf8(text).Build();
+        TValueParser parser(value);
+        EXPECT_EQ(ConvertColumn(parser, SQL_C_SLONG, &output, sizeof(output), nullptr),
+                  expected[0] == '0' ? SQL_SUCCESS_WITH_INFO : SQL_ERROR);
+        EXPECT_STREQ(ConsumeLastConvertSqlState(), expected);
+    }
+    EXPECT_EQ(output, 42);
+}
+
+TEST(OdbcConvert, TimestampConversionsReportDiscardedFields) {
+    SQL_DATE_STRUCT input{2025, 1, 2};
+    TParamsBuilder builder;
+    const TBoundParam parameter{1, SQL_C_TYPE_DATE, SQL_TYPE_TIMESTAMP, 0, 0, &input, sizeof(input), nullptr};
+    ASSERT_EQ(ConvertParam(parameter, builder.AddParam("$p1")), SQL_SUCCESS);
+    const auto midnight = builder.Build().GetValue("$p1");
+    ASSERT_TRUE(midnight);
+    EXPECT_EQ(TValueParser(*midnight).GetTimestamp(), TInstant::ParseIso8601("2025-01-02T00:00:00Z"));
+
+    const auto timestamp = TValueBuilder().Timestamp(TInstant::ParseIso8601("2025-01-02T03:04:05.123456Z")).Build();
+    TValueParser parser(timestamp);
+    SQL_DATE_STRUCT date{};
+    SQL_TIME_STRUCT time{};
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_TYPE_DATE, &date, sizeof(date), nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(date.day, input.day);
+    EXPECT_EQ(ConvertColumn(parser, SQL_C_TYPE_TIME, &time, sizeof(time), nullptr), SQL_SUCCESS_WITH_INFO);
+    EXPECT_STREQ(ConsumeLastConvertSqlState(), "01S07");
+    EXPECT_EQ(time.second, 5);
+    EXPECT_EQ(DescribeYdbType(timestamp.GetType()).DecimalDigits, 6);
 }
 
 TEST(OdbcConvert, TimestampStructToYdbTimestamp) {

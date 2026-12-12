@@ -180,6 +180,7 @@ void TStatement::ResetPreparedParamMetadata(SQLSMALLINT paramCount) {
                 record.Nullable = SQL_NULLABLE_UNKNOWN;
             }
             record.WideTemporalType.reset();
+            record.Unsigned = false;
         }
     });
     ParamCount_ = paramCount;
@@ -194,7 +195,11 @@ SQLRETURN TStatement::Execute() {
         const auto* record = ImpParamBindings_.FindRecord(number);
         if (record && !record->WideTemporalType
             && (record->Type == SQL_TYPE_DATE || record->Type == SQL_TYPE_TIMESTAMP)) {
-            DescribeParam(number, nullptr, nullptr, nullptr, nullptr);
+            try {
+                DescribeParam(number, nullptr, nullptr, nullptr, nullptr);
+            } catch (const NStatusHelpers::TYdbErrorException&) {
+                // The bound type is sufficient without read access to the target table.
+            }
         }
     }
     const SQLULEN paramsetSize = ParamCount_ > 0 ? ParamBindings_.GetArraySize() : 1;
@@ -425,11 +430,8 @@ NQuery::TExecuteQueryResult TStatement::ExecuteQuery(
     execSettings.Deadline(deadline);
     const auto txSettings = GetConnection().MakeTxSettings();
     if (GetConnection().GetAutocommit()) {
-        // TS_SNAPSHOT_RW doesn't support explicit BeginTx() - we use NoTx() instead
         // DDL must use NoTx() per YDB documentation
-        const bool isSnapshotRw = (txSettings.GetMode() == NQuery::TTxSettings::TS_SNAPSHOT_RW);
-
-        if (isSnapshotRw || isDdl) {
+        if (isDdl) {
             return session.ExecuteQuery(
                 queryText,
                 NQuery::TTxControl::NoTx(),
@@ -593,7 +595,7 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
     SQLRETURN result = SQL_SUCCESS;
     for (int number = 1; number <= RowBindings_.GetRecordCount(); ++number) {
         const auto* col = RowBindings_.FindRecord(static_cast<SQLSMALLINT>(number));
-        if (!col || (!col->DataPtr && !col->IndicatorPtr && !col->OctetLengthPtr)) {
+        if (!col || (!col->DataPtr && !col->IndicatorOnly)) {
             continue;
         }
         if (static_cast<size_t>(number) > Cursor_->GetColumnMeta().size()) {
@@ -609,10 +611,11 @@ SQLRETURN TStatement::FillBoundColumns(SQLULEN row, bool useOffset) {
         SQLLEN* indicator = binding.Indicator;
         SQLLEN* length = binding.OctetLength;
         SQLLEN convertedLength = 0;
+        const TNumericFormat numeric{static_cast<SQLULEN>(col->Precision), col->Scale};
         SQLRETURN rc = Cursor_->GetData(
             row, static_cast<SQLUSMALLINT>(number), targetType,
-            binding.Data, col->OctetLength,
-            &convertedLength);
+            binding.Data, col->OctetLength, &convertedLength, nullptr,
+            targetType == SQL_C_NUMERIC ? &numeric : nullptr);
         if (convertedLength == SQL_NULL_DATA) {
             if (!indicator) {
                 AddError("22002", 0, "Indicator variable required but not supplied");
@@ -665,6 +668,7 @@ SQLRETURN TStatement::BindCol(SQLUSMALLINT columnNumber, SQLSMALLINT targetType,
         record.Length = bufferLength;
         record.OctetLength = bufferLength;
         record.DataPtr = targetValue;
+        record.IndicatorOnly = !targetValue;
         record.IndicatorPtr = strLenOrInd;
         record.OctetLengthPtr = strLenOrInd;
     });
@@ -706,6 +710,7 @@ SQLRETURN TStatement::BindParameter(SQLUSMALLINT paramNumber,
         app.ParameterType = inputOutputType;
 
         TDescRecord& imp = impDesc.Record(static_cast<SQLSMALLINT>(paramNumber));
+        imp.Unsigned = imp.Unsigned && imp.Type == parameterType;
         imp.Type = parameterType;
         imp.Inferred = false;
         imp.Length = static_cast<SQLLEN>(columnSize);
@@ -876,6 +881,7 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
                     parameter.Precision = static_cast<SQLSMALLINT>(column.Size);
                     parameter.Scale = column.DecimalDigits;
                     parameter.Nullable = column.Nullable;
+                    parameter.Unsigned = column.Unsigned;
                     parameter.Inferred = true;
                 }
                 desc.SnapshotUnlocked(ImpParamBindings_, ImpParamGeneration_);
@@ -1159,6 +1165,10 @@ void TStatement::EnsurePreparedColumnMeta() {
     }
 
     if (!StartsWithSqlStatement(PreparedQuery_, {"SELECT"})) {
+        if (StartsWithSqlStatement(PreparedQuery_, {"INSERT", "UPDATE", "DELETE", "UPSERT", "REPLACE", "MERGE"})
+            && HasReturningClause(PreparedQuery_)) {
+            throw TOdbcException("HYC00", 0, "Result metadata for RETURNING requires execution");
+        }
         if (StartsWithSqlStatement(
                 PreparedQuery_,
                 {"INSERT", "UPDATE", "DELETE", "UPSERT", "REPLACE", "MERGE",
@@ -1204,6 +1214,10 @@ void TStatement::EnsurePreparedColumnMeta() {
 
 std::vector<TColumnMeta> TStatement::ReadQueryMetadata(
     const std::string& sql, bool parameters, const NYdb::TParams* suppliedParams) {
+    return MakeColumnMeta(ReadQuerySchema(sql, suppliedParams), parameters);
+}
+
+TResultSet TStatement::ReadQuerySchema(const std::string& sql, const NYdb::TParams* suppliedParams) {
     auto client = GetConnection().GetClient();
     if (!client) {
         throw TOdbcException("HY000", 0, "No client connection");
@@ -1214,9 +1228,9 @@ std::vector<TColumnMeta> TStatement::ReadQueryMetadata(
     auto retrySettings = MakeExecutionRetrySettings();
     retrySettings.Idempotent(true);
 
-    std::optional<std::vector<TColumnMeta>> columns;
+    std::optional<TResultSet> schema;
     const NYdb::TStatus execStatus = client->RetryQuerySync(
-        [this, &queryText, &params, &columns, parameters](
+        [this, &queryText, &params, &schema](
             NQuery::TSession session) -> NYdb::TStatus {
             CheckCancellation();
             NQuery::TExecuteQuerySettings execSettings;
@@ -1237,15 +1251,15 @@ std::vector<TColumnMeta> TStatement::ReadQueryMetadata(
                     NYdb::NIssue::TIssues{NYdb::NIssue::TIssue(
                         "Result metadata query did not return exactly one result set")});
             }
-            columns = MakeColumnMeta(result.GetResultSet(0), parameters);
+            schema = result.GetResultSet(0);
             return NYdb::TStatus(EStatus::SUCCESS, NYdb::NIssue::TIssues());
         },
         retrySettings);
     NStatusHelpers::ThrowOnError(execStatus);
-    if (!columns) {
+    if (!schema) {
         throw TOdbcException("HY000", 0, "Result metadata is unavailable");
     }
-    return std::move(*columns);
+    return std::move(*schema);
 }
 
 void TStatement::InvalidateInferredParamMetadata() {

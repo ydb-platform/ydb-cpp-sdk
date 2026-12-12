@@ -319,6 +319,18 @@ TEST(DirectApi, RefusedConnectionDoesNotOpenHandle) {
     EXPECT_FALSE(CheckedHandle<TConnection>(dbc)->IsConnected());
 }
 
+TEST(DirectApi, DriverConnectKeepsTheFirstDuplicateAttribute) {
+    SQLHENV env = SQL_NULL_HENV;
+    SQLHDBC dbc = SQL_NULL_HDBC;
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &env), SQL_SUCCESS);
+    Y_DEFER { SQLFreeHandle(SQL_HANDLE_ENV, env); };
+    ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_SUCCESS);
+    Y_DEFER { SQLDisconnect(dbc); SQLFreeHandle(SQL_HANDLE_DBC, dbc); };
+    SQLCHAR input[] = "Endpoint=localhost:2136;Server=localhost:1;Database=/local";
+    ASSERT_EQ(SQLDriverConnect(dbc, nullptr, input, SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT),
+              SQL_SUCCESS) << SqlState(dbc, SQL_HANDLE_DBC);
+}
+
 TEST(DirectApi, DataAtExecutionUsesTheBoundCType) {
     TConnectionHandles connection;
     TStatementHandle statement(connection.Dbc);
@@ -432,6 +444,35 @@ TEST(DirectApi, QueryTimeoutUsesOneDeadlineAcrossParameterSets) {
     EXPECT_EQ(observed->Deadlines[0], observed->Deadlines[1]);
 }
 
+TEST(DirectApi, ManualTransactionDoesNotInheritStatementDeadline) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    auto* internal = CheckedHandle<TConnection>(connection.Dbc);
+    ASSERT_EQ(SQLSetConnectAttr(connection.Dbc, SQL_ATTR_AUTOCOMMIT,
+        reinterpret_cast<SQLPOINTER>(SQL_AUTOCOMMIT_OFF), 0), SQL_SUCCESS);
+    for (const SQLSMALLINT action : {SQL_COMMIT, SQL_ROLLBACK}) {
+        ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS) << SqlState(statement.Handle);
+        ASSERT_TRUE(internal->GetTx());
+        const auto deadline = internal->GetTx()->GetSession().GetPropagatedDeadline();
+        EXPECT_FALSE(deadline && *deadline != NYdb::TDeadline::Max());
+        ASSERT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, action), SQL_SUCCESS);
+    }
+}
+
+TEST(DirectApi, LargeDiagnosticCountAndMissingYdbResourceAreReported) {
+    TErrorManager errors;
+    EXPECT_EQ(errors.AddError(NYdb::TStatus(NYdb::EStatus::NOT_FOUND, {})), SQL_ERROR);
+    for (int i = 1; i < 40000; ++i) {
+        errors.AddError("01004", 0, "Truncated", SQL_SUCCESS_WITH_INFO);
+    }
+    SQLINTEGER count = 0;
+    EXPECT_EQ(errors.GetDiagField(0, SQL_DIAG_NUMBER, &count, 0, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(count, 40000);
+    SQLCHAR state[6]{};
+    EXPECT_EQ(errors.GetDiagRec(1, state, nullptr, nullptr, 0, nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(reinterpret_cast<char*>(state), "HY000");
+}
+
 TEST(DirectApi, FailedCatalogChangePreservesCursor) {
     TConnectionHandles connection;
     TStatementHandle statement(connection.Dbc);
@@ -483,6 +524,63 @@ TEST(DirectApi, MetadataOutputsAndNumericDescriptor) {
     EXPECT_EQ(value.precision, 4);
     EXPECT_EQ(value.scale, 1);
     EXPECT_EQ(value.val[0], 127);
+}
+
+TEST(DirectApi, DescriptorTypeChangeUnbindsDataBeforeFetch) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    alignas(SQLBIGINT) std::array<SQLINTEGER, 2> guarded{11, 27};
+    SQLLEN length = -1;
+    ASSERT_EQ(SQLBindCol(statement.Handle, 1, SQL_C_SLONG, &guarded[0], 0, &length), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_CONCISE_TYPE,
+                              reinterpret_cast<SQLPOINTER>(SQL_C_SBIGINT), 0), SQL_SUCCESS);
+    ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(guarded, (std::array<SQLINTEGER, 2>{11, 27}));
+    EXPECT_EQ(length, -1);
+    ASSERT_EQ(SQLCloseCursor(statement.Handle), SQL_SUCCESS);
+
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_TYPE, reinterpret_cast<SQLPOINTER>(SQL_DATETIME), 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_DATETIME_INTERVAL_CODE,
+        reinterpret_cast<SQLPOINTER>(SQL_CODE_TIMESTAMP), 0), SQL_SUCCESS);
+    SQL_TIMESTAMP_STRUCT output{};
+    ASSERT_EQ(SQLSetDescField(ard, 1, SQL_DESC_DATA_PTR, &output, 0), SQL_SUCCESS);
+    ASSERT_EQ(Execute(statement.Handle, "SELECT Timestamp('2025-01-02T03:04:05.123456Z')"), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
+    EXPECT_EQ(output.year, 2025);
+    EXPECT_EQ(output.fraction, 123456000u);
+}
+
+TEST(DirectApi, BoundNumericFetchUsesDescriptorFormat) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLHDESC ard = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_APP_ROW_DESC, &ard, 0, nullptr), SQL_SUCCESS);
+    SQL_NUMERIC_STRUCT value{};
+    ASSERT_EQ(SQLSetDescRec(ard, 1, SQL_C_NUMERIC, 0, sizeof(value), 4, 1, &value, nullptr, nullptr), SQL_SUCCESS);
+    ASSERT_EQ(Execute(statement.Handle, "SELECT CAST('12.75' AS Decimal(5,2))"), SQL_SUCCESS);
+    ASSERT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS_WITH_INFO);
+    EXPECT_EQ(SqlState(statement.Handle), "01S07");
+    EXPECT_EQ(value.precision, 4);
+    EXPECT_EQ(value.scale, 1);
+    EXPECT_EQ(value.val[0], 127);
+}
+
+TEST(DirectApi, ReturningMetadataDoesNotReportAnEmptyResult) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR query[] = "INSERT INTO unavailable_table (id) VALUES (1) RETURNING id";
+    ASSERT_EQ(SQLPrepare(statement.Handle, query, SQL_NTS), SQL_SUCCESS);
+    SQLSMALLINT columns = -1;
+    EXPECT_EQ(SQLNumResultCols(statement.Handle, &columns), SQL_ERROR);
+    EXPECT_EQ(SqlState(statement.Handle), "HYC00");
+    EXPECT_EQ(columns, -1);
+    SQLCHAR withoutReturning[] = "INSERT INTO returning SELECT 1 AS returning";
+    ASSERT_EQ(SQLPrepare(statement.Handle, withoutReturning, SQL_NTS), SQL_SUCCESS);
+    EXPECT_EQ(SQLNumResultCols(statement.Handle, &columns), SQL_SUCCESS);
+    EXPECT_EQ(columns, 0);
 }
 
 TEST(DirectApi, PutDataRejectsCombiningNullWithOtherChunks) {

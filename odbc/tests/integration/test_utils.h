@@ -26,7 +26,7 @@ inline std::string GetOdbcError(SQLHANDLE handle, SQLSMALLINT type) {
 }
 
 #define CHECK_ODBC_OK(rc, handle, type) \
-    ASSERT_TRUE((rc) == SQL_SUCCESS || (rc) == SQL_SUCCESS_WITH_INFO) << GetOdbcError(handle, type)
+    ASSERT_TRUE(SQL_SUCCEEDED(rc)) << GetOdbcError(handle, type)
 
 inline const char* kConnStr = "Driver=" ODBC_DRIVER_PATH ";Server=localhost:2136;Database=/local;";
 

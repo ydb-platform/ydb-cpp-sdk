@@ -27,7 +27,7 @@ SQLRETURN TEnvironment::SetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQL
     }
 }
 
-SQLRETURN TEnvironment::GetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQLINTEGER bufferLength, SQLINTEGER* stringLengthPtr) {
+SQLRETURN TEnvironment::GetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQLINTEGER, SQLINTEGER* stringLengthPtr) {
     if (!value) {
         return AddError("HY009", 0, "Invalid use of null pointer");
     }
@@ -36,18 +36,12 @@ SQLRETURN TEnvironment::GetAttribute(SQLINTEGER attribute, SQLPOINTER value, SQL
     }
     switch (attribute) {
         case SQL_ATTR_ODBC_VERSION:
-            if (bufferLength < static_cast<SQLINTEGER>(sizeof(SQLINTEGER))) {
-                return AddError("HY090", 0, "Invalid string or buffer length");
-            }
             *reinterpret_cast<SQLINTEGER*>(value) = OdbcVersion_;
             if (stringLengthPtr) {
                 *stringLengthPtr = sizeof(SQLINTEGER);
             }
             return SQL_SUCCESS;
         case SQL_ATTR_OUTPUT_NTS:
-            if (bufferLength < static_cast<SQLINTEGER>(sizeof(SQLINTEGER))) {
-                return AddError("HY090", 0, "Invalid string or buffer length");
-            }
             *reinterpret_cast<SQLINTEGER*>(value) = SQL_TRUE;
             if (stringLengthPtr) {
                 *stringLengthPtr = sizeof(SQLINTEGER);

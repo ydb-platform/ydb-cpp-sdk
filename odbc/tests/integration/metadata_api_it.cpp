@@ -373,6 +373,23 @@ TEST(MetadataApi, SQLColumnsAll) {
     SQLFreeHandle(SQL_HANDLE_ENV, env);
 }
 
+TEST(MetadataApi, SQLColumnsDescribesViews) {
+    TMetadataHandles handles;
+    ASSERT_NO_FATAL_FAILURE(ExecuteAndClose(handles.Stmt,
+        "CREATE VIEW IF NOT EXISTS odbc_column_view WITH (security_invoker = TRUE) AS SELECT 42 AS value"));
+    SQLCHAR view[] = "odbc_column_view";
+    SQLCHAR viewType[] = "VIEW";
+    CHECK_ODBC_OK(SQLTables(handles.Stmt, nullptr, 0, nullptr, 0, view, SQL_NTS, viewType, SQL_NTS),
+                  handles.Stmt, SQL_HANDLE_STMT);
+    ExpectRow(handles.Stmt, {{3, "odbc_column_view"}, {4, "VIEW"}});
+    FinishResult(handles.Stmt);
+    CHECK_ODBC_OK(SQLColumns(handles.Stmt, nullptr, 0, nullptr, 0, view, SQL_NTS, nullptr, 0),
+                  handles.Stmt, SQL_HANDLE_STMT);
+    ExpectRow(handles.Stmt, {{3, "odbc_column_view"}, {4, "value"}, {5, int64_t{SQL_INTEGER}}});
+    FinishResult(handles.Stmt);
+    ASSERT_NO_FATAL_FAILURE(ExecuteAndClose(handles.Stmt, "DROP VIEW odbc_column_view"));
+}
+
 TEST(MetadataApi, SQLColumnsWithPattern) {
     SQLHENV env;
     SQLHDBC dbc;
