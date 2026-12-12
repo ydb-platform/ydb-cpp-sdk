@@ -370,6 +370,8 @@ SQLRETURN TDescriptor::Copy(SQLHDESC source, SQLHDESC target) {
     if (!src || !dst) {
         return SQL_INVALID_HANDLE;
     }
+    const auto sourceRef = src->GetParentRef();
+    const auto targetRef = dst->GetParentRef();
     auto sourceLifecycle = src->GetConnection().LockShared(std::defer_lock);
     std::shared_lock<std::shared_mutex> targetLifecycle;
     if (&dst->GetConnection() != &src->GetConnection()) {
@@ -378,6 +380,7 @@ SQLRETURN TDescriptor::Copy(SQLHDESC source, SQLHDESC target) {
     } else {
         sourceLifecycle.lock();
     }
+    if (!sourceRef.IsCurrent() || !targetRef.IsCurrent()) return SQL_INVALID_HANDLE;
     std::unique_lock<std::mutex> statementLock;
     if (auto* statement = src->GetResultOwner(); statement && dst->Type_ != EDescType::ImpRow) {
         statementLock = statement->LockOperation();

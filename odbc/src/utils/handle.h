@@ -4,6 +4,7 @@
 
 #include <util/generic/scope.h>
 
+#include <cstdint>
 #include <functional>
 #include <mutex>
 #include <shared_mutex>
@@ -22,14 +23,24 @@ enum class ECallMode : unsigned char { Ordinary, Diagnostic, Consuming };
 
 class THandle : public TErrorManager {
 public:
-    explicit THandle(THandle* parent = nullptr) : Parent_(parent) {}
+    struct TParentRef {
+        THandle* Parent;
+        uint64_t Epoch;
+        // Check under the parent's lifecycle lock, without touching the child.
+        bool IsCurrent() const { return Parent->Epoch_ == Epoch; }
+    };
+    explicit THandle(THandle* parent = nullptr) : Parent_(parent), Epoch_(parent ? parent->Epoch_ : 0) {}
     THandle* GetParent() const { return Parent_; }
+    TParentRef GetParentRef() const { return {Parent_, Epoch_}; }
     // The caller holds this parent's operation lock for child-list access.
     void AddChild(THandle* child);
     void RemoveChild(THandle* child);
     bool HasChildren() const { return !Children_.empty(); }
     const std::vector<THandle*>& GetChildren() const { return Children_; }
-    std::vector<THandle*> ReleaseChildren() { return std::exchange(Children_, {}); }
+    std::vector<THandle*> ReleaseChildren() {
+        ++Epoch_;
+        return std::exchange(Children_, {});
+    }
     std::unique_lock<std::mutex> LockOperation() const { return std::unique_lock(OperationMutex_); }
 
 protected:
@@ -39,6 +50,7 @@ protected:
 
 private:
     THandle* const Parent_;
+    uint64_t Epoch_;
     std::vector<THandle*> Children_;
 };
 
@@ -72,11 +84,15 @@ SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func, bool resultMetadata = false) 
     std::conditional_t<Exclusive, std::unique_lock<std::shared_mutex>,
         std::shared_lock<std::shared_mutex>> connection;
     if constexpr (!std::is_same_v<Handle, TEnvironment>) {
+        // Disconnect may destroy all children while this call waits for the gate.
+        THandle::TParentRef ref{};
+        if constexpr (!std::is_same_v<Handle, TConnection>) ref = owner->GetParentRef();
         if constexpr (Exclusive) {
             connection = owner->GetConnection().LockExclusive();
         } else {
             connection = owner->GetConnection().LockShared();
         }
+        if (ref.Parent && !ref.IsCurrent()) return SQL_INVALID_HANDLE;
     }
     if constexpr (Mode == ECallMode::Consuming
                   && !std::is_same_v<Handle, TEnvironment>

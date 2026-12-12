@@ -494,6 +494,7 @@ def validate_classified_results(actual, expectations):
         for pattern, test_ids in classified.items():
             if not test_ids and (expectations.get("discovered") or outcome != "required"):
                 errors.append(f"{outcome} expectation pattern matched no tests: {pattern}")
+    counts = Counter()
     for test_id, test in actual.items():
         exceptions = [(outcome, pattern) for outcome in EXPECTED_OUTCOMES
                       for pattern, ids in matches[outcome].items() if test_id in ids]
@@ -503,15 +504,20 @@ def validate_classified_results(actual, expectations):
             outcome = exceptions[0][0]
             rule = expectations[outcome][exceptions[0][1]]
             if test.get("status") == "passed" and rule.get("allow_pass") and test.get("phase", "test") == "test":
-                continue
-            if not expected_result(test, expectations):
+                counts["passed"] += 1
+            elif expected_result(test, expectations):
+                counts[outcome] += 1
+            else:
                 errors.append(f"{test_id}: unexpected status or diagnostic for {outcome}: "
                               f"{test.get('status')}: {test.get('message', '')}")
         elif not any(test_id in ids for ids in matches["required"].values()):
             errors.append(f"{test_id}: missing result expectation")
         elif test.get("status") != "passed":
             errors.append(f"{test_id}: unexpected status {test.get('status')}: {test.get('message', '')}")
-    return errors
+        else:
+            counts["passed"] += 1
+    counts["unexpected"] = len(actual) - sum(counts.values())
+    return errors, counts
 
 def annotate_expected_results(consumer, native):
     document = json.loads(native.read_text())
@@ -554,10 +560,12 @@ def validate_results(consumer, native, allure, test_rc=0):
                     errors.append(f"{parent}: expected {count} data rows, reported {counts[parent]}")
     infrastructure = [test for test_id, test in actual.items() if test_id.endswith(".infrastructure")]
     if expectations.get("discovered") and infrastructure:
+        counts = {"unexpected": len(actual)}
         for test in infrastructure:
             errors.append(f"{test['id']}: {test.get('message', 'infrastructure failure')}")
     else:
-        errors += validate_classified_results(actual, expectations)
+        failures, counts = validate_classified_results(actual, expectations)
+        errors += failures
     if not expectations.get("discovered"):
         for test_id in sorted(required - set(actual)): errors.append(f"missing test: {test_id}")
         for test_id in sorted(set(actual) - required): errors.append(f"unexpected test: {test_id}")
@@ -568,11 +576,7 @@ def validate_results(consumer, native, allure, test_rc=0):
     if len(list(allure.glob("*-result.json"))) != len(tests): errors.append("Allure/native result count differs")
     validation = {"consumer": consumer["id"], "connection_mode": os.environ.get("ODBC_TEST_MODE", "all"),
                   "ok": not errors, "test_count": len(tests), "errors": errors,
-                  "counts": {name: sum((expected_result(test, expectations) or
-                                               ("unexpected_skip" if test.get("status") == "skipped" else test.get("status"),))[0] == name
-                                       for test in actual.values())
-                             for name in ("passed", *EXPECTED_OUTCOMES, "unexpected_skip", "failed", "broken")}}
-
+                  "counts": counts}
     (RESULTS / "validation.json").write_text(json.dumps(validation, indent=2, sort_keys=True) + "\n")
     for error in errors: print(f"result error: {error}", file=sys.stderr)
     return errors
@@ -699,7 +703,7 @@ def aggregate(source, output):
     lines = ["## ODBC integration results", "", "| Consumer | Tests | Passed | Unsupported | Upstream failures | Expected skips | Unexpected | Status |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
     lines += [f"| {name} | {count} | {counts.get('passed', 0)} | {counts.get('unsupported', 0)} | "
-              f"{counts.get('upstream_failure', 0)} | {counts.get('skipped', 0)} | {sum(counts.get(key, 0) for key in ('failed','broken','unexpected_skip'))} | {status} |" for name, count, counts, status in sorted(rows)]
+              f"{counts.get('upstream_failure', 0)} | {counts.get('skipped', 0)} | {counts.get('unexpected', 0)} | {status} |" for name, count, counts, status in sorted(rows)]
     if errors: lines += ["", "### Validation failures", ""] + [f"- {error}" for error in errors]
     summary = "\n".join(lines) + "\n"; (output / "summary.md").write_text(summary); print(summary)
     return int(bool(errors))

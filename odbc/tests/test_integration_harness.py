@@ -154,6 +154,8 @@ class HarnessTests(unittest.TestCase):
         passing_failure[2] = {"id": "sample.legacy.knownFailure", "status": "passed"}
         self.assertTrue(any("for unsupported" in error
                             for error in self.validate(passing_failure, discovered)))
+        _, counts = harness.validate_classified_results({t["id"]: t for t in passing_failure}, discovered)
+        self.assertEqual(counts, {"passed": 2, "skipped": 1, "unexpected": 1})
         stale = dict(discovered)
         stale["unsupported"] = dict(discovered["unsupported"])
         stale["unsupported"]["sample.removed.case"] = {"reason": "stale", "match": "never"}
@@ -200,7 +202,7 @@ class HarnessTests(unittest.TestCase):
             "sample.function@pass": {"id": "sample.function@pass", "parent_id": "sample.function", "status": "passed"},
             "sample.function@fail": {"id": "sample.function@fail", "parent_id": "sample.function", "status": "failed", "message": "real defect"},
         }
-        self.assertTrue(harness.validate_classified_results(rows, {"required": ["sample.*"]}))
+        self.assertTrue(harness.validate_classified_results(rows, {"required": ["sample.*"]})[0])
         self.assertEqual(harness.matching_ids(rows, "sample.function"), set(rows))
         planned = dict(inventory=["sample.function"], inventory_kind="parents",
                        inventory_rows={"sample.function": 2})

@@ -10,12 +10,12 @@ main <- function() {
   created <- transaction <- FALSE
   result <- insert <- reader <- NULL
   on.exit({
-    if (!is.null(result) && dbIsValid(result)) dbClearResult(result)
-    if (!is.null(insert) && dbIsValid(insert)) dbClearResult(insert)
-    if (!is.null(reader)) dbDisconnect(reader)
-    if (transaction) dbRollback(connection)
-    if (created) dbExecute(connection, paste("DROP TABLE", table))
-    dbDisconnect(connection)
+    try(if (!is.null(result) && dbIsValid(result)) dbClearResult(result), silent = TRUE)
+    try(if (!is.null(insert) && dbIsValid(insert)) dbClearResult(insert), silent = TRUE)
+    if (!is.null(reader)) try(dbDisconnect(reader), silent = TRUE)
+    if (transaction) try(dbRollback(connection), silent = TRUE)
+    if (created) try(dbExecute(connection, paste("DROP TABLE", table)), silent = TRUE)
+    try(dbDisconnect(connection), silent = TRUE)
   })
   dbExecute(connection, paste("CREATE TABLE", table,
     "(id Int32 NOT NULL, name Utf8, note Utf8, quantity Int32, PRIMARY KEY (id))"))
@@ -63,7 +63,11 @@ main <- function() {
       NULL
     }, error = identity)
     if (is.null(failure)) break
-    dbRollback(connection); transaction <- FALSE
+    tryCatch(dbRollback(connection), error = function(rollback) {
+      message("Rollback failed: ", conditionMessage(rollback))
+      stop(failure)
+    })
+    transaction <- FALSE
     if (attempt == 3L || !grepl("^[^\n]*\nSerialization failure:", conditionMessage(failure))) stop(failure)
   }
   emit("transaction attempts", attempt)

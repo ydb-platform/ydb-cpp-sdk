@@ -7,6 +7,13 @@
 
 #include <gtest/gtest.h>
 
+#ifdef __linux__
+#include <odbcinst.h>
+#include <util/folder/tempdir.h>
+#include <util/system/env.h>
+#include <fstream>
+#endif
+
 #include <util/generic/scope.h>
 #include <util/network/init.h>
 #include <util/network/sock.h>
@@ -323,6 +330,32 @@ TEST(DirectApi, RefusedConnectionDoesNotOpenHandle) {
     EXPECT_FALSE(CheckedHandle<TConnection>(dbc)->IsConnected());
 }
 
+#ifdef __linux__
+TEST(DirectApi, DsnLookupIgnoresStaleInstallerMode) {
+    TTempDir dir;
+    std::ofstream((dir.Name() + "/odbc.ini").c_str()) << "[system_only]\nDatabase=/system\n";
+    const auto system = GetEnv("ODBCSYSINI");
+    const auto user = GetEnv("ODBCINI");
+    const auto search = GetEnv("ODBCSEARCH");
+    SQLUSMALLINT original;
+    ASSERT_TRUE(SQLGetConfigMode(&original));
+    Y_DEFER {
+        SQLSetConfigMode(original);
+        SetEnv("ODBCSYSINI", system);
+        SetEnv("ODBCINI", user);
+        if (!search.empty()) SetEnv("ODBCSEARCH", search);
+    };
+    UnsetEnv("ODBCSEARCH");
+    SetEnv("ODBCSYSINI", dir.Name());
+    SetEnv("ODBCINI", dir.Name() + "/user.ini");
+    ASSERT_TRUE(SQLSetConfigMode(ODBC_USER_DSN));
+    EXPECT_EQ(ReadDsnParameters("system_only").at("Database"), "/system");
+    SQLUSMALLINT mode;
+    ASSERT_TRUE(SQLGetConfigMode(&mode));
+    EXPECT_EQ(mode, ODBC_USER_DSN);
+}
+#endif
+
 TEST(DirectApi, DriverConnectKeepsTheFirstDuplicateAttribute) {
     SQLHENV env = SQL_NULL_HENV;
     SQLHDBC dbc = SQL_NULL_HDBC;
@@ -330,12 +363,12 @@ TEST(DirectApi, DriverConnectKeepsTheFirstDuplicateAttribute) {
     Y_DEFER { SQLFreeHandle(SQL_HANDLE_ENV, env); };
     ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_SUCCESS);
     Y_DEFER { SQLDisconnect(dbc); SQLFreeHandle(SQL_HANDLE_DBC, dbc); };
-    SQLCHAR input[] = "Endpoint=localhost:2136;Server=localhost:1;Database=/local;"
+    SQLCHAR input[] = "Endpoint=grpc://localhost:2136;Server=localhost:1;Database=/local;"
                       "AccessToken=root@builtin;tOkEn={ignored;value};Description={a;b}}c}";
     SQLCHAR output[256]{};
     ASSERT_EQ(SQLDriverConnect(dbc, nullptr, input, SQL_NTS, output, sizeof(output), nullptr, SQL_DRIVER_NOPROMPT),
               SQL_SUCCESS) << SqlState(dbc, SQL_HANDLE_DBC);
-    EXPECT_STREQ(reinterpret_cast<char*>(output), "Database=/local;Description={a;b}}c};Endpoint=localhost:2136;");
+    EXPECT_STREQ(reinterpret_cast<char*>(output), "Database=/local;Description={a;b}}c};Endpoint=grpc://localhost:2136;");
 }
 
 TEST(DirectApi, MetadataIdIsInheritedByNewStatements) {
@@ -896,10 +929,15 @@ TEST(DirectApi, PutDataRejectsCombiningNullWithOtherChunks) {
     ASSERT_EQ(SQLParamData(statement.Handle, &requested), SQL_NEED_DATA);
     EXPECT_EQ(SQLParamData(statement.Handle, &requested), SQL_ERROR);
     EXPECT_EQ(SqlState(statement.Handle), "HY010");
+    SQLULEN processed = 0;
+    SQLUSMALLINT status = SQL_PARAM_UNUSED;
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAMS_PROCESSED_PTR, &processed, 0), SQL_SUCCESS);
+    ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_PARAM_STATUS_PTR, &status, 0), SQL_SUCCESS);
     for (const SQLLEN first : {SQLLEN{0}, SQLLEN{SQL_NULL_DATA}}) {
         ASSERT_EQ(SQLExecute(statement.Handle), SQL_NEED_DATA);
         SQLPOINTER token = nullptr;
         ASSERT_EQ(SQLParamData(statement.Handle, &token), SQL_NEED_DATA);
+        EXPECT_EQ(processed, 1u);
         EXPECT_EQ(token, static_cast<void*>(data));
         ASSERT_EQ(SQLPutData(statement.Handle, data, SQL_NTS), SQL_SUCCESS);
         ASSERT_EQ(SQLParamData(statement.Handle, &token), SQL_NEED_DATA);
@@ -907,6 +945,7 @@ TEST(DirectApi, PutDataRejectsCombiningNullWithOtherChunks) {
         ASSERT_EQ(SQLPutData(statement.Handle, data, first), SQL_SUCCESS);
         EXPECT_EQ(SQLPutData(statement.Handle, data, first == SQL_NULL_DATA ? SQL_NTS : SQL_NULL_DATA), SQL_ERROR);
         EXPECT_EQ(SqlState(statement.Handle), "HY020");
+        EXPECT_EQ(status, SQL_PARAM_ERROR);
         ASSERT_EQ(SQLSetStmtAttr(statement.Handle, SQL_ATTR_QUERY_TIMEOUT, nullptr, 0), SQL_SUCCESS);
     }
 }
@@ -1022,6 +1061,16 @@ TEST(Concurrency, FailedTransactionCompletionReleasesSession) {
         EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
         EXPECT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_ROLLBACK), SQL_SUCCESS);
     }
+}
+
+TEST(Concurrency, DisconnectInvalidatesPendingChildCalls) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    const auto pending = CheckedHandle<TStatement>(statement.Handle)->GetParentRef();
+    ASSERT_TRUE(pending.IsCurrent());
+    ASSERT_EQ(SQLDisconnect(connection.Dbc), SQL_SUCCESS);
+    statement.Handle = SQL_NULL_HSTMT;
+    EXPECT_FALSE(pending.IsCurrent());
 }
 
 TEST(Concurrency, DisconnectAfterUnknownCommit) {

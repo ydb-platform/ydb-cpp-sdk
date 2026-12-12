@@ -73,7 +73,6 @@ constexpr TInfo kInfo[] = {
     U16(SQL_NULL_COLLATION, SQL_NC_LOW),
     U16(SQL_MAX_CURSOR_NAME_LEN, 128),
     S(SQL_DBMS_NAME, "YDB"),
-    S(SQL_USER_NAME, ""),
     S(SQL_IDENTIFIER_QUOTE_CHAR, "`"),
     U16(SQL_IDENTIFIER_CASE, SQL_IC_SENSITIVE),
     S(SQL_CATALOG_NAME, "Y"),
@@ -237,6 +236,9 @@ SQLRETURN NMetadata::GetInfo(TConnection* connection, SQLUSMALLINT infoType,
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_DATABASE_NAME:
             return Diag::WriteOptionalOdbcString(*connection, connection->GetDatabaseName(),
+                                         infoValuePtr, bufferLength, stringLengthPtr);
+        case SQL_USER_NAME:
+            return Diag::WriteOptionalOdbcString(*connection, connection->GetUserName(),
                                          infoValuePtr, bufferLength, stringLengthPtr);
         case SQL_SERVER_NAME:
             return Diag::WriteOptionalOdbcString(*connection, connection->GetServerName(),
