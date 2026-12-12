@@ -490,6 +490,47 @@ TEST(DirectApi, PreservesBindingsAcrossParameterlessStatements) {
     EXPECT_EQ(fetched, value);
 }
 
+TEST(DirectApi, ResultLabelIsNotBaseColumnName) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    ASSERT_EQ(Execute(statement.Handle, "PRAGMA AllowDotInAlias; SELECT 1 AS `metric.total`"), SQL_SUCCESS);
+    SQLHDESC ird = SQL_NULL_HDESC;
+    ASSERT_EQ(SQLGetStmtAttr(statement.Handle, SQL_ATTR_IMP_ROW_DESC, &ird, 0, nullptr), SQL_SUCCESS);
+    char text[32]{};
+    ASSERT_EQ(SQLGetDescField(ird, 1, SQL_DESC_NAME, text, sizeof(text), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(text, "metric.total");
+    ASSERT_EQ(SQLGetDescField(ird, 1, SQL_DESC_BASE_COLUMN_NAME, text, sizeof(text), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(text, "");
+}
+
+TEST(DirectApi, CancelDuringSessionAcquisition) {
+    struct TClient {
+        using TCreateSessionSettings = NYdb::NQuery::TCreateSessionSettings;
+        TStatement& Statement;
+        auto GetSession(const TCreateSessionSettings&) {
+            struct TFailure : NYdb::TStatus {
+                TFailure() : TStatus(NYdb::EStatus::OVERLOADED, {}) {}
+                int GetSession() const { return 0; }
+            };
+            EXPECT_EQ(Statement.Cancel(), SQL_SUCCESS);
+            return NThreading::MakeFuture(TFailure{});
+        }
+    };
+    struct TCancelStatement : TStatement {
+        using TStatement::TStatement;
+        NYdb::NQuery::TExecuteQueryResult ExecuteQuery(NYdb::NQuery::TSession&, const NYdb::TParams&,
+                                                       SQLULEN, NYdb::TDeadline) override {
+            TClient client{*this};
+            auto attempt = WithSession<TClient>([](int) { return NYdb::TStatus(NYdb::EStatus::SUCCESS, {}); });
+            return NYdb::NQuery::TExecuteQueryResult(attempt(client));
+        }
+    };
+    TConnectionHandles connection;
+    TStatementHandle statement(std::make_unique<TCancelStatement>(CheckedHandle<TConnection>(connection.Dbc)));
+    EXPECT_EQ(Execute(statement.Handle), SQL_ERROR);
+    EXPECT_EQ(SqlState(statement.Handle), "HY008");
+}
+
 TEST(DirectApi, FiniteDeadlineAvoidsUnboundedSdkBackoff) {
     struct TOverloadedStatement : TStatement {
         using TStatement::TStatement;
@@ -913,6 +954,28 @@ TEST(Concurrency, FailedTransactionCompletionReleasesSession) {
         EXPECT_EQ(SQLFetch(statement.Handle), SQL_SUCCESS);
         EXPECT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_ROLLBACK), SQL_SUCCESS);
     }
+}
+
+TEST(Concurrency, DisconnectAfterUnknownCommit) {
+    TConnectionHandles connection;
+    auto* owner = CheckedHandle<TConnection>(connection.Dbc);
+    ASSERT_EQ(SQLSetConnectAttr(connection.Dbc, SQL_ATTR_AUTOCOMMIT, nullptr, 0), SQL_SUCCESS);
+    {
+        TStatementHandle statement(connection.Dbc);
+        ASSERT_EQ(Execute(statement.Handle), SQL_SUCCESS);
+        EXPECT_EQ(SQLDisconnect(connection.Dbc), SQL_ERROR);
+        EXPECT_EQ(SqlState(connection.Dbc, SQL_HANDLE_DBC), "25000");
+        auto tx = *owner->GetTx();
+        tx.AddPrecommitCallback([] {
+            return NThreading::MakeFuture(NYdb::TStatus(NYdb::EStatus::TRANSPORT_UNAVAILABLE, {}));
+        });
+        ASSERT_EQ(SQLEndTran(SQL_HANDLE_DBC, connection.Dbc, SQL_COMMIT), SQL_ERROR);
+        EXPECT_EQ(SqlState(connection.Dbc, SQL_HANDLE_DBC), "08007");
+        EXPECT_EQ(Execute(statement.Handle), SQL_ERROR);
+        EXPECT_EQ(SqlState(statement.Handle), "25S01");
+    }
+    EXPECT_EQ(SQLDisconnect(connection.Dbc), SQL_SUCCESS);
+    EXPECT_FALSE(owner->GetTx());
 }
 
 TEST(Concurrency, ActiveLocalCancelPreservesTransactionSession) {

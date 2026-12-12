@@ -198,15 +198,6 @@ std::pair<std::string, bool> GetLiteralPrefix(std::string_view pattern) {
     return {prefix, false};
 }
 
-std::string_view Identifier(std::string_view value, bool metadataId) {
-    if (!metadataId) return value;
-    while (!value.empty() && value.back() == ' ') value.remove_suffix(1);
-    if (value.size() >= 2 && value.front() == '`' && value.back() == '`') {
-        return value.substr(1, value.size() - 2);
-    }
-    return value;
-}
-
 bool IsExplicitEmpty(const TMetadataArgument& value) {
     return value && value->empty();
 }
@@ -372,6 +363,33 @@ TTable BuildTypeInfoRows(SQLSMALLINT dataType) {
 
 } // namespace
 
+struct TStatement::TMetadataName {
+    std::string_view Name;
+    bool Pattern;
+    bool Fold;
+
+    TMetadataName(std::string_view name, bool metadataId, bool patternsAllowed)
+        : Name(name), Pattern(patternsAllowed && !metadataId), Fold(metadataId)
+    {
+        if (!metadataId) return;
+        while (Name.ends_with(' ')) Name.remove_suffix(1);
+        const auto first = Name.find_first_not_of(' ');
+        if (first < Name.size() && Name[first] == '`' && Name.ends_with('`') && Name.size() > first + 1) {
+            Name = Name.substr(first + 1, Name.size() - first - 2);
+            Fold = false;
+        }
+    }
+
+    bool StartsWith(std::string_view value, std::string_view prefix) const {
+        return Fold ? StartsWithPrefix(value.data(), value.size(), prefix.data(), prefix.size())
+                    : value.starts_with(prefix);
+    }
+
+    bool Matches(std::string_view value) const {
+        return Pattern ? SqlLikeMatch(value, Name) : value.size() == Name.size() && StartsWith(value, Name);
+    }
+};
+
 template <class Visitor>
 void TStatement::WithTableSession(Visitor&& visitor) {
     CheckCancellation();
@@ -379,12 +397,13 @@ void TStatement::WithTableSession(Visitor&& visitor) {
     if (!client) {
         throw TOdbcException("HY000", 0, "No client connection");
     }
-    NStatusHelpers::ThrowOnError(client->RetryOperationSync([&](NTable::TSession session) {
-        CheckCancellation();
+    auto describe = WithSession<NTable::TTableClient>([&](NTable::TSession session) {
         auto result = visitor(std::move(session));
         CheckCancellation();
         return result;
-    }, MakeExecutionRetrySettings().Idempotent().RetryNotFound(false)));
+    });
+    NStatusHelpers::ThrowOnError(client->RetryOperationSync(describe,
+        MakeExecutionRetrySettings().Idempotent().RetryNotFound(false)));
 }
 
 template <class Visitor>
@@ -417,10 +436,12 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
 
     const std::string catalog = GetMetadataCatalogName(GetConnection());
     TTable table;
+    const TMetadataName columnFilter(columnName ? std::string_view(*columnName) : std::string_view{},
+                                     Attributes_.GetMetadataId(), patternsAllowed);
     for (const auto& entry : GetMetadataEntries(tableName, patternsAllowed)) {
         const auto appendColumn = [&](size_t index, const std::string& name, const TType& ydbType, bool notNull,
                                       const Ydb::Table::ColumnMeta* column = nullptr) {
-            if (columnName && !(patternsAllowed ? SqlLikeMatch(name, *columnName) : name == Identifier(*columnName, true))) {
+            if (columnName && !columnFilter.Matches(name)) {
                 return;
             }
             const auto type = DescribeYdbType(ydbType);
@@ -443,10 +464,19 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                 }
                 query.push_back(ch);
             }
-            const auto schema = ReadQuerySchema(query + "` WHERE FALSE");
-            const auto& columns = schema.GetColumnsMeta();
-            for (size_t index = 0; index < columns.size(); ++index) {
-                appendColumn(index, columns[index].Name, columns[index].Type, false);
+            try {
+                const auto schema = ReadQuerySchema(query + "` WHERE FALSE");
+                const auto& columns = schema.GetColumnsMeta();
+                for (size_t index = 0; index < columns.size(); ++index) {
+                    appendColumn(index, columns[index].Name, columns[index].Type, false);
+                }
+            } catch (const NStatusHelpers::TYdbErrorException& error) {
+                // YDB also reports hidden view dependencies as missing tables.
+                const auto code = error.GetStatus().GetStatus();
+                if ((code != EStatus::UNAUTHORIZED && code != EStatus::SCHEME_ERROR)
+                    || (tableName && (!patternsAllowed || !GetLiteralPrefix(*tableName).second))) {
+                    throw;
+                }
             }
             continue;
         }
@@ -724,12 +754,13 @@ std::vector<NScheme::TSchemeEntry> TStatement::GetMetadataEntries(
     std::vector<NScheme::TSchemeEntry> entries;
     const std::string catalog = GetConnection().GetCatalogBinding().Catalog;
     const std::string prefix = catalog.empty() || catalog == "/" ? "/" : catalog + "/";
-    std::string qualifiedName;
+    TMetadataName filter(tableName ? std::string_view(*tableName) : std::string_view{},
+                         Attributes_.GetMetadataId(), patternsAllowed);
+    std::string qualifiedName(filter.Name);
     if (tableName) {
-        qualifiedName = Identifier(*tableName, Attributes_.GetMetadataId());
         if (qualifiedName.empty()) return entries;
         if (!qualifiedName.starts_with('/')) qualifiedName.insert(0, prefix);
-        if (catalog != "/" && qualifiedName != catalog && !qualifiedName.starts_with(prefix)) {
+        if (catalog != "/" && qualifiedName != catalog && !filter.StartsWith(qualifiedName, prefix)) {
             return entries;
         }
         if (patternsAllowed && qualifiedName.starts_with(prefix)) {
@@ -744,8 +775,8 @@ std::vector<NScheme::TSchemeEntry> TStatement::GetMetadataEntries(
 
     const auto [literalPrefix, hasWildcard] = patternsAllowed
         ? GetLiteralPrefix(qualifiedName) : std::pair{qualifiedName, false};
-    VisitEntry(catalog.empty() ? "/" : catalog, qualifiedName,
-               patternsAllowed, literalPrefix, hasWildcard, entries);
+    filter.Name = qualifiedName;
+    VisitEntry(catalog.empty() ? "/" : catalog, filter, literalPrefix, hasWildcard, entries);
     std::ranges::sort(entries, {}, &NScheme::TSchemeEntry::Name);
     return entries;
 }
@@ -764,24 +795,16 @@ bool TStatement::MetadataNamespaceMatches(
     const TMetadataArgument& schema,
     bool catalogPatternsAllowed,
     bool schemaPatternsAllowed) const {
-    const auto matches = [](std::string_view value, std::string_view argument, bool patterns) {
-        return patterns ? SqlLikeMatch(value, argument) : value == argument;
-    };
     const bool metadataId = Attributes_.GetMetadataId() == SQL_TRUE;
-    const bool schemaMatches = !schema || matches("", Identifier(*schema, metadataId), schemaPatternsAllowed);
-    if (!catalog) {
-        return schemaMatches;
-    }
-    std::string_view catalogArgument = Identifier(*catalog, metadataId);
-    if (catalogArgument.starts_with('/')) {
-        catalogArgument.remove_prefix(1);
-    }
-    return schemaMatches
-        && matches(GetMetadataCatalogName(GetConnection()), catalogArgument, catalogPatternsAllowed);
+    if (schema && !TMetadataName(*schema, metadataId, schemaPatternsAllowed).Matches("")) return false;
+    if (!catalog) return true;
+    TMetadataName filter(*catalog, metadataId, catalogPatternsAllowed);
+    if (filter.Name.starts_with('/')) filter.Name.remove_prefix(1);
+    return filter.Matches(GetMetadataCatalogName(GetConnection()));
 }
 
-void TStatement::VisitEntry(const std::string& path, const std::string& tableName,
-                            bool patternsAllowed, std::string_view literalPrefix,
+void TStatement::VisitEntry(const std::string& path, const TMetadataName& tableName,
+                            std::string_view literalPrefix,
                             bool hasWildcard,
                             std::vector<NScheme::TSchemeEntry>& result, bool wildcardDirectory) {
     auto client = GetConnection().GetSchemeClient();
@@ -798,14 +821,12 @@ void TStatement::VisitEntry(const std::string& path, const std::string& tableNam
         const std::string fullPath = path == "/" ? path + entry.Name : path + "/" + entry.Name;
         if (entry.Type == NScheme::ESchemeEntryType::Directory
             || entry.Type == NScheme::ESchemeEntryType::SubDomain) {
-            const bool wildcard = tableName.empty() || (hasWildcard && fullPath.starts_with(literalPrefix));
+            const bool wildcard = tableName.Name.empty() || (hasWildcard && fullPath.starts_with(literalPrefix));
             if (wildcard || (literalPrefix.size() > fullPath.size()
-                && literalPrefix.starts_with(fullPath) && literalPrefix[fullPath.size()] == '/')) {
-                VisitEntry(fullPath, tableName, patternsAllowed, literalPrefix, hasWildcard, result, wildcard);
+                && tableName.StartsWith(literalPrefix, fullPath) && literalPrefix[fullPath.size()] == '/')) {
+                VisitEntry(fullPath, tableName, literalPrefix, hasWildcard, result, wildcard);
             }
-        } else if (tableName.empty()
-                   || (patternsAllowed ? SqlLikeMatch(fullPath, tableName)
-                                       : fullPath == tableName)) {
+        } else if (tableName.Name.empty() || tableName.Matches(fullPath)) {
             result.push_back(entry);
             result.back().Name = fullPath;
         }

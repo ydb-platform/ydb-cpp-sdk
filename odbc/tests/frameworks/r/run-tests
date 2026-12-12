@@ -18,7 +18,11 @@ def main(s):
     s.command(['Rscript',s.adapter/'report.R','--list'],'inventory',env=env)
     names=json.loads((s.native/'r-inventory.json').read_text())
     s.plan(names)
-    s.command(['Rscript',s.adapter/'report.R'],'upstream',env=env,check=False,timeout=1200)
+    process=s.command(['Rscript',s.adapter/'report.R'],'upstream',env=env,check=False,timeout=1200)
+    # The shared adapter already records signals and exit codes above 1.
+    # report.R writes assertion failures to JSON and exits 0.
+    if process.returncode == 1:
+        s.add('infrastructure','broken','report.R exited 1',phase='infrastructure',attachments=[s.native/'upstream.log'])
     for entry in json.loads((s.native/'r-results.json').read_text()):
         s.add(entry['name'],entry['status'],entry.get('message',''),attachments=[s.native/'upstream.log'],problems=entry.get('problems'))
 

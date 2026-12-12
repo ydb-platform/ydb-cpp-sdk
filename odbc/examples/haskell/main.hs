@@ -1,5 +1,5 @@
 import Control.Concurrent (threadDelay)
-import Control.Exception (bracket, bracket_, throwIO)
+import Control.Exception (bracket, finally, mask, onException, throwIO)
 import Control.Monad (forM_, void, when)
 import qualified Data.ByteString as BS
 import Data.List (intercalate)
@@ -8,9 +8,17 @@ import Database.HDBC
 import Database.HDBC.ODBC (connectODBC, setAutoCommit)
 import System.Environment (getArgs, getEnv)
 import System.Exit (die)
-import System.IO (hSetEncoding, stdout, utf8)
+import System.IO (hPrint, hSetEncoding, stderr, stdout, utf8)
 import System.Posix.Process (getProcessID)
 import Text.Read (readMaybe)
+
+-- Keep the original error if cleanup also fails.
+withCleanup :: IO a -> (a -> IO ()) -> (a -> IO b) -> IO b
+withCleanup acquire release action = mask $ \restore -> do
+    resource <- acquire
+    result <- restore (action resource) `onException` catchSql (release resource) (hPrint stderr)
+    release resource
+    pure result
 
 retryTransaction :: IConnection conn => conn -> (Int -> IO a) -> IO (Int, a)
 retryTransaction connection action = attempt 1
@@ -19,7 +27,7 @@ retryTransaction connection action = attempt 1
         result <- action number
         commit connection
         pure (number, result)) $ \err -> do
-            rollback connection
+            catchSql (rollback connection) $ \cleanupError -> hPrint stderr cleanupError >> throwIO err
             -- HDBC-odbc stores SQLSTATEs as a shown list. Ambiguous outcomes propagate.
             let states = maybe [seState err] id (readMaybe (seState err))
             if states == ["40001"] && number < 3
@@ -37,8 +45,8 @@ main = do
         [] -> getEnv "ODBC_CONNECTION_STRING"
         [value] -> pure value
         _ -> die "Usage: runghc main.hs [connection-string]"
-    let close connection = rollback connection >> disconnect connection
-    bracket (connectODBC connectionString) close $ \connection -> do
+    let close connection = rollback connection `finally` disconnect connection
+    withCleanup (connectODBC connectionString) close $ \connection -> do
         processId <- getProcessID
         let table = "odbc_example_hdbc_" ++ show processId
             create = "CREATE TABLE " ++ table ++ " (id Int64, message Utf8, note Utf8, " ++
@@ -53,7 +61,7 @@ main = do
             printRows label rows = forM_ rows $ \row ->
                 putStrLn $ label ++ intercalate "\t" (map display row)
         -- CREATE fails if the example's table already exists. Only our table is removed.
-        bracket_ (void (setAutoCommit connection True) >> runRaw connection create) cleanup $ do
+        withCleanup (void (setAutoCommit connection True) >> runRaw connection create) (const cleanup) $ \_ -> do
             tables <- getTables connection
             putStrLn $ "table found: " ++ show (table `elem` tables)
             schema <- describeTable connection table
@@ -114,7 +122,7 @@ main = do
             void $ run connection ("UPDATE " ++ table ++ " SET message = CAST(? AS Utf8) WHERE id = 2")
                 [toSql ("committed" :: String)]
             commit connection
-            bracket (clone connection) close $ \reader -> do
+            withCleanup (clone connection) close $ \reader -> do
                 quickQuery' reader ("SELECT id, message FROM " ++ table ++ " WHERE id = 2") []
                     >>= printRows "after commit: "
                 commit reader

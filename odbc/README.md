@@ -21,6 +21,12 @@ choco uninstall ydb-odbc
 
 Chocolatey registers the driver as `YDB`. The Windows driver uses the ANSI ODBC interface. Use UTF-8 bytes with `SQL_C_CHAR` for text and keep connection attributes within the Windows code page.
 
+To create a Windows user DSN, run this in x64 PowerShell after installation.
+
+```powershell
+& "$env:ChocolateyInstall\lib\ydb-odbc\tools\driver\add-dsn.ps1" -Name YDB -Endpoint grpc://localhost:2136 -Database /local
+```
+
 On macOS, download `ydb-odbc.rb` from GitHub Releases. Homebrew downloads the matching binary archive and verifies its checksum.
 
 ```sh
@@ -71,6 +77,7 @@ cmake --preset release-clang -DYDB_SDK_ODBC=ON -DYDB_SDK_EXAMPLES=OFF \
   -DYDB_ODBC_INSTALL_LIBDIR=/Library/ODBC/YDB -DYDB_ODBC_INSTALL_DATADIR=/Library/ODBC/YDB
 cmake --build build --target ydb-odbc --parallel
 sudo cmake --install build --component ydb-odbc
+sudo ./build/odbc/ydb-odbc-register-macos /Library/ODBC/YDB/libydb-odbc.dylib
 ```
 
 This installs `/Library/ODBC/YDB/libydb-odbc.dylib` and registers the driver and a local `YDB` system DSN under `/Library/ODBC`. Check that `otool -L /Library/ODBC/YDB/libydb-odbc.dylib` contains no build-directory or Homebrew paths.
@@ -105,7 +112,7 @@ On unixODBC, pass long tokens in the connection string or via SDK credential env
 
 ## Examples
 
-Set `ODBC_CONNECTION_STRING` to a full connection string with `AnsiSQL=1` or `Driver=YDB;DSN=YDB`; each example also accepts it as its first argument. Examples create and remove their own tables, bind values, perform CRUD, inspect metadata, reuse cursors and demonstrate commit, rollback and independent connections. Each directory contains the expected output checked by CI. Use ruby-odbc 0.999993 and the LuaSQL/HDBC-odbc revisions and installation commands in the [Examples workflow](../.github/workflows/examples.yaml).
+Set `ODBC_CONNECTION_STRING` to a full connection string with `AnsiSQL=1` or `Driver=YDB;DSN=YDB;AnsiSQL=1`. The binding examples also accept it as their first argument. They create and remove their own tables, bind values, perform CRUD, inspect metadata, reuse cursors and demonstrate commit, rollback and independent connections. Each directory contains the expected output checked by CI. Use ruby-odbc 0.999993 and the LuaSQL/HDBC-odbc revisions and installation commands in the [Examples workflow](../.github/workflows/examples.yaml).
 
 | Binding | Run from the repository root | Additional coverage |
 | --- | --- | --- |
@@ -117,11 +124,15 @@ Set `ODBC_CONNECTION_STRING` to a full connection string with `AnsiSQL=1` or `Dr
 | Haskell HDBC/HDBC-odbc | `runghc odbc/examples/haskell/main.hs` | Int64 bounds, Unicode, NULL, binary, date, long text, schema discovery, batch insertion |
 | Qt QODBC | `c++ -std=c++17 odbc/examples/qt/main.cpp -o /tmp/ydb-odbc-qt $(pkg-config --cflags --libs Qt6Core Qt6Sql) && /tmp/ydb-odbc-qt` | Int64, Boolean, Decimal, Unicode, NULL, binary, dates before 1970, long text, schema discovery, multiple results, diagnostics |
 
+Build the native C++ examples with `cmake --build build --target odbc_basic odbc_scheme` after enabling ODBC and examples. Both connect to `/local` at `localhost:2136`. `odbc_basic` reads row `id = 1` from `test_table` with columns `id Int64` and `data Utf8`. `odbc_scheme` lists tables in the database.
+
 PHP, Qt, Ruby, R and HDBC retry the **entire transaction**, including commit, up to three times on serialization conflicts. Each example forces a real conflict through a second connection and checks that the retried transaction uses fresh data. Roll back before retrying; propagate unknown commit outcomes and other errors. Keep external side effects outside retryable transactions. [YDB transaction retries](https://ydb.tech/docs/en/concepts/query_execution/execution_process?version=main#retries).
 
 LuaSQL's [commit-error handler](https://github.com/lunarmodules/luasql/blob/491fea76b9d9ee613fcd7de6b8a1c902e3668d11/src/ls_odbc.c#L991) uses the wrong diagnostic handle type and hangs on a failed commit. Its example covers successful commit and rollback; reliable transaction retries require that upstream defect to be fixed.
 
-`?` parameters derive their YDB types from `SQLBindParameter`. Native `$pN` parameters also work. Autocommit DML commits each parameter set independently and reports the sum of available affected-row counts. Earlier sets can remain committed after a later set fails. Use an explicit transaction for atomic execution. Its affected-row count is `-1` because deferred writes cannot be attributed to one statement.
+`?` parameters derive their YDB types from `SQLBindParameter`. Native `$pN` parameters also work. Autocommit DML commits each parameter set independently and reports the sum of affected rows, or `-1` if the server omits the count. Earlier sets can remain committed after a later set fails. Use an explicit transaction for atomic execution. Its affected-row count is `-1` because deferred writes cannot be attributed to one statement.
+
+Results are buffered before fetching. Use a SQL `LIMIT` to reduce transfer. `SQL_ATTR_MAX_ROWS` limits the rows retained per result. Wide text bindings accept a final NUL as a terminator even when counted. Use binary bindings for byte-exact data.
 
 Independent connections and autocommit statements can run concurrently. Calls on one handle and statements in an explicit transaction execute in order. With a nonzero `SQL_ATTR_QUERY_TIMEOUT`, the driver makes one attempt so SDK retry backoff cannot exceed the deadline. Cross-thread `SQLCancel` stops further attempts. An in-flight query can still succeed, return rows, or commit writes. The driver manager may affect cursor handling. Keep bound buffers alive until calls finish.
 
@@ -133,4 +144,4 @@ Independent connections and autocommit statements can run concurrently. Calls on
 
 [Consumer integration](../.github/workflows/odbc-integration.yaml) installs the same Debian package in isolated jobs against `ydbplatform/local-ydb:trunk`. It runs upstream Qt, PHP ext/odbc, PDO_ODBC, Ruby, LuaSQL and R/DBItest suites in both DSN and connection-string modes, plus `isql` and package installation, reinstallation, removal and replacement checks. Releases currently lack an older ODBC package for CI to use. Pass `--previous-package` to the package harness to check an upgrade from an older `.deb`. Reports retain raw failures and distinguish documented consumer defects and unsupported cases.
 
-[Examples](../.github/workflows/examples.yaml) runs these programs directly in its own job and checks their exact output through DSNs and full connection strings.
+[Examples](../.github/workflows/examples.yaml) checks query results and table metadata from the native C++ examples. It checks the exact output from the binding examples through DSNs and full connection strings.

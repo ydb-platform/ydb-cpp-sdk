@@ -223,9 +223,13 @@ TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
     ASSERT_NO_FATAL_FAILURE(Execute("CREATE TABLE odbcvisible (id Int32, PRIMARY KEY (id))"));
     Y_DEFER {
         ASSERT_NO_FATAL_FAILURE(Connect("Token=root@builtin;"));
+        ASSERT_NO_FATAL_FAILURE(Execute("DROP VIEW IF EXISTS odbcview"));
+        ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE IF EXISTS `odbchidden/data`"));
         ASSERT_NO_FATAL_FAILURE(Execute("DROP TABLE odbcvisible"));
         ASSERT_NO_FATAL_FAILURE(Execute("REVOKE CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` FROM `odbclist@builtin`"));
     };
+    ASSERT_NO_FATAL_FAILURE(Execute("CREATE TABLE `odbchidden/data` (id Int32, PRIMARY KEY (id))"));
+    ASSERT_NO_FATAL_FAILURE(Execute("CREATE VIEW odbcview WITH (security_invoker = TRUE) AS SELECT * FROM `odbchidden/data`"));
     ASSERT_NO_FATAL_FAILURE(Execute("GRANT CONNECT, DESCRIBE SCHEMA ON `" + Database_ + "` TO `odbclist@builtin`"));
     ASSERT_NO_FATAL_FAILURE(Connect("Token=odbclist@builtin;"));
     SQLHSTMT stmt = SQL_NULL_HSTMT;
@@ -242,6 +246,18 @@ TEST_F(OdbcAuthentication, CatalogListingSkipsInaccessibleSubdirectories) {
     }
     EXPECT_TRUE(found);
     ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
+    SQLCHAR columns[] = "odbcvi%";
+    ASSERT_EQ(SQLColumns(stmt, nullptr, 0, nullptr, 0, columns, SQL_NTS, nullptr, 0), SQL_SUCCESS)
+        << GetOdbcError(stmt, SQL_HANDLE_STMT);
+    ASSERT_EQ(SQLFetch(stmt), SQL_SUCCESS);
+    char table[32]{};
+    ASSERT_EQ(SQLGetData(stmt, 3, SQL_C_CHAR, table, sizeof(table), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(table, "odbcvisible");
+    ASSERT_EQ(SQLFreeStmt(stmt, SQL_CLOSE), SQL_SUCCESS);
+    SQLCHAR view[] = "odbcview";
+    EXPECT_EQ(SQLColumns(stmt, nullptr, 0, nullptr, 0, view, SQL_NTS, nullptr, 0), SQL_ERROR);
+    const auto error = GetOdbcError(stmt, SQL_HANDLE_STMT);
+    EXPECT_TRUE(SqlStatePrefix(error, "42S02") || SqlStatePrefix(error, "28000")) << error;
     SQLCHAR exact[] = "odbchidden/probe";
     EXPECT_EQ(SQLTables(stmt, nullptr, 0, nullptr, 0, exact, SQL_NTS, nullptr, 0), SQL_ERROR);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(stmt, SQL_HANDLE_STMT), "28000"));

@@ -37,5 +37,9 @@ codesign --verify "$driver"
 c++ -std=c++20 -arch arm64 -I"$iodbc_root/include" "$source_dir/odbc/packaging/smoke.cpp" \
     "$iodbc_root/lib/libiodbc.dylib" -o "$tmp/odbc-smoke"
 "$tmp/odbc-smoke" "Driver=$driver;Endpoint=grpc://localhost:2136;Database=/local" --load-only
+# The incomplete user login must not inherit credentials from a same-name system DSN.
+printf '[profile_test]\nDriver=%s\nEndpoint=grpc://localhost:2136\nDatabase=/local\nUID=test\n' "$driver" > "$tmp/user.ini"
+printf '[profile_test]\nDriver=%s\nEndpoint=grpc://localhost:2137\nDatabase=/other\nToken=dummy\n' "$driver" > "$tmp/system.ini"
+ODBCINI="$tmp/user.ini" SYSODBCINI="$tmp/system.ini" "$tmp/odbc-smoke" "Driver=$driver;DSN=profile_test" --check-dsn
 brew uninstall --cask "$cask"
 test ! -e "$driver_dir"

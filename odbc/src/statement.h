@@ -220,6 +220,21 @@ private:
 
 protected:
     TDeadline QueryDeadline_ = TDeadline::Max();
+    // The SDK's session callback is skipped when acquisition fails. Check cancellation
+    // around each acquisition without overriding the outcome of an in-flight write.
+    template <class Client, class Operation>
+    auto WithSession(Operation operation) {
+        return [this, operation = std::move(operation)](Client& client) -> TStatus {
+            CheckCancellation();
+            auto settings = typename Client::TCreateSessionSettings{};
+            settings.ClientTimeout(MakeExecutionRetrySettings().GetSessionClientTimeout_).Deadline(QueryDeadline_);
+            auto created = client.GetSession(settings).ExtractValueSync();
+            CheckCancellation();
+            if (!created.IsSuccess()) return TStatus(created);
+            return operation(created.GetSession());
+        };
+    }
+
     virtual NQuery::TExecuteQueryResult ExecuteQuery(
         NQuery::TSession& session,
         const NYdb::TParams& params,
@@ -230,8 +245,9 @@ private:
     NYdb::NRetry::TRetryOperationSettings MakeExecutionRetrySettings() const;
     std::vector<NScheme::TSchemeEntry> GetMetadataEntries(const TMetadataArgument& tableName,
                                                           bool patternsAllowed);
-    void VisitEntry(const std::string& path, const std::string& tableName,
-                    bool patternsAllowed, std::string_view literalPrefix, bool hasWildcard,
+    struct TMetadataName;
+    void VisitEntry(const std::string& path, const TMetadataName& tableName,
+                    std::string_view literalPrefix, bool hasWildcard,
                     std::vector<NScheme::TSchemeEntry>& resultEntries, bool wildcardDirectory = false);
     std::optional<std::string> GetTableType(NScheme::ESchemeEntryType type);
 };

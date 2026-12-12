@@ -207,6 +207,11 @@ class HarnessTests(unittest.TestCase):
                            "message": "fixture patch exited 2"}]
         errors = self.validate(infrastructure, discovered)
         self.assertEqual(errors, ["sample.dsn.infrastructure: fixture patch exited 2"])
+        completed = {"id": "sample.dsn.case", "status": "passed"}
+        errors = self.validate([completed, dict(infrastructure[0], message="report.R exited 1")],
+                               discovered, inventory=[completed["id"]])
+        self.assertIn("sample.dsn.infrastructure: report.R exited 1", errors)
+
     def test_manual_expected_reason_reaches_allure(self):
         context = tempfile.TemporaryDirectory(); self.addCleanup(context.cleanup)
         root = Path(context.name); native, allure = root / "native" / "results.json", root / "allure"

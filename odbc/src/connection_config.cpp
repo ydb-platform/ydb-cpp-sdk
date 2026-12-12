@@ -118,7 +118,7 @@ std::string_view RequireNonEmpty(
     return value;
 }
 
-std::string ReadDsnValue(std::string_view dsn, std::string_view key) {
+std::string ReadDsnValue(std::string_view dsn, std::string_view key, SQLUSMALLINT mode) {
 #ifdef _WIN32
     constexpr const char* profile = "ODBC.INI";
 #else
@@ -128,6 +128,12 @@ std::string ReadDsnValue(std::string_view dsn, std::string_view key) {
     const std::string attribute(key);
     std::vector<char> buffer(256);
     while (buffer.size() <= 1024 * 1024) {
+#ifdef __APPLE__
+        // iODBC resets the mode after each installer call.
+        if (!SQLSetConfigMode(mode)) throw TOdbcException("08001", 0, "Cannot select DSN profile");
+#else
+        (void)mode;
+#endif
         const int length = SQLGetPrivateProfileString(
             dsnName.c_str(), attribute.c_str(), "", buffer.data(), static_cast<int>(buffer.size()), profile);
         if (length < 0) {
@@ -246,12 +252,18 @@ TConnectionParameters ReadDsnParameters(std::string_view dsn) {
     // iODBC selects the profile through process-wide installer state.
     static std::mutex profileMutex;
     const std::lock_guard lock(profileMutex);
+    if (!SQLSetConfigMode(ODBC_USER_DSN)) throw TOdbcException("08001", 0, "Cannot select DSN profile");
+    char keys[256]{};
+    const auto mode = SQLGetPrivateProfileString(std::string(dsn).c_str(), nullptr, "", keys, sizeof(keys), nullptr)
+        ? ODBC_USER_DSN : ODBC_SYSTEM_DSN;
+#else
+    constexpr auto mode = ODBC_BOTH_DSN;
 #endif
     TConnectionParameters parameters;
     for (const auto& spec : ConnectionKeys) {
         for (const std::string_view key : {spec.Alias, spec.Canonical}) { // Canonical is read last and wins.
             if (!key.empty()) {
-                if (std::string value = ReadDsnValue(dsn, key); !value.empty()) {
+                if (std::string value = ReadDsnValue(dsn, key, mode); !value.empty()) {
                     parameters[std::string(spec.Canonical)] = std::move(value);
                 }
             }

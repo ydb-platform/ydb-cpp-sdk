@@ -32,7 +32,8 @@ void Check(SQLRETURN result, SQLSMALLINT type, SQLHANDLE handle, const char* ope
 
 int main(int argc, char** argv) {
     const bool loadOnly = argc == 3 && std::strcmp(argv[2], "--load-only") == 0;
-    if (argc != 2 && !loadOnly) {
+    const bool checkDsn = argc == 3 && std::strcmp(argv[2], "--check-dsn") == 0;
+    if (argc != 2 && !loadOnly && !checkDsn) {
         std::fprintf(stderr, "Usage: %s CONNECTION_STRING [--load-only]\n", argv[0]);
         return EXIT_FAILURE;
     }
@@ -44,9 +45,11 @@ int main(int argc, char** argv) {
     Check(SQLSetEnvAttr(env, SQL_ATTR_ODBC_VERSION, reinterpret_cast<SQLPOINTER>(SQL_OV_ODBC3), 0),
           SQL_HANDLE_ENV, env, "SQLSetEnvAttr");
     Check(SQLAllocHandle(SQL_HANDLE_DBC, env, &dbc), SQL_HANDLE_ENV, env, "SQLAllocHandle(DBC)");
-    if (loadOnly) {
+    if (loadOnly || checkDsn) {
         // Verify that the driver manager loaded our driver without contacting YDB.
-        std::string connection = std::string("AuthMode=odbc-smoke-invalid;") + argv[1];
+        std::string connection = checkDsn ? argv[1] : std::string("AuthMode=odbc-smoke-invalid;") + argv[1];
+        const char* expected = checkDsn ? "Static authentication requires Password"
+                                       : "Unknown authentication mode: odbc-smoke-invalid";
         const auto result = SQLDriverConnect(dbc, nullptr, reinterpret_cast<SQLCHAR*>(&connection.front()),
                                               SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT);
         SQLCHAR state[6]{};
@@ -54,7 +57,7 @@ int main(int argc, char** argv) {
         Check(SQLGetDiagRec(SQL_HANDLE_DBC, dbc, 1, state, nullptr, message, sizeof(message), nullptr),
               SQL_HANDLE_DBC, dbc, "Read driver load diagnostic");
         if (result != SQL_ERROR || std::strcmp(reinterpret_cast<const char*>(state), "28000") != 0
-            || !std::strstr(reinterpret_cast<const char*>(message), "Unknown authentication mode: odbc-smoke-invalid")) {
+            || !std::strstr(reinterpret_cast<const char*>(message), expected)) {
             std::fprintf(stderr, "Unexpected driver load diagnostic [%s]: %s\n",
                          reinterpret_cast<const char*>(state), reinterpret_cast<const char*>(message));
             return EXIT_FAILURE;
