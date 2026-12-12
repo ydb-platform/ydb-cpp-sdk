@@ -1,0 +1,15 @@
+$ErrorActionPreference = 'Stop'
+$archive = Join-Path $PSScriptRoot 'ydb-odbc.zip'
+$driver = Join-Path $PSScriptRoot 'driver'
+$dll = Join-Path $driver 'bin\ydb-odbc.dll'
+$registered = Get-ItemPropertyValue -LiteralPath 'HKLM:\SOFTWARE\ODBC\ODBCINST.INI\YDB' -Name Driver -ErrorAction SilentlyContinue
+if ($registered -and $registered -ne $dll) {
+    throw "YDB is registered from $registered. Unregister that installation first."
+}
+
+Get-ChecksumValid -File $archive -Checksum '@ARCHIVE_SHA256@' -ChecksumType sha256
+if (Test-Path -LiteralPath $driver) {
+    Remove-Item -LiteralPath $driver -Recurse -Force
+}
+Get-ChocolateyUnzip -FileFullPath $archive -Destination $driver
+& (Join-Path $driver 'register.ps1')
