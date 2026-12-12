@@ -22,6 +22,13 @@ TEST(OdbcEscapeRewrite, DateLiteral) {
     EXPECT_EQ(RewriteOdbcEscapes("{ts '2106-01-01 00:00:00'}"), "CAST('2106-01-01T00:00:00Z's AS Timestamp64)");
 }
 
+TEST(OdbcEscapeRewrite, InvalidTemporalEscapes) {
+    for (const char* sql : {"{d '2025-02-29'}", "{d '2025-02-30'}", "{t '25:01:00'}",
+                            "{ts '2026-03-01 01:02:60'}", "{ts '2026-03-01 01:02:03.1234567'}"}) {
+        EXPECT_THROW(RewriteOdbcEscapes(sql), std::exception);
+    }
+}
+
 TEST(OdbcEscapeRewrite, TimeLiteral) {
     EXPECT_EQ(RewriteOdbcEscapes("{t '14:30:00'}"), "CAST('1970-01-01T14:30:00Z's AS Datetime)");
 }

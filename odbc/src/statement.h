@@ -192,7 +192,7 @@ private:
     void RefreshRowBindings();
     void RefreshParamBindings();
     void ResetPreparedParamMetadata(SQLSMALLINT paramCount);
-    void ResetAtExec() noexcept;
+    void ResetAtExec(bool failed = false) noexcept;
     void StartExecution();
     bool FinishExecution(bool succeeded = false) noexcept;
     void CheckCancellation() const;

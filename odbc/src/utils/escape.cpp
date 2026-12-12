@@ -1,6 +1,9 @@
 #include "escape.h"
 
 #include "sql_type_map.h"
+#include "error_manager.h"
+
+#include <chrono>
 
 #include <algorithm>
 #include <bitset>
@@ -29,6 +32,33 @@ bool StartsWithKeyword(std::string_view sql, size_t pos, std::string_view keywor
     const size_t end = pos + keyword.size();
     return end == sql.size()
         || (!std::isalnum(static_cast<unsigned char>(sql[end])) && sql[end] != '_');
+}
+
+bool ValidTemporalEscape(std::string_view value, bool date, bool time) {
+    const auto number = [](std::string_view text) {
+        unsigned n = 0;
+        const auto end = text.data() + text.size();
+        const auto parsed = std::from_chars(text.data(), end, n);
+        return parsed.ec == std::errc{} && parsed.ptr == end ? n : 10000u;
+    };
+    if (!time) {
+        if (value.size() < 10 || value[4] != '-' || value[7] != '-') return false;
+        const auto year = number(value.substr(0, 4));
+        const auto month = number(value.substr(5, 2));
+        const auto day = number(value.substr(8, 2));
+        if (!year || year > 9999 || month > 12 || day > 31
+            || !(std::chrono::year(year) / month / day).ok()) return false;
+        if (date) return value.size() == 10;
+        if (value.size() < 11 || (value[10] != ' ' && value[10] != 'T')) return false;
+        value.remove_prefix(11);
+    }
+    if (value.ends_with('Z')) value.remove_suffix(1);
+    if (value.size() < 8 || value[2] != ':' || value[5] != ':'
+        || number(value.substr(0, 2)) > 23 || number(value.substr(3, 2)) > 59
+        || number(value.substr(6, 2)) > 59) return false;
+    return value.size() == 8 || (!time && value.size() > 9 && value[8] == '.'
+        && value.find_first_not_of("0123456789", 9) == std::string_view::npos
+        && value.find_first_not_of('0', 15) == std::string_view::npos);
 }
 
 struct TSqlScanner {
@@ -376,6 +406,10 @@ struct TSqlScanner {
             }
             Append('\'');
         } else {
+            if (!ValidTemporalEscape(Sql_.substr(valueBegin, valueEnd - valueBegin),
+                                     EqualNoCase(keyword, "d"), EqualNoCase(keyword, "t"))) {
+                throw TOdbcException("22007", 0, "Invalid date or time escape");
+            }
             Append("CAST('");
             if (EqualNoCase(keyword, "t")) {
                 Append("1970-01-01T");
@@ -468,13 +502,17 @@ struct TSqlScanner {
         if (start == pos) return !pos || Sql_[pos - 1] != ')';
         if (start && Sql_[start - 1] == '$') return false;
         const auto keyword = Sql_.substr(start, pos - start);
-        return EqualNoCase(keyword, "LIMIT") || EqualNoCase(keyword, "OFFSET") || EqualNoCase(keyword, "SELECT")
-            || EqualNoCase(keyword, "WHERE") || EqualNoCase(keyword, "THEN") || EqualNoCase(keyword, "ELSE");
+        // These keywords introduce an expression, never a postfix optional type.
+        for (const auto word : {"LIMIT", "OFFSET", "SELECT", "DISTINCT", "ALL", "WHERE", "WHEN", "THEN",
+                                "ELSE", "CASE", "AND", "OR", "NOT", "ON", "BY", "HAVING", "BETWEEN", "LIKE"}) {
+            if (EqualNoCase(keyword, word)) return true;
+        }
+        return false;
     }
 
     bool ReadDollar(size_t pos, size_t end, SQLUSMALLINT& index) const {
         if (pos + 2 >= end || Sql_[pos] != '$' || Sql_[pos + 1] != 'p'
-            || !std::isdigit(static_cast<unsigned char>(Sql_[pos + 2]))) {
+            || Sql_[pos + 2] == '0' || !std::isdigit(static_cast<unsigned char>(Sql_[pos + 2]))) {
             return false;
         }
         size_t digitsEnd = pos + 2;
@@ -696,18 +734,30 @@ TParamDeclarations::TParamDeclarations(std::string_view sql) {
         }
         size_t token = isDeclare ? scanner.SkipSqlTrivia(pos + 7, semicolon) : semicolon;
         SQLUSMALLINT index = 0;
-        if (isDeclare && scanner.ReadDollar(token, semicolon, index) && index && sql[token + 2] != '0') {
+        if (isDeclare && scanner.ReadDollar(token, semicolon, index)) {
             token += 2;
             while (token < semicolon && std::isdigit(static_cast<unsigned char>(sql[token]))) ++token;
             token = scanner.SkipSqlTrivia(token, semicolon);
             if (StartsWithKeyword(sql, token, "AS")) {
                 const size_t start = scanner.SkipSqlTrivia(token + 2, semicolon);
-                const auto type = TrimTrailingSqlTrivia(sql.substr(start, semicolon - start));
+                auto type = TrimTrailingSqlTrivia(sql.substr(start, semicolon - start));
                 constexpr std::string_view optional = "Optional";
-                const bool wrapped = StartsWithKeyword(type, 0, optional)
-                    && sql[scanner.SkipSqlTrivia(start + optional.size(), semicolon)] == '<';
-                if (Optional_.size() <= index) Optional_.resize(index + 1);
-                Optional_[index] = type.ends_with('?') || wrapped;
+                const size_t open = scanner.SkipSqlTrivia(start + optional.size(), semicolon);
+                const bool wrapped = StartsWithKeyword(type, 0, optional) && open < semicolon && sql[open] == '<';
+                if (Params_.size() <= index) Params_.resize(index + 1);
+                auto& param = Params_[index];
+                param.Optional = type.ends_with('?') || wrapped;
+                if (wrapped && type.ends_with('>')) {
+                    const auto inner = scanner.SkipSqlTrivia(open + 1, semicolon);
+                    const auto close = start + type.size() - 1;
+                    if (inner < close) type = TrimTrailingSqlTrivia(sql.substr(inner, close - inner));
+                } else if (type.ends_with('?')) {
+                    type = TrimTrailingSqlTrivia(type.substr(0, type.size() - 1));
+                }
+                if (EqualNoCase(type, "Date32")) param.Temporal = EWideTemporal::Date32;
+                if (EqualNoCase(type, "Datetime")) param.Temporal = EWideTemporal::Datetime;
+                if (EqualNoCase(type, "Datetime64")) param.Temporal = EWideTemporal::Datetime64;
+                if (EqualNoCase(type, "Timestamp64")) param.Temporal = EWideTemporal::Timestamp64;
             }
         }
         pos = scanner.SkipSqlTrivia(semicolon + 1, sql.size());
@@ -832,9 +882,14 @@ std::optional<std::string> BuildParamMetadataQuery(
     SQLUSMALLINT question = 0;
     const size_t bodyOffset = sql.size() - GetSqlStatement(sql).size();
     const size_t trivia = scanner.SkipSqlTrivia(0, sql.size());
-    const auto prologue = TrimTrailingSqlTrivia(std::string_view(sql).substr(trivia, bodyOffset - trivia));
-    if (!prologue.empty() && (!scanner.AnsiQuotes_ || prologue != "PRAGMA UnicodeLiterals;")) {
-        return std::nullopt;
+    for (size_t pos = trivia; pos < bodyOffset;) {
+        if (!StartsWithKeyword(sql, pos, "PRAGMA")) return std::nullopt;
+        const auto name = scanner.SkipSqlTrivia(pos + 6, bodyOffset);
+        const auto end = scanner.FindStatementEnd(name, bodyOffset);
+        if (end == std::string_view::npos) return std::nullopt;
+        const auto pragma = TrimTrailingSqlTrivia(std::string_view(sql).substr(name, end - name));
+        if (!EqualNoCase(pragma, "OrderedColumns") && !EqualNoCase(pragma, "UnicodeLiterals")) return std::nullopt;
+        pos = scanner.SkipSqlTrivia(end + 1, bodyOffset);
     }
     for (size_t pos = bodyOffset; (pos = scanner.SkipSqlTrivia(pos, sql.size())) < sql.size();) {
         const size_t begin = pos;
@@ -1016,7 +1071,7 @@ std::optional<std::string> BuildParamMetadataQuery(
         if (i) query += ", ";
         query += (sources[i].empty() ? "NULL" : sources[i]) + " AS __p" + std::to_string(i + 1);
     }
-    return (scanner.AnsiQuotes_ ? sql.substr(0, bodyOffset) : std::string{})
+    return (scanner.AnsiQuotes_ || trivia < bodyOffset ? sql.substr(0, bodyOffset) : std::string{})
         + query + (table.empty() ? "" : " FROM " + table + " WHERE FALSE");
 }
 

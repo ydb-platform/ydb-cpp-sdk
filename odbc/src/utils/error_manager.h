@@ -5,7 +5,7 @@
 #include <string>
 #include <exception>
 
-#include <ydb-cpp-sdk/client/types/status/status.h>
+#include <ydb-cpp-sdk/client/types/fwd.h>
 
 namespace NYdb::NOdbc {
 

@@ -1,6 +1,7 @@
 #include <sql.h>
 #include <sqlext.h>
 
+#include <algorithm>
 #include <iostream>
 
 void PrintOdbcError(SQLSMALLINT handleType, SQLHANDLE handle) {
@@ -92,26 +93,33 @@ int main() {
 
     std::cout << "7. Fetching result" << std::endl;
 
-    SQLLEN ind = 0;
+    SQLLEN ind1 = 0, ind2 = 0;
     int value1 = 0;
-    if (SQLBindCol(hstmt, 1, SQL_C_SLONG, &value1, 0, &ind) != SQL_SUCCESS) {
+    if (SQLBindCol(hstmt, 1, SQL_C_SLONG, &value1, 0, &ind1) != SQL_SUCCESS) {
         std::cerr << "Error binding column 1" << std::endl;
         PrintOdbcError(SQL_HANDLE_STMT, hstmt);
         return 1;
     }
 
-    SQLCHAR value2[1024] = {0};
-    if (SQLBindCol(hstmt, 2, SQL_C_CHAR, &value2, 1024, &ind) != SQL_SUCCESS) {
-        std::cerr << "Error binding column 2" << std::endl;
-        PrintOdbcError(SQL_HANDLE_STMT, hstmt);
-        return 1;
-    }
-
-    while ((ret = SQLFetch(hstmt)) == SQL_SUCCESS) {
-        std::cout << "Result column 1: " << value1 << std::endl;
-        std::cout << "Result column 2: " << value2 << std::endl;
-
-        std::cout << "--------------------------------" << std::endl;
+    while (true) {
+        ret = SQLFetch(hstmt);
+        if (!SQL_SUCCEEDED(ret)) break;
+        if (ret == SQL_SUCCESS_WITH_INFO) PrintOdbcError(SQL_HANDLE_STMT, hstmt);
+        std::cout << "Result column 1: " << (ind1 == SQL_NULL_DATA ? "NULL" : std::to_string(value1)) << '\n';
+        std::cout << "Result column 2: ";
+        char chunk[1024];
+        do {
+            ret = SQLGetData(hstmt, 2, SQL_C_CHAR, chunk, sizeof(chunk), &ind2);
+            if (!SQL_SUCCEEDED(ret)) break;
+            if (ind2 == SQL_NULL_DATA) {
+                std::cout << "NULL";
+                break;
+            }
+            // YDB reports the remaining byte length before each chunk.
+            std::cout.write(chunk, std::min<SQLLEN>(ind2, sizeof(chunk) - 1));
+        } while (ret == SQL_SUCCESS_WITH_INFO);
+        if (!SQL_SUCCEEDED(ret)) break;
+        std::cout << "\n--------------------------------" << std::endl;
     }
 
     if (ret != SQL_NO_DATA) {

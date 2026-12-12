@@ -467,6 +467,9 @@ TEST(CoreApi, SQLGetInfoInterfaceConformance) {
     CHECK_ODBC_OK(SQLGetInfo(dbc, SQL_ODBC_INTERFACE_CONFORMANCE, &conformance, 0, &outLen),
                   dbc, SQL_HANDLE_DBC);
     EXPECT_EQ(conformance, SQL_OIC_CORE);
+    SQLUINTEGER dead = SQL_CD_TRUE;
+    CHECK_ODBC_OK(SQLGetConnectAttr(dbc, SQL_ATTR_CONNECTION_DEAD, &dead, sizeof(dead), nullptr), dbc, SQL_HANDLE_DBC);
+    EXPECT_EQ(dead, SQL_CD_FALSE);
     char userName[8] = {'x'};
     CHECK_ODBC_OK(SQLGetInfo(dbc, SQL_USER_NAME, userName, sizeof(userName), &outLen),
                   dbc, SQL_HANDLE_DBC);

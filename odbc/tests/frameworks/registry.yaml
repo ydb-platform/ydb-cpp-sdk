@@ -71,7 +71,7 @@ classifications:
     error_call: dbCreateTable
     tests:
       r:
-        - r.*.{quote_identifier_special,read_table_check_names,read_table_check_names_false,create_roundtrip_quotes,append_roundtrip_quotes_column_names,roundtrip_quotes_column_names}
+        - r.*.{read_table_check_names,read_table_check_names_false,create_roundtrip_quotes,append_roundtrip_quotes_column_names,roundtrip_quotes_column_names}
   - outcome: unsupported
     reason: YDB table path components cannot contain the whitespace and punctuation exercised by these cases.
     match: 'symbol .* is not allowed in the path part'

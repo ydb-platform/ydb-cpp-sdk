@@ -5,6 +5,7 @@
 #include <src/library/decimal/yql_decimal.h>
 #include <ydb-cpp-sdk/client/types/exceptions/exceptions.h>
 #include <util/charset/wide.h>
+#include <util/charset/utf8.h>
 #include <util/datetime/base.h>
 #include <util/string/cast.h>
 #include <util/string/hex.h>
@@ -670,7 +671,6 @@ SQLRETURN WriteText(std::string_view text, SQLSMALLINT type, SQLPOINTER target,
             const SQLLEN count = bufferLength / unit - 1;
             if (target && start >= 0 && count > 0 && start / unit + count < static_cast<SQLLEN>(units.size())
                 && IsW16SurrogateLead(units[start / unit + count - 1])) {
-                if (count == 1) return Error("HY090");
                 size -= unit;
             }
         }
@@ -1055,11 +1055,23 @@ bool ConvertParamValue(
             Error(*value > 0 && *value < 2 ? "22001" : "22003");
             return false;
         }
-        case EParamType::Utf8:
-            return PutValue(param.ValueType == SQL_C_BINARY ? ReadBytes(param) : ReadText(param), [&](const auto& v) {
-                PutParamValue(builder, optional,
-                    [&](TParamValueBuilder& item) { item.Utf8(v); });
-            });
+        case EParamType::Utf8: {
+            const auto value = param.ValueType == SQL_C_BINARY ? ReadBytes(param) : ReadText(param);
+            if (!value) return false;
+            if (param.ColumnSize && value->size() > param.ColumnSize) {
+                size_t chars = 0;
+                if (!GetNumberOfUTF8Chars(value->data(), value->size(), chars)) {
+                    Error("22018");
+                    return false;
+                }
+                if (chars > param.ColumnSize) {
+                    Error("22001");
+                    return false;
+                }
+            }
+            PutParamValue(builder, optional, [&](TParamValueBuilder& item) { item.Utf8(*value); });
+            return true;
+        }
         case EParamType::String: {
             auto value = param.ValueType == SQL_C_BINARY ? ReadBytes(param) : ReadCharacterText(param);
             if (value && param.ValueType != SQL_C_BINARY) {
@@ -1283,15 +1295,14 @@ SQLRETURN ConvertColumn(TValueParser& parser, SQLSMALLINT targetType, SQLPOINTER
         return WriteTemporal(parser, type, targetType, targetValue, strLenOrInd, offset);
     }
     if (targetType == SQL_C_BINARY) {
-        if (type != EPrimitiveType::String && type != EPrimitiveType::Utf8) {
-            return SQL_ERROR;
-        }
-        const auto& bytes = type == EPrimitiveType::String ? parser.GetString() : parser.GetUtf8();
-        return CopyVariable(bytes.data(), bytes.size(), 0, 1, targetValue, bufferLength,
+        const auto bytes = PrimitiveText(parser, type);
+        if (!bytes) return SQL_ERROR;
+        return CopyVariable(bytes->data(), bytes->size(), 0, 1, targetValue, bufferLength,
                             strLenOrInd, offset);
     }
-    if (type == EPrimitiveType::String && (targetType == SQL_C_CHAR || targetType == SQL_C_WCHAR)) {
-        const auto& bytes = parser.GetString();
+    if ((type == EPrimitiveType::String || type == EPrimitiveType::Yson)
+        && (targetType == SQL_C_CHAR || targetType == SQL_C_WCHAR)) {
+        const auto bytes = *PrimitiveText(parser, type);
         const SQLLEN unit = targetType == SQL_C_WCHAR ? sizeof(SQLWCHAR) : 1;
         return CopyVariable(bytes.size() * 2 * unit, unit, unit, targetValue, bufferLength,
             strLenOrInd, offset, [&](SQLPOINTER destination, SQLLEN start, SQLLEN copied) {

@@ -67,7 +67,8 @@ protected:
     void Connect(std::string_view authenticationAttributes, bool expectAuthFailure = false) {
         Disconnect();
         ASSERT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, Env_, &Dbc_), SQL_SUCCESS);
-        std::string connectionString = "Driver=" ODBC_DRIVER_PATH ";Endpoint=" + Endpoint_ +
+        const auto endpoint = Endpoint_.find("://") != std::string::npos ? Endpoint_ : "grpc://" + Endpoint_;
+        std::string connectionString = "Driver=" ODBC_DRIVER_PATH ";Endpoint=" + endpoint +
             ";Database=" + Database_ + ";" + std::string(authenticationAttributes);
         SQLCHAR completed[1024]{};
         const SQLRETURN rc = SQLDriverConnect(
@@ -166,6 +167,9 @@ TEST_F(OdbcAuthentication, StaticUserAndPasswordAliases) {
     ASSERT_NO_FATAL_FAILURE(Connect(
         "AuthMode=Static;UID=" + std::string(user) + ";PWD=" + std::string(password) + ";"));
     ASSERT_NO_FATAL_FAILURE(SelectOne());
+    char name[256]{};
+    ASSERT_EQ(SQLGetInfo(Dbc_, SQL_USER_NAME, name, sizeof(name), nullptr), SQL_SUCCESS);
+    EXPECT_STREQ(name, user);
 }
 
 TEST_F(OdbcAuthentication, TemporalBindingsWithWriteOnlyPermissions) {

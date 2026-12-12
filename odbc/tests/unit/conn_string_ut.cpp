@@ -24,7 +24,7 @@ TEST(ConnString, DecodesEscapedClosingBrace) {
 }
 
 TEST(ConnString, ParsesSimplePairs) {
-    const auto params = NYdb::NOdbc::ParseConnectionString("DSN=YDB;Database=/local;Server=grpc://localhost:2136");
+    const auto params = NYdb::NOdbc::ParseConnectionString(";DSN=YDB;;Database=/local; ;Server=grpc://localhost:2136;;");
     ASSERT_EQ(params.at("DSN"), "YDB");
     ASSERT_EQ(params.at("Database"), "/local");
     ASSERT_EQ(params.at("Server"), "grpc://localhost:2136");
