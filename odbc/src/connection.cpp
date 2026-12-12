@@ -22,6 +22,9 @@ SQLRETURN TConnection::DriverConnect(std::string_view connectionString,
                                      SQLCHAR* outConnectionString,
                                      SQLSMALLINT bufferLength,
                                      SQLSMALLINT* stringLength2Ptr) {
+    if (bufferLength < 0) {
+        return Diag::AddInvalidBufferLength(*this);
+    }
     std::vector<std::string> ignoredAttributes;
     TConnectionParameters explicitParameters =
         ParseAndNormalizeConnectionString(connectionString, ignoredAttributes);
@@ -35,10 +38,6 @@ SQLRETURN TConnection::DriverConnect(std::string_view connectionString,
 
     const SQLRETURN outputResult = Diag::WriteOptionalOdbcString(
         *this, connectionString, outConnectionString, bufferLength, stringLength2Ptr);
-    if (outputResult == SQL_ERROR) {
-        return outputResult;
-    }
-
     if (!ignoredAttributes.empty()) {
         std::string message = ignoredAttributes.size() == 1
             ? "Invalid connection string attribute ignored: "
@@ -152,12 +151,21 @@ std::optional<NScheme::TSchemeClient> TConnection::GetSchemeClient() {
 
 SQLRETURN TConnection::Execute(TStatement& statement) {
     // The caller holds the statement operation lock and a shared lifecycle gate.
-    std::unique_lock transaction(TransactionMutex_, std::defer_lock);
-    const bool explicitTransaction = !GetAutocommit();
-    if (explicitTransaction) {
-        transaction.lock();
+    if (GetAutocommit()) {
+        return statement.ExecuteInternal();
     }
+    auto transaction = LockTransaction(statement.QueryDeadline_);
     return statement.ExecuteInternal();
+}
+
+std::unique_lock<std::timed_mutex> TConnection::LockTransaction(TDeadline deadline) {
+    std::unique_lock lock(TransactionMutex_, std::defer_lock);
+    if (deadline == TDeadline::Max()) {
+        lock.lock();
+    } else if (!lock.try_lock_until(deadline.GetTimePoint())) {
+        throw TOdbcException("HYT00", 0, "Query timeout expired");
+    }
+    return lock;
 }
 
 SQLRETURN TConnection::EndTranFromEnvironment(SQLSMALLINT completionType) {
@@ -225,13 +233,24 @@ SQLRETURN TConnection::SetConnectAttr(SQLINTEGER attr, SQLPOINTER value, SQLINTE
         if (rc != SQL_SUCCESS) {
             return rc;
         }
+        if (!IsConnected()) {
+            Attributes_ = std::move(attributes);
+            CatalogSetByApplication_ = true;
+            return SQL_SUCCESS;
+        }
         if (rebindDatabase && Tx_) {
             return AddError("HY011", 0, "Cannot change the database during a transaction");
         }
         if (rebindDatabase) {
+            for (auto* child : GetChildren()) {
+                if (const auto* statement = dynamic_cast<TStatement*>(child); statement && statement->HasPendingResults()) {
+                    return AddError("24000", 0, "Cannot change the database while a cursor is open");
+                }
+            }
             RebindToDatabase(*rebindDatabase);
         }
         Attributes_ = std::move(attributes);
+        CatalogSetByApplication_ = true;
         InvalidatePreparedStatementMetadata();
         return SQL_SUCCESS;
     }
@@ -371,6 +390,9 @@ void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) 
         throw TOdbcException("08002", 0, "Connection already open");
     }
     TConnectionAttributes::NormalizeCatalogPath(settings.Database);
+    if (CatalogSetByApplication_) {
+        settings.Database = Attributes_.ResolveCatalogRoute(settings.Database).EffectiveDatabase;
+    }
     settings.DriverConfig.SetDatabase(settings.Database).SetDiscoveryMode(EDiscoveryMode::Async);
     auto state = OpenDatabase(settings.DriverConfig);
 
@@ -379,7 +401,9 @@ void TConnection::ApplyResolvedSettings(TResolvedConnectionSettings&& settings) 
     DataSourceName_ = std::move(settings.DataSourceName);
     AnsiSql_ = settings.AnsiSql;
     DriverConfig_.emplace(std::move(settings.DriverConfig));
-    Attributes_.SetCurrentCatalog(Database_);
+    if (!CatalogSetByApplication_) {
+        Attributes_.SetCurrentCatalog(Database_);
+    }
     Ydb_ = std::move(state);
 }
 

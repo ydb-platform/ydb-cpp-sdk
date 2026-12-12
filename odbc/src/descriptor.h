@@ -92,9 +92,12 @@ class TDescriptor : public THandle, private TDescriptorState {
         TScalarProperty<SQL_DESC_ROWS_PROCESSED_PTR, &THeader::RowsProcessedPtr>>;
 
 public:
-    explicit TDescriptor(TConnection* conn, EDescType type = EDescType::Explicit);
+    explicit TDescriptor(TConnection* conn, EDescType type = EDescType::Explicit,
+                         TStatement* resultOwner = nullptr);
 
     EDescType GetDescType() const noexcept { return Type_; }
+    TStatement* GetResultOwner() const noexcept { return ResultOwner_; }
+    SQLULEN GetBindType() const noexcept { return Header_.BindType; }
     TConnection& GetConnection() const noexcept { return static_cast<TConnection&>(*GetParent()); }
 
     // Statement access locks this descriptor; binding snapshots are statement-owned.
@@ -146,6 +149,7 @@ private:
     void Changed(bool schema = true);
 
     EDescType Type_;
+    TStatement* const ResultOwner_;
     std::atomic<uint64_t> Generation_ = 1;
 };
 

@@ -39,6 +39,7 @@ struct TSqlScanner {
     bool AnsiQuotes_ = false;
 
     size_t QuestionCount = 0;
+    SQLUSMALLINT MinDollarIndex = MaxParameters;
     SQLSMALLINT MaxDollarIndex = 0;
     std::bitset<MaxParameters + 1U> Indices;
     std::vector<std::string_view> LocalNames;
@@ -434,6 +435,17 @@ struct TSqlScanner {
         return true;
     }
 
+    void TrackDollar(size_t pos, size_t end) {
+        SQLUSMALLINT index = 0;
+        if (ReadDollar(pos, end, index)) {
+            MinDollarIndex = std::min(MinDollarIndex, index);
+            MaxDollarIndex = std::max(MaxDollarIndex, static_cast<SQLSMALLINT>(index));
+            if (Output_) {
+                Indices.set(index);
+            }
+        }
+    }
+
     void Scan(size_t begin, size_t end, bool parameters, bool scanStatements = false) {
         bool statementStart = scanStatements;
         for (size_t pos = begin; pos < end;) {
@@ -445,6 +457,17 @@ struct TSqlScanner {
             }
             if (statementStart && !std::isspace(static_cast<unsigned char>(Sql_[pos]))) {
                 statementStart = false;
+                if (StartsWithKeyword(Sql_, pos, "DECLARE")) {
+                    const size_t semicolon = FindStatementEnd(pos, end);
+                    const size_t next = semicolon == std::string_view::npos ? end : semicolon + 1;
+                    if (parameters) {
+                        TrackDollar(SkipSqlTrivia(pos + 7, next), next);
+                    }
+                    Append(Sql_.substr(pos, next - pos));
+                    pos = next;
+                    statementStart = true;
+                    continue;
+                }
                 if (StartsWithKeyword(Sql_, pos, "DEFINE")) {
                     if (const auto semicolon = FindDefineEnd(pos + 6, end); semicolon != std::string_view::npos) {
                         Scan(pos, semicolon + 1, parameters);
@@ -488,6 +511,11 @@ struct TSqlScanner {
             if (RewriteEscapes_ && RewriteConvert(pos, end, parameters)) {
                 continue;
             }
+            if (pos + 1 < end && Sql_.substr(pos, 2) == "??") {
+                Append("??");
+                pos += 2;
+                continue;
+            }
             if (parameters && IsQuestionMark(pos)) {
                 if (++QuestionCount > MaxParameters) {
                     throw std::length_error("Too many parameters (maximum 32767)");
@@ -501,12 +529,8 @@ struct TSqlScanner {
                 ++pos;
                 continue;
             }
-            SQLUSMALLINT index = 0;
-            if (parameters && ReadDollar(pos, end, index)) {
-                MaxDollarIndex = std::max(MaxDollarIndex, static_cast<SQLSMALLINT>(index));
-                if (Output_) {
-                    Indices.set(index);
-                }
+            if (parameters && Sql_[pos] == '$') {
+                TrackDollar(pos, end);
             }
             if (scanStatements && Sql_[pos] == ';') {
                 statementStart = true;
@@ -527,6 +551,10 @@ TParamRewriteResult RewriteSql(
     scanner.Scan(0, sql.size(), true, true);
     if (scanner.Indices.none()) {
         return {.Sql = std::move(body)};
+    }
+    if (scanner.QuestionCount > 0 && scanner.MaxDollarIndex > 0
+        && scanner.MinDollarIndex <= scanner.QuestionCount) {
+        return {.Success = false, .SqlState = "07002", .Message = "Positional parameter conflicts with a YQL parameter"};
     }
     if (scanner.QuestionCount > 0 && static_cast<size_t>(scanner.ParameterCount()) != boundParams.size()) {
         return {.Success = false, .SqlState = "07002", .Message = "COUNT field incorrect: unbound ? placeholders"};
@@ -673,8 +701,14 @@ bool HasMultipleSqlStatements(std::string_view sql) {
     const std::string_view statement = GetSqlStatement(sql);
     const size_t statementBegin = sql.size() - statement.size();
     const size_t statementEnd = scanner.FindStatementEnd(statementBegin, sql.size());
-    return statementEnd != std::string_view::npos
-        && scanner.SkipSqlTrivia(statementEnd + 1, sql.size()) < sql.size();
+    if (statementEnd == std::string_view::npos) {
+        return false;
+    }
+    size_t tail = scanner.SkipSqlTrivia(statementEnd + 1, sql.size());
+    while (tail < sql.size() && sql[tail] == ';') {
+        tail = scanner.SkipSqlTrivia(tail + 1, sql.size());
+    }
+    return tail < sql.size();
 }
 
 bool HasReturningClause(std::string_view sql) {
@@ -760,6 +794,8 @@ std::optional<std::string> BuildParamMetadataQuery(
                 return std::nullopt;
             }
             pos = close + 1;
+        } else if (ch == '?' && pos < sql.size() && sql[pos] == '?') {
+            ++pos;
         } else if (ch == '?' && scanner.IsQuestionMark(begin)) {
             parameter = ++question;
         } else if (std::isalnum(ch) || ch == '_' || ch == '$') {
@@ -782,7 +818,8 @@ std::optional<std::string> BuildParamMetadataQuery(
     const auto identifier = [&](size_t i) {
         return i < tokens.size() && !tokens[i].Parameter
             && (std::isalpha(static_cast<unsigned char>(tokens[i].Text.front()))
-                || tokens[i].Text.front() == '_' || tokens[i].Text.front() == '`');
+                || tokens[i].Text.front() == '_' || tokens[i].Text.front() == '`'
+                || (scanner.AnsiQuotes_ && tokens[i].Text.front() == '"'));
     };
     const auto nameEnd = [&](size_t i) {
         if (!identifier(i)) {
@@ -919,7 +956,7 @@ std::optional<std::string> BuildParamMetadataQuery(
         query += (sources[i].empty() ? "NULL" : sources[i]) + " AS __p" + std::to_string(i + 1);
     }
     return (scanner.AnsiQuotes_ ? sql.substr(0, bodyOffset) : std::string{})
-        + query + (table.empty() ? "" : " FROM " + table) + " LIMIT 0";
+        + query + (table.empty() ? "" : " FROM " + table + " WHERE FALSE");
 }
 
 } // namespace NYdb::NOdbc

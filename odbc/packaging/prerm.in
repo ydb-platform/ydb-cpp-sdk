@@ -2,11 +2,13 @@
 set -e
 
 case "${1:-}" in
-    remove|upgrade|deconfigure)
-        if odbcinst -q -d -n YDB 2>/dev/null \
+    remove|deconfigure)
+        if [ -f /var/lib/ydb-odbc/registered ] && odbcinst -q -d -n YDB 2>/dev/null \
                 | grep -Fx "Driver=@YDB_ODBC_DRIVER_PATH@" >/dev/null; then
             odbcinst -u -d -n YDB
         fi
+        rm -f /var/lib/ydb-odbc/registered
+        rmdir /var/lib/ydb-odbc 2>/dev/null || true
         ;;
 esac
 

@@ -8,8 +8,36 @@ if ($registered -and $registered -ne $dll) {
 }
 
 Get-ChecksumValid -File $archive -Checksum '@ARCHIVE_SHA256@' -ChecksumType sha256
-if (Test-Path -LiteralPath $driver) {
-    Remove-Item -LiteralPath $driver -Recurse -Force
+$suffix = [guid]::NewGuid().ToString('N')
+$staged = Join-Path $PSScriptRoot "driver-new-$suffix"
+$backup = Join-Path $PSScriptRoot "driver-old-$suffix"
+try {
+    Get-ChocolateyUnzip -FileFullPath $archive -Destination $staged
+    foreach ($file in @('bin\ydb-odbc.dll', 'register.ps1')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $staged $file) -PathType Leaf)) {
+            throw "Missing $file in the driver archive."
+        }
+    }
+    if (Test-Path -LiteralPath $driver) {
+        Move-Item -LiteralPath $driver -Destination $backup
+    }
+    try {
+        Move-Item -LiteralPath $staged -Destination $driver
+        & (Join-Path $driver 'register.ps1')
+    } catch {
+        if (Test-Path -LiteralPath $backup) {
+            if (Test-Path -LiteralPath $driver) {
+                Remove-Item -LiteralPath $driver -Recurse -Force
+            }
+            Move-Item -LiteralPath $backup -Destination $driver
+        }
+        throw
+    }
+    if (Test-Path -LiteralPath $backup) {
+        Remove-Item -LiteralPath $backup -Recurse -Force
+    }
+} finally {
+    if (Test-Path -LiteralPath $staged) {
+        Remove-Item -LiteralPath $staged -Recurse -Force
+    }
 }
-Get-ChocolateyUnzip -FileFullPath $archive -Destination $driver
-& (Join-Path $driver 'register.ps1')

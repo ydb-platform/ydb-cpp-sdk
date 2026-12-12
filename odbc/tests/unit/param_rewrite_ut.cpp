@@ -49,9 +49,16 @@ TEST(OdbcParamRewrite, KeepsNativeMarkersAndDeclarations) {
     EXPECT_EQ(CountOdbcParams("SELECT ? + $p2"), 2);
     EXPECT_EQ(RewriteParams("SELECT ? + $p2", {IntParam(1), IntParam(2)}).Sql,
         "DECLARE $p1 AS Int32;\nDECLARE $p2 AS Int32;\nSELECT $p1 + $p2");
-    const std::string sql = "$x = 1; DECLARE $p1 AS Int32; SELECT $p1 + $x";
-    EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), false);
+    const auto collision = RewriteParams("INSERT INTO t (id, quantity) VALUES ($p1, ?)", {IntParam(1)});
+    EXPECT_FALSE(collision.Success);
+    EXPECT_EQ(collision.SqlState, "07002");
+    const std::string sql = "$x = 1; DECLARE $p1 AS Int32 /* optional */ ?; SELECT $p1 + $x";
+    EXPECT_EQ(GetDeclaredParamOptionality(sql, 1), true);
     EXPECT_EQ(RewriteParams(sql, {IntParam(1)}).Sql, sql);
+    EXPECT_EQ(CountOdbcParams("SELECT (x ?? 0) + ? FROM t"), 1);
+    EXPECT_EQ(RewriteParams("SELECT (x ?? 0) + ? FROM t", {IntParam(1)}).Sql,
+        "DECLARE $p1 AS Int32;\nSELECT (x ?? 0) + $p1 FROM t");
+    EXPECT_FALSE(HasMultipleSqlStatements("SELECT 1; /* comment */ ; -- trailing\n;"));
 }
 
 TEST(OdbcParamRewrite, SkipsMultilineStringsAndAnsiNestedComments) {
@@ -68,20 +75,22 @@ TEST(OdbcParamRewrite, SkipsMultilineStringsAndAnsiNestedComments) {
 TEST(OdbcParamRewrite, ParameterMetadataProbes) {
     const std::pair<const char*, const char*> cases[] = {
         {"/* ? */ INSERT INTO `test` (`id`, str) VALUES (?, ?)",
-         "SELECT `id` AS __p1, str AS __p2 FROM `test` LIMIT 0"},
+         "SELECT `id` AS __p1, str AS __p2 FROM `test` WHERE FALSE"},
         {"SELECT * FROM t AS x WHERE x.id = ? AND x.str = ? ORDER BY id, str",
-         "SELECT x.id AS __p1, x.str AS __p2 FROM t AS x LIMIT 0"},
-        {"SELECT * FROM t x WHERE x.id = ?", "SELECT x.id AS __p1 FROM t AS x LIMIT 0"},
+         "SELECT x.id AS __p1, x.str AS __p2 FROM t AS x WHERE FALSE"},
+        {"SELECT * FROM t x WHERE x.id = ?", "SELECT x.id AS __p1 FROM t AS x WHERE FALSE"},
         {"UPDATE t SET value = ?, id = ? WHERE id = ?",
-         "SELECT value AS __p1, id AS __p2, id AS __p3 FROM t LIMIT 0"},
+         "SELECT value AS __p1, id AS __p2, id AS __p3 FROM t WHERE FALSE"},
         {"SELECT CASE WHEN (? = 1) THEN 1.5 ELSE 2.5 END, (? = 'x'), ? IS NULL",
-         "SELECT Just(1) AS __p1, NULL AS __p2, NULL AS __p3 LIMIT 0"},
-        {"SELECT ? + 1.0 AS a", "SELECT Just(1.0) AS __p1 LIMIT 0"},
-        {"SELECT 1.0 + ? AS a", "SELECT Just(1.0) AS __p1 LIMIT 0"},
-        {"SELECT (? * 1e-3)", "SELECT Just(1e-3) AS __p1 LIMIT 0"},
-        {"SELECT (? = -1)", "SELECT Just(-1) AS __p1 LIMIT 0"},
+         "SELECT Just(1) AS __p1, NULL AS __p2, NULL AS __p3"},
+        {"SELECT ? + 1.0 AS a", "SELECT Just(1.0) AS __p1"},
+        {"SELECT 1.0 + ? AS a", "SELECT Just(1.0) AS __p1"},
+        {"SELECT (? * 1e-3)", "SELECT Just(1e-3) AS __p1"},
+        {"SELECT (? = -1)", "SELECT Just(-1) AS __p1"},
         {"--!ansi_lexer\nPRAGMA UnicodeLiterals;\nINSERT INTO t (id) VALUES (?)",
-         "--!ansi_lexer\nPRAGMA UnicodeLiterals;\nSELECT id AS __p1 FROM t LIMIT 0"},
+         "--!ansi_lexer\nPRAGMA UnicodeLiterals;\nSELECT id AS __p1 FROM t WHERE FALSE"},
+        {"--!ansi_lexer\nINSERT INTO \"t\" (\"d\") VALUES (?)",
+         "--!ansi_lexer\nSELECT \"d\" AS __p1 FROM \"t\" WHERE FALSE"},
     };
     for (const auto& [sql, expected] : cases) {
         SCOPED_TRACE(sql);
@@ -130,7 +139,7 @@ TEST(OdbcParamRewrite, SkipsParametersInUntranslatedEscapes) {
     EXPECT_EQ(result.Sql,
         "DECLARE $p1 AS Int32;\nSELECT {fn CONVERT(?, SQL_INTEGER)} FROM t WHERE id = $p1");
     EXPECT_EQ(BuildParamMetadataQuery(sql, false, 1, 1),
-              "SELECT id AS __p1 FROM t LIMIT 0");
+              "SELECT id AS __p1 FROM t WHERE FALSE");
 }
 
 TEST(OdbcParamRewrite, UsesBoundCTypeForYdbDeclaration) {

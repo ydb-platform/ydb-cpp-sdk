@@ -273,10 +273,15 @@ TEST(TransactionApi, TxnIsolationUnsupportedInReadWrite) {
     ASSERT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_TXN_ISOLATION, (SQLPOINTER)9999, 0), SQL_ERROR);
     EXPECT_TRUE(SqlStatePrefix(GetOdbcError(dbc, SQL_HANDLE_DBC), "HY024"));
     CHECK_ODBC_OK(SQLSetConnectAttr(dbc, SQL_ATTR_ACCESS_MODE, (SQLPOINTER)SQL_MODE_READ_ONLY, 0), dbc, SQL_HANDLE_DBC);
-    ExpectInfo<SQLUINTEGER>(dbc, SQL_TXN_ISOLATION_OPTION,
-        SQL_TXN_READ_UNCOMMITTED | SQL_TXN_READ_COMMITTED | SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE);
-    for (const SQLUINTEGER isolation : {SQL_TXN_READ_UNCOMMITTED, SQL_TXN_READ_COMMITTED,
-            SQL_TXN_REPEATABLE_READ, SQL_TXN_SERIALIZABLE}) {
+    ExpectInfo<SQLUINTEGER>(dbc, SQL_TXN_ISOLATION_OPTION, SQL_TXN_REPEATABLE_READ | SQL_TXN_SERIALIZABLE);
+    for (const SQLUINTEGER isolation : {SQL_TXN_READ_UNCOMMITTED, SQL_TXN_READ_COMMITTED}) {
+        EXPECT_EQ(SQLSetConnectAttr(dbc, SQL_ATTR_TXN_ISOLATION,
+            reinterpret_cast<SQLPOINTER>(static_cast<uintptr_t>(isolation)), 0), SQL_SUCCESS_WITH_INFO);
+        EXPECT_TRUE(SqlStatePrefix(GetOdbcError(dbc, SQL_HANDLE_DBC), "01S02"));
+        ASSERT_EQ(SQLGetConnectAttr(dbc, SQL_ATTR_TXN_ISOLATION, &effectiveIsolation, 0, nullptr), SQL_SUCCESS);
+        EXPECT_EQ(effectiveIsolation, SQL_TXN_SERIALIZABLE);
+    }
+    for (const SQLUINTEGER isolation : {SQL_TXN_REPEATABLE_READ, SQL_TXN_SERIALIZABLE}) {
         checkIsolation(isolation);
     }
     SQLFreeHandle(SQL_HANDLE_STMT, stmt);

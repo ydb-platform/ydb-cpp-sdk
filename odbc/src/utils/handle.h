@@ -16,6 +16,7 @@ namespace NYdb::NOdbc {
 class TEnvironment;
 class TConnection;
 class TStatement;
+class TDescriptor;
 
 enum class ECallMode : unsigned char { Ordinary, Diagnostic, Consuming };
 
@@ -58,7 +59,7 @@ SQLRETURN InvokeOdbc(Fn&& fn, Args&&... args) {
 }
 
 template <ECallMode Mode, typename Handle, bool Exclusive = false, class Fn>
-SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func) {
+SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func, bool resultMetadata = false) {
     auto* owner = CheckedHandle<Handle>(handlePtr);
     if (!owner) {
         return SQL_INVALID_HANDLE;
@@ -82,6 +83,19 @@ SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func) {
                   && !std::is_same_v<Handle, TConnection>) {
         parent = owner->GetParent()->LockOperation();
     }
+    std::unique_lock<std::mutex> statementLock;
+    std::exception_ptr metadataError;
+    if constexpr (Mode == ECallMode::Ordinary && std::is_same_v<Handle, TDescriptor>) {
+        if (auto* statement = owner->GetResultOwner(); resultMetadata && statement) {
+            // Metadata refresh takes the descriptor lock under the statement lock.
+            statementLock = statement->LockOperation();
+            try {
+                statement->RefreshResultDescriptor();
+            } catch (...) {
+                metadataError = std::current_exception();
+            }
+        }
+    }
     auto lock = owner->LockOperation();
     if constexpr (Mode == ECallMode::Ordinary && std::is_same_v<Handle, TStatement>) {
         owner->StartExecution();
@@ -98,6 +112,11 @@ SQLRETURN CallOdbc(SQLHANDLE handlePtr, Fn&& func) {
         owner->ClearErrors();
     }
     try {
+        if constexpr (Mode == ECallMode::Ordinary && std::is_same_v<Handle, TDescriptor>) {
+            if (metadataError) {
+                std::rethrow_exception(metadataError);
+            }
+        }
         SQLRETURN ret = InvokeOdbc(std::forward<Fn>(func), owner);
         if constexpr (Mode == ECallMode::Ordinary && std::is_same_v<Handle, TStatement>) {
             const bool canceled = owner->FinishExecution(SQL_SUCCEEDED(ret));

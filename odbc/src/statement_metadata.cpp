@@ -1,3 +1,5 @@
+#include <ydb-cpp-sdk/client/proto/accessor.h>
+
 #include "statement.h"
 
 #include "utils/sql_like.h"
@@ -265,22 +267,30 @@ std::string GetMetadataCatalogName(const TConnection& connection) {
 }
 
 template <class Visitor>
-void DescribeTable(TConnection& connection, const std::string& path,
-                   Visitor&& visitor, bool withTableStatistics = false) {
+void WithTableSession(TConnection& connection, NTable::TRetryOperationSettings retry,
+                      Visitor&& visitor) {
     auto client = connection.GetTableClient();
     if (!client) {
         throw TOdbcException("HY000", 0, "No client connection");
     }
-    auto status = client->RetryOperationSync(
-        [path, withTableStatistics, &visitor](NTable::TSession session) -> TStatus {
+    NStatusHelpers::ThrowOnError(client->RetryOperationSync(
+        std::forward<Visitor>(visitor), retry.Idempotent().RetryNotFound(false)));
+}
+
+template <class Visitor>
+void DescribeTable(TConnection& connection, const std::string& path,
+                   TDeadline deadline, NTable::TRetryOperationSettings retry,
+                   Visitor&& visitor, bool withTableStatistics = false) {
+    WithTableSession(connection, retry,
+        [&path, deadline, withTableStatistics, &visitor](NTable::TSession session) -> TStatus {
             auto settings = NTable::TDescribeTableSettings()
-                .WithTableStatistics(withTableStatistics);
+                .WithTableStatistics(withTableStatistics).Deadline(deadline);
             auto result = session.DescribeTable(path, settings).ExtractValueSync();
-            NStatusHelpers::ThrowOnError(result);
-            visitor(result.GetTableDescription());
-            return TStatus(EStatus::SUCCESS, {});
+            if (result.IsSuccess()) {
+                visitor(result.GetTableDescription());
+            }
+            return TStatus(result);
         });
-    NStatusHelpers::ThrowOnError(status);
 }
 
 bool MatchesTableTypeFilter(std::string_view filter, std::string_view entryType) {
@@ -394,17 +404,33 @@ SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                 }
                 query.push_back(ch);
             }
-            const auto schema = ReadQuerySchema(query + "` LIMIT 0");
+            const auto schema = ReadQuerySchema(query + "` WHERE FALSE");
             const auto& columns = schema.GetColumnsMeta();
             for (size_t index = 0; index < columns.size(); ++index) {
                 appendColumn(index, columns[index].Name, columns[index].Type, false);
             }
             continue;
         }
+        if (entry.Type == EEntry::ExternalTable) {
+            WithTableSession(GetConnection(), MakeExecutionRetrySettings(), [&](NTable::TSession session) -> TStatus {
+                const auto result = session.DescribeExternalTable(entry.Name,
+                    NTable::TDescribeExternalTableSettings().Deadline(QueryDeadline_)).ExtractValueSync();
+                if (result.IsSuccess()) {
+                    const auto description = result.GetExternalTableDescription();
+                    const auto& columns = TProtoAccessor::GetProto(description).columns();
+                    for (int index = 0; index < columns.size(); ++index) {
+                        const auto& column = columns[index];
+                        appendColumn(index, column.name(), TType(column.type()), column.not_null());
+                    }
+                }
+                return TStatus(result);
+            });
+            continue;
+        }
         if (!IsTable(entry.Type) && entry.Type != EEntry::SysView) {
             continue;
         }
-        DescribeTable(GetConnection(), entry.Name, [&](const auto& description) {
+        DescribeTable(GetConnection(), entry.Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             const auto& columns = description.GetTableColumns();
             for (size_t index = 0; index < columns.size(); ++index) {
                 const auto& column = columns[index];
@@ -431,14 +457,14 @@ SQLRETURN TStatement::Tables(const TMetadataArgument& catalogName,
     const bool emptyType = IsExplicitEmpty(tableType);
     const bool patternsAllowed = Attributes_.GetMetadataId() != SQL_TRUE;
     if (patternsAllowed && IsSpecialValue(catalogName, SQL_ALL_CATALOGS)
-        && emptySchema && emptyTable && emptyType) {
+        && emptySchema && emptyTable) {
         SetCursor(CreateVirtualCursor(kTablesSchema, {{
             GetMetadataCatalogName(GetConnection()), Null(), Null(), Null(), Null(),
         }}));
         return SQL_SUCCESS;
     }
     if (patternsAllowed && IsSpecialValue(schemaName, SQL_ALL_SCHEMAS)
-        && IsExplicitEmpty(catalogName) && emptyTable && emptyType) {
+        && IsExplicitEmpty(catalogName) && emptyTable) {
         SetCursor(CreateVirtualCursor(kTablesSchema));
         return SQL_SUCCESS;
     }
@@ -520,7 +546,7 @@ SQLRETURN TStatement::Statistics(const TMetadataArgument& catalogName,
         const std::string catalog = GetMetadataCatalogName(GetConnection());
         const std::string tableNameResult = GetMetadataTableName(entry.Name);
         const bool withTableStatistics = accuracy == SQL_ENSURE;
-        DescribeTable(GetConnection(), entry.Name, [&](const auto& description) {
+        DescribeTable(GetConnection(), entry.Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             table.push_back({
                 catalog, Null(), tableNameResult, Null(), Null(), Null(), I(SQL_TABLE_STAT),
                 Null(), Null(), Null(),
@@ -582,7 +608,7 @@ SQLRETURN TStatement::SpecialColumns(const TMetadataArgument& catalogName,
     }
     TTable table;
     if (!entries.empty()) {
-        DescribeTable(GetConnection(), entries.front().Name, [&](const auto& description) {
+        DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             const auto& columns = description.GetTableColumns();
             // A partial primary key cannot uniquely identify a row.
             TTable identifierColumns;
@@ -598,7 +624,7 @@ SQLRETURN TStatement::SpecialColumns(const TMetadataArgument& catalogName,
                 }
                 const TOdbcScalar size = GetColumnSize(type);
                 identifierColumns.push_back({I(SQL_SCOPE_SESSION), pkName, I(type.SqlType), type.TypeName,
-                                            size, size, Maybe(type.DecimalDigits), I(SQL_PC_NOT_PSEUDO)});
+                                            size, GetBufferLength(type), Maybe(type.DecimalDigits), I(SQL_PC_NOT_PSEUDO)});
             }
             table = std::move(identifierColumns);
         });
@@ -627,7 +653,7 @@ SQLRETURN TStatement::PrimaryKeys(const TMetadataArgument& catalogName,
     TTable table;
     if (!entries.empty()) {
         const std::string catalog = GetMetadataCatalogName(GetConnection());
-        DescribeTable(GetConnection(), entries.front().Name, [&](const auto& description) {
+        DescribeTable(GetConnection(), entries.front().Name, QueryDeadline_, MakeExecutionRetrySettings(), [&](const auto& description) {
             SQLSMALLINT sequence = 1;
             for (const auto& name : description.GetPrimaryKeyColumns()) {
                 table.push_back({catalog, Null(), GetMetadataTableName(entries.front().Name),
@@ -715,7 +741,8 @@ void TStatement::VisitEntry(const std::string& path, const std::string& tableNam
     if (!client) {
         throw TOdbcException("HY000", 0, "No client connection");
     }
-    auto listing = client->ListDirectory(path).ExtractValueSync();
+    CheckCancellation();
+    auto listing = client->ListDirectory(path, NScheme::TListDirectorySettings().Deadline(QueryDeadline_)).ExtractValueSync();
     NStatusHelpers::ThrowOnError(listing);
     for (const auto& entry : listing.GetChildren()) {
         const std::string fullPath = path == "/" ? path + entry.Name : path + "/" + entry.Name;
