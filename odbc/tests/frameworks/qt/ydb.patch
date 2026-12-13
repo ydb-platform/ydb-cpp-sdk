@@ -358,8 +358,8 @@
 +        FieldDef("Int32", QMetaType::Int,          32767, true, "t_smallint"),
 +        FieldDef("Int32", QMetaType::Int,            100, false, "t_serial"),
 +        FieldDef("Utf8", QMetaType::QString,           "blah", true, "t_text"),
-+        FieldDef("Datetime", QMetaType::QTime,          QTime(1, 2, 3), true, "t_time"),
-+        FieldDef("Datetime", QMetaType::QTime,           QTime(1, 2, 3), true, "t_timetz"),
++        FieldDef("Datetime", QMetaType::QDateTime, QDateTime(QDate(2024, 2, 29), QTime(1, 2, 3)), true, "t_time"),
++        FieldDef("Datetime", QMetaType::QDateTime, QDateTime(QDate(2024, 2, 29), QTime(1, 2, 3)), true, "t_timetz"),
 +        FieldDef("Timestamp", QMetaType::QDateTime, QDateTime::currentDateTime(), true, "t_timestamp"),
 +        FieldDef("Timestamp", QMetaType::QDateTime,  QDateTime::currentDateTime(), true, "t_timestamptz"),
          byteadef,
@@ -421,7 +421,7 @@
 +        FieldDef("Double", QMetaType::Double,    1.234567891, true, "t_decimal"),
 +        FieldDef("Double", QMetaType::Double,    1.234567891, true, "t_numeric"),
 +        FieldDef("Date", QMetaType::QDate,               QDate::currentDate(), true, "t_date"),
-+        FieldDef("Datetime", QMetaType::QTime,               QTime(1, 2, 3), true, "t_time"),
++        FieldDef("Datetime", QMetaType::QDateTime, QDateTime(QDate(2024, 2, 29), QTime(1, 2, 3)), true, "t_time"),
 +        FieldDef("Timestamp", QMetaType::QDateTime,      QDateTime::currentDateTime(), true, "t_timestamp"),
 +//         FieldDef("Utf8", QMetaType::QString,       QString("Blah4"), true, "t_graphic"),
 +//         FieldDef("Utf8", QMetaType::QString,    QString("Blah5"), true, "t_vargraphic"),
@@ -481,7 +481,7 @@
 +
 +        FieldDef("Date", QMetaType::QDate, QDate::currentDate(), true, "t_date"),
 +        FieldDef("Timestamp", QMetaType::QDateTime, dt, false, "t_timestamp"),
-+        FieldDef("Datetime", QMetaType::QTime, dt.time(), true, "t_time"),
++        FieldDef("Datetime", QMetaType::QDateTime, QDateTime(QDate(2024, 2, 29), QTime(1, 2, 3)), true, "t_time"),
 +        FieldDef("Utf8", QMetaType::QString, "Blah", true, "t_char"),
 +        FieldDef("Utf8", QMetaType::QString, "BlahBlah", true, "t_varchar"),
 +        FieldDef("Utf8", QMetaType::QString, QString("blah6"), true, "t_text"),
@@ -839,7 +839,7 @@
      else
 -        QVERIFY_SQL(q, exec(QString("CREATE TABLE %1(num numeric(10))").arg(tableName)));
 -    q.prepare(QString("INSERT INTO %1 VALUES(?)").arg(tableName));
-+        QVERIFY_SQL(q, exec(QString("CREATE TABLE %1(num Uint32, primary key (num))").arg(tableName)));
++        QVERIFY_SQL(q, exec(QString("CREATE TABLE %1(num Decimal(15,0), primary key (num))").arg(tableName)));
 +    q.prepare(QString("INSERT INTO %1 (num) VALUES(?)").arg(tableName));
      q.addBindValue(val);
      QVERIFY_SQL(q, exec());

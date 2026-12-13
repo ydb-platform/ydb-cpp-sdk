@@ -446,7 +446,7 @@ SQLRETURN TStatement::MoreResults() {
     }
     RowCount_ = -1;
     if (!RemainingResultSets_.empty()) {
-        auto cursor = CreateExecCursor(RemainingResultSets_.front());
+        auto cursor = CreateExecCursor(RemainingResultSets_.front(), AnsiQuery());
         SetCursor(std::move(cursor));
         const bool truncated = RemainingResultSets_.front().Truncated();
         RemainingResultSets_.pop_front();
@@ -941,7 +941,7 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
             });
         } else if (const auto query = BuildParamMetadataQuery(
                 PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON, paramNumber, ParamCount_)) {
-            auto columns = ReadQueryMetadata(*query, true);
+            auto columns = MakeColumnMeta(ReadQuerySchema(*query), true);
             // Column nullability constrains insert targets, not predicate parameters.
             if (!StartsWithSqlStatement(PreparedQuery_, {"INSERT", "UPSERT", "REPLACE"})) {
                 for (auto& column : columns) {
@@ -982,7 +982,9 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
         *dataTypePtr = record->Type;
     }
     if (paramSizePtr) {
-        *paramSizePtr = record->Length;
+        // A previous binding does not constrain the next value of an unbounded parameter.
+        const auto* spec = FindSqlTypeSpec(record->Type);
+        *paramSizePtr = spec && !spec->ColumnSize ? 0 : record->Length;
     }
     if (decimalDigitsPtr) {
         *decimalDigitsPtr = record->Scale;
@@ -1306,13 +1308,12 @@ void TStatement::EnsurePreparedColumnMeta() {
         throw TOdbcException(rewritten.SqlState, 0, rewritten.Message);
     }
     const auto params = builder.Build();
-    PreparedColumnMeta_ = ReadQueryMetadata(rewritten.Sql, false, &params);
+    PreparedColumnMeta_ = MakeColumnMeta(ReadQuerySchema(rewritten.Sql, &params), false, AnsiQuery());
     SetImpRowDesc(*PreparedColumnMeta_);
 }
 
-std::vector<TColumnMeta> TStatement::ReadQueryMetadata(
-    const std::string& sql, bool parameters, const NYdb::TParams* suppliedParams) {
-    return MakeColumnMeta(ReadQuerySchema(sql, suppliedParams), parameters);
+std::string_view TStatement::AnsiQuery() const {
+    return GetConnection().UsesAnsiSql() ? std::string_view(PreparedQuery_) : std::string_view{};
 }
 
 TResultSet TStatement::ReadQuerySchema(const std::string& sql, const NYdb::TParams* suppliedParams) {
@@ -1412,7 +1413,7 @@ bool TStatement::SetResults(const NQuery::TExecuteQueryResult& result) {
         RemainingResultSets_.insert(RemainingResultSets_.end(), sets.begin(), sets.end());
         return false;
     }
-    auto cursor = sets.empty() ? nullptr : CreateExecCursor(sets.front());
+    auto cursor = sets.empty() ? nullptr : CreateExecCursor(sets.front(), AnsiQuery());
     if (IsPrepared_) {
         PreparedColumnMeta_ = cursor ? cursor->GetColumnMeta() : std::vector<TColumnMeta>{};
     }

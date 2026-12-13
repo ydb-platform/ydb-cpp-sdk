@@ -78,7 +78,10 @@ try {
     } catch (PDOException $error) {
         echo 'invalid SQL: ', $error->errorInfo[0], "\n";
     }
-    echo 'connection reused: ', $connection->query('SELECT 42 AS answer')->fetchColumn(), "\n";
+    $answer = $connection->prepare('SELECT NULL ?? CAST(? AS Int32) AS answer');
+    $answer->execute([42]);
+    echo 'connection reused: ', $answer->fetchColumn(), "\n";
+    $answer->closeCursor();
     echo 'deleted: ', $connection->exec("DELETE FROM $table WHERE id = 2"), "\n";
     echo 'deleted missing: ', $connection->exec("DELETE FROM $table WHERE id = 99"), "\n";
     echo 'remaining: ', $connection->query("SELECT COUNT(*) FROM $table")->fetchColumn(), "\n";

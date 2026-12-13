@@ -262,6 +262,11 @@ classifications:
     tests:
       php-pdo: ['php-pdo.*.ext%2Fpdo%2Ftests%2F{bug_36798,bug_43130}.phpt']
   - outcome: skipped
+    reason: PHP skips the backend-specific question-mark diagnostic on ODBC. YQL uses ?? for coalescing.
+    match: '(?m)^inconsistent error message with odbc$'
+    tests:
+      php-pdo: ['php-pdo.*.ext%2Fpdo%2Ftests%2Fbug_71885.phpt']
+  - outcome: skipped
     reason: PDO_ODBC has no emulated-prepare or SQL-literal escaping API.
     match: "(?m)^(?:driver cannot emulate prepared statements|odbc driver doesn't have escape API, use prepared statements)$"
     tests:

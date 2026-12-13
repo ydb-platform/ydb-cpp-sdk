@@ -11,6 +11,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -65,9 +66,9 @@ private:
     TCursorWindow Window_;
 };
 
-std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters = false);
+std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters, std::string_view ansiQuery = {});
 
-std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet);
+std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet, std::string_view ansiQuery);
 
 std::unique_ptr<ICursor> CreateVirtualCursor(
     TColumnSchema columns,
