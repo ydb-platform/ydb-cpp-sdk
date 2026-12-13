@@ -319,7 +319,7 @@ echo "Patching completed"
 echo "RSync..."
 
 rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' \
-  --filter '- /Formula/' --filter '- /packaging/' "$tmp_dir/" "$2"
+  --filter '- /Formula/' --filter '- /packaging/' --filter '- /odbc/' "$tmp_dir/" "$2"
 rm -rf $tmp_dir
 
 echo "RSync completed"

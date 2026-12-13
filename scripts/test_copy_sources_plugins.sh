@@ -46,6 +46,12 @@ echo "// monorepo type_switcher" > "$MONOREPO/ydb/public/sdk/cpp/include/ydb-cpp
 echo "// monorepo stlfwd" > "$MONOREPO/ydb/public/sdk/cpp/include/ydb-cpp-sdk/stlfwd.h"
 echo "// monorepo version" > "$MONOREPO/ydb/public/sdk/cpp/src/version.h"
 touch "$MONOREPO/ydb/public/api/client/yc_private/accessservice/sensitive.proto"
+while IFS= read -r path; do
+    install -D "$REPO_ROOT/$path" "$MONOREPO/ydb/public/sdk/cpp/$path"
+done < <(
+    printf '%s\n' src/library/grpc/client/grpc_common.h src/library/string_utils/base64/{base64.h,base64.cpp}
+    sed -n 's|^+++ b/||p' "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch
+)
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/merged.txt"
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/renamed-old.txt"
 echo "remove upstream" > "$MONOREPO/util/deleted.txt"
@@ -70,12 +76,14 @@ mkdir -p "$OSS/contrib/libs/libc_compat"
 mkdir -p "$OSS/tools/enum_parser"
 mkdir -p "$OSS/.git"
 mkdir -p "$OSS/.github/scripts"
+cp "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch "$OSS/.github/scripts/"
 mkdir -p "$OSS/plugins/trace/otel"
 mkdir -p "$OSS/plugins/metrics/otel"
 mkdir -p "$OSS/include/ydb-cpp-sdk"
 mkdir -p "$OSS/src"
 mkdir -p "$OSS/tests/slo_workloads/key_value"
 mkdir -p "$OSS/tests/deb_package/test_project"
+mkdir -p "$OSS/odbc/src"
 
 echo "OSS_TRACE" > "$OSS/plugins/trace/otel/trace.cpp"
 echo "OSS_METRICS" > "$OSS/plugins/metrics/otel/metrics.cpp"
@@ -95,6 +103,7 @@ touch "$OSS/tests/slo_workloads/.dockerignore" "$OSS/tests/slo_workloads/Dockerf
 echo "OSS_SLO_WORKLOAD" > "$OSS/tests/slo_workloads/key_value/main.cpp"
 echo "OSS_DEB_PACKAGE" > "$OSS/tests/deb_package/Dockerfile"
 echo "OSS_DEB_PACKAGE" > "$OSS/tests/deb_package/test_project/main.cpp"
+echo "// NYdb::Dev::StandaloneOdbc" > "$OSS/odbc/src/driver.cpp"
 echo "// oss type_switcher" > "$OSS/include/ydb-cpp-sdk/type_switcher.h"
 echo "// oss stlfwd" > "$OSS/include/ydb-cpp-sdk/stlfwd.h"
 echo "// oss version" > "$OSS/src/version.h"
@@ -156,6 +165,7 @@ assert_contains "$OSS/AGENTS.md" "OSS_AGENTS" "MONOREPO_AGENTS"
 assert_contains "$OSS/tests/slo_workloads/key_value/main.cpp" "OSS_SLO_WORKLOAD" ""
 assert_contains "$OSS/tests/deb_package/Dockerfile" "OSS_DEB_PACKAGE" ""
 assert_contains "$OSS/tests/deb_package/test_project/main.cpp" "OSS_DEB_PACKAGE" ""
+assert_contains "$OSS/odbc/src/driver.cpp" "NYdb::Dev::StandaloneOdbc" "NYdb::V3::"
 assert_contains "$OSS/include/ydb-cpp-sdk/stlfwd.h" "oss stlfwd" "monorepo stlfwd"
 assert_contains "$OSS/util/merged.txt" "upstream=new" ""
 assert_contains "$OSS/util/merged.txt" "standalone=custom" ""

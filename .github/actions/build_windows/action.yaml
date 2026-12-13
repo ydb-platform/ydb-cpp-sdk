@@ -95,5 +95,7 @@ runs:
         if ($env:YDB_POST_BUILD_SCRIPT) {
           $env:YDB_WINDOWS_COMPILER = $compiler
           $env:YDB_WINDOWS_VCPKG_PREFIX = $prefix
+          $env:YDB_WINDOWS_LIBIDN_INCLUDE_DIR = "$libidn/lib"
+          $env:YDB_WINDOWS_LIBIDN_LIBRARY = "$workspace/.cache/libidn/idn.lib"
           & $env:YDB_POST_BUILD_SCRIPT
         }

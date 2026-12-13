@@ -110,7 +110,7 @@ jobs:
       run: |
         cmake --preset release-test-clang \
           -DCMAKE_PREFIX_PATH="$(brew --prefix libidn);$(brew --prefix libidn2);$(brew --prefix libnghttp2);$(brew --prefix openssl@3)" \
-          -DCURL_USE_PKGCONFIG=OFF
+          -DCURL_USE_PKGCONFIG=OFF -DYDB_SDK_ODBC=OFF
         cmake --build --preset default --parallel 3
         ccache --show-stats
     - name: Save compiler cache
@@ -187,7 +187,7 @@ jobs:
       env:
         YDB_VERSION: ${{ matrix.ydb-version }}
       run: |
-        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility)\.'
+        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility|OdbcAuthentication)\.'
         ctest -j2 --preset integration \
           -E "${IAM_REGEX}" --no-tests=error --output-on-failure
 

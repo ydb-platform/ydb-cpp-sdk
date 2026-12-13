@@ -2,6 +2,8 @@
 
 [![Codecov](https://codecov.io/gh/ydb-platform/ydb-cpp-sdk/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ydb-platform/ydb-cpp-sdk)
 
+See the [ODBC driver guide](odbc/README.md) for packages, build instructions, and examples.
+
 ## Building YDB C++ SDK from sources
 
 ### Prerequisites
@@ -27,21 +29,21 @@ Ubuntu 24.04:
 ```bash
 sudo apt-get -y update
 sudo apt-get -y install build-essential ca-certificates ccache clang cmake git \
-  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel yasm
+  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel unixodbc-dev yasm
 ```
 
 Fedora 43:
 
 ```bash
 sudo dnf install -y ccache cmake gcc gcc-c++ git libidn-devel \
-  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel yasm
+  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel unixODBC-devel yasm
 ```
 
 macOS 14:
 
 ```bash
 xcode-select --install # if the Command Line Tools are not installed yet
-brew install ccache cmake git libidn ninja openssl@3 python ragel yasm
+brew install ccache cmake git libidn libiodbc ninja openssl@3 python ragel yasm
 ```
 
 Windows x64:
@@ -94,17 +96,21 @@ The SDK can be packaged as Debian development packages with CPack. The complete 
 - `libydb-cpp-otel-metrics-dev` — OpenTelemetry metrics plugin;
 - `libydb-cpp-otel-tracing-dev` — OpenTelemetry tracing plugin (requires `libydb-cpp-otel-metrics-dev` for OTel headers/libs).
 
-The CPack-only packaging flow is intended for Ubuntu 24.04. It builds and
-installs the Google common-protos package before packaging the four SDK
-components, so all five packages use the distro protobuf ABI:
+On Ubuntu 24.04, build the five SDK packages with CPack. The script installs
+Google common-protos first so all packages use the distro protobuf ABI.
 
 ```bash
 ./scripts/build_cpack_deb_packages.sh build-deb/packages
 ```
 
-The generated `.deb` files are placed into `build-deb/packages/` and install
-under `/usr/share/yandex`. The IAM and OTel packages require the matching core
-version; tracing additionally requires the matching metrics package.
+Build the ODBC driver separately with the same script.
+
+```bash
+YDB_DEB_COMPONENTS=ydb-odbc ./scripts/build_cpack_deb_packages.sh build-deb/packages
+```
+
+The SDK packages install under `/usr/share/yandex`. IAM and OTel require the
+matching core version. Tracing also requires the matching metrics package.
 
 To smoke-test generated `.deb` packages with the sample consumer project:
 
