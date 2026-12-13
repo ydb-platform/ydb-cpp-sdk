@@ -180,8 +180,7 @@ private:
                         SQLULEN* fetched, SQLUSMALLINT* statuses, bool extended);
     std::vector<TBoundParam> GetBoundParams(SQLULEN paramSet) const;
     void EnsurePreparedColumnMeta();
-    std::vector<TColumnMeta> ReadQueryMetadata(const std::string& sql, bool parameters = false,
-                                             const NYdb::TParams* suppliedParams = nullptr);
+    std::string_view AnsiQuery() const;
     TResultSet ReadQuerySchema(const std::string& sql, const NYdb::TParams* suppliedParams = nullptr);
     void InvalidateInferredParamMetadata();
     void InvalidatePreparedColumnMeta();

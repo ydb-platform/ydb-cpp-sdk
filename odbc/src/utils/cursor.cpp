@@ -13,7 +13,7 @@
 
 namespace NYdb::NOdbc {
 
-std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters) {
+std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters, std::string_view ansiQuery) {
     std::vector<TColumnMeta> columns;
     columns.reserve(resultSet.GetColumnsMeta().size());
     for (const auto& column : resultSet.GetColumnsMeta()) {
@@ -32,7 +32,14 @@ std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parame
                 sqlType = SQL_UNKNOWN_TYPE;
             }
         }
-        columns.push_back({column.Name,
+        // ANSI clients use unqualified JOIN column names when building subsequent statements.
+        // A quoted dotted identifier is already the requested label.
+        const auto dot = column.Name.find('.');
+        const bool qualified = !parameters && !ansiQuery.empty() && dot != std::string::npos
+            && ansiQuery.find('`' + column.Name + '`') == ansiQuery.npos
+            && ansiQuery.find('"' + column.Name + '"') == ansiQuery.npos
+            && column.Name.find_first_of("\"`\\") == std::string::npos;
+        columns.push_back({qualified ? column.Name.substr(dot + 1) : column.Name,
                            sqlType, type.ColumnSize, type.Nullable,
                            type.DecimalDigits.value_or(0),
                            type.Unsigned, wide});
@@ -55,8 +62,8 @@ uintmax_t NegativeMagnitude(SQLLEN value) {
 
 class TResultCursor final : public ICursor {
 public:
-    explicit TResultCursor(const TResultSet& resultSet)
-        : ICursor(MakeColumnMeta(resultSet), resultSet.RowsCount())
+    TResultCursor(const TResultSet& resultSet, std::string_view ansiQuery)
+        : ICursor(MakeColumnMeta(resultSet, false, ansiQuery), resultSet.RowsCount())
         , Result_(resultSet)
     {}
 
@@ -309,8 +316,8 @@ std::optional<size_t> ICursor::CurrentRow(SQLULEN row) const {
     return Window_.Resolve(row);
 }
 
-std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet) {
-    return std::make_unique<TResultCursor>(resultSet);
+std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet, std::string_view ansiQuery) {
+    return std::make_unique<TResultCursor>(resultSet, ansiQuery);
 }
 
 std::unique_ptr<ICursor> CreateVirtualCursor(TColumnSchema columns, TTable table) {

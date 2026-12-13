@@ -37,13 +37,14 @@ public:
     SQLHENV Env = SQL_NULL_HENV;
     SQLHDBC Dbc = SQL_NULL_HDBC;
 
-    explicit TConnectionHandles(SQLINTEGER odbcVersion = SQL_OV_ODBC3) {
+    explicit TConnectionHandles(SQLINTEGER odbcVersion = SQL_OV_ODBC3,
+                                const char* options = "Server=localhost:2136;Database=/local;") {
         EXPECT_EQ(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &Env), SQL_SUCCESS);
         EXPECT_EQ(SQLSetEnvAttr(Env, SQL_ATTR_ODBC_VERSION,
                                reinterpret_cast<SQLPOINTER>(static_cast<uintptr_t>(odbcVersion)), 0), SQL_SUCCESS);
         EXPECT_EQ(SQLAllocHandle(SQL_HANDLE_DBC, Env, &Dbc), SQL_SUCCESS);
         EXPECT_EQ(SQLDriverConnect(Dbc, nullptr,
-            reinterpret_cast<SQLCHAR*>(const_cast<char*>("Server=localhost:2136;Database=/local;")),
+            reinterpret_cast<SQLCHAR*>(const_cast<char*>(options)),
             SQL_NTS, nullptr, 0, nullptr, SQL_DRIVER_NOPROMPT), SQL_SUCCESS);
     }
 
@@ -523,6 +524,39 @@ TEST(DirectApi, PreservesBindingsAcrossParameterlessStatements) {
     SQLINTEGER fetched = 0;
     ASSERT_EQ(SQLGetData(statement.Handle, 1, SQL_C_LONG, &fetched, 0, nullptr), SQL_SUCCESS);
     EXPECT_EQ(fetched, value);
+}
+
+TEST(DirectApi, DescribeParamDoesNotReusePreviousStringLength) {
+    TConnectionHandles connection;
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR sql[] = "SELECT CAST(? AS Utf8)";
+    ASSERT_EQ(SQLPrepare(statement.Handle, sql, SQL_NTS), SQL_SUCCESS);
+    char text[] = "batch two";
+    ASSERT_EQ(SQLBindParameter(statement.Handle, 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_WCHAR,
+        9, 0, text, sizeof(text), nullptr), SQL_SUCCESS);
+    SQLULEN size = 9;
+    ASSERT_EQ(SQLDescribeParam(statement.Handle, 1, nullptr, &size, nullptr, nullptr), SQL_SUCCESS);
+    EXPECT_EQ(size, 0u);
+}
+
+TEST(DirectApi, AnsiJoinLabelsPreserveQuotedAliases) {
+    TConnectionHandles connection(SQL_OV_ODBC3, "Server=localhost:2136;Database=/local;AnsiSQL=1;");
+    TStatementHandle statement(connection.Dbc);
+    SQLCHAR sql[] = "PRAGMA AllowDotInAlias; SELECT x.`id`, y.value, 2 AS `x.total` FROM (SELECT 1 AS id) AS x "
+                    "INNER JOIN (SELECT 1 AS value) AS y ON x.id=y.value";
+    ASSERT_EQ(SQLPrepare(statement.Handle, sql, SQL_NTS), SQL_SUCCESS);
+    for (bool execute : {false, true}) {
+        if (execute) {
+            ASSERT_EQ(SQLExecute(statement.Handle), SQL_SUCCESS);
+        }
+        SQLUSMALLINT index = 0;
+        for (const char* expected : {"id", "value", "x.total"}) {
+            SQLCHAR name[32]{};
+            ASSERT_EQ(SQLDescribeCol(statement.Handle, ++index, name, sizeof(name), nullptr,
+                nullptr, nullptr, nullptr, nullptr), SQL_SUCCESS);
+            EXPECT_STREQ(reinterpret_cast<char*>(name), expected);
+        }
+    }
 }
 
 TEST(DirectApi, ResultLabelIsNotBaseColumnName) {
