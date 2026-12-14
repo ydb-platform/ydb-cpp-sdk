@@ -4,6 +4,17 @@
 
 See the [ODBC driver guide](odbc/README.md) for packages, build instructions, and examples.
 
+## API reference
+
+Browse the [C++ API reference](https://ydb-platform.github.io/ydb-cpp-sdk/api/).
+The reference is generated from public headers in `include/ydb-cpp-sdk` on each
+update to `main`. Use `//!` above a declaration for the summary,
+`//! @param name description` for each parameter, and `//! @return description`
+for the return value.
+
+With Doxygen and `sed` installed, run `doxygen Doxyfile` from the repository root
+and open `build-doxygen/html/index.html`.
+
 ## Building YDB C++ SDK from sources
 
 ### Prerequisites
