@@ -12,7 +12,7 @@ update to `main`. Use `//!` above a declaration for the summary,
 `//! @param name description` for each parameter, and `//! @return description`
 for the return value.
 
-With Doxygen and `sed` installed, run `doxygen Doxyfile` from the repository root
+With Doxygen and `awk` installed, run `doxygen Doxyfile` from the repository root
 and open `build-doxygen/html/index.html`.
 
 ## Building YDB C++ SDK from sources

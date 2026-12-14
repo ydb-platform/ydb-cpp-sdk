@@ -6,6 +6,7 @@ on:
       - .github/workflows/doxygen.yaml
       - Doxyfile
       - docs/api.md
+      - scripts/doxygen_filter.awk
       - include/ydb-cpp-sdk/**
   push:
     branches: [main]
@@ -27,6 +28,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends doxygen
       - name: Generate API reference
         run: doxygen Doxyfile
+      - name: Check the GetIssues return type links to TIssues
+        working-directory: build-doxygen/html
+        run: |
+          test -s classNYdb_1_1NIssue_1_1TIssues.html
+          grep -q 'href="classNYdb_1_1NIssue_1_1TIssues.html".*>GetIssues</a>' classNYdb_1_1TStatus.html
       - uses: actions/upload-artifact@v4
         with:
           name: api-reference
@@ -37,7 +43,9 @@ jobs:
     needs: build
     if: github.repository == 'ydb-platform/ydb-cpp-sdk' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    concurrency: github-pages
+    concurrency:
+      group: github-pages
+      queue: max
     permissions:
       contents: write
       pages: write
@@ -57,12 +65,16 @@ jobs:
           git rm -rq --ignore-unmatch api
           mv "$RUNNER_TEMP/api" api
           git add api
-          if git diff --cached --quiet; then
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$GITHUB_SHA" != "$main_sha" ]]; then
+            echo "Skipping outdated documentation for $GITHUB_SHA"
             exit 0
           fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Update C++ API reference"
-          git push origin HEAD:gh-pages
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update C++ API reference"
+            git push origin HEAD:gh-pages
+          fi
           # Pushes with GITHUB_TOKEN do not trigger a Pages build.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

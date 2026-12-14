@@ -10,8 +10,7 @@ EXTRACT_ALL            = YES
 QT_AUTOBRIEF           = YES
 JAVADOC_AUTOBRIEF      = YES
 
-# Show the public namespace. Doxygen 1.9 drops NYdb from nested inline namespaces.
-FILTER_PATTERNS        = "*.h=sed 's/namespace NYdb::inline V3/namespace NYdb/g'"
+FILTER_PATTERNS        = "*.h=awk -f scripts/doxygen_filter.awk"
 
 # Put the setter first so //! attaches to the method instead of its backing field.
 MACRO_EXPANSION        = YES
