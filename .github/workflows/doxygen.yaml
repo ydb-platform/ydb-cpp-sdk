@@ -1,0 +1,68 @@
+name: API documentation
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/doxygen.yaml
+      - Doxyfile
+      - docs/api.md
+      - include/ydb-cpp-sdk/**
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen
+      - name: Generate API reference
+        run: doxygen Doxyfile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-reference
+          path: build-doxygen/html
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.repository == 'ydb-platform/ydb-cpp-sdk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    concurrency: github-pages
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-reference
+          path: ${{ runner.temp }}/api
+      - name: Update the API reference on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s "$RUNNER_TEMP/api/index.html"
+          git rm -rq --ignore-unmatch api
+          mv "$RUNNER_TEMP/api" api
+          git add api
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update C++ API reference"
+          git push origin HEAD:gh-pages
+          # Pushes with GITHUB_TOKEN do not trigger a Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

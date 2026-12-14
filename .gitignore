@@ -16,6 +16,7 @@ _deps
 *
 # Unignore all with extensions
 !*.*
+!/Doxyfile
 # Unignore all dirs
 !*/
 # Unignore all files inside canondata dir

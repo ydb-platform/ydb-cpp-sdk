@@ -1,0 +1,31 @@
+PROJECT_NAME           = "YDB C++ SDK"
+OUTPUT_DIRECTORY       = build-doxygen
+INPUT                  = include/ydb-cpp-sdk docs/api.md
+USE_MDFILE_AS_MAINPAGE = docs/api.md
+FILE_PATTERNS          = *.h *.md
+RECURSIVE              = YES
+STRIP_FROM_PATH        = include
+STRIP_FROM_INC_PATH    = include
+EXTRACT_ALL            = YES
+QT_AUTOBRIEF           = YES
+JAVADOC_AUTOBRIEF      = YES
+
+# Show the public namespace. Doxygen 1.9 drops NYdb from nested inline namespaces.
+FILTER_PATTERNS        = "*.h=sed 's/namespace NYdb::inline V3/namespace NYdb/g'"
+
+# Put the setter first so //! attaches to the method instead of its backing field.
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = "FLUENT_SETTING(type,name):=TSelf& name(const type& value); type name##_" \
+                         "FLUENT_SETTING_OPTIONAL(type,name):=TSelf& name(const std::optional<type>& value); std::optional<type> name##_" \
+                         "FLUENT_SETTING_DEFAULT(type,name,defaultValue):=TSelf& name(const type& value); type name##_ = defaultValue" \
+                         "FLUENT_SETTING_FLAG(name):=TSelf& name(bool value = true); bool name##_ = false" \
+                         "FLUENT_SETTING_FLAG_ALIAS(name,other,value):=TSelf& name()" \
+                         "FLUENT_SETTING_VECTOR(type,name):=TSelf& Append##name(const type& value); std::vector<type> name##_" \
+                         "FLUENT_SETTING_OPTIONAL_VECTOR(type,name):=TSelf& Append##name(const type& value); std::optional<std::vector<type>> name##_" \
+                         "FLUENT_SETTING_VECTOR_OR_SINGLE(type,name):=TSelf& name(const type& value); TSelf& Append##name(const type& value); std::vector<type> name##_"
+
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HAVE_DOT               = NO
+QUIET                  = YES
