@@ -1,0 +1,27 @@
+var classNYdb_1_1NTopic_1_1TTopicDescription =
+[
+    [ "TTopicDescription", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a2d70611d7fab373fdfeadcd6e7c63ea3", null ],
+    [ "GetAttributes", "classNYdb_1_1NTopic_1_1TTopicDescription.html#ac60a2ce3feffd6c2a26a08853cd089e0", null ],
+    [ "GetConsumers", "classNYdb_1_1NTopic_1_1TTopicDescription.html#aebb1c3ab23d2520509942db729188e9a", null ],
+    [ "GetContentBasedDeduplication", "classNYdb_1_1NTopic_1_1TTopicDescription.html#af31e8a08c78ad79263aa5c4219062694", null ],
+    [ "GetCreationTimestamp", "classNYdb_1_1NTopic_1_1TTopicDescription.html#af8e164316aedd097248d7589f455b3d6", null ],
+    [ "GetEffectivePermissions", "classNYdb_1_1NTopic_1_1TTopicDescription.html#aaf063f523d6e9e55d32c7c834760ad6b", null ],
+    [ "GetInterruptInheritance", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a55401a34f7dc15d53218cc1e17c48b79", null ],
+    [ "GetMeteringMode", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a2bd2317cd906e1a7a844d59b2515224b", null ],
+    [ "GetMetricsLevel", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a2d3f6533e46cf80601783cd01439ea1d", null ],
+    [ "GetOwner", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a8774acb9d0b8fb3abd7365f577a3f7b2", null ],
+    [ "GetPartitioningSettings", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a57942ff5b3ebfe2063091c835d139d90", null ],
+    [ "GetPartitions", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a16c35ff721808aa06874288a2c8194bf", null ],
+    [ "GetPartitionWriteBurstBytes", "classNYdb_1_1NTopic_1_1TTopicDescription.html#ac26b619b338da8e9ba2330ae925bb284", null ],
+    [ "GetPartitionWriteBurstMessages", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a7b1b364543d414d1c6a14d236ddee7d9", null ],
+    [ "GetPartitionWriteSpeedBytesPerSecond", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a3c65c74747a46330e316429862ae06d9", null ],
+    [ "GetPartitionWriteSpeedMessagesPerSecond", "classNYdb_1_1NTopic_1_1TTopicDescription.html#aefc74ed4387b098b7c3aa6324794cce7", null ],
+    [ "GetPermissions", "classNYdb_1_1NTopic_1_1TTopicDescription.html#adfd9af04611c0cfc7a0b87f67bafcf12", null ],
+    [ "GetRetentionPeriod", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a7bbfbc55ffeab968b7e1de7dcfff6472", null ],
+    [ "GetRetentionStorageMb", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a733037a08c6d8fe8c8e873508d4a69da", null ],
+    [ "GetSupportedCodecs", "classNYdb_1_1NTopic_1_1TTopicDescription.html#adbfd9387c3d3fc0e70ff92695f8b8967", null ],
+    [ "GetTopicStats", "classNYdb_1_1NTopic_1_1TTopicDescription.html#ac6a8d4fa83c208378373fcd8c61901a6", null ],
+    [ "GetTotalPartitionsCount", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a2ca15bb2137869c0b986758ed2a54a45", null ],
+    [ "SerializeTo", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a8e38376c84f8b64554ed52b109e0bdff", null ],
+    [ "NYdb::TProtoAccessor", "classNYdb_1_1NTopic_1_1TTopicDescription.html#a1e263d24c84154bf1dbfc9017f5ddb92", null ]
+];

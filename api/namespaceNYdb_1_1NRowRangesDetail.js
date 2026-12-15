@@ -1,0 +1,57 @@
+var namespaceNYdb_1_1NRowRangesDetail =
+[
+    [ "NContainerDetail", "namespaceNYdb_1_1NRowRangesDetail_1_1NContainerDetail.html", [
+      [ "EmplaceMapEntry", "namespaceNYdb_1_1NRowRangesDetail_1_1NContainerDetail.html#a449c280a907ff2f12f697672a36544af", null ],
+      [ "GetDict", "namespaceNYdb_1_1NRowRangesDetail_1_1NContainerDetail.html#afbf3bac2bc74fd5b839143642532994d", null ],
+      [ "GetList", "namespaceNYdb_1_1NRowRangesDetail_1_1NContainerDetail.html#a77e48daea71369271267e524d2f16862", null ],
+      [ "PushBack", "namespaceNYdb_1_1NRowRangesDetail_1_1NContainerDetail.html#aa2c86f8efa536960e469cd3be052082c", null ]
+    ] ],
+    [ "NParserScope", "namespaceNYdb_1_1NRowRangesDetail_1_1NParserScope.html", "namespaceNYdb_1_1NRowRangesDetail_1_1NParserScope" ],
+    [ "NTupleDetail", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html", [
+      [ "CheckNoExtraElements", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#a79f4e3c1d9edd67e9f763111e5df0fbd", null ],
+      [ "GetTupleElement", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#a2df1af03cc01813064c3e0a5853708d7", null ],
+      [ "GetTupleElements", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#a5eddd44c078dd7ccfbf2906140ddf68f", null ],
+      [ "GetTupleFromContainer", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#a1977146350ae396940c726be73372bd4", null ],
+      [ "TryNextStructMember", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#afab851b450622d5520e708ecb62639e0", null ],
+      [ "TryNextTupleElement", "namespaceNYdb_1_1NRowRangesDetail_1_1NTupleDetail.html#ae17b563d8ddb35a4900e4dd733884530", null ]
+    ] ],
+    [ "NVariantDetail", "namespaceNYdb_1_1NRowRangesDetail_1_1NVariantDetail.html", [
+      [ "EmplaceVariantAlternative", "namespaceNYdb_1_1NRowRangesDetail_1_1NVariantDetail.html#ad09180960bfc40263b62b69417dba4fa", null ],
+      [ "TryEmplaceVariantAlternative", "namespaceNYdb_1_1NRowRangesDetail_1_1NVariantDetail.html#a6dc5f46deb3b437c6a4d16e66235fd6c", null ]
+    ] ],
+    [ "TRowColumnGetter", "structNYdb_1_1NRowRangesDetail_1_1TRowColumnGetter.html", null ],
+    [ "TRowColumnGetter< TValue >", "structNYdb_1_1NRowRangesDetail_1_1TRowColumnGetter_3_01TValue_01_4.html", null ],
+    [ "TValueParserGetter", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter.html", null ],
+    [ "TValueParserGetter< int64_t >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01int64__t_01_4.html", null ],
+    [ "TValueParserGetter< Map >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01Map_01_4.html", null ],
+    [ "TValueParserGetter< Sequence >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01Sequence_01_4.html", null ],
+    [ "TValueParserGetter< std::optional< T > >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01std_1_1optional_3_01T_01_4_01_4.html", null ],
+    [ "TValueParserGetter< std::pair< std::string, T > >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01std_1_1pair_3_01std_1_1string_00_01T_01_4_01_4.html", null ],
+    [ "TValueParserGetter< std::string >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01std_1_1string_01_4.html", null ],
+    [ "TValueParserGetter< std::tuple< Args... > >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01std_1_1tuple_3_01Args_8_8_8_01_4_01_4.html", null ],
+    [ "TValueParserGetter< std::variant< Args... > >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01std_1_1variant_3_01Args_8_8_8_01_4_01_4.html", null ],
+    [ "TValueParserGetter< TInstant >", "structNYdb_1_1NRowRangesDetail_1_1TValueParserGetter_3_01TInstant_01_4.html", null ],
+    [ "CRowSequenceContainer", "conceptNYdb_1_1NRowRangesDetail_1_1CRowSequenceContainer.html", null ],
+    [ "CRowAssociativeContainer", "conceptNYdb_1_1NRowRangesDetail_1_1CRowAssociativeContainer.html", null ],
+    [ "TDate32", "namespaceNYdb_1_1NRowRangesDetail.html#a5bc3949f63b0ef0a16023bd87e97cdd6", null ],
+    [ "TDatetime64", "namespaceNYdb_1_1NRowRangesDetail.html#ae33c4f812169d19f62405ccb6218518c", null ],
+    [ "TTimestamp64", "namespaceNYdb_1_1NRowRangesDetail.html#a3bc4a6501105cdf2819a082576910706", null ],
+    [ "BuildColumnNames", "namespaceNYdb_1_1NRowRangesDetail.html#a657beb8d4ff30d69028de2444a7f7a9d", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a95d8deb8299e377a1b44a71e3394e581", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a93747ce0d928a6bee927e1dce1462dee", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a3c1ca4fd88dc6b28c5c41fbbc7db29ed", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#adfef8bda7b39b6153acc788b80e8805a", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a9c1156f88e81128959210e8388f7c9b1", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a7516aeb4628fd076bbd19c6d77003dd8", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a49e87d7acc57434717cf9c21d25c5b3b", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a52af1554a1f216923d0f56ac22784488", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a2d73cc18ff47fd180976442933e0efaf", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a07504d626bc66b0d7f2519a535d61c5e", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a4e618d700c710eed0ef8d1f3c0a8f3a1", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#aaf4c18523614d7e8ff929a1caa6eb193", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#ab3145284f5142f5477864e9440751c34", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a611c9aab198b4885191e21e19666477c", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#abcc6ed437b52b9a7cb9a4eb5771bfd97", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#ab5fb4cb55a771fa6f103a274b86ef914", null ],
+    [ "Y_DEFINE_VALUE_PARSER_GETTER", "namespaceNYdb_1_1NRowRangesDetail.html#a31b9f6827aca94974e39ffe2d637e230", null ]
+];

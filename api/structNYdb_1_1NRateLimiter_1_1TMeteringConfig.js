@@ -1,0 +1,27 @@
+var structNYdb_1_1NRateLimiter_1_1TMeteringConfig =
+[
+    [ "TSelf", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#aabd60ded3460b1fcaa41b80958d777ef", null ],
+    [ "TMeteringConfig", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a46fd93c9beb6bd8a72a58b7db8bb8f37", null ],
+    [ "TMeteringConfig", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#aa63ffe69cf7da52fcb43ba26c67b6901", null ],
+    [ "CollectPeriod", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#ac1dc411c936beb7360288d2cbf15f234", null ],
+    [ "Enabled", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a73676fda0453201763eb9698dad88380", null ],
+    [ "MeterPeriod", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a742dda8d6cb3ca9707e251b7cdc2e477", null ],
+    [ "OnDemand", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a58b193d1792f752ae28e19e9bae270d3", null ],
+    [ "Overshoot", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a20666529746393a81db5234e098afbb6", null ],
+    [ "OvershootCoefficient", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a05e7a4b40754e91dc7b907f54775088b", null ],
+    [ "Provisioned", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a2edb717bf5c6879b6bde9779ad3b21aa", null ],
+    [ "ProvisionedCoefficient", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#adf71ca2bc205efa21ded85e8033d7aed", null ],
+    [ "ProvisionedUnitsPerSecond", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a1452ad06d9f98676beda2e427959dd94", null ],
+    [ "ReportPeriod", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a26e0e5dd948e12aa3924ea360459908d", null ],
+    [ "SerializeTo", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#adf5af8e8d963ef3689db6f066f681b55", null ],
+    [ "CollectPeriod_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#aab9ba134280f7f86a3d686bfc9e25f58", null ],
+    [ "Enabled_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#ad08164bd5adc62cff3a52e63a133a590", null ],
+    [ "MeterPeriod_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#af6191ad7dc9d319b001d76c92701b4f6", null ],
+    [ "OnDemand_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a644a7593b9f0c78778632de4fc7d689f", null ],
+    [ "Overshoot_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a92c96e57768326bbd9e1c6fc055eb339", null ],
+    [ "OvershootCoefficient_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a0d9e781eb48cec7612c9124548ad4a68", null ],
+    [ "Provisioned_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#ae29e9737691b78d9c105ed788583891b", null ],
+    [ "ProvisionedCoefficient_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#abcfe6955cc57bda312b72ff89e18bda6", null ],
+    [ "ProvisionedUnitsPerSecond_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a367db799a4272d1d09f88ccc5b929ddb", null ],
+    [ "ReportPeriod_", "structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#ae07b5ecd69d979c5b1b32685be27a1b6", null ]
+];

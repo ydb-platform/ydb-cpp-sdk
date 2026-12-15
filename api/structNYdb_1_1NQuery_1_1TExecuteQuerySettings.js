@@ -1,0 +1,27 @@
+var structNYdb_1_1NQuery_1_1TExecuteQuerySettings =
+[
+    [ "ArrowFormatSettings", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a827209ad1aaafeb0724455a286d9f73b", null ],
+    [ "CollectAffectedRows", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#af5d915d2756bc9c9546887d4ac727a01", null ],
+    [ "ConcurrentResultSets", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#aa14d6ea42b70c44e5af446cabcdf67f5", null ],
+    [ "ExecMode", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a6ea17c83dee6d1e3b7dd10db45a5d587", null ],
+    [ "Format", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a1222deab8d62f39a15fc9ff85c8eec21", null ],
+    [ "OutputChunkMaxSize", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#aa9ee31e7d544e520285dd0083c9521c1", null ],
+    [ "ResourcePool", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a6ca7ae6e752a57a3ab2545df093fef4e", null ],
+    [ "RetrySettings", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a7c5f085cda66e4e9fc70075f19e60888", null ],
+    [ "SchemaInclusionMode", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a0a6a9a6e85bd2f563c1c76b3ffa70011", null ],
+    [ "StatsCollectPeriod", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a1f19002bc1b3b0ffea09f618fd06838e", null ],
+    [ "StatsMode", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a06cc0119340d22d3139a963a00ce4185", null ],
+    [ "Syntax", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a7b8bdbb16f86538e45aaba5ba97fede6", null ],
+    [ "ArrowFormatSettings_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a49ba880d3f95438114bc125732413599", null ],
+    [ "CollectAffectedRows_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#aa0f20d5b2ce0f44d1a536f3235d9f377", null ],
+    [ "ConcurrentResultSets_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#ad9ef6b9d72c4cde8f9ee7f043d09590a", null ],
+    [ "ExecMode_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#afbea2a35a05bb330bcd21cedc28dd42f", null ],
+    [ "Format_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a3fd441bea3a448559d539a1675ce87c8", null ],
+    [ "OutputChunkMaxSize_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#ad541c9fc21ec0351c6304cc6b8197f42", null ],
+    [ "ResourcePool_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#aa3e08429ce89ce83d908feedb9632971", null ],
+    [ "RetrySettings_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a4f706a3b6aebdc384627bf4e99f3ab85", null ],
+    [ "SchemaInclusionMode_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a55779ff32199932453a90b7f2144b84c", null ],
+    [ "StatsCollectPeriod_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a244b6473bf947c2aa6150d22a213c994", null ],
+    [ "StatsMode_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a5ac97115fad68ba4c4c1e938c03be825", null ],
+    [ "Syntax_", "structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a2dd328a1406b770a7f8ea729edb3fbd0", null ]
+];

@@ -1,0 +1,25 @@
+var structNYdb_1_1NRetry_1_1TRetryOperationSettings =
+[
+    [ "TSelf", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a60da0d28d5dfe5c3530807e284da30d2", null ],
+    [ "FastBackoffSettings", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#acff0c943a1e1a509abc25b6c66691c67", null ],
+    [ "GetSessionClientTimeout", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#ab44931b8b289d2fbd96dc4232b90e385", null ],
+    [ "Idempotent", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#af0c256e882d46bfa64f3636284526dc1", null ],
+    [ "MaxRetries", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a39a8a8ba7078aca5d4f2a2201006af95", null ],
+    [ "MaxTimeout", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a923c37ad76e8bc6f0b398be8bc2b4374", null ],
+    [ "RetryNotFound", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a1d46e87d45f90f6eafb2b61d92c1540e", null ],
+    [ "RetryUndefined", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a10f5844f63b5f40cd4a946300771205b", null ],
+    [ "SlowBackoffSettings", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a8e2ea02bc072735b0c3820159c517d1f", null ],
+    [ "StopToken", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a8234074c10bb7f0b8ace91d35b64469e", null ],
+    [ "Verbose", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a1bd1e3eaf2ee35161b3dd31ca61709c6", null ],
+    [ "FastBackoffSettings_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a7ac29510de1f586ca8b31ab2502ffe32", null ],
+    [ "GetSessionClientTimeout_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a6608db356aee4a7ae9b7a6aea2e81b76", null ],
+    [ "Idempotent_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#ada4283faaa3414919dd5e418f297e708", null ],
+    [ "IdempotentWasSet_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#af207e38c6874eeb98758b9117eb6161a", null ],
+    [ "MaxRetries_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a5f07b77c6ebe52da7141a625d0c09450", null ],
+    [ "MaxTimeout_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#afb7d5bac0393778a58e2cc0f6a9428a1", null ],
+    [ "RetryNotFound_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a9291a3fbc8af746f95587589705d8380", null ],
+    [ "RetryUndefined_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a4ee23b841341bda229c454ecf8620145", null ],
+    [ "SlowBackoffSettings_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a0fd0c51181a451edf3c3c5c13410738a", null ],
+    [ "StopToken_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#acfb8231cb2cf996a5433b4c28ce3dc58", null ],
+    [ "Verbose_", "structNYdb_1_1NRetry_1_1TRetryOperationSettings.html#a1b71c97dccded22480f86570188fd072", null ]
+];

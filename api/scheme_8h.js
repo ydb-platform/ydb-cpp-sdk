@@ -1,0 +1,46 @@
+var scheme_8h =
+[
+    [ "NYdb::NScheme::TPermissions", "structNYdb_1_1NScheme_1_1TPermissions.html", "structNYdb_1_1NScheme_1_1TPermissions" ],
+    [ "NYdb::NScheme::TSchemeEntry", "structNYdb_1_1NScheme_1_1TSchemeEntry.html", "structNYdb_1_1NScheme_1_1TSchemeEntry" ],
+    [ "NYdb::NScheme::TMakeDirectorySettings", "structNYdb_1_1NScheme_1_1TMakeDirectorySettings.html", null ],
+    [ "NYdb::NScheme::TRemoveDirectorySettings", "structNYdb_1_1NScheme_1_1TRemoveDirectorySettings.html", null ],
+    [ "NYdb::NScheme::TDescribePathSettings", "structNYdb_1_1NScheme_1_1TDescribePathSettings.html", null ],
+    [ "NYdb::NScheme::TListDirectorySettings", "structNYdb_1_1NScheme_1_1TListDirectorySettings.html", null ],
+    [ "NYdb::NScheme::TModifyPermissionsSettings", "structNYdb_1_1NScheme_1_1TModifyPermissionsSettings.html", "structNYdb_1_1NScheme_1_1TModifyPermissionsSettings" ],
+    [ "NYdb::NScheme::TSchemeClient", "classNYdb_1_1NScheme_1_1TSchemeClient.html", "classNYdb_1_1NScheme_1_1TSchemeClient" ],
+    [ "NYdb::NScheme::TDescribePathResult", "classNYdb_1_1NScheme_1_1TDescribePathResult.html", "classNYdb_1_1NScheme_1_1TDescribePathResult" ],
+    [ "NYdb::NScheme::TListDirectoryResult", "classNYdb_1_1NScheme_1_1TListDirectoryResult.html", "classNYdb_1_1NScheme_1_1TListDirectoryResult" ],
+    [ "TAsyncDescribePathResult", "scheme_8h.html#a128e1cf339906396e3c48a7c44880960", null ],
+    [ "TAsyncListDirectoryResult", "scheme_8h.html#a9856f7b95ce09af3fc90457beafa2ca0", null ],
+    [ "EModifyPermissionsAction", "scheme_8h.html#abc85853bc4a3ecaaa350dbea61af4402", [
+      [ "Grant", "scheme_8h.html#abc85853bc4a3ecaaa350dbea61af4402ae6bec5bc048c16f28ba341f878ce654e", null ],
+      [ "Revoke", "scheme_8h.html#abc85853bc4a3ecaaa350dbea61af4402a21313f76b111bc0df501bf89fc96ba46", null ],
+      [ "Set", "scheme_8h.html#abc85853bc4a3ecaaa350dbea61af4402a5d5b78699e57104f2fa03bbdf7b9197b", null ],
+      [ "Chown", "scheme_8h.html#abc85853bc4a3ecaaa350dbea61af4402a845fbaad258ca858251e4c4c0ad53eb0", null ]
+    ] ],
+    [ "ESchemeEntryType", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94a", [
+      [ "Unknown", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa88183b946cc5f0e8c96b2e66e1c74a7e", null ],
+      [ "Directory", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aae73cda510e8bb947f7e61089e5581494", null ],
+      [ "Table", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa51c45b795d5d18a3e4e0c37e8b20a141", null ],
+      [ "PqGroup", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aab2d18c96676fc3c23febc77f73369550", null ],
+      [ "SubDomain", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa8736220e8ab063c4c8ddd92b39fb1d33", null ],
+      [ "RtmrVolume", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa1beefb4e32167903109c6f09a355ea15", null ],
+      [ "BlockStoreVolume", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa57ce76e74048bcd747bfed5d12042ef1", null ],
+      [ "CoordinationNode", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa5e4de3b21960f1535ef711bed979d7dd", null ],
+      [ "SolomonVolume", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa39218d2823703c2f155323e0cf597f2c", null ],
+      [ "ColumnStore", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa99a38cb68833998f8ac279c81c747fde", null ],
+      [ "ColumnTable", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa6f597b4aba9222c40bf64f09adeccbec", null ],
+      [ "Sequence", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa3ff39d3acb327553070a64ef0cb321d5", null ],
+      [ "Replication", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa8c340dc334134096f68b880b42a8692c", null ],
+      [ "Topic", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa25812bf456959aa5f28dc570f341a3ba", null ],
+      [ "ExternalTable", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aaa880b652cf70b5e848e589a687d3844f", null ],
+      [ "ExternalDataSource", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aae2c89d3aeef87d426c24185658d0a2e2", null ],
+      [ "View", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa4351cfebe4b61d8aa5efa1d020710005", null ],
+      [ "ResourcePool", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa3f0d3a2f2c81bc10e505a7e72b85f581", null ],
+      [ "SysView", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa8dcab3495be96f8c921541a8ca295594", null ],
+      [ "Transfer", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa6950810f0d2bba97a6f710c7b965b84e", null ],
+      [ "StreamingQuery", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa8302931a7524fc3e4725224157dbb7ca", null ],
+      [ "BackupCollection", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa48163f55bd65fe3368b341673146b10c", null ],
+      [ "Secret", "scheme_8h.html#a936ca9f59ecb36ada1442892a0f1e94aa1e6947ac7fb3a9529a9726eb692c8cc5", null ]
+    ] ]
+];

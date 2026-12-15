@@ -1,0 +1,47 @@
+var coordination_8h =
+[
+    [ "NYdb::NCoordination::TResult< T >", "classNYdb_1_1NCoordination_1_1TResult.html", "classNYdb_1_1NCoordination_1_1TResult" ],
+    [ "NYdb::NCoordination::TResult< void >", "classNYdb_1_1NCoordination_1_1TResult_3_01void_01_4.html", "classNYdb_1_1NCoordination_1_1TResult_3_01void_01_4" ],
+    [ "NYdb::NCoordination::TNodeDescription", "classNYdb_1_1NCoordination_1_1TNodeDescription.html", "classNYdb_1_1NCoordination_1_1TNodeDescription" ],
+    [ "NYdb::NCoordination::TSemaphoreSession", "classNYdb_1_1NCoordination_1_1TSemaphoreSession.html", "classNYdb_1_1NCoordination_1_1TSemaphoreSession" ],
+    [ "NYdb::NCoordination::TSemaphoreDescription", "classNYdb_1_1NCoordination_1_1TSemaphoreDescription.html", "classNYdb_1_1NCoordination_1_1TSemaphoreDescription" ],
+    [ "NYdb::NCoordination::TNodeSettings< TDerived >", "structNYdb_1_1NCoordination_1_1TNodeSettings.html", "structNYdb_1_1NCoordination_1_1TNodeSettings" ],
+    [ "NYdb::NCoordination::TCreateNodeSettings", "structNYdb_1_1NCoordination_1_1TCreateNodeSettings.html", "structNYdb_1_1NCoordination_1_1TCreateNodeSettings" ],
+    [ "NYdb::NCoordination::TAlterNodeSettings", "structNYdb_1_1NCoordination_1_1TAlterNodeSettings.html", null ],
+    [ "NYdb::NCoordination::TDropNodeSettings", "structNYdb_1_1NCoordination_1_1TDropNodeSettings.html", null ],
+    [ "NYdb::NCoordination::TDescribeNodeSettings", "structNYdb_1_1NCoordination_1_1TDescribeNodeSettings.html", null ],
+    [ "NYdb::NCoordination::TSessionSettings", "structNYdb_1_1NCoordination_1_1TSessionSettings.html", "structNYdb_1_1NCoordination_1_1TSessionSettings" ],
+    [ "NYdb::NCoordination::TAcquireSemaphoreSettings", "structNYdb_1_1NCoordination_1_1TAcquireSemaphoreSettings.html", "structNYdb_1_1NCoordination_1_1TAcquireSemaphoreSettings" ],
+    [ "NYdb::NCoordination::TDescribeSemaphoreSettings", "structNYdb_1_1NCoordination_1_1TDescribeSemaphoreSettings.html", "structNYdb_1_1NCoordination_1_1TDescribeSemaphoreSettings" ],
+    [ "NYdb::NCoordination::TClient", "classNYdb_1_1NCoordination_1_1TClient.html", "classNYdb_1_1NCoordination_1_1TClient" ],
+    [ "NYdb::NCoordination::TSession", "classNYdb_1_1NCoordination_1_1TSession.html", "classNYdb_1_1NCoordination_1_1TSession" ],
+    [ "TAsyncDescribeNodeResult", "coordination_8h.html#a53da564f855648a46c41f8f1e7aee8d1", null ],
+    [ "TAsyncDescribeSemaphoreResult", "coordination_8h.html#af552877d8822814251f145b9d46e2832", null ],
+    [ "TAsyncResult", "coordination_8h.html#a348a927963bc6c0c69c6b763e7e0a58c", null ],
+    [ "TAsyncSessionResult", "coordination_8h.html#a1e090e51595b7d7f0417fe49e5b75a71", null ],
+    [ "TDescribeNodeResult", "coordination_8h.html#a3514693b9a1820b5e81d804fe94c667c", null ],
+    [ "TDescribeSemaphoreResult", "coordination_8h.html#abe35d6ca146949aceefa6b80be86739a", null ],
+    [ "TSessionResult", "coordination_8h.html#a467bfe00d2c39a6e93b736aa215b68f5", null ],
+    [ "EConnectionState", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3c", [
+      [ "CONNECTING", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3ca9a14f95e151eec641316e7c784ce832d", null ],
+      [ "ATTACHING", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3ca97565714cb9eaee1c39e520ad52c7d07", null ],
+      [ "CONNECTED", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3caa5afd6edd5336d91316964e493936858", null ],
+      [ "DISCONNECTED", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3ca99c8ce56e7ab246445d3b134724428f3", null ],
+      [ "STOPPED", "coordination_8h.html#abcf50df7541ef131ff0fb0c81be63a3ca09d4d696b4e935115b9313e3c412509a", null ]
+    ] ],
+    [ "EConsistencyMode", "coordination_8h.html#a1afe34333b98582f86f5959a642f5953", [
+      [ "UNSET", "coordination_8h.html#a1afe34333b98582f86f5959a642f5953a666a87025ab0d8965e221050c8948001", null ],
+      [ "STRICT_MODE", "coordination_8h.html#a1afe34333b98582f86f5959a642f5953a83964c17e338171265e2e86a3a6fe33c", null ],
+      [ "RELAXED_MODE", "coordination_8h.html#a1afe34333b98582f86f5959a642f5953a757f0edc62c3d00cf1dfad040496cd8d", null ]
+    ] ],
+    [ "ERateLimiterCountersMode", "coordination_8h.html#ab7472d6699cf2beeffc0ea5796f66691", [
+      [ "UNSET", "coordination_8h.html#ab7472d6699cf2beeffc0ea5796f66691a666a87025ab0d8965e221050c8948001", null ],
+      [ "AGGREGATED", "coordination_8h.html#ab7472d6699cf2beeffc0ea5796f66691a53abf58b95fcf48929216452a4a08f5a", null ],
+      [ "DETAILED", "coordination_8h.html#ab7472d6699cf2beeffc0ea5796f66691abd990d94a212daf00c8198366850fcbe", null ]
+    ] ],
+    [ "ESessionState", "coordination_8h.html#af68cdaca65e02c65b288c02892ebdb0c", [
+      [ "ATTACHED", "coordination_8h.html#af68cdaca65e02c65b288c02892ebdb0cad2a3b18bc12339a609d6b9f8708ee281", null ],
+      [ "DETACHED", "coordination_8h.html#af68cdaca65e02c65b288c02892ebdb0ca26009b174705bcc5fb09853d7e61dba1", null ],
+      [ "EXPIRED", "coordination_8h.html#af68cdaca65e02c65b288c02892ebdb0ca38afd7ae34bd5e3e6fc170d8b09178a3", null ]
+    ] ]
+];

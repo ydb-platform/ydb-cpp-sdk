@@ -1,0 +1,25 @@
+var classNYdb_1_1NIssue_1_1TIssue =
+[
+    [ "TIssue", "classNYdb_1_1NIssue_1_1TIssue.html#aae029221755c430140d7d3699ba55c57", null ],
+    [ "TIssue", "classNYdb_1_1NIssue_1_1TIssue.html#a1e5a18c9521c1912027e7d95391a8845", null ],
+    [ "TIssue", "classNYdb_1_1NIssue_1_1TIssue.html#af9333b79249551dd231ba1f3d2448784", null ],
+    [ "TIssue", "classNYdb_1_1NIssue_1_1TIssue.html#a570aae5397cedf3b33d6189147605d4a", null ],
+    [ "AddSubIssue", "classNYdb_1_1NIssue_1_1TIssue.html#a59629b56f5ede47e287ad546394e668e", null ],
+    [ "CopyWithoutSubIssues", "classNYdb_1_1NIssue_1_1TIssue.html#ae656afa9387346ac123b626187a260a7", null ],
+    [ "GetCode", "classNYdb_1_1NIssue_1_1TIssue.html#a4d0705dca1f03c04ebcf45e6cb60b7f5", null ],
+    [ "GetMessage", "classNYdb_1_1NIssue_1_1TIssue.html#a9e15f2973b7ccc1274d8d07abee1d396", null ],
+    [ "GetSeverity", "classNYdb_1_1NIssue_1_1TIssue.html#adcc94080e8b2bb40297cc375f8e2e5a3", null ],
+    [ "GetSubIssues", "classNYdb_1_1NIssue_1_1TIssue.html#a444d436e4db2963ba2c9f784d12f1fb8", null ],
+    [ "Hash", "classNYdb_1_1NIssue_1_1TIssue.html#a056d3a2e94bea5c6fcb195c8dfdf11d1", null ],
+    [ "MutableMessage", "classNYdb_1_1NIssue_1_1TIssue.html#a24bf82fb1f69b4b72b00a055cceff7b8", null ],
+    [ "operator==", "classNYdb_1_1NIssue_1_1TIssue.html#a13c1d984ddc2dea3c23006809bdef68e", null ],
+    [ "PrintTo", "classNYdb_1_1NIssue_1_1TIssue.html#a5319b9e31a7d959115c23c3cecf1aea8", null ],
+    [ "Range", "classNYdb_1_1NIssue_1_1TIssue.html#a7ddb1bac3d14b0fd81c05647bbf7bca6", null ],
+    [ "SetCode", "classNYdb_1_1NIssue_1_1TIssue.html#a71a4d8e87d44835cff2fd4df569ca2c0", null ],
+    [ "SetMessage", "classNYdb_1_1NIssue_1_1TIssue.html#aae5bf97633cd381d538b36f6fd0bbfb6", null ],
+    [ "ToString", "classNYdb_1_1NIssue_1_1TIssue.html#ab5816535592ded095e43fb8715f9d0ce", null ],
+    [ "EndPosition", "classNYdb_1_1NIssue_1_1TIssue.html#a586c8265566972a47430f6755902c178", null ],
+    [ "IssueCode", "classNYdb_1_1NIssue_1_1TIssue.html#a1e4293205b4d822a669b886eea600ec2", null ],
+    [ "Position", "classNYdb_1_1NIssue_1_1TIssue.html#a45fd0a0365d368dc322c929a293cce59", null ],
+    [ "Severity", "classNYdb_1_1NIssue_1_1TIssue.html#a759a831733b13fb3859d06c0f8960829", null ]
+];

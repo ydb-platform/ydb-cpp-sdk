@@ -1,0 +1,26 @@
+var classNYdb_1_1NIssue_1_1TIssues =
+[
+    [ "TIssues", "classNYdb_1_1NIssue_1_1TIssues.html#a302d0ac2d80cfef76a2d35f3f6c4dc78", null ],
+    [ "TIssues", "classNYdb_1_1NIssue_1_1TIssues.html#aea8ea9071c3a23ae1580e3ce7de1028d", null ],
+    [ "TIssues", "classNYdb_1_1NIssue_1_1TIssues.html#a535fccb89e874cc3e1a44a887fe0194f", null ],
+    [ "TIssues", "classNYdb_1_1NIssue_1_1TIssues.html#a422088acd27a53a9de9627c7829e64cc", null ],
+    [ "TIssues", "classNYdb_1_1NIssue_1_1TIssues.html#ab249d09a2a67b7def24f7a428ae4327f", null ],
+    [ "AddIssue", "classNYdb_1_1NIssue_1_1TIssues.html#ad6aa2f0c17c0b4d5d9c22a789ac0b82b", null ],
+    [ "AddIssues", "classNYdb_1_1NIssue_1_1TIssues.html#a19674816e0838c73c81bbe1a365474af", null ],
+    [ "AddIssues", "classNYdb_1_1NIssue_1_1TIssues.html#aec56cf1ce646a2ee2bf27c57ebe1a905", null ],
+    [ "back", "classNYdb_1_1NIssue_1_1TIssues.html#a10de12d3647c427ff0f285df8423a86f", null ],
+    [ "back", "classNYdb_1_1NIssue_1_1TIssues.html#a4f32ac5a8f681a5d8dddc389f263bc82", null ],
+    [ "begin", "classNYdb_1_1NIssue_1_1TIssues.html#a8c6f89ebe4da180b79c5a2a569d0622c", null ],
+    [ "Clear", "classNYdb_1_1NIssue_1_1TIssues.html#ac5d7968c79e25e9a792f27a456b9cec7", null ],
+    [ "Empty", "classNYdb_1_1NIssue_1_1TIssues.html#a4c435081ca271378435e771e3cdc8f98", null ],
+    [ "end", "classNYdb_1_1NIssue_1_1TIssues.html#a11cba747f75d88ad105f66ac96ea98d7", null ],
+    [ "operator bool", "classNYdb_1_1NIssue_1_1TIssues.html#acb37af8269a8a61ec62ef908fed3483f", null ],
+    [ "operator=", "classNYdb_1_1NIssue_1_1TIssues.html#aec546ce193c93fbc78696228ad319492", null ],
+    [ "operator=", "classNYdb_1_1NIssue_1_1TIssues.html#a0f8670ecf9f5db80d3d27d9c00f82a7f", null ],
+    [ "PrintTo", "classNYdb_1_1NIssue_1_1TIssues.html#ae900c8896755948a02c732efad8fed5d", null ],
+    [ "PrintWithProgramTo", "classNYdb_1_1NIssue_1_1TIssues.html#a802027e10e559ccd272d2465c73601d8", null ],
+    [ "Reserve", "classNYdb_1_1NIssue_1_1TIssues.html#a2441b9f19c4afaf8ffa80fe22be38cea", null ],
+    [ "Size", "classNYdb_1_1NIssue_1_1TIssues.html#a5b5196b7b420943d9bfc8ed3921741f0", null ],
+    [ "ToOneLineString", "classNYdb_1_1NIssue_1_1TIssues.html#ac8d6b44db0342d12b57a1b18e758566b", null ],
+    [ "ToString", "classNYdb_1_1NIssue_1_1TIssues.html#af8f163ce9fd518ea85b77646a07f05de", null ]
+];

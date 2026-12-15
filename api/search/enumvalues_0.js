@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['aborted_0',['aborted',['../namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2ea4e6c860e5da10e31c5fd9cb76ddc2025',1,'NYdb::ABORTED'],['../namespaceNYdb_1_1NQuery.html#a2f3bb7c3a1fa8539f4569f4bf9542b8fa721c28f4c74928cc9e0bb3fef345e408',1,'NYdb::NQuery::Aborted']]],
+  ['aggregated_1',['AGGREGATED',['../namespaceNYdb_1_1NCoordination.html#ab7472d6699cf2beeffc0ea5796f66691a53abf58b95fcf48929216452a4a08f5a',1,'NYdb::NCoordination']]],
+  ['alphanumeric_2',['Alphanumeric',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings.html#a42b875eeb61516327fb53717605aeaacaf47e3bc3b7558713220312ade618a80e',1,'NYdb::NTable::TFulltextIndexSettings']]],
+  ['already_5fexists_3',['ALREADY_EXISTS',['../namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2ea08e6da8e58b2bcd070be3b5274d51eed',1,'NYdb']]],
+  ['alreadyclosed_4',['AlreadyClosed',['../namespaceNYdb_1_1NTopic.html#aadee2f76fbf4a9f94131fb503e3d90f2a1d3591f49dab835d52f91f7c5898708f',1,'NYdb::NTopic']]],
+  ['always_5',['Always',['../namespaceNYdb_1_1NQuery.html#a3c6c2075e6631eef37a1e5393507b393a68eec46437c384d8dad18d5464ebc35c',1,'NYdb::NQuery']]],
+  ['analyze_6',['ANALYZE',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4fa81eb00c49717d3e91b6035a9c92f535e',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['anyaz_7',['AnyAz',['../classNYdb_1_1NTable_1_1TReadReplicasSettings.html#a8f858d694670b96bb3a4733380d2127da06749b9f7420850b07f614f564ec9cae',1,'NYdb::NTable::TReadReplicasSettings']]],
+  ['apachearrow_8',['ApacheArrow',['../namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730caf66b42cbba872e588af0c07742d1e5ac',1,'NYdb::NTable']]],
+  ['applying_9',['applying',['../namespaceNYdb_1_1NTable.html#a16961eee8ebf8a882a7dcc7d3681d9c1a374adb5709d000ab0d6fb1532aef9692',1,'NYdb::NTable::Applying'],['../namespaceNYdb_1_1NTable.html#a467fb43bb4e688c99d6fc3cc59ec79e4a374adb5709d000ab0d6fb1532aef9692',1,'NYdb::NTable::Applying']]],
+  ['arrow_10',['Arrow',['../classNYdb_1_1TResultSet.html#a27de74c7f376b29f966eceb57c66d0b5a0f4e1aaabd074689b7d3ead824d1ee8e',1,'NYdb::TResultSet']]],
+  ['async_11',['Async',['../namespaceNYdb.html#ac6647e1af491d5cf7f944d6c84ae311fa24aa4117da86c41684ad25742832dfa6',1,'NYdb']]],
+  ['attached_12',['ATTACHED',['../namespaceNYdb_1_1NCoordination.html#af68cdaca65e02c65b288c02892ebdb0cad2a3b18bc12339a609d6b9f8708ee281',1,'NYdb::NCoordination']]],
+  ['attaching_13',['ATTACHING',['../namespaceNYdb_1_1NCoordination.html#abcf50df7541ef131ff0fb0c81be63a3ca97565714cb9eaee1c39e520ad52c7d07',1,'NYdb::NCoordination']]],
+  ['auto_14',['Auto',['../namespaceNYdb_1_1NImport.html#a2049d740ecef5ed4b7045c97a32e3114a06b9281e396db002010bde1de57262eb',1,'NYdb::NImport']]],
+  ['autosplit_15',['AutoSplit',['../namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab65b80fa916a56a54ff3357a2f5cc8f7',1,'NYdb::NTable']]],
+  ['autosplitmerge_16',['AutoSplitMerge',['../namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853a3d3718e8ba563c937e0d9e5d96510738',1,'NYdb::NTable']]],
+  ['available_17',['AVAILABLE',['../structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient_1_1TClusterInfo.html#a81b0039ec65a47c1719288ed47090677a1588118736b5ecdb1ac20c16428d8ea7',1,'NYdb::NFederatedTopic::TFederatedTopicClient::TClusterInfo']]]
+];

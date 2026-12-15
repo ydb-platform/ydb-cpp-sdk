@@ -1,0 +1,25 @@
+var structNYdb_1_1NImport_1_1TImportFromFsSettings =
+[
+    [ "TItem", "structNYdb_1_1NImport_1_1TImportFromFsSettings_1_1TItem.html", "structNYdb_1_1NImport_1_1TImportFromFsSettings_1_1TItem" ],
+    [ "TSelf", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#aed6a41d171926785f8d6f4f307bbe3ea", null ],
+    [ "AppendExcludeRegexp", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a1579558f46c5ac734f89cfe6b15ab4d1", null ],
+    [ "AppendItem", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a0dbe5fe51862eda1c8036ce54ec98467", null ],
+    [ "BasePath", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a05c355ae7666f38fb236d5f00bc02c3d", null ],
+    [ "Description", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a563cf9fb69cb0a559c9afe1380ba30d7", null ],
+    [ "DestinationPath", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a65e717adebc30d7c60980c7d52b0d7c2", null ],
+    [ "IndexPopulationMode", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#addb2f47e8b356053c251e3ee2187a233", null ],
+    [ "NoACL", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#ac27f63a3fd0ca35c9336dce94998d7f4", null ],
+    [ "NumberOfRetries", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#afbe22c97cfab24483220c609fcb58ea8", null ],
+    [ "SkipChecksumValidation", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a3f30c0678747889aaee89b65f310a70e", null ],
+    [ "SymmetricKey", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a4fe6d32832fa7a3a7abe6d85473feb0d", null ],
+    [ "BasePath_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a61492291deeac169a7dc60c1557fc134", null ],
+    [ "Description_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a088a41b1710493136ff799f72adc5f37", null ],
+    [ "DestinationPath_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a4c661db3bc59d41ac0d41a10e5ba0ddb", null ],
+    [ "ExcludeRegexp_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a456d90be28a8f0e585810e38dad586bb", null ],
+    [ "IndexPopulationMode_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#ad02629c63341b888352ca623ec9a0abe", null ],
+    [ "Item_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a2ecc5db0d8efc8a6412fb93446991905", null ],
+    [ "NoACL_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a1adef0bd32e991d64cfb8e52606def21", null ],
+    [ "NumberOfRetries_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a7e26acfb75f394a0aaab04a2cf3c451f", null ],
+    [ "SkipChecksumValidation_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#a25c2794f1703902a6919b8f4e08f038e", null ],
+    [ "SymmetricKey_", "structNYdb_1_1NImport_1_1TImportFromFsSettings.html#aa14d6d0278d075f39bac3d57877675b6", null ]
+];

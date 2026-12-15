@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['oauthtoken_0',['OAuthToken',['../structNYdb_1_1TIamOAuth.html#a0aec815949e7f128366b4b957b7668ee',1,'NYdb::TIamOAuth']]],
+  ['offset_1',['offset',['../structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a78929f3c7bf70525ee630cb5acb409cd',1,'NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::TMessageInformation::Offset'],['../structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TWriteAck_1_1TWrittenMessageDetails.html#a9e8c7f70ba22962125c73b4e449ecbfa',1,'NYdb::NTopic::TWriteSessionEvent::TWriteAck::TWrittenMessageDetails::Offset']]],
+  ['offsetdelta_2',['OffsetDelta',['../structNYdb_1_1NTopic_1_1TDecompressedMessageMeta.html#ac7d98e453e8260359880eb0bd33f20ee',1,'NYdb::NTopic::TDecompressedMessageMeta']]],
+  ['oid_3',['Oid',['../structNYdb_1_1TPgType.html#aafec09eddf291b980bab4bac2639e1df',1,'NYdb::TPgType']]],
+  ['onaccepted_5f_4',['OnAccepted_',['../structNYdb_1_1NCoordination_1_1TAcquireSemaphoreSettings.html#a8e1132adeac1ca70d7fb8d98fc256094',1,'NYdb::NCoordination::TAcquireSemaphoreSettings']]],
+  ['onchanged_5f_5',['OnChanged_',['../structNYdb_1_1NCoordination_1_1TDescribeSemaphoreSettings.html#a9fbbfdfa3a4ec7bf1ef57111a1774f54',1,'NYdb::NCoordination::TDescribeSemaphoreSettings']]],
+  ['ondemand_5f_6',['OnDemand_',['../structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a644a7593b9f0c78778632de4fc7d689f',1,'NYdb::NRateLimiter::TMeteringConfig']]],
+  ['onlinesettings_5f_7',['OnlineSettings_',['../structNYdb_1_1NQuery_1_1TTxSettings.html#a20ebc131771437a55c37d6ce8302c767',1,'NYdb::NQuery::TTxSettings']]],
+  ['onstatechanged_5f_8',['OnStateChanged_',['../structNYdb_1_1NCoordination_1_1TSessionSettings.html#a279c0c71b857f09f32969bad92b76c43',1,'NYdb::NCoordination::TSessionSettings']]],
+  ['onstopped_5f_9',['OnStopped_',['../structNYdb_1_1NCoordination_1_1TSessionSettings.html#a4e8d5a9334315fff0ca1341597dba100',1,'NYdb::NCoordination::TSessionSettings']]],
+  ['operationtimeout_5f_10',['OperationTimeout_',['../structNYdb_1_1TOperationRequestSettings.html#a7ee4ac2ef81037c0b474ca0bbe00c716',1,'NYdb::TOperationRequestSettings']]],
+  ['ordered_5f_11',['Ordered_',['../structNYdb_1_1NTable_1_1TReadTableSettings.html#afb1d3c2e91e3a6c977c836f77408190c',1,'NYdb::NTable::TReadTableSettings']]],
+  ['originalsize_12',['OriginalSize',['../structNYdb_1_1NTopic_1_1TWriteMessage.html#a07a9882dde219d1d2ab9fab13e170acb',1,'NYdb::NTopic::TWriteMessage']]],
+  ['otel_5ftrace_5fheader_13',['OTEL_TRACE_HEADER',['../namespaceNYdb.html#abbceca11172f6bf1c810eab8cf207bdb',1,'NYdb']]],
+  ['outputchunkmaxsize_5f_14',['OutputChunkMaxSize_',['../structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#ad541c9fc21ec0351c6304cc6b8197f42',1,'NYdb::NQuery::TExecuteQuerySettings']]],
+  ['overlapclusters_15',['OverlapClusters',['../structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#aa5f3df3f09f7473737d5e33f8ca3322f',1,'NYdb::NTable::TKMeansTreeSettings']]],
+  ['overlapratio_16',['OverlapRatio',['../structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#a3bbec08dc78256631af29fa059b84c08',1,'NYdb::NTable::TKMeansTreeSettings']]],
+  ['overshoot_5f_17',['Overshoot_',['../structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a92c96e57768326bbd9e1c6fc055eb339',1,'NYdb::NRateLimiter::TMeteringConfig']]],
+  ['overshootcoefficient_5f_18',['OvershootCoefficient_',['../structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a0d9e781eb48cec7612c9124548ad4a68',1,'NYdb::NRateLimiter::TMeteringConfig']]],
+  ['owner_19',['Owner',['../structNYdb_1_1NScheme_1_1TSchemeEntry.html#a0ff317da1be77c2fa3a03655b49649d4',1,'NYdb::NScheme::TSchemeEntry']]]
+];

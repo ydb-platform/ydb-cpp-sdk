@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['kafka_5fbatch_0',['KAFKA_BATCH',['../namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a49fcb237f4f900b0ccf368807f642c66',1,'NYdb::NTopic']]],
+  ['kafkahash_1',['KafkaHash',['../structNYdb_1_1NTopic_1_1TProducerSettings.html#a243a55085830363822592a1a6d78f870aa192628780c8c16526d023cd04b885ed',1,'NYdb::NTopic::TProducerSettings']]],
+  ['kdefaultflushinterval_2',['kDefaultFlushInterval',['../namespaceNYdb_1_1NObservability.html#af0e4c2c0b5508e31671a336d33f80737',1,'NYdb::NObservability']]],
+  ['kdefaulthistogramreservesamples_3',['kDefaultHistogramReserveSamples',['../namespaceNYdb_1_1NObservability.html#a89a2813064cd874b56887d2766f34de2',1,'NYdb::NObservability']]],
+  ['kdefaultthreadpendinglimit_4',['kDefaultThreadPendingLimit',['../namespaceNYdb_1_1NObservability.html#af22f29b6f31b708e21e2a7056b80ac53',1,'NYdb::NObservability']]],
+  ['kdefaultthreadpendingthreshold_5',['kDefaultThreadPendingThreshold',['../namespaceNYdb_1_1NObservability.html#a48d09a3a16e2399a88a55315e5945506',1,'NYdb::NObservability']]],
+  ['keepalive_6',['KeepAlive',['../classNYdb_1_1NTable_1_1TSession.html#a6d2959ba7db2c2a3911e27aa5f2dbee5',1,'NYdb::NTable::TSession']]],
+  ['keepaliveidlethreshold_7',['KeepAliveIdleThreshold',['../structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a9fdd8a8c954f89cd68c1dd967ee20801',1,'NYdb::NTable::TSessionPoolSettings']]],
+  ['keepaliveidlethreshold_5f_8',['KeepAliveIdleThreshold_',['../structNYdb_1_1NTable_1_1TSessionPoolSettings.html#af6b65faf36ba441ef59247ff2443d8e5',1,'NYdb::NTable::TSessionPoolSettings']]],
+  ['keepdataquerytext_9',['KeepDataQueryText',['../structNYdb_1_1NTable_1_1TClientSettings.html#ad6992289f805b48b2b96bcd3837f17a9',1,'NYdb::NTable::TClientSettings']]],
+  ['keepdataquerytext_5f_10',['KeepDataQueryText_',['../structNYdb_1_1NTable_1_1TClientSettings.html#a87187a764d783f30679785a68ef9f700',1,'NYdb::NTable::TClientSettings']]],
+  ['keepinmemory_11',['KeepInMemory',['../structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a4f32e7cfbf58e3c9ae36e9519a4266ab',1,'NYdb::NTable::TColumnFamilyPolicy']]],
+  ['keepinmemory_5f_12',['KeepInMemory_',['../structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#adcb836b61ac510df268d3351fd8fba66',1,'NYdb::NTable::TColumnFamilyPolicy']]],
+  ['keepinquerycache_13',['KeepInQueryCache',['../structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#a17d4366b052d0535f3ca0375888d8d35',1,'NYdb::NTable::TExecDataQuerySettings']]],
+  ['keepinquerycache_5f_14',['KeepInQueryCache_',['../structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#a9482fabdec1bdac0d2896ebfab7ee633',1,'NYdb::NTable::TExecDataQuerySettings']]],
+  ['keepmessagesorder_15',['KeepMessagesOrder',['../structNYdb_1_1NTopic_1_1TConsumerSettings.html#a3ab75787dc9174258a0fc6f4fd112ea4',1,'NYdb::NTopic::TConsumerSettings']]],
+  ['keepmessagesorder_5f_16',['KeepMessagesOrder_',['../structNYdb_1_1NTopic_1_1TConsumerSettings.html#a118330e7cab5863a7529bb2d4ed09a80',1,'NYdb::NTopic::TConsumerSettings']]],
+  ['key_17',['Key',['../structNKikimr_1_1V3_1_1NOperationId_1_1TOperationId_1_1TData.html#a71008349add464934f460d1a395d2339',1,'NKikimr::V3::NOperationId::TOperationId::TData']]],
+  ['keyid_18',['keyid',['../structNYdb_1_1TJwtTokenSourceParams.html#ab7cd0c5c4074f8d70e39278f4e3f02ac',1,'NYdb::TJwtTokenSourceParams::KeyId()'],['../structNYdb_1_1TJwtParams.html#a169b0253aea598ddc50a22c20bb440cd',1,'NYdb::TJwtParams::KeyId']]],
+  ['keyid_5f_19',['KeyId_',['../structNYdb_1_1TJwtTokenSourceParams.html#a0f1fcbfd92b7711605bfe76290467651',1,'NYdb::TJwtTokenSourceParams']]],
+  ['keysonly_20',['KeysOnly',['../namespaceNYdb_1_1NTable.html#ab666e84fc66cc825489954ffd2102ddda74b537b80af7c4bc9406ae31f1f67dd7',1,'NYdb::NTable']]],
+  ['keyword_21',['keyword',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings.html#a42b875eeb61516327fb53717605aeaaca220f3d3750583b9db48568a0b5b9a5f1',1,'NYdb::NTable::TFulltextIndexSettings::Keyword'],['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#a9a1167ac0c3a3ee97ec3c077034ea23c',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers::Keyword()']]],
+  ['kind_5f_22',['Kind_',['../structNYdb_1_1TPgValue.html#a721146126170051afddf17768feb5f64',1,'NYdb::TPgValue']]]
+];

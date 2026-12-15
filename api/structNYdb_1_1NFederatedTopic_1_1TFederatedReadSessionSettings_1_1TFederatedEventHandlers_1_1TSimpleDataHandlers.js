@@ -1,0 +1,6 @@
+var structNYdb_1_1NFederatedTopic_1_1TFederatedReadSessionSettings_1_1TFederatedEventHandlers_1_1TSimpleDataHandlers =
+[
+    [ "CommitDataAfterProcessing", "structNYdb_1_1NFederatedTopic_1_1TFederatedReadSessionSettings_1_1TFederatedEventHandlers_1_1TSimpleDataHandlers.html#a310dc0b7977404346e0ebc60145ddfc4", null ],
+    [ "DataHandler", "structNYdb_1_1NFederatedTopic_1_1TFederatedReadSessionSettings_1_1TFederatedEventHandlers_1_1TSimpleDataHandlers.html#a0d5ce671b71dd62ffae335a272a9c20b", null ],
+    [ "GracefulStopAfterCommit", "structNYdb_1_1NFederatedTopic_1_1TFederatedReadSessionSettings_1_1TFederatedEventHandlers_1_1TSimpleDataHandlers.html#a7b4885f6b73688c429307ef007e28060", null ]
+];

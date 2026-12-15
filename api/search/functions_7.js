@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['handlersexecutor_0',['handlersexecutor',['../structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a27bac26d6bcbbd61389c830de7ea8c48',1,'NYdb::NTopic::TReadSessionSettings::TEventHandlers::HandlersExecutor()'],['../structNYdb_1_1NTopic_1_1TWriteSessionSettings_1_1TEventHandlers.html#a0ba7830bc96b587e55ff16c94ccfffce',1,'NYdb::NTopic::TWriteSessionSettings::TEventHandlers::HandlersExecutor()'],['../structNYdb_1_1NFederatedTopic_1_1TFederatedReadSessionSettings_1_1TFederatedEventHandlers.html#aa2affd8868e080824c48dabeca8c48a1',1,'NYdb::NFederatedTopic::TFederatedReadSessionSettings::TFederatedEventHandlers::HandlersExecutor()']]],
+  ['hascompressedmessages_1',['hascompressedmessages',['../structNYdb_1_1NFederatedTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent.html#a852235a4d2151f0a0b58f7f4addf954b',1,'NYdb::NFederatedTopic::TReadSessionEvent::TDataReceivedEvent::HasCompressedMessages()'],['../structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent.html#a8e76664e94cb88c1379e1857bb674d5b',1,'NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::HasCompressedMessages()']]],
+  ['hasdiagnostics_2',['HasDiagnostics',['../classNYdb_1_1NTable_1_1TScanQueryPart.html#afa74f7adebb720af9e6f95add1cedf33',1,'NYdb::NTable::TScanQueryPart']]],
+  ['hasexception_3',['HasException',['../structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessage.html#a42f6bd03815981240cbea7d0c55e64af',1,'NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::TMessage']]],
+  ['hash_4',['Hash',['../classNYdb_1_1NIssue_1_1TIssue.html#a056d3a2e94bea5c6fcb195c8dfdf11d1',1,'NYdb::NIssue::TIssue']]],
+  ['hasmetadata_5',['HasMetadata',['../classNYdb_1_1TOperation.html#a2eff2c7cdb6c790b091fab5a8dfe60a0',1,'NYdb::TOperation']]],
+  ['hasnodename_6',['HasNodeName',['../classNYdb_1_1NDiscovery_1_1TNodeRegistrationResult.html#ae5956dcd737717080f6afeb86ba4c334',1,'NYdb::NDiscovery::TNodeRegistrationResult']]],
+  ['hasnullcounters_7',['HasNullCounters',['../namespaceNYdb_1_1NTopic.html#a34ed057bbd947b82809f05c09954fbc5',1,'NYdb::NTopic']]],
+  ['hasquerystats_8',['HasQueryStats',['../classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7',1,'NYdb::NTable::TScanQueryPart']]],
+  ['hasresultset_9',['hasresultset',['../classNYdb_1_1NQuery_1_1TExecuteQueryPart.html#a9c95c241717847c4c7ccbf41c8aa5775',1,'NYdb::NQuery::TExecuteQueryPart::HasResultSet()'],['../classNYdb_1_1NQuery_1_1TFetchScriptResultsResult.html#ae4e5e0ab651276ff490d433da0068641',1,'NYdb::NQuery::TFetchScriptResultsResult::HasResultSet()'],['../classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781',1,'NYdb::NTable::TScanQueryPart::HasResultSet()']]],
+  ['hasscopepathid_10',['HasScopePathId',['../classNYdb_1_1NDiscovery_1_1TNodeRegistrationResult.html#a12b52b6c16cfae9afb8545b4bbed6b2e',1,'NYdb::NDiscovery::TNodeRegistrationResult']]],
+  ['hasscopetabletid_11',['HasScopeTabletId',['../classNYdb_1_1NDiscovery_1_1TNodeRegistrationResult.html#a63bcbebe607c29c9e61cd22d01924585',1,'NYdb::NDiscovery::TNodeRegistrationResult']]],
+  ['hasstats_12',['HasStats',['../classNYdb_1_1NQuery_1_1TExecuteQueryPart.html#a92680cccd15fdbd4f339032bf0d80148',1,'NYdb::NQuery::TExecuteQueryPart']]],
+  ['hastx_13',['HasTx',['../classNYdb_1_1NQuery_1_1TTxControl.html#ad8c99160df075eb0c4b09643534d4c8d',1,'NYdb::NQuery::TTxControl']]],
+  ['hastypeinfo_14',['HasTypeInfo',['../classNYdb_1_1TParamsBuilder.html#a8253cc45dcccf356b0b77dec5fddc635',1,'NYdb::TParamsBuilder']]],
+  ['hasvalue_15',['HasValue',['../structNYdb_1_1NIssue_1_1TPosition.html#a12575582b494ba7f741ac4d0cc505a98',1,'NYdb::NIssue::TPosition']]],
+  ['hasvirtualtimestamp_16',['HasVirtualTimestamp',['../classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb',1,'NYdb::NTable::TScanQueryPart']]],
+  ['header_17',['Header',['../structNYdb_1_1TRequestSettings.html#a6663181783232ac4a57f004d451ac4b7',1,'NYdb::TRequestSettings']]],
+  ['histogram_18',['Histogram',['../classNYdb_1_1NMetrics_1_1IMetricRegistry.html#a1331650372eecabb08cea7514c629a7d',1,'NYdb::NMetrics::IMetricRegistry']]],
+  ['host_19',['host',['../structNYdb_1_1NDiscovery_1_1TNodeRegistrationSettings.html#a64b49eddadda5c0698533f3ac6b35266',1,'NYdb::NDiscovery::TNodeRegistrationSettings::Host()'],['../structNYdb_1_1NExport_1_1TExportToYtSettings.html#acf56cdadae63c61bd7fe1b88a7459fd0',1,'NYdb::NExport::TExportToYtSettings::Host()']]]
+];

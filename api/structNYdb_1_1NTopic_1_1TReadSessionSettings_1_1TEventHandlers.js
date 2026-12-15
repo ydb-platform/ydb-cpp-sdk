@@ -1,0 +1,27 @@
+var structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers =
+[
+    [ "TSelf", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#af0613e5e643a2cdb808cbaa1ad85d1d1", null ],
+    [ "CommitOffsetAcknowledgementHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a3c84767036f016557963db1a788ce125", null ],
+    [ "CommonHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#ad471b7e1a7b19a364f05b0c0f5253bf1", null ],
+    [ "DataReceivedHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a66d66ce239c80a66181311c87c490a56", null ],
+    [ "EndPartitionSessionHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a7fd0022b2b3f8b137bd383c0a7c5acae", null ],
+    [ "HandlersExecutor", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a27bac26d6bcbbd61389c830de7ea8c48", null ],
+    [ "MaxMessagesBytes", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a606e88f76a6142f52c1ba0315a685c1d", null ],
+    [ "PartitionSessionClosedHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#ae3ffb954549f83e3ccdaaae4aa145dfd", null ],
+    [ "PartitionSessionStatusHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a526aa8a6e98154ab2bb2ceee8b4484f8", null ],
+    [ "SessionClosedHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a0f3f292c43020c2ddc1e7fe8db8fa663", null ],
+    [ "SimpleDataHandlers", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a7b2f24c32e44ab4e8ce193643d1ad598", null ],
+    [ "StartPartitionSessionHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a6a2b39ebb5e5704ed2d3ce1842559a6d", null ],
+    [ "StopPartitionSessionHandler", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a75133fbeda5c9a8e669f3662ca46f539", null ],
+    [ "CommitOffsetAcknowledgementHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a8062e349beaa2bb364f66576aa14aa32", null ],
+    [ "CommonHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a3d5df45eb3d3a5c4027b7831735bc90f", null ],
+    [ "DataReceivedHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a186f59276c4dcc988078e9d4ded0ae71", null ],
+    [ "EndPartitionSessionHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#ad5ff736427123ebddaebf8d2234d712d", null ],
+    [ "HandlersExecutor_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a698688f476d89db8be4aeb8db12de5fc", null ],
+    [ "MaxMessagesBytes_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a4b829d1394016b8c54d909b33135ca8d", null ],
+    [ "PartitionSessionClosedHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#ae04bb0313a3d9f2d94327a45e52a5a2d", null ],
+    [ "PartitionSessionStatusHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a3c608b6b841b04a39e899b559eef1636", null ],
+    [ "SessionClosedHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#adf1d2dd1829a6bad096f905840ebdd59", null ],
+    [ "StartPartitionSessionHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#aaf1585b0dac953833be6e4421b89ba35", null ],
+    [ "StopPartitionSessionHandler_", "structNYdb_1_1NTopic_1_1TReadSessionSettings_1_1TEventHandlers.html#a96a6cca4b51b647ddfd9abb9ff86211e", null ]
+];

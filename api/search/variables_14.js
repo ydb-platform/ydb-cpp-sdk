@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['uncertainratio_5f_0',['UncertainRatio_',['../structNYdb_1_1NRetry_1_1TBackoffSettings.html#a6dbcf0eb1e1e2aaa1e5c1c4927e56340',1,'NYdb::NRetry::TBackoffSettings']]],
+  ['uncompressedbytesinflightusagebytime_1',['uncompressedbytesinflightusagebytime',['../structNYdb_1_1NTopic_1_1TWriterCounters.html#a4c2cf1eefe9b734c4c8ed4303073873b',1,'NYdb::NTopic::TWriterCounters::UncompressedBytesInflightUsageByTime'],['../structNYdb_1_1NTopic_1_1TReaderCounters.html#a09858e24c920efc4a14b830a1e1ec40e',1,'NYdb::NTopic::TReaderCounters::UncompressedBytesInflightUsageByTime']]],
+  ['uncompressedsize_2',['UncompressedSize',['../structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a13a4b956171a9ddcdaeb9c894c796828',1,'NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::TMessageInformation']]],
+  ['unexpected_5ferror_3',['UNEXPECTED_ERROR',['../namespaceNYdb_1_1NIssue.html#adc13196f316dc643deaa696793b101fc',1,'NYdb::NIssue']]],
+  ['uniformpartitions_5f_4',['UniformPartitions_',['../structNYdb_1_1NTable_1_1TPartitioningPolicy.html#afbad6246775955606e85e26e0e4c8869',1,'NYdb::NTable::TPartitioningPolicy']]],
+  ['unit_5',['Unit',['../structNYdb_1_1NDiscovery_1_1TNodeLocation.html#ae8b8989f9303740ea40c9b4d03f80631',1,'NYdb::NDiscovery::TNodeLocation']]],
+  ['uputilizationpercent_5f_6',['UpUtilizationPercent_',['../structNYdb_1_1NTopic_1_1TAlterAutoPartitioningSettings.html#a6159741ed5e90f0bbae88791314dc34d',1,'NYdb::NTopic::TAlterAutoPartitioningSettings']]],
+  ['useclienttimeoutforoperation_5f_7',['UseClientTimeoutForOperation_',['../structNYdb_1_1TOperationRequestSettings.html#a9f249acac88f10b0e87081e5f4217445',1,'NYdb::TOperationRequestSettings']]],
+  ['usedeferredsessioncreation_5f_8',['UseDeferredSessionCreation_',['../structNYdb_1_1NQuery_1_1TSessionPoolSettings.html#a7ac5c38de2211fc6687bb2f2f639e8bc',1,'NYdb::NQuery::TSessionPoolSettings']]],
+  ['usefilteredgengram_9',['UseFilterEdgeNgram',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#ae57beebdf338b1bdd78d5949c5aeb76e',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefilterlength_10',['UseFilterLength',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#a84de7eef962c7fd128a8711fd6b60f76',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefilterlowercase_11',['UseFilterLowercase',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#a7fbb88a5347810aeae8310e842707aa6',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefilterngram_12',['UseFilterNgram',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#adfa7fc192fabe56dc06b555240bb17fa',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefiltersnowball_13',['UseFilterSnowball',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#a58420a39346c5cefabc25c095bfdd78d',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefilterstopwords_14',['UseFilterStopwords',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#ae46c38e62e178837d5529b9b18e41733',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usefiltersuperlemmer_15',['UseFilterSuperLemmer',['../structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#a4eab48a9826db21199de2d66e51c11cf',1,'NYdb::NTable::TFulltextIndexSettings::TAnalyzers']]],
+  ['usequerycache_5f_16',['UseQueryCache_',['../structNYdb_1_1NTable_1_1TClientSettings.html#a2e6e99b61a17a84ec74e97df2998faf7',1,'NYdb::NTable::TClientSettings']]],
+  ['user_17',['User',['../structNYdb_1_1TLoginCredentialsParams.html#a39dfb9f3da0531304b3817a574e1ae27',1,'NYdb::TLoginCredentialsParams']]],
+  ['usercode_18',['UserCode',['../structNYdb_1_1NOidc_1_1TDeviceAuthInfo.html#a8338d29ceb3460eb36cbda2e9817aaff',1,'NYdb::NOidc::TDeviceAuthInfo']]],
+  ['usesnapshot_5f_19',['UseSnapshot_',['../structNYdb_1_1NTable_1_1TReadTableSettings.html#a39b29f408aa7b5d0fe365ee80c84718d',1,'NYdb::NTable::TReadTableSettings']]],
+  ['usetypev3_5f_20',['UseTypeV3_',['../structNYdb_1_1NExport_1_1TExportToYtSettings.html#a127a7b2d7c98c8be7dc179ac1570ba73',1,'NYdb::NExport::TExportToYtSettings']]],
+  ['usevirtualaddressing_5f_21',['UseVirtualAddressing_',['../structNYdb_1_1TS3Settings.html#a7f1fc2078210801cf7c4e794f6c6a836',1,'NYdb::TS3Settings']]]
+];

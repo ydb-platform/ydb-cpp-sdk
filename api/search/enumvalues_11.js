@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['raw_0',['RAW',['../namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a633d6abff0a3fc22404347728d195059',1,'NYdb::NTopic']]],
+  ['read_5fonly_1',['READ_ONLY',['../structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient_1_1TClusterInfo.html#a81b0039ec65a47c1719288ed47090677a47c7e7cb36a953a8c47e02000036bb44',1,'NYdb::NFederatedTopic::TFederatedTopicClient::TClusterInfo']]],
+  ['ready_2',['Ready',['../namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7ae7d31fc0602fb2ede144d18cdffd816b',1,'NYdb::NTable']]],
+  ['reassign_5ftablets_3',['REASSIGN_TABLETS',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4fa2786fea3769c368b8f309cd18ce86b19',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['red_4',['RED',['../namespaceNYdb_1_1NMonitoring.html#acf91947fe459b2d50d6d5b27c896f770aa2d9547b5d3dd9f05984475f7c926da0',1,'NYdb::NMonitoring']]],
+  ['reduced_5fredundancy_5',['REDUCED_REDUNDANCY',['../structNYdb_1_1NExport_1_1TExportToS3Settings.html#a42b6dc47310c1f8fbc8946e71da63549aeb9e54c26bb2621a28e0b5a5c381f2c5',1,'NYdb::NExport::TExportToS3Settings']]],
+  ['regular_6',['Regular',['../namespaceNYdb_1_1NTable.html#a3d60a000aeb4561c9386b68efa64e484ad2203cb1237cb6460cbad94564e39345',1,'NYdb::NTable']]],
+  ['rejected_7',['Rejected',['../namespaceNYdb_1_1NTable.html#a16961eee8ebf8a882a7dcc7d3681d9c1ad37b1f6c0512e2118cee17fea015b699',1,'NYdb::NTable']]],
+  ['rejection_8',['Rejection',['../namespaceNYdb_1_1NTable.html#a16961eee8ebf8a882a7dcc7d3681d9c1aaf7ef717dc1ce4677e04b5605b132240',1,'NYdb::NTable']]],
+  ['relaxed_5fmode_9',['RELAXED_MODE',['../namespaceNYdb_1_1NCoordination.html#a1afe34333b98582f86f5959a642f5953a757f0edc62c3d00cf1dfad040496cd8d',1,'NYdb::NCoordination']]],
+  ['replicated_5fbucket_10',['REPLICATED_BUCKET',['../classNYdb_1_1NRateLimiter_1_1TLeafBehavior.html#a9a05fae474a3387113faccf1d25932a5ac828bbc0b07d53939b563ef88c31df82',1,'NYdb::NRateLimiter::TLeafBehavior']]],
+  ['replication_11',['Replication',['../namespaceNYdb_1_1NScheme.html#a936ca9f59ecb36ada1442892a0f1e94aa8c340dc334134096f68b880b42a8692c',1,'NYdb::NScheme']]],
+  ['requestunits_12',['RequestUnits',['../namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50ac32c71ef4560c6b47235222d3d271859',1,'NYdb::NTopic']]],
+  ['reservedcapacity_13',['ReservedCapacity',['../namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf',1,'NYdb::NTopic']]],
+  ['resourcepool_14',['ResourcePool',['../namespaceNYdb_1_1NScheme.html#a936ca9f59ecb36ada1442892a0f1e94aa3f0d3a2f2c81bc10e505a7e72b85f581',1,'NYdb::NScheme']]],
+  ['restore_15',['RESTORE',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4fa7d9628407a3240a3f317662f20b2f68e',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['revoke_16',['Revoke',['../namespaceNYdb_1_1NScheme.html#abc85853bc4a3ecaaa350dbea61af4402a21313f76b111bc0df501bf89fc96ba46',1,'NYdb::NScheme']]],
+  ['row_17',['Row',['../namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735aa70367aa7cb74e510f4f9413ccf059d3',1,'NYdb::NTable']]],
+  ['rtmrvolume_18',['RtmrVolume',['../namespaceNYdb_1_1NScheme.html#a936ca9f59ecb36ada1442892a0f1e94aa1beefb4e32167903109c6f09a355ea15',1,'NYdb::NScheme']]],
+  ['running_19',['Running',['../namespaceNYdb_1_1NQuery.html#a2f3bb7c3a1fa8539f4569f4bf9542b8fa5bda814c4aedb126839228f1a3d92f09',1,'NYdb::NQuery']]]
+];
