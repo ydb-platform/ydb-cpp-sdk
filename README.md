@@ -1,6 +1,7 @@
 # YDB C++ SDK: driver for [YDB](https://github.com/ydb-platform/ydb)
 
 [![Codecov](https://codecov.io/gh/ydb-platform/ydb-cpp-sdk/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ydb-platform/ydb-cpp-sdk)
+[![Documentation](https://img.shields.io/badge/docs-API%20reference-blue)](https://ydb-platform.github.io/ydb-cpp-sdk/api/)
 
 See the [ODBC driver guide](odbc/README.md) for packages, build instructions, and examples.
 
