@@ -42,6 +42,7 @@ jobs:
           test -s classNDiscoveryMutator_1_1TDiscoveryMutator.html
           test -s classNSolomonStatExtension_1_1TMetricRegistryConnector.html
           test -s classNKikimr_1_1NOperationId_1_1TOperationId.html
+          test -s doxygen-awesome-LICENSE.txt
           for css in doxygen-awesome.css doxygen-awesome-sidebar-only.css api.css; do
             test -s "$css"
             grep -Fq "href=\"$css\"" index.html

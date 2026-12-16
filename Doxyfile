@@ -29,8 +29,9 @@ GENERATE_TREEVIEW      = YES
 HAVE_DOT               = NO
 QUIET                  = YES
 
-# Doxygen Awesome v2.5.0 (https://github.com/jothepro/doxygen-awesome-css)
+# Theme files are cached by scripts/build_doxygen.py.
 HTML_COLORSTYLE        = LIGHT
-HTML_EXTRA_STYLESHEET  = docs/doxygen-awesome/doxygen-awesome.css \
-                         docs/doxygen-awesome/doxygen-awesome-sidebar-only.css \
+HTML_EXTRA_STYLESHEET  = build-doxygen/doxygen-awesome/doxygen-awesome.css \
+                         build-doxygen/doxygen-awesome/doxygen-awesome-sidebar-only.css \
                          docs/api.css
+HTML_EXTRA_FILES       = build-doxygen/doxygen-awesome/doxygen-awesome-LICENSE.txt

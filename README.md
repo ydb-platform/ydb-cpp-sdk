@@ -14,7 +14,9 @@ for the return value.
 
 With Doxygen, `awk`, and Python 3 installed, run
 `python3 scripts/build_doxygen.py` from the repository root
-and open `build-doxygen/html/index.html`.
+and open `build-doxygen/html/index.html`. The first build downloads and caches
+the [Doxygen Awesome](https://github.com/jothepro/doxygen-awesome-css) stylesheets
+and license. The generated reference works offline.
 
 ## Building YDB C++ SDK from sources
 
