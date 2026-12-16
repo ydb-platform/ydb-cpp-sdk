@@ -13,5 +13,11 @@
         if (!depth) sub(/[}]/, "")
     }
     in_ydb = /^namespace NYdb [{]$/
+    # Doxygen 1.9 carries IExtension's private access into NSdkStats.
+    if (/^class IExtension [{]$/) extension = 1
+    if (extension && /^};$/) {
+        $0 = "public: };"
+        extension = 0
+    }
     print
 }

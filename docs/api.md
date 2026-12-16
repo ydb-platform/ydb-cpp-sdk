@@ -1,11 +1,21 @@
 # YDB C++ SDK API reference
 
-Start with NYdb::TDriverConfig to configure a connection and NYdb::TDriver
-to share it across clients.
+Configure a connection with NYdb::TDriverConfig. Create one NYdb::TDriver
+and share it across clients.
 
-- Use NYdb::NQuery::TQueryClient to execute queries and scripts.
-- Use NYdb::NTable::TTableClient to create and manage tables.
-- Use NYdb::NTopic::TTopicClient to read and write topic messages.
+## Choose a client
 
-See the [SDK examples](https://github.com/ydb-platform/ydb-cpp-sdk/tree/main/examples)
+| Task | Client |
+| --- | --- |
+| Execute queries and scripts | NYdb::NQuery::TQueryClient |
+| Create and manage tables | NYdb::NTable::TTableClient |
+| Read and write topic messages | NYdb::NTopic::TTopicClient |
+
+## Handle errors
+
+Check NYdb::TStatus::IsSuccess() after an operation. If it fails, use
+NYdb::TStatus::GetStatus() for the status code and NYdb::TStatus::GetIssues()
+for diagnostic messages.
+
+Browse the [SDK examples](https://github.com/ydb-platform/ydb-cpp-sdk/tree/main/examples)
 for complete programs.

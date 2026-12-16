@@ -28,3 +28,9 @@ GENERATE_LATEX         = NO
 GENERATE_TREEVIEW      = YES
 HAVE_DOT               = NO
 QUIET                  = YES
+
+# Doxygen Awesome v2.5.0 (https://github.com/jothepro/doxygen-awesome-css)
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = docs/doxygen-awesome/doxygen-awesome.css \
+                         docs/doxygen-awesome/doxygen-awesome-sidebar-only.css \
+                         docs/api.css
