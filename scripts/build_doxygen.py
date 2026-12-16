@@ -38,8 +38,27 @@ def fix_and_check_navigation(html):
                 raise ValueError(f"Broken link in {tree.name}: {page}#{anchor}")
 
 
+def redirect_old_namespaces(html):
+    # Existing bookmarks used V3 for two unrelated extension namespaces.
+    redirects = {"namespaceV3.html": "namespaces.html",
+                 "namespaceNKikimr_1_1V3.html": "namespaceNKikimr.html"}
+    for page in html.glob("*.html"):
+        name = page.name
+        if name.startswith(("classNDiscoveryMutator_", "classNSolomonStatExtension_")):
+            redirects["classV3_" + name.split("_", 1)[1]] = name
+        elif "NKikimr_1_1NOperationId" in name:
+            redirects[name.replace("NKikimr_", "NKikimr_1_1V3_")] = name
+
+    for old, new in redirects.items():
+        (html / old).write_text(
+            f'<!doctype html><meta http-equiv="refresh" content="0;url={new}">'
+            f'<a href="{new}">Open the API reference</a>\n', encoding="utf-8"
+        )
+
+
 if __name__ == "__main__":
     subprocess.run(["doxygen", "Doxyfile"], check=True)
     output = Path("build-doxygen/html")
     fix_file_links(output)
     fix_and_check_navigation(output)
+    redirect_old_namespaces(output)

@@ -39,6 +39,9 @@ jobs:
         run: |
           test -s classNYdb_1_1NSdkStats_1_1IStatApi.html
           test -s classNYdb_1_1NSdkStats_1_1DestroyedClientException.html
+          test -s classNDiscoveryMutator_1_1TDiscoveryMutator.html
+          test -s classNSolomonStatExtension_1_1TMetricRegistryConnector.html
+          test -s classNKikimr_1_1NOperationId_1_1TOperationId.html
           for css in doxygen-awesome.css doxygen-awesome-sidebar-only.css api.css; do
             test -s "$css"
             grep -Fq "href=\"$css\"" index.html
