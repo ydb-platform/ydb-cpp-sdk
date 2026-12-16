@@ -16,5 +16,5 @@ var read__events_8h =
     [ "NYdb::NTopic::TReadSessionEvent::TPartitionSessionStatusEvent", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionStatusEvent.html", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionStatusEvent" ],
     [ "NYdb::NTopic::TReadSessionEvent::TPartitionSessionClosedEvent", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionClosedEvent.html", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionClosedEvent" ],
     [ "NYdb::NTopic::TDeferredCommit", "classNYdb_1_1NTopic_1_1TDeferredCommit.html", "classNYdb_1_1NTopic_1_1TDeferredCommit" ],
-    [ "DebugString", "read__events_8h.html#ac5f8c79333e81b4cfdbcc901b94dbe21", null ]
+    [ "DebugString", "namespaceNYdb_1_1NTopic.html#ac5f8c79333e81b4cfdbcc901b94dbe21", null ]
 ];

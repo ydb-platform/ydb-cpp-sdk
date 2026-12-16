@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -106,7 +109,7 @@ $(document).ready(function(){initNavTree('metric__buffer_8h_source.html',''); in
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="namespaceNYdb_1_1NObservability.html">    9</a></span><span class="keyword">namespace </span>NYdb::inline <a class="code hl_namespace" href="namespaceV3.html">V3</a>::NObservability {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="namespaceNYdb_1_1NObservability.html">    9</a></span><span class="keyword">namespace </span>NYdb::inline V3::NObservability {</div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespaceNYdb_1_1NObservability.html#af0e4c2c0b5508e31671a336d33f80737">   11</a></span><span class="keyword">inline</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="namespaceNYdb_1_1NObservability.html#af0e4c2c0b5508e31671a336d33f80737">kDefaultFlushInterval</a> = std::chrono::milliseconds(100);</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="namespaceNYdb_1_1NObservability.html#a48d09a3a16e2399a88a55315e5945506">   12</a></span><span class="keyword">inline</span> <span class="keyword">constexpr</span> std::size_t <a class="code hl_variable" href="namespaceNYdb_1_1NObservability.html#a48d09a3a16e2399a88a55315e5945506">kDefaultThreadPendingThreshold</a> = 64 * 1024;</div>
@@ -140,7 +143,6 @@ $(document).ready(function(){initNavTree('metric__buffer_8h_source.html',''); in
 <div class="ttc" id="anamespaceNYdb_1_1NObservability_html_ad883baf51130c5a5180c59c68180c52e"><div class="ttname"><a href="namespaceNYdb_1_1NObservability.html#ad883baf51130c5a5180c59c68180c52e">NYdb::NObservability::CreateBufferedMetricRegistry</a></div><div class="ttdeci">std::shared_ptr&lt; NMetrics::IMetricRegistry &gt; CreateBufferedMetricRegistry(std::shared_ptr&lt; NMetrics::IMetricRegistry &gt; underlying, TMetricBufferSettings settings={})</div></div>
 <div class="ttc" id="anamespaceNYdb_1_1NObservability_html_af0e4c2c0b5508e31671a336d33f80737"><div class="ttname"><a href="namespaceNYdb_1_1NObservability.html#af0e4c2c0b5508e31671a336d33f80737">NYdb::NObservability::kDefaultFlushInterval</a></div><div class="ttdeci">constexpr auto kDefaultFlushInterval</div><div class="ttdef"><b>Definition</b> metric_buffer.h:11</div></div>
 <div class="ttc" id="anamespaceNYdb_1_1NObservability_html_af22f29b6f31b708e21e2a7056b80ac53"><div class="ttname"><a href="namespaceNYdb_1_1NObservability.html#af22f29b6f31b708e21e2a7056b80ac53">NYdb::NObservability::kDefaultThreadPendingLimit</a></div><div class="ttdeci">constexpr std::size_t kDefaultThreadPendingLimit</div><div class="ttdef"><b>Definition</b> metric_buffer.h:13</div></div>
-<div class="ttc" id="anamespaceV3_html"><div class="ttname"><a href="namespaceV3.html">V3</a></div><div class="ttdef"><b>Definition</b> discovery_mutator.h:5</div></div>
 <div class="ttc" id="astructNYdb_1_1NObservability_1_1TMetricBufferSettings_html"><div class="ttname"><a href="structNYdb_1_1NObservability_1_1TMetricBufferSettings.html">NYdb::NObservability::TMetricBufferSettings</a></div><div class="ttdef"><b>Definition</b> metric_buffer.h:17</div></div>
 <div class="ttc" id="astructNYdb_1_1NObservability_1_1TMetricBufferSettings_html_ab8e97a461a804bf09bfc90c0952ec2b0"><div class="ttname"><a href="structNYdb_1_1NObservability_1_1TMetricBufferSettings.html#ab8e97a461a804bf09bfc90c0952ec2b0">NYdb::NObservability::TMetricBufferSettings::SelfMetricsRegistry</a></div><div class="ttdeci">std::shared_ptr&lt; NMetrics::IMetricRegistry &gt; SelfMetricsRegistry</div><div class="ttdef"><b>Definition</b> metric_buffer.h:23</div></div>
 </div><!-- fragment --></div><!-- contents -->

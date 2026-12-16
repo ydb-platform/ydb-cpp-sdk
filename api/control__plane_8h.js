@@ -37,33 +37,33 @@ var control__plane_8h =
     [ "NYdb::NTopic::TDescribePartitionSettings", "structNYdb_1_1NTopic_1_1TDescribePartitionSettings.html", "structNYdb_1_1NTopic_1_1TDescribePartitionSettings" ],
     [ "NYdb::NTopic::TCommitOffsetSettings", "structNYdb_1_1NTopic_1_1TCommitOffsetSettings.html", "structNYdb_1_1NTopic_1_1TCommitOffsetSettings" ],
     [ "NYdb::NTopic::TResetOffsetSettings", "structNYdb_1_1NTopic_1_1TResetOffsetSettings.html", "structNYdb_1_1NTopic_1_1TResetOffsetSettings" ],
-    [ "EMetricsLevel", "control__plane_8h.html#a3b612f33b5179d4823d41c9ffe90bd7b", null ],
-    [ "TAlterConsumerAttributesBuilder", "control__plane_8h.html#a27e880d307fcf6b96fd3df226e19cfbf", null ],
-    [ "TAlterTopicAttributesBuilder", "control__plane_8h.html#a636c6b6b085b96bcd71ebf4f24090579", null ],
-    [ "TAsyncDescribeConsumerResult", "control__plane_8h.html#af4ef45b1b8912c6548466f4f9a4f8d5c", null ],
-    [ "TAsyncDescribePartitionResult", "control__plane_8h.html#a44fb4dd2020b668ff72d06ef762c2a65", null ],
-    [ "TAsyncDescribeTopicResult", "control__plane_8h.html#a35ac2a0f4ad231248bede43a4cac2f24", null ],
-    [ "EAutoPartitioningStrategy", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190df", [
-      [ "Unspecified", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190dfa6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "Disabled", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190dfab9f5c797ebbf55adccdd8539a65a0241", null ],
-      [ "ScaleUp", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190dfaecfcac7232fa7dd4006207b74ff5ba6d", null ],
-      [ "ScaleUpAndDown", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190dfa9b83928c1fab47c9f58f562f5e752ef5", null ],
-      [ "Paused", "control__plane_8h.html#ad23a8f40519be264f2439b74f9b190dfae99180abf47a8b3a856e0bcb2656990a", null ]
+    [ "EMetricsLevel", "namespaceNYdb_1_1NTopic.html#a3b612f33b5179d4823d41c9ffe90bd7b", null ],
+    [ "TAlterConsumerAttributesBuilder", "namespaceNYdb_1_1NTopic.html#a27e880d307fcf6b96fd3df226e19cfbf", null ],
+    [ "TAlterTopicAttributesBuilder", "namespaceNYdb_1_1NTopic.html#a636c6b6b085b96bcd71ebf4f24090579", null ],
+    [ "TAsyncDescribeConsumerResult", "namespaceNYdb_1_1NTopic.html#af4ef45b1b8912c6548466f4f9a4f8d5c", null ],
+    [ "TAsyncDescribePartitionResult", "namespaceNYdb_1_1NTopic.html#a44fb4dd2020b668ff72d06ef762c2a65", null ],
+    [ "TAsyncDescribeTopicResult", "namespaceNYdb_1_1NTopic.html#a35ac2a0f4ad231248bede43a4cac2f24", null ],
+    [ "EAutoPartitioningStrategy", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190df", [
+      [ "Unspecified", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfa6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "Disabled", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfab9f5c797ebbf55adccdd8539a65a0241", null ],
+      [ "ScaleUp", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfaecfcac7232fa7dd4006207b74ff5ba6d", null ],
+      [ "ScaleUpAndDown", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfa9b83928c1fab47c9f58f562f5e752ef5", null ],
+      [ "Paused", "namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfae99180abf47a8b3a856e0bcb2656990a", null ]
     ] ],
-    [ "EConsumerType", "control__plane_8h.html#aced74b09cf4cd6e0f63338d9d4732cd2", [
-      [ "Unspecified", "control__plane_8h.html#aced74b09cf4cd6e0f63338d9d4732cd2a6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "Streaming", "control__plane_8h.html#aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d", null ],
-      [ "Shared", "control__plane_8h.html#aced74b09cf4cd6e0f63338d9d4732cd2aa6156ea9d66fef24e87e841fbabf7cca", null ]
+    [ "EConsumerType", "namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2", [
+      [ "Unspecified", "namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2a6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "Streaming", "namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d", null ],
+      [ "Shared", "namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aa6156ea9d66fef24e87e841fbabf7cca", null ]
     ] ],
-    [ "EDeadLetterAction", "control__plane_8h.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29", [
-      [ "Unspecified", "control__plane_8h.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "Delete", "control__plane_8h.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29af2a6c498fb90ee345d997f888fce3b18", null ],
-      [ "Move", "control__plane_8h.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6bc362dbf494c61ea117fe3c71ca48a5", null ]
+    [ "EDeadLetterAction", "namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29", [
+      [ "Unspecified", "namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "Delete", "namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29af2a6c498fb90ee345d997f888fce3b18", null ],
+      [ "Move", "namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6bc362dbf494c61ea117fe3c71ca48a5", null ]
     ] ],
-    [ "EMeteringMode", "control__plane_8h.html#a6d96af73d452bc98c1937991b929ec50", [
-      [ "Unspecified", "control__plane_8h.html#a6d96af73d452bc98c1937991b929ec50a6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "ReservedCapacity", "control__plane_8h.html#a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf", null ],
-      [ "RequestUnits", "control__plane_8h.html#a6d96af73d452bc98c1937991b929ec50ac32c71ef4560c6b47235222d3d271859", null ],
-      [ "Unknown", "control__plane_8h.html#a6d96af73d452bc98c1937991b929ec50a88183b946cc5f0e8c96b2e66e1c74a7e", null ]
+    [ "EMeteringMode", "namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50", [
+      [ "Unspecified", "namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50a6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "ReservedCapacity", "namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf", null ],
+      [ "RequestUnits", "namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50ac32c71ef4560c6b47235222d3d271859", null ],
+      [ "Unknown", "namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50a88183b946cc5f0e8c96b2e66e1c74a7e", null ]
     ] ]
 ];

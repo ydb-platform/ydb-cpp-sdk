@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -102,7 +105,7 @@ $(document).ready(function(){initNavTree('jwt_8h_source.html',''); initResizable
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;util/datetime/base.h&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceNYdb.html">NYdb</a> {</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">inline</span> <span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceV3.html">V3</a> {</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">inline</span> <span class="keyword">namespace </span>V3 {</div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
 <div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="structNYdb_1_1TJwtParams.html">    8</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structNYdb_1_1TJwtParams.html">TJwtParams</a> {</div>
@@ -124,7 +127,6 @@ $(document).ready(function(){initNavTree('jwt_8h_source.html',''); initResizable
 <div class="ttc" id="anamespaceNYdb_html"><div class="ttname"><a href="namespaceNYdb.html">NYdb</a></div><div class="ttdef"><b>Definition</b> settings.h:11</div></div>
 <div class="ttc" id="anamespaceNYdb_html_ac21bf0367736a26c660c0a82ddf5c13e"><div class="ttname"><a href="namespaceNYdb.html#ac21bf0367736a26c660c0a82ddf5c13e">NYdb::ParseJwtParams</a></div><div class="ttdeci">TJwtParams ParseJwtParams(const std::string &amp;jsonParamsStr)</div></div>
 <div class="ttc" id="anamespaceNYdb_html_aebd8a932c3e45fb6657f06811cc76b49"><div class="ttname"><a href="namespaceNYdb.html#aebd8a932c3e45fb6657f06811cc76b49">NYdb::MakeSignedJwt</a></div><div class="ttdeci">std::string MakeSignedJwt(const TJwtParams &amp;params, const TDuration &amp;lifetime=TDuration::Hours(1))</div></div>
-<div class="ttc" id="anamespaceV3_html"><div class="ttname"><a href="namespaceV3.html">V3</a></div><div class="ttdef"><b>Definition</b> discovery_mutator.h:5</div></div>
 <div class="ttc" id="astructNYdb_1_1TJwtParams_html"><div class="ttname"><a href="structNYdb_1_1TJwtParams.html">NYdb::TJwtParams</a></div><div class="ttdef"><b>Definition</b> jwt.h:8</div></div>
 <div class="ttc" id="astructNYdb_1_1TJwtParams_html_a169b0253aea598ddc50a22c20bb440cd"><div class="ttname"><a href="structNYdb_1_1TJwtParams.html#a169b0253aea598ddc50a22c20bb440cd">NYdb::TJwtParams::KeyId</a></div><div class="ttdeci">std::string KeyId</div><div class="ttdef"><b>Definition</b> jwt.h:12</div></div>
 <div class="ttc" id="astructNYdb_1_1TJwtParams_html_a3bd9b3ae7dd5f1fd653020abd2a192fe"><div class="ttname"><a href="structNYdb_1_1TJwtParams.html#a3bd9b3ae7dd5f1fd653020abd2a192fe">NYdb::TJwtParams::PubKey</a></div><div class="ttdeci">std::string PubKey</div><div class="ttdef"><b>Definition</b> jwt.h:10</div></div>

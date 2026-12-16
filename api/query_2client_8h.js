@@ -11,6 +11,6 @@ var query_2client_8h =
     [ "NYdb::NQuery::TBeginTransactionResult", "classNYdb_1_1NQuery_1_1TBeginTransactionResult.html", "classNYdb_1_1NQuery_1_1TBeginTransactionResult" ],
     [ "NYdb::NQuery::TExecuteQueryPart", "classNYdb_1_1NQuery_1_1TExecuteQueryPart.html", "classNYdb_1_1NQuery_1_1TExecuteQueryPart" ],
     [ "NYdb::NQuery::TExecuteQueryResult", "classNYdb_1_1NQuery_1_1TExecuteQueryResult.html", "classNYdb_1_1NQuery_1_1TExecuteQueryResult" ],
-    [ "TAsyncCreateSessionResult", "query_2client_8h.html#abdd969c711c96ab242dedb354dfd29c8", null ],
-    [ "TRetryOperationSettings", "query_2client_8h.html#a24fb421ca1115c2e018c17dc483c9afb", null ]
+    [ "TAsyncCreateSessionResult", "namespaceNYdb_1_1NQuery.html#abdd969c711c96ab242dedb354dfd29c8", null ],
+    [ "TRetryOperationSettings", "namespaceNYdb_1_1NQuery.html#a24fb421ca1115c2e018c17dc483c9afb", null ]
 ];

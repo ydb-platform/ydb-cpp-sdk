@@ -14,10 +14,10 @@ var deferred__publications_8h =
     [ "NYdb::NTopic::TListPublicationsResult", "structNYdb_1_1NTopic_1_1TListPublicationsResult.html", "structNYdb_1_1NTopic_1_1TListPublicationsResult" ],
     [ "NYdb::NTopic::TDescribePublicationResult", "structNYdb_1_1NTopic_1_1TDescribePublicationResult.html", "structNYdb_1_1NTopic_1_1TDescribePublicationResult" ],
     [ "NYdb::NTopic::TDeferredPublishClient", "classNYdb_1_1NTopic_1_1TDeferredPublishClient.html", "classNYdb_1_1NTopic_1_1TDeferredPublishClient" ],
-    [ "TAsyncBeginPublicationResult", "deferred__publications_8h.html#ac18117f9e6a20492991f1caaeb6b71c4", null ],
-    [ "TAsyncCancelPublicationResult", "deferred__publications_8h.html#ae05b0b2d68bc0dc98f17f799840687dc", null ],
-    [ "TAsyncDescribePublicationResult", "deferred__publications_8h.html#a3dadd6731f45e7b820bced96b22039ba", null ],
-    [ "TAsyncListPublicationsResult", "deferred__publications_8h.html#ad13eeb0231a987385b15466c9131c398", null ],
-    [ "TAsyncPublishResult", "deferred__publications_8h.html#a2eb4102e79d7948c91e6cc7913f918ce", null ],
-    [ "MaxExtPublicationIdLength", "deferred__publications_8h.html#a68b19b1c03e77ac46432466a7b3701f2", null ]
+    [ "TAsyncBeginPublicationResult", "namespaceNYdb_1_1NTopic.html#ac18117f9e6a20492991f1caaeb6b71c4", null ],
+    [ "TAsyncCancelPublicationResult", "namespaceNYdb_1_1NTopic.html#ae05b0b2d68bc0dc98f17f799840687dc", null ],
+    [ "TAsyncDescribePublicationResult", "namespaceNYdb_1_1NTopic.html#a3dadd6731f45e7b820bced96b22039ba", null ],
+    [ "TAsyncListPublicationsResult", "namespaceNYdb_1_1NTopic.html#ad13eeb0231a987385b15466c9131c398", null ],
+    [ "TAsyncPublishResult", "namespaceNYdb_1_1NTopic.html#a2eb4102e79d7948c91e6cc7913f918ce", null ],
+    [ "MaxExtPublicationIdLength", "namespaceNYdb_1_1NTopic.html#a68b19b1c03e77ac46432466a7b3701f2", null ]
 ];

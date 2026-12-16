@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['nkikimr_0',['NKikimr',['../namespaceNKikimr.html',1,'']]],
-  ['nkikimr_3a_3anoperationid_1',['NOperationId',['../namespaceNKikimr_1_1V3_1_1NOperationId.html',1,'NKikimr']]],
-  ['nkikimr_3a_3av3_2',['V3',['../namespaceNKikimr_1_1V3.html',1,'NKikimr']]],
-  ['nkikimr_3a_3av3_3a_3anoperationid_3',['NOperationId',['../namespaceNKikimr_1_1V3_1_1NOperationId.html',1,'NKikimr::V3']]],
-  ['nretrydetails_4',['NRetryDetails',['../namespaceNRetryDetails.html',1,'']]],
+  ['ndiscoverymutator_0',['NDiscoveryMutator',['../namespaceNDiscoveryMutator.html',1,'']]],
+  ['nkikimr_1',['NKikimr',['../namespaceNKikimr.html',1,'']]],
+  ['nkikimr_3a_3anoperationid_2',['NOperationId',['../namespaceNKikimr_1_1NOperationId.html',1,'NKikimr']]],
+  ['nretrydetails_3',['NRetryDetails',['../namespaceNRetryDetails.html',1,'']]],
+  ['nsolomonstatextension_4',['NSolomonStatExtension',['../namespaceNSolomonStatExtension.html',1,'']]],
   ['nydb_5',['NYdb',['../namespaceNYdb.html',1,'']]],
   ['nydb_3a_3ancoordination_6',['NCoordination',['../namespaceNYdb_1_1NCoordination.html',1,'NYdb']]],
   ['nydb_3a_3ancredentials_7',['NCredentials',['../namespaceNYdb_1_1NCredentials.html',1,'NYdb']]],

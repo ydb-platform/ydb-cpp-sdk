@@ -1,14 +1,16 @@
 var annotated_dup =
 [
+    [ "NDiscoveryMutator", "namespaceNDiscoveryMutator.html", [
+      [ "TDiscoveryMutator", "classNDiscoveryMutator_1_1TDiscoveryMutator.html", "classNDiscoveryMutator_1_1TDiscoveryMutator" ]
+    ] ],
     [ "NKikimr", "namespaceNKikimr.html", [
-      [ "NOperationId", "namespaceNKikimr_1_1V3_1_1NOperationId.html", [
-        [ "TOperationId", "classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html", "classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId" ]
-      ] ],
-      [ "V3", "namespaceNKikimr_1_1V3.html", [
-        [ "NOperationId", "namespaceNKikimr_1_1V3_1_1NOperationId.html", [
-          [ "TOperationId", "classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html", "classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId" ]
-        ] ]
+      [ "NOperationId", "namespaceNKikimr_1_1NOperationId.html", [
+        [ "TOperationId", "classNKikimr_1_1NOperationId_1_1TOperationId.html", "classNKikimr_1_1NOperationId_1_1TOperationId" ]
       ] ]
+    ] ],
+    [ "NSolomonStatExtension", "namespaceNSolomonStatExtension.html", [
+      [ "TMetricRegistryConnector", "classNSolomonStatExtension_1_1TMetricRegistryConnector.html", "classNSolomonStatExtension_1_1TMetricRegistryConnector" ],
+      [ "TSolomonStatPullExtension", "classNSolomonStatExtension_1_1TSolomonStatPullExtension.html", "classNSolomonStatExtension_1_1TSolomonStatPullExtension" ]
     ] ],
     [ "NYdb", "namespaceNYdb.html", [
       [ "NCoordination", "namespaceNYdb_1_1NCoordination.html", [
@@ -256,6 +258,10 @@ var annotated_dup =
         [ "TSchemeClient", "classNYdb_1_1NScheme_1_1TSchemeClient.html", "classNYdb_1_1NScheme_1_1TSchemeClient" ],
         [ "TSchemeEntry", "structNYdb_1_1NScheme_1_1TSchemeEntry.html", "structNYdb_1_1NScheme_1_1TSchemeEntry" ],
         [ "TVirtualTimestamp", "structNYdb_1_1NScheme_1_1TVirtualTimestamp.html", "structNYdb_1_1NScheme_1_1TVirtualTimestamp" ]
+      ] ],
+      [ "NSdkStats", "namespaceNYdb_1_1NSdkStats.html", [
+        [ "DestroyedClientException", "classNYdb_1_1NSdkStats_1_1DestroyedClientException.html", null ],
+        [ "IStatApi", "classNYdb_1_1NSdkStats_1_1IStatApi.html", "classNYdb_1_1NSdkStats_1_1IStatApi" ]
       ] ],
       [ "NSecret", "namespaceNYdb_1_1NSecret.html", [
         [ "TDescribeSecretResult", "classNYdb_1_1NSecret_1_1TDescribeSecretResult.html", "classNYdb_1_1NSecret_1_1TDescribeSecretResult" ],
@@ -552,11 +558,6 @@ var annotated_dup =
       [ "TValueBuilderBase", "classNYdb_1_1TValueBuilderBase.html", "classNYdb_1_1TValueBuilderBase" ],
       [ "TValueParser", "classNYdb_1_1TValueParser.html", "classNYdb_1_1TValueParser" ],
       [ "TYdbException", "classNYdb_1_1TYdbException.html", "classNYdb_1_1TYdbException" ]
-    ] ],
-    [ "V3", "namespaceV3.html", [
-      [ "TDiscoveryMutator", "classV3_1_1TDiscoveryMutator.html", "classV3_1_1TDiscoveryMutator" ],
-      [ "TMetricRegistryConnector", "classV3_1_1TMetricRegistryConnector.html", "classV3_1_1TMetricRegistryConnector" ],
-      [ "TSolomonStatPullExtension", "classV3_1_1TSolomonStatPullExtension.html", "classV3_1_1TSolomonStatPullExtension" ]
     ] ],
     [ "IRetryPolicy", "structIRetryPolicy.html", "structIRetryPolicy" ],
     [ "TExponentialBackoffPolicy", "structTExponentialBackoffPolicy.html", "structTExponentialBackoffPolicy" ],

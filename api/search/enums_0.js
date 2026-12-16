@@ -32,7 +32,7 @@ var searchData=
   ['eimportprogress_29',['EImportProgress',['../namespaceNYdb_1_1NImport.html#a0cc4beedb1a1089397422e817b927bf3',1,'NYdb::NImport']]],
   ['eindexpopulationmode_30',['EIndexPopulationMode',['../namespaceNYdb_1_1NImport.html#a2049d740ecef5ed4b7045c97a32e3114',1,'NYdb::NImport']]],
   ['eindextype_31',['EIndexType',['../namespaceNYdb_1_1NTable.html#a7e0b5998cf334b355d48ac2e07020283',1,'NYdb::NTable']]],
-  ['ekind_32',['EKind',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4f',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['ekind_32',['EKind',['../classNKikimr_1_1NOperationId_1_1TOperationId.html#aa7c45b5e5ebe5a3e6c0e4c1bb79a74b7',1,'NKikimr::NOperationId::TOperationId']]],
   ['emeteringmode_33',['EMeteringMode',['../namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50',1,'NYdb::NTopic']]],
   ['emetric_34',['emetric',['../structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a4c0b468d0b5f2be6f469a037597b2baa',1,'NYdb::NTable::TVectorIndexSettings::EMetric'],['../structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#ae90c9f208789f0c6cfb59d20795d119c',1,'NYdb::NTable::TKMeansTreeSettings::EMetric']]],
   ['emetricslevel_35',['EMetricsLevel',['../classNYdb_1_1NTable_1_1TMetricsSettings.html#a082cb330ec02421492165d12e625af04',1,'NYdb::NTable::TMetricsSettings']]],

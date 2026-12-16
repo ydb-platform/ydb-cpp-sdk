@@ -13,5 +13,5 @@ var library_2retry_2retry__policy_8h =
       [ "ShortRetry", "library_2retry_2retry__policy_8h.html#a2d10349cb57066617940c9c79e1a00a9a0eb58d6f8d4bbe67c77d91949fd3014e", null ],
       [ "LongRetry", "library_2retry_2retry__policy_8h.html#a2d10349cb57066617940c9c79e1a00a9ab854aec6b752a58597a5f9f0825d47bc", null ]
     ] ],
-    [ "RandomizeDelay", "library_2retry_2retry__policy_8h.html#a5c9657959f4101e98a6baccf3a1a65f8", null ]
+    [ "RandomizeDelay", "namespaceNRetryDetails.html#a5c9657959f4101e98a6baccf3a1a65f8", null ]
 ];

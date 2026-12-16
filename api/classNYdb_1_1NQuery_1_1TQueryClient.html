@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -165,7 +168,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2b002d0cb8698a2f446da069702418ab" id="r_a2b002d0cb8698a2f446da069702418ab"><td class="memItemLeft" align="right" valign="top">NThreading::TFuture&lt; <a class="el" href="classNYdb_1_1NQuery_1_1TScriptExecutionOperation.html">TScriptExecutionOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a2b002d0cb8698a2f446da069702418ab">ExecuteScript</a> (const std::string &amp;script, const <a class="el" href="classNYdb_1_1TParams.html">TParams</a> &amp;params, const <a class="el" href="structNYdb_1_1NQuery_1_1TExecuteScriptSettings.html">TExecuteScriptSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NQuery_1_1TExecuteScriptSettings.html">TExecuteScriptSettings</a>(), const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NQuery.html#a24fb421ca1115c2e018c17dc483c9afb">TRetryOperationSettings</a> &gt; &amp;retrySettings=std::nullopt)</td></tr>
 <tr class="memdesc:a2b002d0cb8698a2f446da069702418ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts asynchronous execution of a parameterized script.  <br /></td></tr>
 <tr class="separator:a2b002d0cb8698a2f446da069702418ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c099a1e05e94e9cf9975cc5d944ec2f" id="r_a3c099a1e05e94e9cf9975cc5d944ec2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NQuery.html#af59dfec3b5fdefaa17df6d22abbcdecb">TAsyncFetchScriptResultsResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">FetchScriptResults</a> (const NKikimr::NOperationId::TOperationId &amp;operationId, int64_t resultSetIndex, const <a class="el" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a>(), const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NQuery.html#a24fb421ca1115c2e018c17dc483c9afb">TRetryOperationSettings</a> &gt; &amp;retrySettings=std::nullopt)</td></tr>
+<tr class="memitem:a3c099a1e05e94e9cf9975cc5d944ec2f" id="r_a3c099a1e05e94e9cf9975cc5d944ec2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NQuery.html#af59dfec3b5fdefaa17df6d22abbcdecb">TAsyncFetchScriptResultsResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">FetchScriptResults</a> (const <a class="el" href="classNKikimr_1_1NOperationId_1_1TOperationId.html">NKikimr::NOperationId::TOperationId</a> &amp;operationId, int64_t resultSetIndex, const <a class="el" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a>(), const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NQuery.html#a24fb421ca1115c2e018c17dc483c9afb">TRetryOperationSettings</a> &gt; &amp;retrySettings=std::nullopt)</td></tr>
 <tr class="memdesc:a3c099a1e05e94e9cf9975cc5d944ec2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches one page of a completed script result set.  <br /></td></tr>
 <tr class="separator:a3c099a1e05e94e9cf9975cc5d944ec2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a44787a10a8c211d91c75f167edaf411a" id="r_a44787a10a8c211d91c75f167edaf411a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a5732942920b3f55344a3909c71ebb688">TAsyncCreateSessionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a44787a10a8c211d91c75f167edaf411a">GetSession</a> (const <a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a1072914484e0d777a237fc6c32ee5846">TCreateSessionSettings</a> &amp;settings=<a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a1072914484e0d777a237fc6c32ee5846">TCreateSessionSettings</a>())</td></tr>
@@ -559,7 +562,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="namespaceNYdb_1_1NQuery.html#af59dfec3b5fdefaa17df6d22abbcdecb">TAsyncFetchScriptResultsResult</a> NYdb::NQuery::TQueryClient::FetchScriptResults </td>
           <td>(</td>
-          <td class="paramtype">const NKikimr::NOperationId::TOperationId &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="classNKikimr_1_1NOperationId_1_1TOperationId.html">NKikimr::NOperationId::TOperationId</a> &amp;&#160;</td>
           <td class="paramname"><em>operationId</em>, </td>
         </tr>
         <tr>

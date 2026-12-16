@@ -90,7 +90,7 @@ var searchData=
   ['tattribute_87',['TAttribute',['../namespaceNYdb_1_1NTrace.html#a94e4cf9016e8f54c848286d36d626df6',1,'NYdb::NTrace']]],
   ['tattributes_88',['tattributes',['../namespaceNYdb_1_1NTrace.html#ae9e67b53a838f6f1b30b470e6aab0544',1,'NYdb::NTrace::TAttributes'],['../structNYdb_1_1NTopic_1_1TConsumerSettings.html#ac77929a364dc047fd4354ec034f07985',1,'NYdb::NTopic::TConsumerSettings::TAttributes'],['../structNYdb_1_1NTopic_1_1TCreateTopicSettings.html#ac87e0ba724b5fd7b80fd3da8e7487079',1,'NYdb::NTopic::TCreateTopicSettings::TAttributes']]],
   ['tbackoffsettings_89',['TBackoffSettings',['../namespaceNYdb_1_1NTable.html#ae3bd8f13f9d13d30a2346483f9cdd253',1,'NYdb::NTable']]],
-  ['tcb_90',['TCb',['../classV3_1_1TDiscoveryMutator.html#ab81f692d544a88bf6d730a47fd0b5b47',1,'V3::TDiscoveryMutator']]],
+  ['tcb_90',['TCb',['../classNDiscoveryMutator_1_1TDiscoveryMutator.html#a00583394f3976dc6f5e5cde7e2acd5e1',1,'NDiscoveryMutator::TDiscoveryMutator']]],
   ['tcertificateandprivatekey_91',['TCertificateAndPrivateKey',['../namespaceNYdb.html#a975843109f46bd526033961172f60781',1,'NYdb']]],
   ['tchangedcallback_92',['TChangedCallback',['../structNYdb_1_1NCoordination_1_1TDescribeSemaphoreSettings.html#a631f4773243a506d4ce86e398d2ae7df',1,'NYdb::NCoordination::TDescribeSemaphoreSettings']]],
   ['tchangefeedcompression_93',['TChangefeedCompression',['../namespaceNYdb_1_1NTable.html#a7175ab9a22e1710eb11e26235cca1903',1,'NYdb::NTable']]],

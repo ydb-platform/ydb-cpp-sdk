@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -101,7 +104,7 @@ $(document).ready(function(){initNavTree('counters_8h_source.html',''); initResi
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;library/cpp/monlib/dynamic_counters/counters.h&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span>NYdb::inline <a class="code hl_namespace" href="namespaceV3.html">V3</a>::NTopic {</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span>NYdb::inline V3::NTopic {</div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">    7</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">TCounterPtr</a> = ::NMonitoring::TDynamicCounters::TCounterPtr;</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
@@ -276,7 +279,6 @@ $(document).ready(function(){initNavTree('counters_8h_source.html',''); initResi
 <div class="ttc" id="anamespaceNYdb_1_1NTopic_html_a0efbca16c58f9860d73c46894c0e3608"><div class="ttname"><a href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">NYdb::NTopic::TCounterPtr</a></div><div class="ttdeci">::NMonitoring::TDynamicCounters::TCounterPtr TCounterPtr</div><div class="ttdef"><b>Definition</b> counters.h:7</div></div>
 <div class="ttc" id="anamespaceNYdb_1_1NTopic_html_a34ed057bbd947b82809f05c09954fbc5"><div class="ttname"><a href="namespaceNYdb_1_1NTopic.html#a34ed057bbd947b82809f05c09954fbc5">NYdb::NTopic::HasNullCounters</a></div><div class="ttdeci">bool HasNullCounters(TReaderCounters &amp;counters)</div><div class="ttdef"><b>Definition</b> counters.h:163</div></div>
 <div class="ttc" id="anamespaceNYdb_1_1NTopic_html_ae1e592a3dfd8f5003ebf24089b9888a1"><div class="ttname"><a href="namespaceNYdb_1_1NTopic.html#ae1e592a3dfd8f5003ebf24089b9888a1">NYdb::NTopic::MakeCountersNotNull</a></div><div class="ttdeci">void MakeCountersNotNull(TReaderCounters &amp;counters)</div><div class="ttdef"><b>Definition</b> counters.h:108</div></div>
-<div class="ttc" id="anamespaceV3_html"><div class="ttname"><a href="namespaceV3.html">V3</a></div><div class="ttdef"><b>Definition</b> discovery_mutator.h:5</div></div>
 <div class="ttc" id="astructNYdb_1_1NTopic_1_1TReaderCounters_html"><div class="ttname"><a href="structNYdb_1_1NTopic_1_1TReaderCounters.html">NYdb::NTopic::TReaderCounters</a></div><div class="ttdef"><b>Definition</b> counters.h:57</div></div>
 <div class="ttc" id="astructNYdb_1_1NTopic_1_1TReaderCounters_html_a09858e24c920efc4a14b830a1e1ec40e"><div class="ttname"><a href="structNYdb_1_1NTopic_1_1TReaderCounters.html#a09858e24c920efc4a14b830a1e1ec40e">NYdb::NTopic::TReaderCounters::UncompressedBytesInflightUsageByTime</a></div><div class="ttdeci">::NMonitoring::THistogramPtr UncompressedBytesInflightUsageByTime</div><div class="ttdoc">Memory usage by messages waiting that are ready to be received by user.</div><div class="ttdef"><b>Definition</b> counters.h:103</div></div>
 <div class="ttc" id="astructNYdb_1_1NTopic_1_1TReaderCounters_html_a099ac00c7da0372fc65f3351ca231e85"><div class="ttname"><a href="structNYdb_1_1NTopic_1_1TReaderCounters.html#a099ac00c7da0372fc65f3351ca231e85">NYdb::NTopic::TReaderCounters::Errors</a></div><div class="ttdeci">TCounterPtr Errors</div><div class="ttdef"><b>Definition</b> counters.h:80</div></div>

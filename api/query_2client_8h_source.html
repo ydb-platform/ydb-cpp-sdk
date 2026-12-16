@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -111,7 +114,7 @@ $(document).ready(function(){initNavTree('query_2client_8h_source.html',''); ini
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="types_2tx_2tx_8h.html">ydb-cpp-sdk/client/types/tx/tx.h</a>&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="request__settings_8h.html">ydb-cpp-sdk/client/types/request_settings.h</a>&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span>NYdb::inline <a class="code hl_namespace" href="namespaceV3.html">V3</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span>NYdb::inline V3 {</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">class </span>TProtoAccessor;</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
@@ -132,7 +135,7 @@ $(document).ready(function(){initNavTree('query_2client_8h_source.html',''); ini
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    } <span class="comment">// namespace NRetry</span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">namespace </span>NYdb::inline <a class="code hl_namespace" href="namespaceV3.html">V3</a>::NQuery {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">namespace </span>NYdb::inline V3::NQuery {</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
 <div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structNYdb_1_1NQuery_1_1TCreateSessionSettings.html">   35</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structNYdb_1_1NQuery_1_1TCreateSessionSettings.html">TCreateSessionSettings</a> : <span class="keyword">public</span> <a class="code hl_struct" href="structNYdb_1_1TSimpleRequestSettings.html">TSimpleRequestSettings</a>&lt;TCreateSessionSettings&gt; {</div>
@@ -228,7 +231,7 @@ $(document).ready(function(){initNavTree('query_2client_8h_source.html',''); ini
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keyword">const</span> <a class="code hl_class" href="classNYdb_1_1TParams.html">TParams</a>&amp; params, <span class="keyword">const</span> <a class="code hl_struct" href="structNYdb_1_1NQuery_1_1TExecuteScriptSettings.html">TExecuteScriptSettings</a>&amp; settings = <a class="code hl_struct" href="structNYdb_1_1NQuery_1_1TExecuteScriptSettings.html">TExecuteScriptSettings</a>(),</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keyword">const</span> std::optional&lt;TRetryOperationSettings&gt;&amp; retrySettings = std::nullopt);</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">  156</a></span>    <a class="code hl_typedef" href="namespaceNYdb_1_1NQuery.html#af59dfec3b5fdefaa17df6d22abbcdecb">TAsyncFetchScriptResultsResult</a> <a class="code hl_function" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">FetchScriptResults</a>(<span class="keyword">const</span> NKikimr::NOperationId::TOperationId&amp; operationId, int64_t resultSetIndex,</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">  156</a></span>    <a class="code hl_typedef" href="namespaceNYdb_1_1NQuery.html#af59dfec3b5fdefaa17df6d22abbcdecb">TAsyncFetchScriptResultsResult</a> <a class="code hl_function" href="classNYdb_1_1NQuery_1_1TQueryClient.html#a3c099a1e05e94e9cf9975cc5d944ec2f">FetchScriptResults</a>(<span class="keyword">const</span> <a class="code hl_class" href="classNKikimr_1_1NOperationId_1_1TOperationId.html">NKikimr::NOperationId::TOperationId</a>&amp; operationId, int64_t resultSetIndex,</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a>&amp; settings = <a class="code hl_struct" href="structNYdb_1_1NQuery_1_1TFetchScriptResultsSettings.html">TFetchScriptResultsSettings</a>(),</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keyword">const</span> std::optional&lt;TRetryOperationSettings&gt;&amp; retrySettings = std::nullopt);</div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
@@ -485,6 +488,7 @@ $(document).ready(function(){initNavTree('query_2client_8h_source.html',''); ini
 </div>
 <div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span> </div>
 <div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>} <span class="comment">// namespace NYdb::NQuery</span></div>
+<div class="ttc" id="aclassNKikimr_1_1NOperationId_1_1TOperationId_html"><div class="ttname"><a href="classNKikimr_1_1NOperationId_1_1TOperationId.html">NKikimr::NOperationId::TOperationId</a></div><div class="ttdef"><b>Definition</b> operation_id.h:15</div></div>
 <div class="ttc" id="aclassNYdb_1_1NQuery_1_1TBeginTransactionResult_html"><div class="ttname"><a href="classNYdb_1_1NQuery_1_1TBeginTransactionResult.html">NYdb::NQuery::TBeginTransactionResult</a></div><div class="ttdoc">Result of beginning an interactive transaction.</div><div class="ttdef"><b>Definition</b> client.h:332</div></div>
 <div class="ttc" id="aclassNYdb_1_1NQuery_1_1TBeginTransactionResult_html_a40b508f6fdaad9bb0714a6555beb6205"><div class="ttname"><a href="classNYdb_1_1NQuery_1_1TBeginTransactionResult.html#a40b508f6fdaad9bb0714a6555beb6205">NYdb::NQuery::TBeginTransactionResult::TBeginTransactionResult</a></div><div class="ttdeci">TBeginTransactionResult(TStatus &amp;&amp;status, TTransaction transaction)</div><div class="ttdoc">Constructs a begin-transaction result from a status and transaction.</div></div>
 <div class="ttc" id="aclassNYdb_1_1NQuery_1_1TBeginTransactionResult_html_aadbceed210484833b23e34245c58f3d0"><div class="ttname"><a href="classNYdb_1_1NQuery_1_1TBeginTransactionResult.html#aadbceed210484833b23e34245c58f3d0">NYdb::NQuery::TBeginTransactionResult::GetTransaction</a></div><div class="ttdeci">const TTransaction &amp; GetTransaction() const</div><div class="ttdoc">Returns the transaction, throwing if the operation status is not successful.</div></div>
@@ -589,7 +593,6 @@ $(document).ready(function(){initNavTree('query_2client_8h_source.html',''); ini
 <div class="ttc" id="anamespaceNYdb_html_a7d2ae8e14e69da6d3d880e5597e75310"><div class="ttname"><a href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">NYdb::TAsyncStatus</a></div><div class="ttdeci">NThreading::TFuture&lt; TStatus &gt; TAsyncStatus</div><div class="ttdef"><b>Definition</b> status.h:43</div></div>
 <div class="ttc" id="anamespaceNYdb_html_aa67773f6faf08262d11d8fdd53a224b4"><div class="ttname"><a href="namespaceNYdb.html#aa67773f6faf08262d11d8fdd53a224b4">NYdb::TOnFailureTransactionCallback</a></div><div class="ttdeci">std::function&lt; NThreading::TFuture&lt; void &gt;()&gt; TOnFailureTransactionCallback</div><div class="ttdef"><b>Definition</b> tx.h:10</div></div>
 <div class="ttc" id="anamespaceNYdb_html_abd871f86ce2258ec24a26c888dac4f36"><div class="ttname"><a href="namespaceNYdb.html#abd871f86ce2258ec24a26c888dac4f36">NYdb::TPrecommitTransactionCallback</a></div><div class="ttdeci">std::function&lt; TAsyncStatus()&gt; TPrecommitTransactionCallback</div><div class="ttdef"><b>Definition</b> tx.h:9</div></div>
-<div class="ttc" id="anamespaceV3_html"><div class="ttname"><a href="namespaceV3.html">V3</a></div><div class="ttdef"><b>Definition</b> discovery_mutator.h:5</div></div>
 <div class="ttc" id="aparams_8h_html"><div class="ttname"><a href="params_8h.html">params.h</a></div></div>
 <div class="ttc" id="aquery_8h_html"><div class="ttname"><a href="query_8h.html">query.h</a></div></div>
 <div class="ttc" id="arequest__settings_8h_html"><div class="ttname"><a href="request__settings_8h.html">request_settings.h</a></div></div>

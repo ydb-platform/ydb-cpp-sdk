@@ -17,6 +17,9 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="api.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -92,13 +95,23 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
   <div class="headertitle"><div class="title">YDB C++ SDK API reference </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md__2home_2runner_2work_2ydb-cpp-sdk_2ydb-cpp-sdk_2docs_2api"></a> Start with <a class="el" href="classNYdb_1_1TDriverConfig.html" title="Represents configuration of YDB driver.">NYdb::TDriverConfig</a> to configure a connection and <a class="el" href="classNYdb_1_1TDriver.html" title="Represents connection pool to the database.">NYdb::TDriver</a> to share it across clients.</p>
-<ul>
-<li>Use <a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html" title="Client for executing queries and scripts through YDB Query Service.">NYdb::NQuery::TQueryClient</a> to execute queries and scripts.</li>
-<li>Use <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html">NYdb::NTable::TTableClient</a> to create and manage tables.</li>
-<li>Use <a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html">NYdb::NTopic::TTopicClient</a> to read and write topic messages.</li>
-</ul>
-<p>See the <a href="https://github.com/ydb-platform/ydb-cpp-sdk/tree/main/examples">SDK examples</a> for complete programs. </p>
+<div class="textblock"><p><a class="anchor" id="md__2home_2runner_2work_2ydb-cpp-sdk_2ydb-cpp-sdk_2docs_2api"></a> Configure a connection with <a class="el" href="classNYdb_1_1TDriverConfig.html" title="Represents configuration of YDB driver.">NYdb::TDriverConfig</a>. Create one <a class="el" href="classNYdb_1_1TDriver.html" title="Represents connection pool to the database.">NYdb::TDriver</a> and share it across clients.</p>
+<h1><a class="anchor" id="autotoc_md7"></a>
+Choose a client</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Task   </th><th class="markdownTableHeadNone">Client    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Execute queries and scripts   </td><td class="markdownTableBodyNone"><a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html" title="Client for executing queries and scripts through YDB Query Service.">NYdb::NQuery::TQueryClient</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Create and manage tables   </td><td class="markdownTableBodyNone"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html">NYdb::NTable::TTableClient</a>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Read and write topic messages   </td><td class="markdownTableBodyNone"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html">NYdb::NTopic::TTopicClient</a>   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md8"></a>
+Handle errors</h1>
+<p>Check <a class="el" href="classNYdb_1_1TStatus.html#a843087da01d0d65e9cfefb1253a49a41">NYdb::TStatus::IsSuccess()</a> after an operation. If it fails, use <a class="el" href="classNYdb_1_1TStatus.html#afb5faac90166f0d5de6521c4cd7f99b5">NYdb::TStatus::GetStatus()</a> for the status code and <a class="el" href="classNYdb_1_1TStatus.html#a751ee9e84fbf6a795afbc51212b62a4c">NYdb::TStatus::GetIssues()</a> for diagnostic messages.</p>
+<p>Browse the <a href="https://github.com/ydb-platform/ydb-cpp-sdk/tree/main/examples">SDK examples</a> for complete programs. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->

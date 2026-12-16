@@ -15,8 +15,8 @@ var federated__topic_8h =
     [ "NYdb::NFederatedTopic::TFederatedTopicClientSettings", "structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClientSettings.html", "structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClientSettings" ],
     [ "NYdb::NFederatedTopic::TFederatedTopicClient", "classNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient.html", "classNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient" ],
     [ "NYdb::NFederatedTopic::TFederatedTopicClient::TClusterInfo", "structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient_1_1TClusterInfo.html", "structNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient_1_1TClusterInfo" ],
-    [ "TAsyncDescribeTopicResult", "federated__topic_8h.html#ae0ab6bc575c6bccbba466e7304225ee3", null ],
-    [ "TDbInfo", "federated__topic_8h.html#aede93fae09b4fc3ba41d40ffd0e1e9f3", null ],
-    [ "TSessionClosedEvent", "federated__topic_8h.html#aa5d208af2bd4c90254f27b676b39cf91", null ],
-    [ "DebugString", "federated__topic_8h.html#adf59512b3ebf8e326152572fc23525e7", null ]
+    [ "TAsyncDescribeTopicResult", "namespaceNYdb_1_1NFederatedTopic.html#ae0ab6bc575c6bccbba466e7304225ee3", null ],
+    [ "TDbInfo", "namespaceNYdb_1_1NFederatedTopic.html#aede93fae09b4fc3ba41d40ffd0e1e9f3", null ],
+    [ "TSessionClosedEvent", "namespaceNYdb_1_1NFederatedTopic.html#aa5d208af2bd4c90254f27b676b39cf91", null ],
+    [ "DebugString", "namespaceNYdb_1_1NFederatedTopic.html#adf59512b3ebf8e326152572fc23525e7", null ]
 ];

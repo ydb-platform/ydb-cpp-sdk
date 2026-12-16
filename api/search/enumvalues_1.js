@@ -11,7 +11,7 @@ var searchData=
   ['bool_8',['Bool',['../namespaceNYdb.html#adeb44b4335e26fb422c4c66768e4c6b9ac26f15e86e3de4c398a8273272aba034',1,'NYdb']]],
   ['bound_9',['Bound',['../structNYdb_1_1NTopic_1_1TProducerSettings.html#a243a55085830363822592a1a6d78f870a685d1f2146dd079015e81918414e8971',1,'NYdb::NTopic::TProducerSettings']]],
   ['build_10',['Build',['../namespaceNYdb_1_1NImport.html#a2049d740ecef5ed4b7045c97a32e3114ac74c1f42f141c011ca6bd8b1114fc3d0',1,'NYdb::NImport']]],
-  ['build_5findex_11',['BUILD_INDEX',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4fa67860eb98999a423d52cddcc935dc200',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['build_5findex_11',['BUILD_INDEX',['../classNKikimr_1_1NOperationId_1_1TOperationId.html#aa7c45b5e5ebe5a3e6c0e4c1bb79a74b7a330c8a704812d74a720c119c851e97b1',1,'NKikimr::NOperationId::TOperationId']]],
   ['buildindexes_12',['BuildIndexes',['../namespaceNYdb_1_1NImport.html#a0cc4beedb1a1089397422e817b927bf3a268c5387b7a7cc3cd0c3fb41c94d6436',1,'NYdb::NImport']]],
   ['busy_13',['Busy',['../namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7ad8a942ef2b04672adfafef0ad817a407',1,'NYdb::NTable']]],
   ['bytes_14',['Bytes',['../namespaceNYdb.html#adeb44b4335e26fb422c4c66768e4c6b9a600e754f49b68aa0fc90a9cd64eb7051',1,'NYdb']]]

@@ -15,6 +15,6 @@ var rate__limiter_8h =
     [ "NYdb::NRateLimiter::TDescribeResourceResult", "structNYdb_1_1NRateLimiter_1_1TDescribeResourceResult.html", "structNYdb_1_1NRateLimiter_1_1TDescribeResourceResult" ],
     [ "NYdb::NRateLimiter::TDescribeResourceResult::THierarchicalDrrProps", "structNYdb_1_1NRateLimiter_1_1TDescribeResourceResult_1_1THierarchicalDrrProps.html", "structNYdb_1_1NRateLimiter_1_1TDescribeResourceResult_1_1THierarchicalDrrProps" ],
     [ "NYdb::NRateLimiter::TRateLimiterClient", "classNYdb_1_1NRateLimiter_1_1TRateLimiterClient.html", "classNYdb_1_1NRateLimiter_1_1TRateLimiterClient" ],
-    [ "TAsyncDescribeResourceResult", "rate__limiter_8h.html#a2e0e0029b318f6cb36c5748e2327a5ee", null ],
-    [ "TAsyncListResourcesResult", "rate__limiter_8h.html#ab956951294eeb813df637d082071a607", null ]
+    [ "TAsyncDescribeResourceResult", "namespaceNYdb_1_1NRateLimiter.html#a2e0e0029b318f6cb36c5748e2327a5ee", null ],
+    [ "TAsyncListResourcesResult", "namespaceNYdb_1_1NRateLimiter.html#ab956951294eeb813df637d082071a607", null ]
 ];

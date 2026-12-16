@@ -120,55 +120,55 @@ var table_8h =
     [ "NYdb::NTable::TDescribeExternalTableResult", "classNYdb_1_1NTable_1_1TDescribeExternalTableResult.html", "classNYdb_1_1NTable_1_1TDescribeExternalTableResult" ],
     [ "NYdb::NTable::TSystemViewDescription", "classNYdb_1_1NTable_1_1TSystemViewDescription.html", "classNYdb_1_1NTable_1_1TSystemViewDescription" ],
     [ "NYdb::NTable::TDescribeSystemViewResult", "classNYdb_1_1NTable_1_1TDescribeSystemViewResult.html", "classNYdb_1_1NTable_1_1TDescribeSystemViewResult" ],
-    [ "TAsyncBeginTransactionResult", "table_8h.html#a8939562cb33df0601833cbe79f5567c4", null ],
-    [ "TAsyncBulkUpsertResult", "table_8h.html#a317d7ba78efd9a57ea95265bb538cbb4", null ],
-    [ "TAsyncCommitTransactionResult", "table_8h.html#afdf8227817db3af4f5f9646625a9b513", null ],
-    [ "TAsyncCreateSessionResult", "table_8h.html#a47478dbaf06c2643bf340b1a4e97caa0", null ],
-    [ "TAsyncDataQueryResult", "table_8h.html#aa52450c201c6a5143834ba062a7da479", null ],
-    [ "TAsyncDescribeExternalDataSourceResult", "table_8h.html#aefee1119f3b8d3503b68e2d7e85740e9", null ],
-    [ "TAsyncDescribeExternalTableResult", "table_8h.html#aba948763877b47952219eeea05465caf", null ],
-    [ "TAsyncDescribeSystemViewResult", "table_8h.html#a5b710c87a6c7a12d6f97b7a3ea83dfb6", null ],
-    [ "TAsyncDescribeTableResult", "table_8h.html#ad4e46983a378deb41ebd667bbb8b79ee", null ],
-    [ "TAsyncExplainDataQueryResult", "table_8h.html#ae03dbf11e63f0d40763097ae66edccac", null ],
-    [ "TAsyncKeepAliveResult", "table_8h.html#af050a763599b7593477e758afec883df", null ],
-    [ "TAsyncPrepareQueryResult", "table_8h.html#a03811d7e04529d618cb31611ac480517", null ],
-    [ "TAsyncReadRowsResult", "table_8h.html#a1521b1f85f54f3d708242b735b327a1b", null ],
-    [ "TAsyncScanQueryPart", "table_8h.html#af767573403c601954f2c0ec488a57f8a", null ],
-    [ "TAsyncScanQueryPartIterator", "table_8h.html#a4ed9e1f6434a73f8a98a0af32063ca07", null ],
-    [ "TAsyncSimpleStreamPart", "table_8h.html#a7b3518f7851df7dbc9514cae16be1bd9", null ],
-    [ "TAsyncTablePartIterator", "table_8h.html#a8a982e6489f6e75bfc829280c7f99277", null ],
-    [ "TBackoffSettings", "table_8h.html#ae3bd8f13f9d13d30a2346483f9cdd253", null ],
-    [ "TChangefeedCompression", "table_8h.html#a7175ab9a22e1710eb11e26235cca1903", null ],
-    [ "TReadTableResultPart", "table_8h.html#add5fcb515bfe64b4126ec9300ff50817", null ],
-    [ "TRetryOperationSettings", "table_8h.html#a45bbecabced26f24518376736b33c08d", null ],
-    [ "TVirtualTimestamp", "table_8h.html#abbe3d40c00b5eaa6dc39a24cc4f593d9", null ],
-    [ "EAutoPartitioningPolicy", "table_8h.html#a17ffc72b1beaffc7b0c8ddf06c6e5853", [
-      [ "Disabled", "table_8h.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab9f5c797ebbf55adccdd8539a65a0241", null ],
-      [ "AutoSplit", "table_8h.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab65b80fa916a56a54ff3357a2f5cc8f7", null ],
-      [ "AutoSplitMerge", "table_8h.html#a17ffc72b1beaffc7b0c8ddf06c6e5853a3d3718e8ba563c937e0d9e5d96510738", null ]
+    [ "TAsyncBeginTransactionResult", "namespaceNYdb_1_1NTable.html#a8939562cb33df0601833cbe79f5567c4", null ],
+    [ "TAsyncBulkUpsertResult", "namespaceNYdb_1_1NTable.html#a317d7ba78efd9a57ea95265bb538cbb4", null ],
+    [ "TAsyncCommitTransactionResult", "namespaceNYdb_1_1NTable.html#afdf8227817db3af4f5f9646625a9b513", null ],
+    [ "TAsyncCreateSessionResult", "namespaceNYdb_1_1NTable.html#a47478dbaf06c2643bf340b1a4e97caa0", null ],
+    [ "TAsyncDataQueryResult", "namespaceNYdb_1_1NTable.html#aa52450c201c6a5143834ba062a7da479", null ],
+    [ "TAsyncDescribeExternalDataSourceResult", "namespaceNYdb_1_1NTable.html#aefee1119f3b8d3503b68e2d7e85740e9", null ],
+    [ "TAsyncDescribeExternalTableResult", "namespaceNYdb_1_1NTable.html#aba948763877b47952219eeea05465caf", null ],
+    [ "TAsyncDescribeSystemViewResult", "namespaceNYdb_1_1NTable.html#a5b710c87a6c7a12d6f97b7a3ea83dfb6", null ],
+    [ "TAsyncDescribeTableResult", "namespaceNYdb_1_1NTable.html#ad4e46983a378deb41ebd667bbb8b79ee", null ],
+    [ "TAsyncExplainDataQueryResult", "namespaceNYdb_1_1NTable.html#ae03dbf11e63f0d40763097ae66edccac", null ],
+    [ "TAsyncKeepAliveResult", "namespaceNYdb_1_1NTable.html#af050a763599b7593477e758afec883df", null ],
+    [ "TAsyncPrepareQueryResult", "namespaceNYdb_1_1NTable.html#a03811d7e04529d618cb31611ac480517", null ],
+    [ "TAsyncReadRowsResult", "namespaceNYdb_1_1NTable.html#a1521b1f85f54f3d708242b735b327a1b", null ],
+    [ "TAsyncScanQueryPart", "namespaceNYdb_1_1NTable.html#af767573403c601954f2c0ec488a57f8a", null ],
+    [ "TAsyncScanQueryPartIterator", "namespaceNYdb_1_1NTable.html#a4ed9e1f6434a73f8a98a0af32063ca07", null ],
+    [ "TAsyncSimpleStreamPart", "namespaceNYdb_1_1NTable.html#a7b3518f7851df7dbc9514cae16be1bd9", null ],
+    [ "TAsyncTablePartIterator", "namespaceNYdb_1_1NTable.html#a8a982e6489f6e75bfc829280c7f99277", null ],
+    [ "TBackoffSettings", "namespaceNYdb_1_1NTable.html#ae3bd8f13f9d13d30a2346483f9cdd253", null ],
+    [ "TChangefeedCompression", "namespaceNYdb_1_1NTable.html#a7175ab9a22e1710eb11e26235cca1903", null ],
+    [ "TReadTableResultPart", "namespaceNYdb_1_1NTable.html#add5fcb515bfe64b4126ec9300ff50817", null ],
+    [ "TRetryOperationSettings", "namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d", null ],
+    [ "TVirtualTimestamp", "namespaceNYdb_1_1NTable.html#abbe3d40c00b5eaa6dc39a24cc4f593d9", null ],
+    [ "EAutoPartitioningPolicy", "namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853", [
+      [ "Disabled", "namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab9f5c797ebbf55adccdd8539a65a0241", null ],
+      [ "AutoSplit", "namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab65b80fa916a56a54ff3357a2f5cc8f7", null ],
+      [ "AutoSplitMerge", "namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853a3d3718e8ba563c937e0d9e5d96510738", null ]
     ] ],
-    [ "EDataFormat", "table_8h.html#ad75017ad5eeeef250e2fdf096dd0730c", [
-      [ "ApacheArrow", "table_8h.html#ad75017ad5eeeef250e2fdf096dd0730caf66b42cbba872e588af0c07742d1e5ac", null ],
-      [ "CSV", "table_8h.html#ad75017ad5eeeef250e2fdf096dd0730cacc8d68c551c4a9a6d5313e07de4deafd", null ]
+    [ "EDataFormat", "namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730c", [
+      [ "ApacheArrow", "namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730caf66b42cbba872e588af0c07742d1e5ac", null ],
+      [ "CSV", "namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730cacc8d68c551c4a9a6d5313e07de4deafd", null ]
     ] ],
-    [ "EMultiColumnStatisticsType", "table_8h.html#af961d8345eebaf183d2f80d85d16bd4e", [
-      [ "Unknown", "table_8h.html#af961d8345eebaf183d2f80d85d16bd4ea88183b946cc5f0e8c96b2e66e1c74a7e", null ],
-      [ "CountMinSketch", "table_8h.html#af961d8345eebaf183d2f80d85d16bd4ea8d676f940ea721fd173f3cfd33ffc764", null ],
-      [ "EqHeightHistogram", "table_8h.html#af961d8345eebaf183d2f80d85d16bd4ea8de53735912d3c61875f6a012b7b0a2c", null ]
+    [ "EMultiColumnStatisticsType", "namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4e", [
+      [ "Unknown", "namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea88183b946cc5f0e8c96b2e66e1c74a7e", null ],
+      [ "CountMinSketch", "namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea8d676f940ea721fd173f3cfd33ffc764", null ],
+      [ "EqHeightHistogram", "namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea8de53735912d3c61875f6a012b7b0a2c", null ]
     ] ],
-    [ "ESessionStatus", "table_8h.html#a07856480a64853fc0bf16659a22b19f7", [
-      [ "Unspecified", "table_8h.html#a07856480a64853fc0bf16659a22b19f7a6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "Ready", "table_8h.html#a07856480a64853fc0bf16659a22b19f7ae7d31fc0602fb2ede144d18cdffd816b", null ],
-      [ "Busy", "table_8h.html#a07856480a64853fc0bf16659a22b19f7ad8a942ef2b04672adfafef0ad817a407", null ]
+    [ "ESessionStatus", "namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7", [
+      [ "Unspecified", "namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7a6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "Ready", "namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7ae7d31fc0602fb2ede144d18cdffd816b", null ],
+      [ "Busy", "namespaceNYdb_1_1NTable.html#a07856480a64853fc0bf16659a22b19f7ad8a942ef2b04672adfafef0ad817a407", null ]
     ] ],
-    [ "EStoreType", "table_8h.html#a1353e1f9278a6fbbb5eae6279029e735", [
-      [ "Row", "table_8h.html#a1353e1f9278a6fbbb5eae6279029e735aa70367aa7cb74e510f4f9413ccf059d3", null ],
-      [ "Column", "table_8h.html#a1353e1f9278a6fbbb5eae6279029e735a1976d7f704de389d9fe064e08ea35b2d", null ]
+    [ "EStoreType", "namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735", [
+      [ "Row", "namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735aa70367aa7cb74e510f4f9413ccf059d3", null ],
+      [ "Column", "namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735a1976d7f704de389d9fe064e08ea35b2d", null ]
     ] ],
-    [ "operator!=", "table_8h.html#ad084fc8b3fef31358f8019c38f3a0254", null ],
-    [ "operator!=", "table_8h.html#a62117f8ecc1cb68dce4f2a3524bb3deb", null ],
-    [ "operator!=", "table_8h.html#adb9d688125a55374f36a64e47670f810", null ],
-    [ "operator==", "table_8h.html#a47788e86705bd687de8011732f09abb4", null ],
-    [ "operator==", "table_8h.html#a69680bbdf60abcb0a5b548c473a4c0d0", null ],
-    [ "operator==", "table_8h.html#a0ce2491c5810dab79fd4536dcce40655", null ]
+    [ "operator!=", "namespaceNYdb_1_1NTable.html#ad084fc8b3fef31358f8019c38f3a0254", null ],
+    [ "operator!=", "namespaceNYdb_1_1NTable.html#a62117f8ecc1cb68dce4f2a3524bb3deb", null ],
+    [ "operator!=", "namespaceNYdb_1_1NTable.html#adb9d688125a55374f36a64e47670f810", null ],
+    [ "operator==", "namespaceNYdb_1_1NTable.html#a47788e86705bd687de8011732f09abb4", null ],
+    [ "operator==", "namespaceNYdb_1_1NTable.html#a69680bbdf60abcb0a5b548c473a4c0d0", null ],
+    [ "operator==", "namespaceNYdb_1_1NTable.html#a0ce2491c5810dab79fd4536dcce40655", null ]
 ];

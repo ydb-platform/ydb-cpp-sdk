@@ -24,12 +24,13 @@ var hierarchy =
     ] ],
     [ "NYdb::IExecutor", "classNYdb_1_1IExecutor.html", null ],
     [ "NYdb::IExtension", "classNYdb_1_1IExtension.html", [
-      [ "V3::TDiscoveryMutator", "classV3_1_1TDiscoveryMutator.html", null ],
-      [ "V3::TMetricRegistryConnector< TMetricRegistryPtr >", "classV3_1_1TMetricRegistryConnector.html", null ],
-      [ "V3::TSolomonStatPullExtension", "classV3_1_1TSolomonStatPullExtension.html", null ]
+      [ "NDiscoveryMutator::TDiscoveryMutator", "classNDiscoveryMutator_1_1TDiscoveryMutator.html", null ],
+      [ "NSolomonStatExtension::TMetricRegistryConnector< TMetricRegistryPtr >", "classNSolomonStatExtension_1_1TMetricRegistryConnector.html", null ],
+      [ "NSolomonStatExtension::TSolomonStatPullExtension", "classNSolomonStatExtension_1_1TSolomonStatPullExtension.html", null ]
     ] ],
     [ "NYdb::IExtensionApi", "classNYdb_1_1IExtensionApi.html", [
-      [ "NYdb::IDiscoveryMutatorApi", "classNYdb_1_1IDiscoveryMutatorApi.html", null ]
+      [ "NYdb::IDiscoveryMutatorApi", "classNYdb_1_1IDiscoveryMutatorApi.html", null ],
+      [ "NYdb::NSdkStats::IStatApi", "classNYdb_1_1NSdkStats_1_1IStatApi.html", null ]
     ] ],
     [ "NYdb::NFederatedTopic::IFederatedReadSession", "classNYdb_1_1NFederatedTopic_1_1IFederatedReadSession.html", null ],
     [ "NYdb::NMetrics::IGauge", "classNYdb_1_1NMetrics_1_1IGauge.html", null ],
@@ -126,7 +127,7 @@ var hierarchy =
     [ "NYdb::NTopic::TConsumerSettings< TSettings >", "structNYdb_1_1NTopic_1_1TConsumerSettings.html", null ],
     [ "NYdb::NTopic::TContinuationTokenIssuer", "classNYdb_1_1NTopic_1_1TContinuationTokenIssuer.html", null ],
     [ "NYdb::NTable::TCopyItem", "classNYdb_1_1NTable_1_1TCopyItem.html", null ],
-    [ "NKikimr::V3::NOperationId::TOperationId::TData", "structNKikimr_1_1V3_1_1NOperationId_1_1TOperationId_1_1TData.html", null ],
+    [ "NKikimr::NOperationId::TOperationId::TData", "structNKikimr_1_1NOperationId_1_1TOperationId_1_1TData.html", null ],
     [ "NYdb::NTable::TDataQuery", "classNYdb_1_1NTable_1_1TDataQuery.html", null ],
     [ "NYdb::NDataStreams::V1::TDataRecord", "structNYdb_1_1NDataStreams_1_1V1_1_1TDataRecord.html", null ],
     [ "NYdb::NDataStreams::V1::TDataStreamsClient", "classNYdb_1_1NDataStreams_1_1V1_1_1TDataStreamsClient.html", null ],
@@ -254,8 +255,8 @@ var hierarchy =
     [ "NYdb::NDiscovery::TNodeInfo", "structNYdb_1_1NDiscovery_1_1TNodeInfo.html", null ],
     [ "NYdb::NDiscovery::TNodeLocation", "structNYdb_1_1NDiscovery_1_1TNodeLocation.html", null ],
     [ "TNonCopyable", null, [
-      [ "NYdb::NTopic::TContinuationToken", "classNYdb_1_1NTopic_1_1TContinuationToken.html", null ],
-      [ "V3::TMetricRegistryConnector< TMetricRegistryPtr >::TParams", "classV3_1_1TMetricRegistryConnector_1_1TParams.html", null ]
+      [ "NSolomonStatExtension::TMetricRegistryConnector< TMetricRegistryPtr >::TParams", "classNSolomonStatExtension_1_1TMetricRegistryConnector_1_1TParams.html", null ],
+      [ "NYdb::NTopic::TContinuationToken", "classNYdb_1_1NTopic_1_1TContinuationToken.html", null ]
     ] ],
     [ "NYdb::TOauth2TokenExchangeParams", "structNYdb_1_1TOauth2TokenExchangeParams.html", null ],
     [ "NYdb::NOidc::TOAuthToken", "structNYdb_1_1NOidc_1_1TOAuthToken.html", null ],
@@ -273,11 +274,11 @@ var hierarchy =
       [ "NYdb::NTable::TSetNotNullOperation", "classNYdb_1_1NTable_1_1TSetNotNullOperation.html", null ]
     ] ],
     [ "NYdb::NOperation::TOperationClient", "classNYdb_1_1NOperation_1_1TOperationClient.html", null ],
-    [ "NKikimr::V3::NOperationId::TOperationId", "classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html", null ],
+    [ "NKikimr::NOperationId::TOperationId", "classNKikimr_1_1NOperationId_1_1TOperationId.html", null ],
     [ "NYdb::NQuery::TOperationStats", "classNYdb_1_1NQuery_1_1TOperationStats.html", null ],
+    [ "NDiscoveryMutator::TDiscoveryMutator::TParams", "classNDiscoveryMutator_1_1TDiscoveryMutator_1_1TParams.html", null ],
+    [ "NSolomonStatExtension::TSolomonStatPullExtension::TParams", "classNSolomonStatExtension_1_1TSolomonStatPullExtension_1_1TParams.html", null ],
     [ "NYdb::TParams", "classNYdb_1_1TParams.html", null ],
-    [ "V3::TDiscoveryMutator::TParams", "classV3_1_1TDiscoveryMutator_1_1TParams.html", null ],
-    [ "V3::TSolomonStatPullExtension::TParams", "classV3_1_1TSolomonStatPullExtension_1_1TParams.html", null ],
     [ "NYdb::NExport::TParquetFormat", "structNYdb_1_1NExport_1_1TParquetFormat.html", null ],
     [ "NYdb::NRowRangesDetail::NParserScope::TParserScope< Open, Close >", "structNYdb_1_1NRowRangesDetail_1_1NParserScope_1_1TParserScope.html", null ],
     [ "NYdb::NTopic::TPartitionConsumerStats", "classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html", null ],
@@ -1071,6 +1072,7 @@ var hierarchy =
     [ "NYdb::NExport::TYdbDumpFormat", "structNYdb_1_1NExport_1_1TYdbDumpFormat.html", null ],
     [ "yexception", null, [
       [ "NYdb::NIssue::TErrorException", "classNYdb_1_1NIssue_1_1TErrorException.html", null ],
+      [ "NYdb::NSdkStats::DestroyedClientException", "classNYdb_1_1NSdkStats_1_1DestroyedClientException.html", null ],
       [ "NYdb::TYdbException", "classNYdb_1_1TYdbException.html", [
         [ "NYdb::NCoordination::TYdbLockException", "structNYdb_1_1NCoordination_1_1TYdbLockException.html", null ],
         [ "NYdb::NStatusHelpers::TYdbErrorException", "classNYdb_1_1NStatusHelpers_1_1TYdbErrorException.html", null ],

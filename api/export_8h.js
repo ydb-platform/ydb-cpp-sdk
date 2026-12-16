@@ -17,13 +17,13 @@ var export_8h =
     [ "NYdb::NExport::TExportToFsResponse", "classNYdb_1_1NExport_1_1TExportToFsResponse.html", "classNYdb_1_1NExport_1_1TExportToFsResponse" ],
     [ "NYdb::NExport::TExportToFsResponse::TMetadata", "structNYdb_1_1NExport_1_1TExportToFsResponse_1_1TMetadata.html", "structNYdb_1_1NExport_1_1TExportToFsResponse_1_1TMetadata" ],
     [ "NYdb::NExport::TExportClient", "classNYdb_1_1NExport_1_1TExportClient.html", "classNYdb_1_1NExport_1_1TExportClient" ],
-    [ "EExportProgress", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4f", [
-      [ "Unspecified", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4fa6fcdc090caeade09d0efd6253932b6f5", null ],
-      [ "Preparing", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4faad866f19a13c5386d2ec6df246dcbfac", null ],
-      [ "TransferData", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4fa2950cc9b28d342db620559d4cb8ac120", null ],
-      [ "Done", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4faf92965e2c8a7afb3c1b9a5c09a263636", null ],
-      [ "Cancellation", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4fa3ae3f4b3ded0b8210c884979e229f062", null ],
-      [ "Cancelled", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4faa149e85a44aeec9140e92733d9ed694e", null ],
-      [ "Unknown", "export_8h.html#a927d1cf0f596c5c5407d8b6e74189d4fa88183b946cc5f0e8c96b2e66e1c74a7e", null ]
+    [ "EExportProgress", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4f", [
+      [ "Unspecified", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4fa6fcdc090caeade09d0efd6253932b6f5", null ],
+      [ "Preparing", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4faad866f19a13c5386d2ec6df246dcbfac", null ],
+      [ "TransferData", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4fa2950cc9b28d342db620559d4cb8ac120", null ],
+      [ "Done", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4faf92965e2c8a7afb3c1b9a5c09a263636", null ],
+      [ "Cancellation", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4fa3ae3f4b3ded0b8210c884979e229f062", null ],
+      [ "Cancelled", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4faa149e85a44aeec9140e92733d9ed694e", null ],
+      [ "Unknown", "namespaceNYdb_1_1NExport.html#a927d1cf0f596c5c5407d8b6e74189d4fa88183b946cc5f0e8c96b2e66e1c74a7e", null ]
     ] ]
 ];

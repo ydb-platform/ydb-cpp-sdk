@@ -17,7 +17,7 @@ var searchData=
   ['execute_14',['Execute',['../namespaceNYdb_1_1NQuery.html#af7f7f3068cae76dd2b1c8353f22dcf27a40cd014b7b6251e3a22e6a45a73a64e1',1,'NYdb::NQuery']]],
   ['expired_15',['EXPIRED',['../namespaceNYdb_1_1NCoordination.html#af68cdaca65e02c65b288c02892ebdb0ca38afd7ae34bd5e3e6fc170d8b09178a3',1,'NYdb::NCoordination']]],
   ['explain_16',['Explain',['../namespaceNYdb_1_1NQuery.html#af7f7f3068cae76dd2b1c8353f22dcf27ad54f86963d15ff3eb0ef0cd80de2ac6f',1,'NYdb::NQuery']]],
-  ['export_17',['EXPORT',['../classNKikimr_1_1V3_1_1NOperationId_1_1TOperationId.html#a7f5a61e89f7e96755c409e747ce90d4fa670ee3e13db640e48637ee1607612f8b',1,'NKikimr::V3::NOperationId::TOperationId']]],
+  ['export_17',['EXPORT',['../classNKikimr_1_1NOperationId_1_1TOperationId.html#aa7c45b5e5ebe5a3e6c0e4c1bb79a74b7acf5d3e002ce6afbf32d6eccde95bda14',1,'NKikimr::NOperationId::TOperationId']]],
   ['external_5ferror_18',['EXTERNAL_ERROR',['../namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2eac769024f1d63de477162c756ffd6051f',1,'NYdb']]],
   ['externaldatasource_19',['ExternalDataSource',['../namespaceNYdb_1_1NScheme.html#a936ca9f59ecb36ada1442892a0f1e94aae2c89d3aeef87d426c24185658d0a2e2',1,'NYdb::NScheme']]],
   ['externaltable_20',['ExternalTable',['../namespaceNYdb_1_1NScheme.html#a936ca9f59ecb36ada1442892a0f1e94aaa880b652cf70b5e848e589a687d3844f',1,'NYdb::NScheme']]]

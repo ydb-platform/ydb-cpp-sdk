@@ -1,7 +1,7 @@
 var searchData=
 [
   ['validateseqno_5f_0',['ValidateSeqNo_',['../structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a7b9c98115f6f659d5e4280b66d4c774a',1,'NYdb::NTopic::TWriteSessionSettings']]],
-  ['value_1',['Value',['../structNKikimr_1_1V3_1_1NOperationId_1_1TOperationId_1_1TData.html#a72552f52e28f4fb2747e0a7e72d919d2',1,'NKikimr::V3::NOperationId::TOperationId::TData']]],
+  ['value_1',['Value',['../structNKikimr_1_1NOperationId_1_1TOperationId_1_1TData.html#af41b6406dcbc44440040d4ddca58753f',1,'NKikimr::NOperationId::TOperationId::TData']]],
   ['vectordimension_2',['VectorDimension',['../structNYdb_1_1NTable_1_1TVectorIndexSettings.html#afc89bad3268dd5f4b53703d4f7de3364',1,'NYdb::NTable::TVectorIndexSettings']]],
   ['vectorkmeanstreeleveltableposition_3',['VectorKMeansTreeLevelTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a59154f70b7865d1a02f1051231613002',1,'NYdb::NTable::TGlobalIndexSettings']]],
   ['vectorkmeanstreepostingtableposition_4',['VectorKMeansTreePostingTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a790950fa6aaf10275c72999e50e10683',1,'NYdb::NTable::TGlobalIndexSettings']]],

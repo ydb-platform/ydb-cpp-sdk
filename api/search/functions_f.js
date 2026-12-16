@@ -1,7 +1,7 @@
 var searchData=
 [
   ['parsejwtparams_0',['ParseJwtParams',['../namespaceNYdb.html#ac21bf0367736a26c660c0a82ddf5c13e',1,'NYdb']]],
-  ['parsekind_1',['ParseKind',['../namespaceNKikimr_1_1V3_1_1NOperationId.html#a1f0c6f3d807c33d152ec184e400ad389',1,'NKikimr::V3::NOperationId']]],
+  ['parsekind_1',['ParseKind',['../namespaceNKikimr_1_1NOperationId.html#a862455c281d27fb55f5d7b2b22c40b46',1,'NKikimr::NOperationId']]],
   ['parsequerystatsmode_2',['ParseQueryStatsMode',['../namespaceNYdb_1_1NTable.html#a7ecae8b8e179f0da285ad27bade8cb1b',1,'NYdb::NTable']]],
   ['parsestatsmode_3',['ParseStatsMode',['../namespaceNYdb_1_1NQuery.html#ad64ea93fe96a5529a98b78886468eb9b',1,'NYdb::NQuery']]],
   ['partitionchooserstrategy_4',['PartitionChooserStrategy',['../structNYdb_1_1NTopic_1_1TProducerSettings.html#a0fa8c4f9a3c1f32c2b5a30b0c66ed5f3',1,'NYdb::NTopic::TProducerSettings']]],
@@ -36,7 +36,7 @@ var searchData=
   ['producerid_33',['ProducerId',['../structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a5c4355c44165c6d85ce0694d1241382b',1,'NYdb::NTopic::TWriteSessionSettings']]],
   ['produceridprefix_34',['ProducerIdPrefix',['../structNYdb_1_1NTopic_1_1TProducerSettings.html#a980c8a08c2885504e251d22103981f9e',1,'NYdb::NTopic::TProducerSettings']]],
   ['prototimestamptoinstant_35',['ProtoTimestampToInstant',['../namespaceNYdb.html#af921a8f877747d098e0f9dc4c02df98d',1,'NYdb']]],
-  ['prototostring_36',['ProtoToString',['../namespaceNKikimr_1_1V3_1_1NOperationId.html#a24613e0b60314ba586df60e75895ddc3',1,'NKikimr::V3::NOperationId']]],
+  ['prototostring_36',['ProtoToString',['../namespaceNKikimr_1_1NOperationId.html#a4ac2f6a767acbc832f1e730efa35f53b',1,'NKikimr::NOperationId']]],
   ['providecodec_37',['providecodec',['../classNYdb_1_1NFederatedTopic_1_1TFederatedTopicClient.html#a26d93305567194ab4c9489cbb921fe18',1,'NYdb::NFederatedTopic::TFederatedTopicClient::ProvideCodec()'],['../classNYdb_1_1NTopic_1_1TTopicClient.html#aa6266c1beb1811c61280a48598665fe7',1,'NYdb::NTopic::TTopicClient::ProvideCodec()']]],
   ['provisioned_38',['Provisioned',['../structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#a2edb717bf5c6879b6bde9779ad3b21aa',1,'NYdb::NRateLimiter::TMeteringConfig']]],
   ['provisionedcoefficient_39',['ProvisionedCoefficient',['../structNYdb_1_1NRateLimiter_1_1TMeteringConfig.html#adf71ca2bc205efa21ded85e8033d7aed',1,'NYdb::NRateLimiter::TMeteringConfig']]],

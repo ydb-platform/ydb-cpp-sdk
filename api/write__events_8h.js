@@ -8,5 +8,5 @@ var write__events_8h =
     [ "NYdb::NTopic::TWriteSessionEvent::TWriteAck::TWrittenMessageDetails", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TWriteAck_1_1TWrittenMessageDetails.html", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TWriteAck_1_1TWrittenMessageDetails" ],
     [ "NYdb::NTopic::TWriteSessionEvent::TAcksEvent", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TAcksEvent.html", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TAcksEvent" ],
     [ "NYdb::NTopic::TWriteSessionEvent::TReadyToAcceptEvent", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TReadyToAcceptEvent.html", "structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TReadyToAcceptEvent" ],
-    [ "DebugString", "write__events_8h.html#a687c02bca8b6a4f906e64771120a91e4", null ]
+    [ "DebugString", "namespaceNYdb_1_1NTopic.html#a687c02bca8b6a4f906e64771120a91e4", null ]
 ];

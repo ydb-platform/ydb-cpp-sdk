@@ -9,6 +9,6 @@ var oidc_2credentials_8h =
     [ "NYdb::NOidc::TClientOidcConfig", "structNYdb_1_1NOidc_1_1TClientOidcConfig.html", "structNYdb_1_1NOidc_1_1TClientOidcConfig" ],
     [ "NYdb::NOidc::TDeviceOidcConfig", "structNYdb_1_1NOidc_1_1TDeviceOidcConfig.html", "structNYdb_1_1NOidc_1_1TDeviceOidcConfig" ],
     [ "NYdb::NOidc::TOidcConfig", "structNYdb_1_1NOidc_1_1TOidcConfig.html", "structNYdb_1_1NOidc_1_1TOidcConfig" ],
-    [ "TFlowConfig", "oidc_2credentials_8h.html#a24672d9dd7d911846a36bd62636309d4", null ],
-    [ "CreateOidcProviderFactory", "oidc_2credentials_8h.html#abade84a1ce8c1700effd65f8229bbdc1", null ]
+    [ "TFlowConfig", "namespaceNYdb_1_1NOidc.html#a24672d9dd7d911846a36bd62636309d4", null ],
+    [ "CreateOidcProviderFactory", "namespaceNYdb_1_1NOidc.html#abade84a1ce8c1700effd65f8229bbdc1", null ]
 ];

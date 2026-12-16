@@ -24,7 +24,7 @@ var namespaceNYdb =
     [ "NRowRangesDetail", "namespaceNYdb_1_1NRowRangesDetail.html", "namespaceNYdb_1_1NRowRangesDetail" ],
     [ "NScheme", "namespaceNYdb_1_1NScheme.html", "namespaceNYdb_1_1NScheme" ],
     [ "NScripting", "namespaceNYdb_1_1NScripting.html", null ],
-    [ "NSdkStats", "namespaceNYdb_1_1NSdkStats.html", null ],
+    [ "NSdkStats", "namespaceNYdb_1_1NSdkStats.html", "namespaceNYdb_1_1NSdkStats" ],
     [ "NSecret", "namespaceNYdb_1_1NSecret.html", "namespaceNYdb_1_1NSecret" ],
     [ "NStatusHelpers", "namespaceNYdb_1_1NStatusHelpers.html", "namespaceNYdb_1_1NStatusHelpers" ],
     [ "NTable", "namespaceNYdb_1_1NTable.html", "namespaceNYdb_1_1NTable" ],
