@@ -12,7 +12,8 @@ update to `main`. Use `//!` above a declaration for the summary,
 `//! @param name description` for each parameter, and `//! @return description`
 for the return value.
 
-With Doxygen and `awk` installed, run `doxygen Doxyfile` from the repository root
+With Doxygen, `awk`, and Python 3 installed, run
+`python3 scripts/build_doxygen.py` from the repository root
 and open `build-doxygen/html/index.html`.
 
 ## Building YDB C++ SDK from sources

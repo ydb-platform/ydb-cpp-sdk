@@ -5,8 +5,9 @@ on:
     paths:
       - .github/workflows/doxygen.yaml
       - Doxyfile
-      - docs/api.md
+      - docs/**
       - scripts/doxygen_filter.awk
+      - scripts/build_doxygen.py
       - include/ydb-cpp-sdk/**
   push:
     branches: [main]
@@ -27,12 +28,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends doxygen
       - name: Generate API reference
-        run: doxygen Doxyfile
+        run: python3 scripts/build_doxygen.py
       - name: Check the GetIssues return type links to TIssues
         working-directory: build-doxygen/html
         run: |
           test -s classNYdb_1_1NIssue_1_1TIssues.html
           grep -q 'href="classNYdb_1_1NIssue_1_1TIssues.html".*>GetIssues</a>' classNYdb_1_1TStatus.html
+      - name: Check class navigation and stylesheets
+        working-directory: build-doxygen/html
+        run: |
+          test -s classNYdb_1_1NSdkStats_1_1IStatApi.html
+          test -s classNYdb_1_1NSdkStats_1_1DestroyedClientException.html
+          for css in doxygen-awesome.css doxygen-awesome-sidebar-only.css api.css; do
+            test -s "$css"
+            grep -Fq "href=\"$css\"" index.html
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: api-reference

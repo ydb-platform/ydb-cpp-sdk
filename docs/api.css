@@ -1,0 +1,4 @@
+/* Keep expandable sections visible without hovering over the sidebar. */
+html {
+    --side-nav-arrow-opacity: 0.6;
+}
