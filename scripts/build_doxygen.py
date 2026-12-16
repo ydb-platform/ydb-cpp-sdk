@@ -1,8 +1,30 @@
 """Generate the SDK reference and repair Doxygen 1.9 file navigation."""
 
+import hashlib
 import re
 import subprocess
 from pathlib import Path
+from urllib.request import urlopen
+
+
+def fetch_theme():
+    url = "https://raw.githubusercontent.com/jothepro/doxygen-awesome-css/v2.5.0"
+    files = {
+        "doxygen-awesome.css": "ea37516ec7a7a7780719b9d9a285fe3268a8d5411523d8b93af98d77e67cd1a1",
+        "doxygen-awesome-sidebar-only.css": "909d17055552149555fc87c5e0cf171a41d09a9e358c389a51b25ddfafd462af",
+        "LICENSE": "e3da754c3f657cc78594fa2e8a3283665f78c743df2485fa9e498a8973051191",
+    }
+    cache = Path("build-doxygen/doxygen-awesome")
+    cache.mkdir(parents=True, exist_ok=True)
+    for name, digest in files.items():
+        path = cache / ("doxygen-awesome-LICENSE.txt" if name == "LICENSE" else name)
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest:
+            continue
+        with urlopen(f"{url}/{name}", timeout=30) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"SHA-256 mismatch for {url}/{name}")
+        path.write_bytes(data)
 
 
 def fix_file_links(html):
@@ -57,6 +79,7 @@ def redirect_old_namespaces(html):
 
 
 if __name__ == "__main__":
+    fetch_theme()
     subprocess.run(["doxygen", "Doxyfile"], check=True)
     output = Path("build-doxygen/html")
     fix_file_links(output)
