@@ -1,0 +1,18 @@
+--- a/src/client/topic/ut/reader_metrics_ut.cpp
++++ b/src/client/topic/ut/reader_metrics_ut.cpp
+@@ -1452,6 +1452,7 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
+         reader->Close(TDuration::Zero());
+     }
+
++#endif
+     Y_UNIT_TEST(IdleDurationNodeMakesNoRegistryCall) {
+         auto registry = std::make_shared<TRecordingMetricRegistry>();
+         TReaderState state(registry);
+@@ -1869,6 +1870,7 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
+         UNIT_ASSERT_VALUES_EQUAL(registry->HistogramRegistrations.load(), 3u);
+     }
+
++#ifndef YDB_SDK_STANDALONE
+     Y_UNIT_TEST(DuplicateNameOnSharedRegistryIsRejectedAcrossDrivers) {
+         TTopicSdkTestSetup setup(TEST_CASE_NAME, TTopicSdkTestSetup::MakeServerSettings(), false);
+         setup.CreateTopic(TEST_TOPIC, TEST_CONSUMER, 2);

@@ -1,0 +1,18 @@
+--- a/src/client/topic/ut/reader_metrics_ut.cpp
++++ b/src/client/topic/ut/reader_metrics_ut.cpp
+@@ -1537,6 +1537,7 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
+         UNIT_ASSERT_VALUES_EQUAL(log.GetCompletionThreadCalls(), 0u);
+     }
+
++#endif
+     Y_UNIT_TEST(GaugeRegistrationIsRetriedPerGauge) {
+         auto registry = std::make_shared<TRecordingMetricRegistry>();
+         std::map<std::string, int> registrations;
+@@ -1640,6 +1641,7 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
+         UNIT_ASSERT(!registry->HasGauge(CommitOffsetLagMaxName, labels));
+     }
+
++#ifndef YDB_SDK_STANDALONE
+     Y_UNIT_TEST(NoMetricsWithoutReaderName) {
+         TTopicSdkTestSetup setup(TEST_CASE_NAME);
+         setup.Write("message", 0, std::nullopt, std::nullopt, ECodec::GZIP);

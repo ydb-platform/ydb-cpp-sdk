@@ -52,6 +52,14 @@ done < <(
     printf '%s\n' src/library/grpc/client/grpc_common.h src/library/string_utils/base64/{base64.h,base64.cpp}
     sed -n 's|^+++ b/||p' "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch
 )
+
+# Replay an upstream snapshot where a histogram helper now precedes TReaderSlot.
+reader_tests=src/client/topic/ut/reader_metrics_ut.cpp
+reader_source="$MONOREPO/ydb/public/sdk/cpp/$reader_tests"
+patch --directory="$MONOREPO/ydb/public/sdk/cpp" -p1 --reverse --batch --fuzz=0 --no-backup-if-mismatch \
+    < "$REPO_ROOT/.github/scripts/reader-metrics-tests.patch"
+sed -i '/^\/\/ Gives registry callbacks/i class TImportHistogramProbe {\n    int Records = 0;\n};\n' "$reader_source"
+
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/merged.txt"
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/renamed-old.txt"
 echo "remove upstream" > "$MONOREPO/util/deleted.txt"
@@ -76,7 +84,7 @@ mkdir -p "$OSS/contrib/libs/libc_compat"
 mkdir -p "$OSS/tools/enum_parser"
 mkdir -p "$OSS/.git"
 mkdir -p "$OSS/.github/scripts"
-cp "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch "$OSS/.github/scripts/"
+cp "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-*-tests}.patch "$OSS/.github/scripts/"
 mkdir -p "$OSS/plugins/trace/otel"
 mkdir -p "$OSS/plugins/metrics/otel"
 mkdir -p "$OSS/include/ydb-cpp-sdk"
@@ -155,6 +163,15 @@ assert_contains() {
     fi
 }
 
+assert_contains "$OSS/$reader_tests" "class TImportHistogramProbe" ""
+if [ -e "$OSS/$reader_tests.orig" ]; then
+    echo "FAIL: import left a patch backup in the SDK" >&2
+    failures=$((failures + 1))
+fi
+if ! grep -B2 '^class TReaderSlot ' "$OSS/$reader_tests" | grep -Fxq '#ifndef YDB_SDK_STANDALONE'; then
+    echo "FAIL: TReaderSlot must remain guarded after importing histogram helpers" >&2
+    failures=$((failures + 1))
+fi
 assert_contains "$OSS/plugins/trace/otel/trace.cpp" "MONOREPO_TRACE" "OSS_TRACE"
 assert_contains "$OSS/plugins/metrics/otel/metrics.cpp" "MONOREPO_METRICS" "OSS_METRICS"
 assert_contains "$OSS/src/client/qualified_namespace.cpp" "inline V3" "inline Dev"
