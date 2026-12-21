@@ -20,7 +20,7 @@ inline std::string JoinPath(const std::string& basePath, const std::string& path
     std::filesystem::path prefixPathSplit(basePath);
     prefixPathSplit /= path;
 
-    return prefixPathSplit.generic_string();
+    return prefixPathSplit;
 }
 
 }

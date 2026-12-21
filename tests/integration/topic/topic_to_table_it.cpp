@@ -313,6 +313,12 @@ TxUsage::TTableRecord::TTableRecord(const std::string& key, const std::string& v
 
 void TxUsage::SetUp()
 {
+    char* ydbVersion = std::getenv("YDB_VERSION");
+
+    if (ydbVersion != nullptr && std::string(ydbVersion) != "trunk" && std::string(ydbVersion) <= "24.3") {
+        GTEST_SKIP() << "Skipping test for YDB version " << ydbVersion;
+    }
+
     TTopicTestFixture::SetUp();
 
     Driver = std::make_unique<TDriver>(MakeDriver());
