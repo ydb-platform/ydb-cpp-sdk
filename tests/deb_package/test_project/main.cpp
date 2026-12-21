@@ -1,6 +1,7 @@
 #include <ydb-cpp-sdk/client/driver/driver.h>
 #include <ydb-cpp-sdk/client/iam/iam.h>
 #include <ydb-cpp-sdk/client/resources/ydb_ca.h>
+#include <ydb-cpp-sdk/client/topic/codecs.h>
 #include <google/api/http.pb.h>
 
 #include <iostream>
@@ -27,6 +28,11 @@ int main() {
         return 1;
     }
 #endif
+
+    using NYdb::NTopic::ECodec;
+    for (auto codec : {ECodec::GZIP, ECodec::ZSTD, ECodec::KAFKA_BATCH}) {
+        NYdb::NTopic::TCodecMap::GetTheCodecMap().GetOrThrow(static_cast<uint32_t>(codec));
+    }
 
     if (NYdb::GetRootCertificate().find("-----BEGIN CERTIFICATE-----") == std::string::npos) {
         std::cerr << "The installed SDK has no embedded root certificate." << std::endl;
