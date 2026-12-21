@@ -84,7 +84,21 @@ else()
   target_link_libraries(client-topic-reader-metrics_ut PRIVATE opentelemetry-cpp::metrics client-resources)
 endif()
 
+add_ydb_test(NAME client-topic-reader-buffer-metrics_ut
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/topic/ut/reader_buffer_metrics_ut.cpp
+  LINK_LIBRARIES YDB-CPP-SDK::Topic client-ydb_topic-impl impl-observability-metric_exporter
+  LABELS unit
+)
+
+add_ydb_test(NAME client-topic-writer-metrics_ut
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/topic/ut/writer_metrics_ut.cpp
+  LINK_LIBRARIES YDB-CPP-SDK::Topic client-ydb_topic-impl api-grpc library-kafka topic_it_utils
+  LABELS unit
+)
+
 # producer_retry_policy_ut.cpp, read_session_kafka_timestamps_ut.cpp,
-# reader_buffer_metrics_ut.cpp, reader_metrics_integration_ut.cpp, reset_offset_ut.cpp,
-# write_session_connect_ut.cpp and writer_metrics_ut.cpp require TTopicSdkTestSetup
-# and ydb/core server fixtures, which are absent from the standalone SDK.
+# reader_metrics_integration_ut.cpp, reset_offset_ut.cpp, topic_metrics_integration_ut.cpp
+# and write_session_connect_ut.cpp require TTopicSdkTestSetup and ydb/core server
+# fixtures, which are absent from the standalone SDK.
