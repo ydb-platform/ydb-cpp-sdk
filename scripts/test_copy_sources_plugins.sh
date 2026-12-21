@@ -46,12 +46,10 @@ echo "// monorepo type_switcher" > "$MONOREPO/ydb/public/sdk/cpp/include/ydb-cpp
 echo "// monorepo stlfwd" > "$MONOREPO/ydb/public/sdk/cpp/include/ydb-cpp-sdk/stlfwd.h"
 echo "// monorepo version" > "$MONOREPO/ydb/public/sdk/cpp/src/version.h"
 touch "$MONOREPO/ydb/public/api/client/yc_private/accessservice/sensitive.proto"
-while IFS= read -r path; do
+for path in src/library/grpc/client/grpc_common.h src/library/string_utils/base64/{base64.h,base64.cpp}; do
     install -D "$REPO_ROOT/$path" "$MONOREPO/ydb/public/sdk/cpp/$path"
-done < <(
-    printf '%s\n' src/library/grpc/client/grpc_common.h src/library/string_utils/base64/{base64.h,base64.cpp}
-    sed -n 's|^+++ b/||p' "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch
-)
+done
+
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/merged.txt"
 printf 'upstream=old\nseparator=unchanged\nstandalone=old\n' > "$MONOREPO/util/renamed-old.txt"
 echo "remove upstream" > "$MONOREPO/util/deleted.txt"
@@ -76,7 +74,6 @@ mkdir -p "$OSS/contrib/libs/libc_compat"
 mkdir -p "$OSS/tools/enum_parser"
 mkdir -p "$OSS/.git"
 mkdir -p "$OSS/.github/scripts"
-cp "$REPO_ROOT"/.github/scripts/{windows-sdk-compat,reader-metrics-tests}.patch "$OSS/.github/scripts/"
 mkdir -p "$OSS/plugins/trace/otel"
 mkdir -p "$OSS/plugins/metrics/otel"
 mkdir -p "$OSS/include/ydb-cpp-sdk"
@@ -84,6 +81,7 @@ mkdir -p "$OSS/src"
 mkdir -p "$OSS/tests/slo_workloads/key_value"
 mkdir -p "$OSS/tests/deb_package/test_project"
 mkdir -p "$OSS/odbc/src"
+mkdir -p "$OSS/docs" "$OSS/Formula" "$OSS/packaging/homebrew" "$OSS/packaging/chocolatey"
 
 echo "OSS_TRACE" > "$OSS/plugins/trace/otel/trace.cpp"
 echo "OSS_METRICS" > "$OSS/plugins/metrics/otel/metrics.cpp"
@@ -97,6 +95,12 @@ touch "$OSS/.gitignore" "$OSS/CMakePresets.json" "$OSS/CMakeLists.txt"
 touch "$OSS/codecov.yml"
 touch "$OSS/LICENSE" "$OSS/README.md"
 echo "OSS_AGENTS" > "$OSS/AGENTS.md"
+echo "OSS_FORMULA" > "$OSS/Formula/ydb-cpp-sdk.rb"
+echo "OSS_HOMEBREW" > "$OSS/packaging/homebrew/build.rb"
+echo "OSS_CHOCOLATEY" > "$OSS/packaging/chocolatey/plugin.nuspec.in"
+echo "OSS_DOXYFILE" > "$OSS/Doxyfile"
+echo "OSS_API_CSS" > "$OSS/docs/api.css"
+echo "OSS_API_MD" > "$OSS/docs/api.md"
 echo '# NYdb::Dev::TProbe' > "$OSS/.github/scripts/namespace.sh"
 echo '# NYdb::Dev::TProbe' > "$OSS/scripts/namespace.sh"
 touch "$OSS/tests/slo_workloads/.dockerignore" "$OSS/tests/slo_workloads/Dockerfile"
@@ -162,6 +166,12 @@ assert_contains "$OSS/src/client/qualified_namespace.cpp" "NYdb::V3::TProbe" "NY
 assert_contains "$OSS/.github/scripts/namespace.sh" "NYdb::Dev::TProbe" "NYdb::V3::"
 assert_contains "$OSS/scripts/namespace.sh" "NYdb::Dev::TProbe" "NYdb::V3::"
 assert_contains "$OSS/AGENTS.md" "OSS_AGENTS" "MONOREPO_AGENTS"
+assert_contains "$OSS/Formula/ydb-cpp-sdk.rb" "OSS_FORMULA" ""
+assert_contains "$OSS/packaging/homebrew/build.rb" "OSS_HOMEBREW" ""
+assert_contains "$OSS/packaging/chocolatey/plugin.nuspec.in" "OSS_CHOCOLATEY" ""
+assert_contains "$OSS/Doxyfile" "OSS_DOXYFILE" ""
+assert_contains "$OSS/docs/api.css" "OSS_API_CSS" ""
+assert_contains "$OSS/docs/api.md" "OSS_API_MD" ""
 assert_contains "$OSS/tests/slo_workloads/key_value/main.cpp" "OSS_SLO_WORKLOAD" ""
 assert_contains "$OSS/tests/deb_package/Dockerfile" "OSS_DEB_PACKAGE" ""
 assert_contains "$OSS/tests/deb_package/test_project/main.cpp" "OSS_DEB_PACKAGE" ""

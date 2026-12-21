@@ -49,4 +49,11 @@ target_sources(client-ydb_topic-impl
     write_session.cpp
 )
 
+# These sources arrive in separate commits during the SDK import.
+foreach(source IN ITEMS reader_buffer_metrics.cpp topic_metrics_source.cpp writer_metrics.cpp)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
+    target_sources(client-ydb_topic-impl PRIVATE ${source})
+  endif()
+endforeach()
+
 _ydb_sdk_install_targets(TARGETS client-ydb_topic-impl)

@@ -307,18 +307,11 @@ do
          s/(inline\s*namespace\s*)Dev/\1V3/g;' $f
 done
 
-# Preserve standalone SDK adaptations that are absent from the source tree.
-for sdk_patch in windows-sdk-compat.patch reader-metrics-tests.patch; do
-    patch_path="$tmp_dir/.github/scripts/$sdk_patch"
-    if ! patch --directory="$tmp_dir" -p1 --reverse --forward --batch --dry-run --silent --fuzz=0 < "$patch_path" > /dev/null; then
-        patch --directory="$tmp_dir" -p1 --forward --batch --fuzz=0 < "$patch_path"
-    fi
-done
-
 echo "Patching completed"
 echo "RSync..."
 
 rsync -c -I -W -r --delete --filter '- **/ya.make' --filter '- sdk_common.inc' \
+  --filter '- /Doxyfile' --filter '- /docs/' \
   --filter '- /Formula/' --filter '- /packaging/' --filter '- /odbc/' "$tmp_dir/" "$2"
 rm -rf $tmp_dir
 

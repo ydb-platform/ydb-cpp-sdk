@@ -76,9 +76,20 @@ add_ydb_test(NAME client-topic-reader-metrics_ut
     cpp-testing-common
   LABELS unit
 )
-target_compile_definitions(client-topic-reader-metrics_ut PRIVATE YDB_SDK_STANDALONE)
+if(NOT EXISTS "${YDB_SDK_SOURCE_DIR}/src/client/topic/ut/reader_metrics_integration_ut.cpp")
+  target_compile_definitions(client-topic-reader-metrics_ut PRIVATE YDB_SDK_STANDALONE)
+endif()
+
+if(EXISTS "${YDB_SDK_SOURCE_DIR}/tests/common/otel_metric_reader.h")
+  if(TARGET YDB-CPP-SDK::OpenTelemetryMetrics)
+    target_link_libraries(client-topic-reader-metrics_ut PRIVATE YDB-CPP-SDK::OpenTelemetryMetrics)
+  else()
+    target_sources(client-topic-reader-metrics_ut PRIVATE ${YDB_SDK_SOURCE_DIR}/plugins/metrics/otel/metrics.cpp)
+    target_link_libraries(client-topic-reader-metrics_ut PRIVATE opentelemetry-cpp::metrics client-resources)
+  endif()
+endif()
 
 # producer_retry_policy_ut.cpp, read_session_kafka_timestamps_ut.cpp,
-# reset_offset_ut.cpp, and write_session_connect_ut.cpp use the upstream
-# TTopicSdkTestSetup and ydb/core server fixtures, which are absent from the
-# standalone SDK repository.
+# reader_buffer_metrics_ut.cpp, reader_metrics_integration_ut.cpp, reset_offset_ut.cpp,
+# write_session_connect_ut.cpp and writer_metrics_ut.cpp require TTopicSdkTestSetup
+# and ydb/core server fixtures, which are absent from the standalone SDK.
