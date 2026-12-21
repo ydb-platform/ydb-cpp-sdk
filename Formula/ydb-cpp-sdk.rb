@@ -1,33 +1,28 @@
-class YdbCppSdk < Formula
-  desc "C++ SDK for YDB"
-  homepage "https://ydb.tech/"
-  license "Apache-2.0"
-  head "https://github.com/ydb-platform/ydb-cpp-sdk.git", branch: "main"
+require "#{Tap.fetch("ydb-platform/ydb-cpp-sdk").path}/packaging/homebrew/build"
 
+class YdbCppSdk < Formula
+  include YdbHomebrewBuild
+
+  desc "C++ SDK for YDB"
   keg_only "bundles pinned dependencies used by its CMake package"
 
-  depends_on "cmake" => [:build, :test]
-  depends_on "ninja" => [:build, :test]
-  depends_on "python@3.14" => :build
-  depends_on "ragel" => :build
-  depends_on "yasm" => :build
-  depends_on arch: :arm64
-  depends_on "libidn"
-  depends_on "libidn2"
-  depends_on "libnghttp2"
-  depends_on :macos
-  depends_on "openssl@3"
-
   def install
-    system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *std_cmake_args,
-           "-DHOMEBREW_ALLOW_FETCHCONTENT=ON", "-DCPM_SOURCE_CACHE=#{buildpath}/.cpm",
-           "-DCMAKE_PREFIX_PATH=#{dependency_prefixes.join(";")}", "-DCURL_USE_PKGCONFIG=OFF",
-           "-DPython3_EXECUTABLE=#{Formula["python@3.14"].opt_bin}/python3.14",
-           "-DYDB_SDK_INSTALL=ON", "-DYDB_SDK_EXAMPLES=OFF",
-           "-DYDB_SDK_ENABLE_OTEL_METRICS=ON", "-DYDB_SDK_ENABLE_OTEL_TRACE=ON"
-    system "cmake", "--build", "build", "--parallel", ENV.make_jobs.to_s
+    configure "-DYDB_SDK_INSTALL=ON", "-DYDB_SDK_ENABLE_OTEL_METRICS=ON", "-DYDB_SDK_ENABLE_OTEL_TRACE=ON"
+    build_target "all"
     system "cmake", "--install", "build"
-    pkgshare.install "tests/deb_package/test_project" => "consumer"
+    pkgshare.mkpath
+    (pkgshare/"revision").write version.commit
+
+    # Keep CMake exports in the SDK, but require a matching plugin keg for each archive.
+    %w[iam otel-metrics otel-tracing].each do |component|
+      plugin = "ydb-cpp-#{component}"
+      archive = "lib#{plugin}.a"
+      # Reuse the archives built with the SDK until Homebrew clears its cache.
+      (pkgshare/"#{archive}.sha256").write (lib/archive).sha256
+      plugin_cache.install lib/archive
+      inreplace lib/"cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-#{component}-targets-release.cmake",
+                "${_IMPORT_PREFIX}/lib/#{archive}", "#{HOMEBREW_PREFIX}/opt/#{plugin}/lib/#{version.commit}/#{archive}"
+    end
   end
 
   def caveats
@@ -38,19 +33,26 @@ class YdbCppSdk < Formula
   end
 
   test do
-    # Keep Homebrew's SDK C headers from shadowing the libc++ wrappers.
     ENV.delete "CPATH"
-    system "cmake", "-S", pkgshare/"consumer", "-B", "build", "-G", "Ninja",
-           "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=#{sdk_prefix_path}", "-DYDB_TEST_BUNDLED_OTEL=ON"
+    (testpath/"CMakeLists.txt").write <<~CMAKE
+      cmake_minimum_required(VERSION 3.22)
+      project(consumer)
+      find_package(ydb-cpp-sdk REQUIRED CONFIG COMPONENTS Driver)
+      add_executable(consumer main.cpp)
+      target_compile_features(consumer PRIVATE cxx_std_20)
+      target_link_libraries(consumer PRIVATE YDB-CPP-SDK::Driver)
+    CMAKE
+    (testpath/"main.cpp").write <<~CPP
+      #include <ydb-cpp-sdk/client/driver/driver.h>
+      int main() { NYdb::TDriverConfig config; }
+    CPP
+    system "cmake", "-S", ".", "-B", "build", "-G", "Ninja",
+           "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=#{sdk_prefix_path}"
     system "cmake", "--build", "build"
-    system "./build/test_app"
+    system "./build/consumer"
   end
 
   private
-
-  def dependency_prefixes
-    %w[libidn libidn2 libnghttp2 openssl@3].map { |dependency| Formula[dependency].opt_prefix }
-  end
 
   def sdk_prefix_path
     [opt_prefix, *dependency_prefixes].join(";")
