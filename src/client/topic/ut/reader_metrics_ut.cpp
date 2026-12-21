@@ -1,9 +1,6 @@
-#ifndef YDB_SDK_STANDALONE
 #include "ut_utils/topic_sdk_test_setup.h"
 
 #include <ydb-cpp-sdk/client/table/table.h>
-#endif
-
 #include <ydb-cpp-sdk/client/topic/executor.h>
 #include <src/client/impl/observability/error_category/error_category.h>
 #include <src/client/topic/impl/read_session_impl.ipp>
@@ -11,10 +8,7 @@
 #include <src/library/grpc/client/grpc_client_low.h>
 
 #include <tests/common/fake_metric_registry.h>
-
-#ifndef YDB_SDK_STANDALONE
 #include <tests/integration/topic/utils/managed_executor.h>
-#endif
 
 #include <library/cpp/testing/common/network.h>
 #include <library/cpp/testing/unittest/registar.h>
@@ -124,7 +118,6 @@ private:
     int Calls = 0;
 };
 
-#ifndef YDB_SDK_STANDALONE
 // Gives registry callbacks running on SDK threads the reader that the test thread creates.
 class TReaderSlot {
 public:
@@ -142,7 +135,6 @@ private:
     std::mutex Lock;
     std::weak_ptr<IReadSession> Reader;
 };
-#endif
 
 class TThreadLog {
 public:
@@ -170,7 +162,6 @@ private:
     std::size_t CompletionThreadCalls = 0;
 };
 
-#ifndef YDB_SDK_STANDALONE
 // Stores the posted tasks until the test runs them, and signals the first one.
 class TStoringExecutor final : public TManagedExecutor {
 public:
@@ -185,7 +176,6 @@ public:
 
     NThreading::TPromise<void> Posted = NThreading::NewPromise();
 };
-#endif
 
 enum class EVisit {
     Done,
@@ -320,7 +310,6 @@ TIntrusivePtr<TPartitionStreamImpl<false>> MakePartitionStream(TReaderMetrics& m
     return partition;
 }
 
-#ifndef YDB_SDK_STANDALONE
 TReadSessionSettings MakeReadSettings(TTopicSdkTestSetup& setup, const std::string& readerName,
                                       std::optional<ui64> partitionId = std::nullopt) {
     TTopicReadSettings topic(setup.GetTopicPath());
@@ -442,7 +431,6 @@ void CheckRegistryThreads(const std::string& testCaseName, bool inlineExecutor) 
     UNIT_ASSERT(!threads.contains(std::this_thread::get_id()));
     UNIT_ASSERT_VALUES_EQUAL(log.GetCompletionThreadCalls(), 0u);
 }
-#endif
 
 } // namespace
 
@@ -583,7 +571,6 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
         state.Exporter->Stop();
     }
 
-#ifndef YDB_SDK_STANDALONE
     Y_UNIT_TEST(NormalCloseDoesNotCountAsSessionError) {
         TTopicSdkTestSetup setup(TEST_CASE_NAME);
         auto registry = std::make_shared<TRecordingMetricRegistry>();
@@ -609,7 +596,6 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
         driver.Stop(true);
         UNIT_ASSERT(!observedError);
     }
-#endif
 
     Y_UNIT_TEST(SessionErrorIsExportedWithoutPolling) {
         const auto port = NTesting::GetFreePort();
@@ -1066,7 +1052,6 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
         UNIT_ASSERT_VALUES_EQUAL(ExportedValue(*state.Registry, DeliveredMessagesMetric), 9);
     }
 
-#ifndef YDB_SDK_STANDALONE
     Y_UNIT_TEST(CountsReadAndCommittedMessages) {
         TTopicSdkTestSetup setup(TEST_CASE_NAME);
         for (int i = 0; i < 3; ++i) {
@@ -1480,7 +1465,6 @@ Y_UNIT_TEST_SUITE(ReaderMetrics) {
     Y_UNIT_TEST(RegistryIsNeverCalledOnDriverThreadsWithInlineExecutor) {
         CheckRegistryThreads(TEST_CASE_NAME, true);
     }
-#endif
 }
 
 } // namespace NYdb::NTopic::NTests
