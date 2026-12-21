@@ -187,10 +187,13 @@ On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
 prefix paths for the SDK and its dependencies.
 
 ```bash
-brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
-brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
-# To update:
-brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+tap=ydb-platform/ydb-cpp-sdk
+brew tap "$tap" https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD "$tap/ydb-cpp-sdk"
+# Optional plugins
+brew install --HEAD "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+# Upgrade the SDK and installed plugins together
+brew upgrade --fetch-HEAD "$tap/ydb-cpp-sdk" "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
 ```
 
 On Windows x64, download the SDK and any optional plugin `.nupkg` files from the
