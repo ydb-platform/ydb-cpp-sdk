@@ -307,26 +307,6 @@ do
          s/(inline\s*namespace\s*)Dev/\1V3/g;' $f
 done
 
-# Preserve standalone SDK adaptations that are absent from the source tree.
-patches=(windows-sdk-compat.patch reader-metrics-tests.patch)
-
-# The import replays commits individually. These unit tests appeared between
-# server-backed tests in two separate upstream changes.
-reader_tests="$tmp_dir/src/client/topic/ut/reader_metrics_ut.cpp"
-if grep -Fq 'Y_UNIT_TEST(IdleDurationNodeMakesNoRegistryCall)' "$reader_tests"; then
-    patches+=(reader-histogram-tests.patch)
-fi
-if grep -Fq 'Y_UNIT_TEST(GaugeRegistrationIsRetriedPerGauge)' "$reader_tests"; then
-    patches+=(reader-gauge-tests.patch)
-fi
-
-for sdk_patch in "${patches[@]}"; do
-    patch_path="$tmp_dir/.github/scripts/$sdk_patch"
-    if ! patch --directory="$tmp_dir" -p1 --reverse --forward --batch --dry-run --silent --fuzz=0 < "$patch_path" > /dev/null; then
-        patch --directory="$tmp_dir" -p1 --forward --batch --fuzz=0 --no-backup-if-mismatch < "$patch_path"
-    fi
-done
-
 echo "Patching completed"
 echo "RSync..."
 
