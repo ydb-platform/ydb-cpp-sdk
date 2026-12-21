@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>@ID@</id>
+    <version>@VERSION@</version>
+    <title>YDB C++ SDK @PLUGIN@</title>
+    <authors>YDB Team</authors>
+    <projectUrl>https://github.com/ydb-platform/ydb-cpp-sdk</projectUrl>
+    <licenseUrl>https://github.com/ydb-platform/ydb-cpp-sdk/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>@PLUGIN@ support for the YDB C++ SDK on Windows x64.</description>
+    <dependencies>
+      <dependency id="ydb-cpp-sdk" version="[@VERSION@]" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

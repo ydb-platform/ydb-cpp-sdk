@@ -187,19 +187,24 @@ On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
 prefix paths for the SDK and its dependencies.
 
 ```bash
-brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
-brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
-# To update:
-brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
+tap=ydb-platform/ydb-cpp-sdk
+brew tap "$tap" https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD "$tap/ydb-cpp-sdk"
+# Optional plugins
+brew install --HEAD "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+# Upgrade the SDK and installed plugins together
+brew upgrade --fetch-HEAD "$tap/ydb-cpp-sdk" "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
 ```
 
-On Windows x64, download the SDK's `.nupkg` from GitHub Releases into a folder.
-Use that folder as a Chocolatey source.
+On Windows x64, download the SDK and any optional plugin `.nupkg` files from the
+same GitHub release into one folder. [ODBC](odbc/README.md) installs independently.
 
 ```powershell
 choco install ydb-cpp-sdk --source="$PWD"
-# After downloading a newer .nupkg into the folder:
-choco upgrade ydb-cpp-sdk --source="$PWD"
+# Optional plugins
+choco install ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
+# Download matching packages and upgrade the installed plugins with the SDK
+choco upgrade ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
 ```
 
 Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
