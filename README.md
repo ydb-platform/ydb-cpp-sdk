@@ -193,13 +193,15 @@ brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
 brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk
 ```
 
-On Windows x64, download the SDK's `.nupkg` from GitHub Releases into a folder.
-Use that folder as a Chocolatey source.
+On Windows x64, download the SDK and any optional plugin `.nupkg` files from the
+same GitHub release into one folder. [ODBC](odbc/README.md) installs independently.
 
 ```powershell
 choco install ydb-cpp-sdk --source="$PWD"
-# After downloading a newer .nupkg into the folder:
-choco upgrade ydb-cpp-sdk --source="$PWD"
+# Optional IAM and OpenTelemetry (metrics and tracing)
+choco install ydb-cpp-iam ydb-cpp-otel --source="$PWD"
+# Download matching packages and upgrade the installed plugins with the SDK
+choco upgrade ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel --source="$PWD"
 ```
 
 Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
