@@ -44,29 +44,29 @@ $version = $env:YDB_PACKAGE_VERSION
 $core = Join-Path $stage 'core'
 [IO.Compression.ZipFile]::ExtractToDirectory($package, $core)
 $pluginSpec = Get-Content "$templates/plugin.nuspec.in" -Raw
-function New-PluginPackage($id, $title, $components) {
+function New-PluginPackage($component, $title) {
+    $id = "ydb-cpp-$component"
     $directory = Join-Path $stage $id
     $libs = "$directory/tools/$version"
     New-Item -ItemType Directory -Force $libs | Out-Null
     Copy-Item LICENSE "$directory/tools/LICENSE.txt"
     "Libraries from https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v$version/$packageName.zip (lib/)." |
         Set-Content "$directory/tools/VERIFICATION.txt"
-    foreach ($component in $components) {
-        $file = "ydb-cpp-$component.lib"
-        Move-Item "$core/lib/$file" $libs
-        # The SDK prefix is lib/ydb-cpp-sdk/tools/sdk under ChocolateyInstall.
-        $targets = "$core/lib/cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-$component-targets-release.cmake"
-        (Get-Content $targets -Raw).Replace('/lib/' + $file, "/../../../$id/tools/$version/$file") |
-            Set-Content $targets -NoNewline
-    }
+    $file = "$id.lib"
+    Move-Item "$core/lib/$file" $libs
+    # The SDK prefix is lib/ydb-cpp-sdk/tools/sdk under ChocolateyInstall.
+    $targets = "$core/lib/cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-$component-targets-release.cmake"
+    (Get-Content $targets -Raw).Replace('/lib/' + $file, "/../../../$id/tools/$version/$file") |
+        Set-Content $targets -NoNewline
     $spec = "$directory/$id.nuspec"
     $pluginSpec.Replace('@ID@', $id).Replace('@PLUGIN@', $title).Replace('@VERSION@', $version) |
         Set-Content $spec
     choco pack $spec "--output-directory=$artifacts"
 }
 
-New-PluginPackage 'ydb-cpp-iam' 'IAM' @('iam')
-New-PluginPackage 'ydb-cpp-otel' 'OpenTelemetry' @('otel-metrics', 'otel-tracing')
+New-PluginPackage 'iam' 'IAM'
+New-PluginPackage 'otel-metrics' 'OpenTelemetry Metrics'
+New-PluginPackage 'otel-tracing' 'OpenTelemetry Tracing'
 $coreArchive = Join-Path $stage 'core.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($core, $coreArchive)
 New-SdkChocolateyPackage $coreArchive $version $artifacts
@@ -85,7 +85,7 @@ if (Test-Path -LiteralPath $obsoleteInstalled) {
 if (Test-Path "$installed/lib/ydb-cpp-*.lib") {
     throw 'The core SDK still contains plugin libraries.'
 }
-choco install ydb-cpp-iam ydb-cpp-otel "--source=$artifacts" --yes --no-progress
+choco install ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing "--source=$artifacts" --yes --no-progress
 
 foreach ($dependency in 'base64', 'protobuf', 'brotli', 'nayuki-md5') {
     if (-not (Test-Path "$installed/share/licenses/$dependency/LICENSE" -PathType Leaf)) {
@@ -129,7 +129,7 @@ cmake -S tests/deb_package/test_project -B $consumer -G Ninja `
 cmake --build $consumer --parallel
 & "$consumer/test_app.exe"
 
-choco uninstall ydb-cpp-iam ydb-cpp-otel --yes --no-progress
+choco uninstall ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --yes --no-progress
 choco uninstall ydb-cpp-sdk --yes --no-progress
 if (Test-Path -LiteralPath $installed) {
     throw 'Chocolatey did not remove the installed SDK.'

@@ -198,10 +198,10 @@ same GitHub release into one folder. [ODBC](odbc/README.md) installs independent
 
 ```powershell
 choco install ydb-cpp-sdk --source="$PWD"
-# Optional IAM and OpenTelemetry (metrics and tracing)
-choco install ydb-cpp-iam ydb-cpp-otel --source="$PWD"
+# Optional plugins
+choco install ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
 # Download matching packages and upgrade the installed plugins with the SDK
-choco upgrade ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel --source="$PWD"
+choco upgrade ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
 ```
 
 Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
