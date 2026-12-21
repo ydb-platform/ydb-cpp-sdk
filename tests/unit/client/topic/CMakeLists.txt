@@ -76,17 +76,12 @@ add_ydb_test(NAME client-topic-reader-metrics_ut
     cpp-testing-common
   LABELS unit
 )
-if(NOT EXISTS "${YDB_SDK_SOURCE_DIR}/src/client/topic/ut/reader_metrics_integration_ut.cpp")
-  target_compile_definitions(client-topic-reader-metrics_ut PRIVATE YDB_SDK_STANDALONE)
-endif()
 
-if(EXISTS "${YDB_SDK_SOURCE_DIR}/tests/common/otel_metric_reader.h")
-  if(TARGET YDB-CPP-SDK::OpenTelemetryMetrics)
-    target_link_libraries(client-topic-reader-metrics_ut PRIVATE YDB-CPP-SDK::OpenTelemetryMetrics)
-  else()
-    target_sources(client-topic-reader-metrics_ut PRIVATE ${YDB_SDK_SOURCE_DIR}/plugins/metrics/otel/metrics.cpp)
-    target_link_libraries(client-topic-reader-metrics_ut PRIVATE opentelemetry-cpp::metrics client-resources)
-  endif()
+if(TARGET YDB-CPP-SDK::OpenTelemetryMetrics)
+  target_link_libraries(client-topic-reader-metrics_ut PRIVATE YDB-CPP-SDK::OpenTelemetryMetrics)
+else()
+  target_sources(client-topic-reader-metrics_ut PRIVATE ${YDB_SDK_SOURCE_DIR}/plugins/metrics/otel/metrics.cpp)
+  target_link_libraries(client-topic-reader-metrics_ut PRIVATE opentelemetry-cpp::metrics client-resources)
 endif()
 
 # producer_retry_policy_ut.cpp, read_session_kafka_timestamps_ut.cpp,
