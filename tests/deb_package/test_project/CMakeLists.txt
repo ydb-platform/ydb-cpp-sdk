@@ -21,7 +21,7 @@ endif()
 
 find_package(
     ydb-cpp-sdk REQUIRED CONFIG
-    COMPONENTS Driver Iam OpenTelemetryMetrics OpenTelemetryTrace Resources
+    COMPONENTS Driver Iam OpenTelemetryMetrics OpenTelemetryTrace Resources Topic
 )
 
 foreach(target IN ITEMS gRPC::grpc++ absl::flat_hash_map)
@@ -43,6 +43,7 @@ target_link_libraries(test_app
     YDB-CPP-SDK::OpenTelemetryMetrics
     YDB-CPP-SDK::OpenTelemetryTrace
     YDB-CPP-SDK::Resources
+    YDB-CPP-SDK::Topic
 )
 
 if (WIN32)
