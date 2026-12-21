@@ -35,11 +35,7 @@ private:
         const void* Functor;
         void (*Function)();
     };
-    // Keep scalars by value; forward objects from operator() without constructing another parameter.
-    template <typename T>
-    using TProxyArg = std::conditional_t<std::is_scalar_v<T>, T, T&&>;
-
-    using TProxy = Ret (*)(TErasedCallable callable, TProxyArg<Args>...);
+    using TProxy = Ret (*)(TErasedCallable callable, Args...);
 
     // Making this a lambda inside TFunctionRef ctor caused:
     // "error: cannot compile this forwarded non-trivially copyable parameter yet"
@@ -48,13 +44,13 @@ private:
     // Using correct noexcept specifiers here (noexcept(IsNoexcept)) caused miscompilation on clang:
     // https://github.com/llvm/llvm-project/issues/55280.
     template <typename Functor>
-    static Ret InvokeErasedFunctor(TErasedCallable callable, TProxyArg<Args>... args) {
+    static Ret InvokeErasedFunctor(TErasedCallable callable, Args... args) {
         auto& ref = *static_cast<const std::remove_reference_t<Functor>*>(callable.Functor);
         return static_cast<Ret>(std::invoke(ref, std::forward<Args>(args)...));
     }
 
     template <typename Function>
-    static Ret InvokeErasedFunction(TErasedCallable callable, TProxyArg<Args>... args) {
+    static Ret InvokeErasedFunction(TErasedCallable callable, Args... args) {
         auto* function = reinterpret_cast<Function*>(callable.Function);
         return static_cast<Ret>(std::invoke(function, std::forward<Args>(args)...));
     }

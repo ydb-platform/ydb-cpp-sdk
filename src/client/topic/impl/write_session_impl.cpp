@@ -270,17 +270,6 @@ void TWriteSessionImpl::Start(const TDuration& delay) {
             }
             return;
         }
-        if (auto registry = Connections->GetExternalMetricRegistry();
-            registry && !Settings.WriterName_.empty() && !WriterNameLease.TryAcquire(registry.get(), Settings.WriterName_))
-        {
-            issues.AddIssue(std::string("Writer name '") + Settings.WriterName_
-                + "' is already in use for this metric registry.");
-            with_lock(Lock) {
-                CloseImpl(EStatus::BAD_REQUEST, MakeIssueWithSubIssues("Invalid write session settings", issues));
-            }
-            return;
-        }
-        WriterMetrics = TWriterMetrics::Create(Connections, Settings, Settings.MaxMemoryUsage_);
 
         with_lock(Lock) {
             HandleWakeUpImpl();
@@ -383,10 +372,6 @@ TWriteSessionImpl::THandleResult TWriteSessionImpl::RestartImpl(const TPlainStat
             RetryState = Settings.RetryPolicy_->CreateRetryState();
         }
         nextDelay = RetryState->GetNextRetryDelay(status.Status);
-    }
-    if (WriterMetrics) {
-        WriterMetrics->RecordSessionError(
-            nextDelay ? ESessionErrorRetryDecision::Retry : ESessionErrorRetryDecision::Stop, status.Status);
     }
 
     if (nextDelay) {
@@ -926,9 +911,6 @@ void TWriteSessionImpl::WriteInternal(TContinuationToken&&, TWriteMessage&& mess
                 message.MessageMeta_,
                 std::move(writeContext)
         );
-        if (WriterMetrics) {
-            WriterMetrics->OnAccepted(message, Settings.Codec_);
-        }
 
         ContinuationTokenIssued = false;
         OnMemoryUsageChangedImpl(static_cast<i64>(bufferSize));
@@ -1287,15 +1269,9 @@ void TWriteSessionImpl::OnWriteRequestDone(size_t requestMemoryUsage) {
 bool TWriteSessionImpl::TryIssueContinuationTokenImpl() {
     Y_ABORT_UNLESS(Lock.IsLocked());
     if (Aborting || ContinuationTokenIssued || MemoryUsage > Settings.MaxMemoryUsage_) {
-        if (WriterMetrics) {
-            WriterMetrics->OnBufferFull(ContinuationTokenIssued);
-        }
         return false;
     }
     ContinuationTokenIssued = true;
-    if (WriterMetrics) {
-        WriterMetrics->OnBufferSpace();
-    }
     return true;
 }
 
@@ -1559,9 +1535,6 @@ TWriteSessionImpl::TProcessSrvMessageResult TWriteSessionImpl::ProcessServerMess
                 OnErrorResolved();
             }
             //EventsQueue->PushEvent(std::move(acksEvent));
-            if (WriterMetrics) {
-                WriterMetrics->OnWritten(acksEvent.Acks.size());
-            }
             result.Events.emplace_back(std::move(acksEvent));
             break;
         }
@@ -1651,9 +1624,6 @@ TMemoryUsageChange TWriteSessionImpl::OnMemoryUsageChangedImpl(i64 diff) {
         MemoryUsage -= dec;
     }
     (*Counters->BytesInflightTotal) = MemoryUsage;
-    if (WriterMetrics) {
-        WriterMetrics->AddBufferUsed(diff);
-    }
     
     bool nowOk = MemoryUsage <= Settings.MaxMemoryUsage_;
     if (wasOk != nowOk) {
@@ -1706,7 +1676,6 @@ void TWriteSessionImpl::CompressImpl(TBlock&& block_) {
                    level = Settings.CompressionLevel_,
                    baseSequence,
                    isSyncCompression = !CompressionExecutor->IsAsync(),
-                   timing = TWriterMetrics::TimeCompression(WriterMetrics, blockPtr->MessageCount),
                    blockPtr]() mutable {
         Y_ABORT_UNLESS(!blockPtr->Compressed);
 
@@ -1723,18 +1692,9 @@ void TWriteSessionImpl::CompressImpl(TBlock&& block_) {
             .BatchInnerCodec = batchInnerCodec,
             .CompressionLevel = level,
         };
-        if (timing) {
-            timing->OnStarted();
-        }
         codecImpl->CompressWriteBlock(compression);
-        if (timing) {
-            timing->OnFinished();
-        }
         if (auto self = cbContext->LockShared()) {
             self->OnCompressed(std::move(*blockPtr), isSyncCompression);
-            if (timing) {
-                timing->OnReady();
-            }
         }
     };
 
@@ -2241,9 +2201,6 @@ void TWriteSessionImpl::SendImpl() {
         const size_t requestMemoryUsage = clientMessage.SpaceUsedLong();
         WriteToProcessorImpl(std::move(clientMessage), requestMemoryUsage);
     }
-    if (WriterMetrics) {
-        WriterMetrics->OnSent(SentOriginalMessages.size());
-    }
 }
 
 // Client method, no Lock
@@ -2374,9 +2331,6 @@ auto TWriteSessionImpl::AbortImpl() -> TPendingWrites {
     if (Aborting.exchange(1)) {
         return {};
     }
-    if (WriterMetrics) {
-        WriterMetrics->OnClosed();
-    }
     LOG_LAZY(DbDriverState->Log, TLOG_DEBUG, LogPrefixImpl() << "Write session: aborting");
     ++ConnectionGeneration;
     Cancel(DescribePartitionContext);
@@ -2425,7 +2379,6 @@ void TWriteSessionImpl::TPendingWrites::Cancel() {
 
 TWriteSessionImpl::TCloseNotification TWriteSessionImpl::PrepareCloseImpl(TSessionClosedEvent event, bool failInitSeqNo) {
     Y_ABORT_UNLESS(Lock.IsLocked());
-    WriterNameLease.Release();
     LOG_LAZY(DbDriverState->Log, TLOG_INFO, LogPrefixImpl() << "Write session will now close");
     auto waiter = EventsQueue->PrepareClose(event);
     return {SelfContext->TryGet(), std::move(event), std::move(waiter), AbortImpl(), failInitSeqNo};
@@ -2444,10 +2397,6 @@ void TWriteSessionImpl::CloseImpl(TPlainStatus&& status) {
     if (EventsQueue->IsClosed()) {
         return;
     }
-    if (WriterMetrics) {
-        WriterMetrics->RecordSessionError(ESessionErrorRetryDecision::Stop, status.Status);
-    }
-    WriterNameLease.Release();
     LOG_LAZY(DbDriverState->Log, TLOG_INFO, LogPrefixImpl() << "Write session will now close");
     EventsQueue->Close(TSessionClosedEvent(std::move(status)));
     AbortImpl().Cancel();

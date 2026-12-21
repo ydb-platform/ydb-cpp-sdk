@@ -16,6 +16,7 @@
 
 namespace NMonitoring {
     struct TCounterForPtr;
+    struct THistogramCounter;
     struct TDynamicCounters;
     struct ICountableConsumer;
 
@@ -74,6 +75,11 @@ namespace NMonitoring {
             const TString& labelName, const TString& labelValue,
             IHistogramSnapshotPtr snapshot, bool derivative) = 0;
 
+        // Called by THistogramCounter::Accept. Forwarding consumers must override it, or memOnly is lost.
+        virtual void OnHistogramCounter(
+            const TString& labelName, const TString& labelValue,
+            const THistogramCounter* histogram);
+
         virtual void OnGroupBegin(
             const TString& labelName, const TString& labelValue,
             const TDynamicCounters* group) = 0;
@@ -84,12 +90,6 @@ namespace NMonitoring {
 
         virtual TCountableBase::EVisibility Visibility() const {
             return TCountableBase::EVisibility::Unspecified;
-        }
-
-        // Forward this call to preserve memOnly for live and replayed histograms.
-        virtual void OnHistogramSnapshot(const TString& name, const TString& value,
-            IHistogramSnapshotPtr snapshot, bool derivative, bool /* memOnly */) {
-            OnHistogram(name, value, std::move(snapshot), derivative);
         }
     };
 
@@ -230,7 +230,7 @@ namespace NMonitoring {
             ICountableConsumer& consumer) const override
         {
             if (IsVisible(Visibility(), consumer.Visibility())) {
-                consumer.OnHistogramSnapshot(labelName, labelValue, Snapshot(), ForDerivative(), IsMemOnly());
+                consumer.OnHistogramCounter(labelName, labelValue, this);
             }
         }
 
@@ -257,6 +257,12 @@ namespace NMonitoring {
 
     using THistogramPtr = TIntrusivePtr<THistogramCounter>;
 
+    inline void ICountableConsumer::OnHistogramCounter(
+        const TString& labelName, const TString& labelValue,
+        const THistogramCounter* histogram) {
+        OnHistogram(labelName, labelValue, histogram->Snapshot(), histogram->ForDerivative());
+    }
+
 #ifdef _MSC_VER
 #pragma warning(pop)
 #endif
@@ -276,8 +282,6 @@ namespace NMonitoring {
 
         typedef TIntrusivePtr<TCountableBase> TCountablePtr;
 
-        using TKeyView = std::tuple<TStringBuf, TStringBuf>;
-
         struct TChildId {
             TString LabelName;
             TString LabelValue;
@@ -288,16 +292,12 @@ namespace NMonitoring {
                 , LabelValue(labelValue)
             {
             }
-            TKeyView AsTuple() const {
-                return {LabelName, LabelValue};
+            auto AsTuple() const {
+                return std::make_tuple(std::cref(LabelName), std::cref(LabelValue));
             }
             friend bool operator <(const TChildId& x, const TChildId& y) {
                 return x.AsTuple() < y.AsTuple();
             }
-            friend bool operator <(const TKeyView& key, const TChildId& id) { return key < id.AsTuple(); }
-            friend bool operator <(const TChildId& id, const TKeyView& key) { return id.AsTuple() < key; }
-            friend bool operator <(const TChildId& id, TStringBuf name) { return id.LabelName < name; }
-            friend bool operator <(TStringBuf name, const TChildId& id) { return name < id.LabelName; }
             friend bool operator ==(const TChildId& x, const TChildId& y) {
                 return x.AsTuple() == y.AsTuple();
             }
@@ -306,7 +306,7 @@ namespace NMonitoring {
             }
         };
 
-        using TCounters = TMap<TChildId, TCountablePtr, std::less<>>;
+        using TCounters = TMap<TChildId, TCountablePtr>;
         using TLabels = TVector<TChildId>;
 
         /// XXX: hack for deferred removal of expired counters. Remove once Output* functions are not used for serialization
@@ -345,14 +345,12 @@ namespace NMonitoring {
             return res;
         }
 
-        TStackVec<TCounters::value_type, 256> ReadSnapshot() const;
-
-        // Snapshot siblings outside the label range, leaving skipped children untouched.
-        TStackVec<TCounters::value_type, 256> ReadSnapshotExcept(TStringBuf name) const;
-
-        // Owns up to 64 live entries, strictly after the cursor. Later pages see later changes.
-        // A page can visit additional expired entries while filling those 64 slots.
-        TStackVec<TCounters::value_type, 64> ReadLabelPage(TStringBuf name, const TString* after) const;
+        TStackVec<TCounters::value_type, 256> ReadSnapshot() const {
+            RemoveExpired();
+            TReadGuard g(Lock);
+            TStackVec<TCounters::value_type, 256> items(Counters.begin(), Counters.end());
+            return items;
+        }
 
         // Get* reject mixed eager/lazy registration. FindCounter retrieves either kind.
         // Derivative, visibility, memOnly and collector apply only on creation.
@@ -466,8 +464,7 @@ namespace NMonitoring {
         }
 
         void RegisterCountable(const TString& name, const TString& value, TCountablePtr countable);
-        template <class TResult, class TSelect>
-        void ReadSelected(TResult& result, size_t limit, TSelect select) const;
+        void RemoveExpired() const;
 
         template <bool expiring, class TCounterType, class... TArgs>
         TCountablePtr GetNamedCounterImpl(const TString& name, const TString& value, TArgs&&... args);

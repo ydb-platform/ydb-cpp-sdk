@@ -385,15 +385,9 @@ void TPrintable<TStopPartitionSessionEvent>::DebugString(TStringBuilder& ret, bo
 // NTopic::TReadSessionEvent::TEndPartitionSessionEvent
 
 TEndPartitionSessionEvent::TEndPartitionSessionEvent(TPartitionSession::TPtr partitionSession, std::vector<ui32>&& adjacentPartitionIds, std::vector<ui32>&& childPartitionIds)
-    : TEndPartitionSessionEvent(std::move(partitionSession), std::move(adjacentPartitionIds), std::move(childPartitionIds), {}) {
-}
-
-TEndPartitionSessionEvent::TEndPartitionSessionEvent(TPartitionSession::TPtr partitionSession, std::vector<ui32>&& adjacentPartitionIds,
-                                                     std::vector<ui32>&& childPartitionIds, std::vector<TPartitionKeyRange>&& childPartitionKeyRanges)
     : TPartitionSessionAccessor(std::move(partitionSession))
     , AdjacentPartitionIds(std::move(adjacentPartitionIds))
-    , ChildPartitionIds(std::move(childPartitionIds))
-    , ChildPartitionKeyRanges(std::move(childPartitionKeyRanges)) {
+    , ChildPartitionIds(std::move(childPartitionIds)) {
 }
 
 void TEndPartitionSessionEvent::Confirm() {

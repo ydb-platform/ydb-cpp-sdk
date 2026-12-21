@@ -18,9 +18,7 @@ struct IRetryPolicy: ::IRetryPolicy<EStatus> {
     //! Default implementations.
     //!
 
-    //! Returns the default exponential backoff policy for topic sessions.
     static TPtr GetDefaultPolicy(); // Exponential backoff with infinite retry attempts.
-    //! Returns a policy that disables retries.
     static TPtr GetNoRetryPolicy(); // Denies all kind of retries.
 
     //! Randomized exponential backoff policy.

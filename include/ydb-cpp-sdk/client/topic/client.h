@@ -7,87 +7,68 @@
 
 namespace NYdb::inline V3::NTopic {
 
-//! Configures the executors shared by sessions created by the topic client.
 struct TTopicClientSettings : public TCommonClientSettingsBase<TTopicClientSettings> {
     using TSelf = TTopicClientSettings;
 
-    //! @fn TSelf& DefaultCompressionExecutor(const IExecutor::TPtr& value)
     //! Default executor for compression tasks.
-    //! Read sessions use it for decompression. The default pool has two threads.
     FLUENT_SETTING_DEFAULT(IExecutor::TPtr, DefaultCompressionExecutor, CreateThreadPoolExecutor(2));
 
-    //! @fn TSelf& DefaultHandlersExecutor(const IExecutor::TPtr& value)
     //! Default executor for callbacks.
-    //! The default pool has one thread.
     FLUENT_SETTING_DEFAULT(IExecutor::TPtr, DefaultHandlersExecutor, CreateThreadPoolExecutor(1));
 };
 
-//! Manages topics and consumers and creates sessions for reading and writing messages.
+// Topic client.
 class TTopicClient {
 public:
     class TImpl;
 
-    //! Constructs a topic client using the supplied driver and settings.
     TTopicClient(const TDriver& driver, const TTopicClientSettings& settings = TTopicClientSettings());
 
-    //! Legacy declaration for codec registration. Register custom codecs through TCodecMap::Set().
     void ProvideCodec(ECodec codecId, std::unique_ptr<ICodec>&& codecImpl);
 
-    //! Creates a topic at path with the specified partitioning, retention, and initial consumers.
+    // Create a new topic.
     TAsyncStatus CreateTopic(const std::string& path, const TCreateTopicSettings& settings = {});
 
-    //! Applies the specified changes to an existing topic or its consumers.
+    // Update a topic.
     TAsyncStatus AlterTopic(const std::string& path, const TAlterTopicSettings& settings = {});
 
-    //! Deletes the topic at path, including its messages and consumer offsets.
+    // Delete a topic.
     TAsyncStatus DropTopic(const std::string& path, const TDropTopicSettings& settings = {});
 
-    //! Returns the topic configuration, its consumers and partitions, and any requested statistics or locations.
+    // Describe a topic.
     TAsyncDescribeTopicResult DescribeTopic(const std::string& path, const TDescribeTopicSettings& settings = {});
 
-    //! Returns the named consumer's configuration and any requested consumer or partition statistics.
+    // Describe a topic consumer.
     TAsyncDescribeConsumerResult DescribeConsumer(const std::string& path, const std::string& consumer, const TDescribeConsumerSettings& settings = {});
 
-    //! Returns metadata for the partition identified by partitionId and any requested statistics or location.
+    // Describe a topic partition
     TAsyncDescribePartitionResult DescribePartition(const std::string& path, int64_t partitionId, const TDescribePartitionSettings& settings = {});
 
-    //! Starts a read session for the topics and consumer specified in settings.
-    //! Read events can be retrieved from the session or delivered to configured handlers.
+    //! Create read session.
     std::shared_ptr<IReadSession> CreateReadSession(const TReadSessionSettings& settings);
 
-    //! Creates a write session whose Write() call can block while it waits for buffer capacity.
-    //! Use Close() to wait for the server to acknowledge buffered writes.
+    //! Create write session.
     std::shared_ptr<ISimpleBlockingWriteSession> CreateSimpleBlockingWriteSession(const TWriteSessionSettings& settings);
 
-    //! Creates a producer that can route messages to different partitions of a topic.
-    //! @warning Experimental API for non-production use.
+    //! Create producer. Experimental feature. DO NOT USE IN PRODUCTION.
     std::shared_ptr<IProducer> CreateProducer(const TProducerSettings& settings);
 
-    //! Creates a producer for values of type T that can be converted to TWriteMessage.
-    //! @warning Experimental API for non-production use.
+    //! Create typed producer.
     template<typename T>
     std::shared_ptr<TTypedProducer<T>> CreateTypedProducer(const TProducerSettings& settings) {
         return std::make_shared<TTypedProducer<T>>(CreateProducer(settings));
     }
 
-    //! Starts an asynchronous write session. Write() takes a continuation token from a ready-to-accept event.
-    //! The session reports write acknowledgements through events.
+    //! Create write session.
     std::shared_ptr<IWriteSession> CreateWriteSession(const TWriteSessionSettings& settings);
 
-    //! Commits a consumer's offset for the specified partition through a unary request.
-    //! For a split or merged partition, the commit can also change offsets on related partitions.
-    //! @param path Topic path.
-    //! @param partitionId ID of the topic partition.
-    //! @param consumerName Name of the consumer.
-    //! @param offset Next offset to read. Messages with smaller offsets are treated as processed.
-    //! @param settings Request settings, including an optional read session ID.
+    // Commit offset
     TAsyncStatus CommitOffset(const std::string& path, uint64_t partitionId, const std::string& consumerName, uint64_t offset,
         const TCommitOffsetSettings& settings = {});
 
-    //! Resets the consumer's committed offset on each partition, including inactive partitions.
-    //! Each partition is updated independently and drops the consumer's active read session on that partition.
-    //! Success means all targeted partitions reported success. An error can leave some offsets reset.
-    //! Select a position in settings before calling.
+    // Reset committed offsets for a consumer on all topic partitions
+    // (including inactive). Not atomic across partitions; drops any active
+    // read session for this consumer.
     TAsyncStatus ResetOffset(const std::string& path, const std::string& consumerName,
         const TResetOffsetSettings& settings);
 

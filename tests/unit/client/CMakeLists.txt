@@ -9,12 +9,14 @@ add_ydb_test(NAME client-persqueue-replication-attributes_ut
   LABELS unit
 )
 
-add_ydb_test(NAME client-persqueue-write-mode_ut
-  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
-  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut/control_plane/write_mode_ut.cpp
-  LINK_LIBRARIES cpp-client-ydb_persqueue_public
-  LABELS unit
-)
+if(EXISTS "${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut/control_plane/write_mode_ut.cpp")
+  add_ydb_test(NAME client-persqueue-write-mode_ut
+    INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+    SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut/control_plane/write_mode_ut.cpp
+    LINK_LIBRARIES cpp-client-ydb_persqueue_public
+    LABELS unit
+  )
+endif()
 
 add_ydb_test(NAME client-persqueue-federation-endpoint_ut
   SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut_cds/endpoint_ut.cpp
@@ -67,11 +69,13 @@ add_ydb_test(NAME client-coordination_ut
 )
 
 # The CMS client and its draft gRPC test helpers are excluded from standalone imports.
-add_ydb_test(NAME client-discovery_ut
-  SOURCES discovery/discovery_ut.cpp
-  LINK_LIBRARIES YDB-CPP-SDK::Discovery api-protos
-  LABELS unit
-)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/discovery/discovery_ut.cpp")
+  add_ydb_test(NAME client-discovery_ut
+    SOURCES discovery/discovery_ut.cpp
+    LINK_LIBRARIES YDB-CPP-SDK::Discovery api-protos
+    LABELS unit
+  )
+endif()
 
 add_ydb_test(NAME client-extensions-discovery_mutator_ut
   SOURCES
@@ -131,11 +135,13 @@ add_ydb_test(NAME client-iam_http_ut GTEST
     unit
 )
 
-add_ydb_test(NAME client-import_ut
-  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/import/ut/import_ut.cpp
-  LINK_LIBRARIES YDB-CPP-SDK::Import api-protos
-  LABELS unit
-)
+if(EXISTS "${YDB_SDK_SOURCE_DIR}/src/client/import/ut/import_ut.cpp")
+  add_ydb_test(NAME client-import_ut
+    SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/import/ut/import_ut.cpp
+    LINK_LIBRARIES YDB-CPP-SDK::Import api-protos
+    LABELS unit
+  )
+endif()
 
 add_ydb_test(NAME client-oauth2_ut
   SOURCES

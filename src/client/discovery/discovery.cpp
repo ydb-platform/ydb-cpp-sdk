@@ -7,7 +7,6 @@ namespace NDiscovery {
 
 TListEndpointsResult::TListEndpointsResult(TStatus&& status, const Ydb::Discovery::ListEndpointsResult& proto)
     : TStatus(std::move(status))
-    , SelfLocation_(proto.self_location())
 {
     const auto& endpoints = proto.endpoints();
     Info_.reserve(proto.endpoints().size());
@@ -50,10 +49,6 @@ const std::vector<TEndpointInfo>& TListEndpointsResult::GetEndpointsInfo() const
 
 const std::vector<TPileState>& TListEndpointsResult::GetPileStates() const {
     return PileStates_;
-}
-
-const std::string& TListEndpointsResult::GetSelfLocation() const {
-    return SelfLocation_;
 }
 
 TWhoAmIResult::TWhoAmIResult(TStatus&& status, const Ydb::Discovery::WhoAmIResult& proto)

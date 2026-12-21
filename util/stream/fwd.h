@@ -35,8 +35,6 @@ class TPipedOutput;
 class TStringInput;
 class TStringOutput;
 class TStringStream;
-class TStdStringOutputStream;
-class TStdStringStream;
 
 class TTeeOutput;
 
