@@ -114,7 +114,7 @@ Inheritance diagram for NYdb::NTopic::TWriteSessionSettings:</div>
   <map id="NYdb::NTopic::TWriteSessionSettings_map" name="NYdb::NTopic::TWriteSessionSettings_map">
 <area href="structNYdb_1_1TRequestSettings.html" alt="NYdb::TRequestSettings&lt; TWriteSessionSettings &gt;" shape="rect" coords="173,0,509,24"/>
 <area href="structNYdb_1_1NFederatedTopic_1_1TFederatedWriteSessionSettings.html" title="Settings for federated write session." alt="NYdb::NFederatedTopic::TFederatedWriteSessionSettings" shape="rect" coords="0,112,336,136"/>
-<area href="structNYdb_1_1NTopic_1_1TProducerSettings.html" alt="NYdb::NTopic::TProducerSettings" shape="rect" coords="346,112,682,136"/>
+<area href="structNYdb_1_1NTopic_1_1TProducerSettings.html" title="Configures partition routing, write buffering, and the per-partition sessions of a producer." alt="NYdb::NTopic::TProducerSettings" shape="rect" coords="346,112,682,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -150,6 +150,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac773e682db03d0aecc2ff98317df6836" id="r_ac773e682db03d0aecc2ff98317df6836"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ac773e682db03d0aecc2ff98317df6836">Path</a> (const std::string &amp;value)</td></tr>
 <tr class="memdesc:ac773e682db03d0aecc2ff98317df6836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Path of topic to write.  <br /></td></tr>
 <tr class="separator:ac773e682db03d0aecc2ff98317df6836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06bfeda9c3eff076f6f01d1a9647f8a8" id="r_a06bfeda9c3eff076f6f01d1a9647f8a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a06bfeda9c3eff076f6f01d1a9647f8a8">WriterName</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:a06bfeda9c3eff076f6f01d1a9647f8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of this writer in metrics.  <br /></td></tr>
+<tr class="separator:a06bfeda9c3eff076f6f01d1a9647f8a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5c4355c44165c6d85ce0694d1241382b" id="r_a5c4355c44165c6d85ce0694d1241382b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a5c4355c44165c6d85ce0694d1241382b">ProducerId</a> (const std::string &amp;value)</td></tr>
 <tr class="memdesc:a5c4355c44165c6d85ce0694d1241382b"><td class="mdescLeft">&#160;</td><td class="mdescRight">ProducerId (aka SourceId) to use.  <br /></td></tr>
 <tr class="separator:a5c4355c44165c6d85ce0694d1241382b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -169,6 +172,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adaaa6d36699b5bb68a846149c34c373d"><td class="mdescLeft">&#160;</td><td class="mdescRight">codec and level to use for data compression prior to write.  <br /></td></tr>
 <tr class="separator:adaaa6d36699b5bb68a846149c34c373d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe6b161a49125c35e5cd6d349a651d8c" id="r_abe6b161a49125c35e5cd6d349a651d8c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#abe6b161a49125c35e5cd6d349a651d8c">CompressionLevel</a> (const int32_t &amp;value)</td></tr>
+<tr class="memdesc:abe6b161a49125c35e5cd6d349a651d8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the compression level passed to the selected codec.  <br /></td></tr>
 <tr class="separator:abe6b161a49125c35e5cd6d349a651d8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b3ad9035aa2b249d6b0618fbafc5cdc" id="r_a3b3ad9035aa2b249d6b0618fbafc5cdc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a3b3ad9035aa2b249d6b0618fbafc5cdc">BatchInnerCodec</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;value)</td></tr>
 <tr class="memdesc:a3b3ad9035aa2b249d6b0618fbafc5cdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inner compression for Kafka record batch payload when Codec is KAFKA_BATCH.  <br /></td></tr>
@@ -186,16 +190,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:abaea60a4ac6476b2cda28bce916cd5a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">User metadata that may be attached to write session.  <br /></td></tr>
 <tr class="separator:abaea60a4ac6476b2cda28bce916cd5a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83a2490b6df3fe58baf6f9e697ea6d53" id="r_a83a2490b6df3fe58baf6f9e697ea6d53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a83a2490b6df3fe58baf6f9e697ea6d53">BatchFlushInterval</a> (const TDuration &amp;value)</td></tr>
-<tr class="memdesc:a83a2490b6df3fe58baf6f9e697ea6d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writer will accumulate messages until reaching up to BatchFlushSize bytes but for no longer than BatchFlushInterval.  <br /></td></tr>
+<tr class="memdesc:a83a2490b6df3fe58baf6f9e697ea6d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets how long the writer can accumulate messages before flushing a batch.  <br /></td></tr>
 <tr class="separator:a83a2490b6df3fe58baf6f9e697ea6d53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d97c2d023edf59aba585a57aa338537" id="r_a0d97c2d023edf59aba585a57aa338537"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a0d97c2d023edf59aba585a57aa338537">BatchFlushSizeBytes</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a0d97c2d023edf59aba585a57aa338537"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes an accumulated batch when it reaches this size in bytes.  <br /></td></tr>
 <tr class="separator:a0d97c2d023edf59aba585a57aa338537"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1f888dbbd70608f3adf802c9bb073eb8" id="r_a1f888dbbd70608f3adf802c9bb073eb8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a1f888dbbd70608f3adf802c9bb073eb8">BatchFlushMessageCount</a> (const uint32_t &amp;value)</td></tr>
 <tr class="memdesc:a1f888dbbd70608f3adf802c9bb073eb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max number of logical messages packed into a single write block.  <br /></td></tr>
 <tr class="separator:a1f888dbbd70608f3adf802c9bb073eb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e15e7012f36ac0e0fd4f74990228483" id="r_a3e15e7012f36ac0e0fd4f74990228483"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a3e15e7012f36ac0e0fd4f74990228483">ConnectTimeout</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a3e15e7012f36ac0e0fd4f74990228483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the timeout for establishing the write stream.  <br /></td></tr>
 <tr class="separator:a3e15e7012f36ac0e0fd4f74990228483"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad59f7d498dbf3c9499ba3d8d66429f2a" id="r_ad59f7d498dbf3c9499ba3d8d66429f2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ad59f7d498dbf3c9499ba3d8d66429f2a">Counters</a> (const std::optional&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TWriterCounters.html#a0fbb91aae2af3d1276c7b18cd186c7c8">TWriterCounters::TPtr</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:ad59f7d498dbf3c9499ba3d8d66429f2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supplies counters to record write-session activity.  <br /></td></tr>
 <tr class="separator:ad59f7d498dbf3c9499ba3d8d66429f2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7af873999e81edcdbce871eb452d27f" id="r_ae7af873999e81edcdbce871eb452d27f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ae7af873999e81edcdbce871eb452d27f">CompressionExecutor</a> (const <a class="el" href="classNYdb_1_1IExecutor.html#a9c0abfbce4d186c6340b62b8de8e5b6a">IExecutor::TPtr</a> &amp;value)</td></tr>
 <tr class="memdesc:ae7af873999e81edcdbce871eb452d27f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executor for compression tasks and sending messages.  <br /></td></tr>
@@ -207,6 +214,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5df50a14fef8e9c4bacd64ff1a02bc4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables validation of SeqNo. If enabled, then writer will check writing with seqNo and without it and throws exception.  <br /></td></tr>
 <tr class="separator:a5df50a14fef8e9c4bacd64ff1a02bc4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5b46166e62bb1af3cbdb247509f87e4" id="r_ad5b46166e62bb1af3cbdb247509f87e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html">TWriteSessionSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ad5b46166e62bb1af3cbdb247509f87e4">SetTrackProducerIdInTx</a> (bool value)</td></tr>
+<tr class="memdesc:ad5b46166e62bb1af3cbdb247509f87e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls producer ID tracking for transactional writes.  <br /></td></tr>
 <tr class="separator:ad5b46166e62bb1af3cbdb247509f87e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TRequestSettings.html">NYdb::TRequestSettings&lt; TWriteSessionSettings &gt;</a></td></tr>
 <tr class="memitem:ac06c73bab0e062dee89800f69fd53ca3 inherit pub_methods_structNYdb_1_1TRequestSettings" id="r_ac06c73bab0e062dee89800f69fd53ca3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ac06c73bab0e062dee89800f69fd53ca3">ClientTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -230,6 +238,8 @@ Public Member Functions</h2></td></tr>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ac29a4d82a060c88855b4b26f95299173" id="r_ac29a4d82a060c88855b4b26f95299173"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ac29a4d82a060c88855b4b26f95299173">Path_</a></td></tr>
 <tr class="separator:ac29a4d82a060c88855b4b26f95299173"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad25afc73d5a204fe62e8e1df2d964390" id="r_ad25afc73d5a204fe62e8e1df2d964390"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ad25afc73d5a204fe62e8e1df2d964390">WriterName_</a></td></tr>
+<tr class="separator:ad25afc73d5a204fe62e8e1df2d964390"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53d453a7bd825b589f7379860e036f10" id="r_a53d453a7bd825b589f7379860e036f10"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a53d453a7bd825b589f7379860e036f10">ProducerId_</a></td></tr>
 <tr class="separator:a53d453a7bd825b589f7379860e036f10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a51792f3e27f40ff617d75b4cd0a6d27d" id="r_a51792f3e27f40ff617d75b4cd0a6d27d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a51792f3e27f40ff617d75b4cd0a6d27d">MessageGroupId_</a></td></tr>
@@ -476,8 +486,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Writer will accumulate messages until reaching up to BatchFlushSize bytes but for no longer than BatchFlushInterval. </p>
-<p>Upon reaching FlushInterval or FlushSize limit, all messages will be written with one batch. Greatly increases performance for small messages. Zero BatchFlushInterval or BatchFlushSizeBytes disables the corresponding limit (immediate flush). </p>
+<p>Sets how long the writer can accumulate messages before flushing a batch. </p>
+<p>Zero flushes immediately. </p>
 
 </div>
 </div>
@@ -517,6 +527,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Flushes an accumulated batch when it reaches this size in bytes. </p>
+<p>Zero flushes immediately. </p>
 
 </div>
 </div>
@@ -598,6 +611,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the compression level passed to the selected codec. </p>
+
 </div>
 </div>
 <a id="a3e15e7012f36ac0e0fd4f74990228483" name="a3e15e7012f36ac0e0fd4f74990228483"></a>
@@ -616,6 +631,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the timeout for establishing the write stream. </p>
+<p>Defaults to 30 seconds. </p>
+
 </div>
 </div>
 <a id="ad59f7d498dbf3c9499ba3d8d66429f2a" name="ad59f7d498dbf3c9499ba3d8d66429f2a"></a>
@@ -633,6 +651,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Supplies counters to record write-session activity. </p>
 
 </div>
 </div>
@@ -914,6 +934,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Controls producer ID tracking for transactional writes. </p>
+
 </div>
 </div>
 <a id="a5df50a14fef8e9c4bacd64ff1a02bc4e" name="a5df50a14fef8e9c4bacd64ff1a02bc4e"></a>
@@ -933,6 +955,27 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Enables validation of SeqNo. If enabled, then writer will check writing with seqNo and without it and throws exception. </p>
+
+</div>
+</div>
+<a id="a06bfeda9c3eff076f6f01d1a9647f8a8" name="a06bfeda9c3eff076f6f01d1a9647f8a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06bfeda9c3eff076f6f01d1a9647f8a8">&#9670;&#160;</a></span>WriterName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#adfb45561d7f0cc1d4258fe0ec50406ad">TSelf</a> &amp; NYdb::NTopic::TWriteSessionSettings::WriterName </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Name of this writer in metrics. </p>
+<p>Empty (the default) disables writer metrics; with a driver metric registry, a non-empty name enables them and must be unique among the named writers (write sessions and producers) of that registry that are not closed. A write session whose name is taken closes with BAD_REQUEST and exports nothing; CreateProducer with a taken name throws <a class="el" href="classNYdb_1_1TContractViolation.html">TContractViolation</a>. The name is free again when the write session or producer is closed or destroyed. A producer counts its partition-inactive retries and its terminal stop in session errors, not the retries of its internal sessions. Federated write sessions export no writer metrics. A producer's message acknowledgement time ends when the producer completes the message in write order. Producers export no message processing or compression durations. </p>
 
 </div>
 </div>
@@ -1225,6 +1268,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool NYdb::NTopic::TWriteSessionSettings::ValidateSeqNo_ = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad25afc73d5a204fe62e8e1df2d964390" name="ad25afc73d5a204fe62e8e1df2d964390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad25afc73d5a204fe62e8e1df2d964390">&#9670;&#160;</a></span>WriterName_</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string NYdb::NTopic::TWriteSessionSettings::WriterName_</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -101,7 +101,7 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TChangefeedDesc
 </div><!--header-->
 <div class="contents">
 
-<p>Represents changefeed description.  
+<p>Represents changefeed description Configures change data capture and describes the state of an existing changefeed.  
  <a href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
@@ -109,6 +109,7 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TChangefeedDesc
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription_1_1TInitialScanProgress.html">TInitialScanProgress</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of partition completion for the changefeed initial scan.  <a href="classNYdb_1_1NTable_1_1TChangefeedDescription_1_1TInitialScanProgress.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -116,18 +117,25 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab7ce6169b92f53b273c2fc2913aee65b" id="r_ab7ce6169b92f53b273c2fc2913aee65b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#ab7ce6169b92f53b273c2fc2913aee65b">TChangefeedDescription</a> (const std::string &amp;name, <a class="el" href="namespaceNYdb_1_1NTable.html#ab666e84fc66cc825489954ffd2102ddd">EChangefeedMode</a> mode, <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7">EChangefeedFormat</a> format)</td></tr>
 <tr class="separator:ab7ce6169b92f53b273c2fc2913aee65b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc46d08b8c20b4aec208f9a8eb160ea2" id="r_afc46d08b8c20b4aec208f9a8eb160ea2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#afc46d08b8c20b4aec208f9a8eb160ea2">WithVirtualTimestamps</a> ()</td></tr>
+<tr class="memdesc:afc46d08b8c20b4aec208f9a8eb160ea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes virtual timestamps in JSON change records. Requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>.  <br /></td></tr>
 <tr class="separator:afc46d08b8c20b4aec208f9a8eb160ea2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a987c09fa1beda0164d2ac67cf1c8362c" id="r_a987c09fa1beda0164d2ac67cf1c8362c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a987c09fa1beda0164d2ac67cf1c8362c">WithSchemaChanges</a> ()</td></tr>
+<tr class="memdesc:a987c09fa1beda0164d2ac67cf1c8362c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes schema change records. Requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>.  <br /></td></tr>
 <tr class="separator:a987c09fa1beda0164d2ac67cf1c8362c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70981a5793584c088171f52510f9e2b9" id="r_a70981a5793584c088171f52510f9e2b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a70981a5793584c088171f52510f9e2b9">WithResolvedTimestamps</a> (const TDuration &amp;interval)</td></tr>
+<tr class="memdesc:a70981a5793584c088171f52510f9e2b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits resolved timestamp messages at the requested interval. A nonzero interval requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>.  <br /></td></tr>
 <tr class="separator:a70981a5793584c088171f52510f9e2b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31265b802d66d023ece2ba0237459b64" id="r_a31265b802d66d023ece2ba0237459b64"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a31265b802d66d023ece2ba0237459b64">WithRetentionPeriod</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a31265b802d66d023ece2ba0237459b64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the retention period of the changefeed topic. The default is 24 hours.  <br /></td></tr>
 <tr class="separator:a31265b802d66d023ece2ba0237459b64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b9d6ddeeb9d32054dea6ad63e8e168a" id="r_a9b9d6ddeeb9d32054dea6ad63e8e168a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a9b9d6ddeeb9d32054dea6ad63e8e168a">WithInitialScan</a> ()</td></tr>
+<tr class="memdesc:a9b9d6ddeeb9d32054dea6ad63e8e168a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits the current table contents as an initial scan.  <br /></td></tr>
 <tr class="separator:a9b9d6ddeeb9d32054dea6ad63e8e168a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef95af181aacbfb6c34811869c4e432c" id="r_aef95af181aacbfb6c34811869c4e432c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#aef95af181aacbfb6c34811869c4e432c">WithUserSIDs</a> ()</td></tr>
+<tr class="memdesc:aef95af181aacbfb6c34811869c4e432c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes user security identifiers in change records.  <br /></td></tr>
 <tr class="separator:aef95af181aacbfb6c34811869c4e432c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82463bc8a326f0567506ea7a355f7ef8" id="r_a82463bc8a326f0567506ea7a355f7ef8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a82463bc8a326f0567506ea7a355f7ef8">WithTraceIds</a> ()</td></tr>
+<tr class="memdesc:a82463bc8a326f0567506ea7a355f7ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes trace identifiers when available in <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a> and <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aa5714221a68e77ef8570579456d75dea">EChangefeedFormat::DebeziumJson</a> records.  <br /></td></tr>
 <tr class="separator:a82463bc8a326f0567506ea7a355f7ef8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad605061d5f9ed0fd84e1854290c44e70" id="r_ad605061d5f9ed0fd84e1854290c44e70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#ad605061d5f9ed0fd84e1854290c44e70">AddAttribute</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
 <tr class="separator:ad605061d5f9ed0fd84e1854290c44e70"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -136,8 +144,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad6a185fc4edccadefa2bdf60d30d1a70" id="r_ad6a185fc4edccadefa2bdf60d30d1a70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#ad6a185fc4edccadefa2bdf60d30d1a70">SetAttributes</a> (std::unordered_map&lt; std::string, std::string &gt; &amp;&amp;attrs)</td></tr>
 <tr class="separator:ad6a185fc4edccadefa2bdf60d30d1a70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5adbe0e5c2e8124fbb0c70eda5841ad" id="r_ad5adbe0e5c2e8124fbb0c70eda5841ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#ad5adbe0e5c2e8124fbb0c70eda5841ad">WithAwsRegion</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:ad5adbe0e5c2e8124fbb0c70eda5841ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the awsRegion field for DynamoDB Streams JSON records.  <br /></td></tr>
 <tr class="separator:ad5adbe0e5c2e8124fbb0c70eda5841ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2e9ed4aee190e1381bb75ea8e2352e1a" id="r_a2e9ed4aee190e1381bb75ea8e2352e1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">TChangefeedDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a2e9ed4aee190e1381bb75ea8e2352e1a">WithCompression</a> (<a class="el" href="namespaceNYdb_1_1NTable.html#a7175ab9a22e1710eb11e26235cca1903">TChangefeedCompression</a> compression)</td></tr>
+<tr class="memdesc:a2e9ed4aee190e1381bb75ea8e2352e1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects compression for change records. Resolved timestamp messages remain uncompressed.  <br /></td></tr>
 <tr class="separator:a2e9ed4aee190e1381bb75ea8e2352e1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a6deb83c8a11da033a1736c7341092c" id="r_a6a6deb83c8a11da033a1736c7341092c"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a6a6deb83c8a11da033a1736c7341092c">GetName</a> () const</td></tr>
 <tr class="separator:a6a6deb83c8a11da033a1736c7341092c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -166,6 +176,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1f3927b2496ec79f7cbd54d1b2cbfe51" id="r_a1f3927b2496ec79f7cbd54d1b2cbfe51"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceNYdb_1_1NTable.html#a7175ab9a22e1710eb11e26235cca1903">TChangefeedCompression</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a1f3927b2496ec79f7cbd54d1b2cbfe51">GetCompression</a> () const</td></tr>
 <tr class="separator:a1f3927b2496ec79f7cbd54d1b2cbfe51"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2e08211205807cb19339679e71d35ef7" id="r_a2e08211205807cb19339679e71d35ef7"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription_1_1TInitialScanProgress.html">TInitialScanProgress</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a2e08211205807cb19339679e71d35ef7">GetInitialScanProgress</a> () const</td></tr>
+<tr class="memdesc:a2e08211205807cb19339679e71d35ef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns progress of the initial scan when reported by the server.  <br /></td></tr>
 <tr class="separator:a2e08211205807cb19339679e71d35ef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6287dea7e572b2a4dce272e958c7b76d" id="r_a6287dea7e572b2a4dce272e958c7b76d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#a6287dea7e572b2a4dce272e958c7b76d">SerializeTo</a> (Ydb::Table::Changefeed &amp;proto) const</td></tr>
 <tr class="separator:a6287dea7e572b2a4dce272e958c7b76d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -187,7 +198,7 @@ Friends</h2></td></tr>
 <tr class="separator:a4cea5c94b56c11d5e40b4528d510d624"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents changefeed description. </p>
+<div class="textblock"><p>Represents changefeed description Configures change data capture and describes the state of an existing changefeed. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab7ce6169b92f53b273c2fc2913aee65b" name="ab7ce6169b92f53b273c2fc2913aee65b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab7ce6169b92f53b273c2fc2913aee65b">&#9670;&#160;</a></span>TChangefeedDescription()</h2>
@@ -351,6 +362,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns progress of the initial scan when reported by the server. </p>
 
 </div>
 </div>
@@ -633,6 +646,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the awsRegion field for DynamoDB Streams JSON records. </p>
+
 </div>
 </div>
 <a id="a2e9ed4aee190e1381bb75ea8e2352e1a" name="a2e9ed4aee190e1381bb75ea8e2352e1a"></a>
@@ -651,6 +666,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Selects compression for change records. Resolved timestamp messages remain uncompressed. </p>
+
 </div>
 </div>
 <a id="a9b9d6ddeeb9d32054dea6ad63e8e168a" name="a9b9d6ddeeb9d32054dea6ad63e8e168a"></a>
@@ -667,6 +684,8 @@ template&lt;typename TProto &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Emits the current table contents as an initial scan. </p>
 
 </div>
 </div>
@@ -686,6 +705,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Emits resolved timestamp messages at the requested interval. A nonzero interval requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>. </p>
+
 </div>
 </div>
 <a id="a31265b802d66d023ece2ba0237459b64" name="a31265b802d66d023ece2ba0237459b64"></a>
@@ -704,6 +725,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the retention period of the changefeed topic. The default is 24 hours. </p>
+
 </div>
 </div>
 <a id="a987c09fa1beda0164d2ac67cf1c8362c" name="a987c09fa1beda0164d2ac67cf1c8362c"></a>
@@ -720,6 +743,8 @@ template&lt;typename TProto &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes schema change records. Requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>. </p>
 
 </div>
 </div>
@@ -738,6 +763,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Includes trace identifiers when available in <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a> and <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aa5714221a68e77ef8570579456d75dea">EChangefeedFormat::DebeziumJson</a> records. </p>
+
 </div>
 </div>
 <a id="aef95af181aacbfb6c34811869c4e432c" name="aef95af181aacbfb6c34811869c4e432c"></a>
@@ -755,6 +782,8 @@ template&lt;typename TProto &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Includes user security identifiers in change records. </p>
+
 </div>
 </div>
 <a id="afc46d08b8c20b4aec208f9a8eb160ea2" name="afc46d08b8c20b4aec208f9a8eb160ea2"></a>
@@ -771,6 +800,8 @@ template&lt;typename TProto &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes virtual timestamps in JSON change records. Requires <a class="el" href="namespaceNYdb_1_1NTable.html#a8319fa8843dd00b379815366b7adf7f7aeed8d85b888a6c015834240885ee6333">EChangefeedFormat::Json</a>. </p>
 
 </div>
 </div>

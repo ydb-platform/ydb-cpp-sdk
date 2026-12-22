@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TResetOffsetSe
 </div><!--header-->
 <div class="contents">
 
+<p>Selects the target position for <a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa2c2a50464a9ce13b342605d44f848c4" title="Resets the consumer&#39;s committed offset on each partition, including inactive partitions.">TTopicClient::ResetOffset()</a>.  
+ <a href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TResetOffsetSettings:</div>
@@ -139,10 +142,13 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a565e5ae6ab79ace9a0296e6c5645563c" id="r_a565e5ae6ab79ace9a0296e6c5645563c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html">TResetOffsetSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a565e5ae6ab79ace9a0296e6c5645563c">Earliest</a> ()</td></tr>
+<tr class="memdesc:a565e5ae6ab79ace9a0296e6c5645563c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the earliest retained offset on each partition.  <br /></td></tr>
 <tr class="separator:a565e5ae6ab79ace9a0296e6c5645563c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d042cbe735494b5153c796598dec984" id="r_a8d042cbe735494b5153c796598dec984"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html">TResetOffsetSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a8d042cbe735494b5153c796598dec984">Latest</a> ()</td></tr>
+<tr class="memdesc:a8d042cbe735494b5153c796598dec984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the end offset on each partition. Reading resumes with newly written messages.  <br /></td></tr>
 <tr class="separator:a8d042cbe735494b5153c796598dec984"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e43d4f9da018158a9f0aa19010afbfb" id="r_a6e43d4f9da018158a9f0aa19010afbfb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html">TResetOffsetSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a6e43d4f9da018158a9f0aa19010afbfb">FromWrittenAt</a> (TInstant writtenAt)</td></tr>
+<tr class="memdesc:a6e43d4f9da018158a9f0aa19010afbfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the first offset written at or after writtenAt on each partition.  <br /></td></tr>
 <tr class="separator:a6e43d4f9da018158a9f0aa19010afbfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TResetOffsetSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -223,7 +229,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings" id="r_ad37af410f22a8cbc80853066e3a31c00"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ad37af410f22a8cbc80853066e3a31c00">TraceParent_</a></td></tr>
 <tr class="separator:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Selects the target position for <a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa2c2a50464a9ce13b342605d44f848c4" title="Resets the consumer&#39;s committed offset on each partition, including inactive partitions.">TTopicClient::ResetOffset()</a>. </p>
+<p>Call <a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a565e5ae6ab79ace9a0296e6c5645563c" title="Selects the earliest retained offset on each partition.">Earliest()</a>, <a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a8d042cbe735494b5153c796598dec984" title="Selects the end offset on each partition. Reading resumes with newly written messages.">Latest()</a>, or <a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a998261f1f33e6aedc77f7d47c064b623a27f59296aacb8ba033a8fdeb60ded10d">FromWrittenAt()</a> before sending the request. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="a998261f1f33e6aedc77f7d47c064b623" name="a998261f1f33e6aedc77f7d47c064b623"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a998261f1f33e6aedc77f7d47c064b623">&#9670;&#160;</a></span>EPosition</h2>
 
@@ -276,6 +285,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Selects the earliest retained offset on each partition. </p>
+
 </div>
 </div>
 <a id="a6e43d4f9da018158a9f0aa19010afbfb" name="a6e43d4f9da018158a9f0aa19010afbfb"></a>
@@ -302,6 +313,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Selects the first offset written at or after writtenAt on each partition. </p>
+<p>Uses the partition's end offset when no message matches. The server rounds writtenAt down to whole seconds by default. With EnableSkipMessagesWithObsoleteTimestamp disabled, it uses millisecond precision. </p>
+
 </div>
 </div>
 <a id="a8d042cbe735494b5153c796598dec984" name="a8d042cbe735494b5153c796598dec984"></a>
@@ -326,6 +340,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects the end offset on each partition. Reading resumes with newly written messages. </p>
 
 </div>
 </div>

@@ -115,22 +115,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a301b09aa15110b9aabcf2a47f4092f2c" id="r_a301b09aa15110b9aabcf2a47f4092f2c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a301b09aa15110b9aabcf2a47f4092f2c">TDataQueryResult</a> (<a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status, std::vector&lt; <a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a> &gt; &amp;&amp;resultSets, const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html">TTransaction</a> &gt; &amp;transaction, const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TDataQuery.html">TDataQuery</a> &gt; &amp;dataQuery, bool fromCache, const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a25d14db00ba49ce49ad547bf1c2bdda9">TQueryStats</a> &gt; &amp;queryStats)</td></tr>
 <tr class="separator:a301b09aa15110b9aabcf2a47f4092f2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b9c7a04f25bfdbd7aa34b1c1b03701b" id="r_a9b9c7a04f25bfdbd7aa34b1c1b03701b"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a9b9c7a04f25bfdbd7aa34b1c1b03701b">GetResultSets</a> () const</td></tr>
+<tr class="memdesc:a9b9c7a04f25bfdbd7aa34b1c1b03701b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns all result sets in statement order.  <br /></td></tr>
 <tr class="separator:a9b9c7a04f25bfdbd7aa34b1c1b03701b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60e12933b180aa25f640cf76cc9c3546" id="r_a60e12933b180aa25f640cf76cc9c3546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a60e12933b180aa25f640cf76cc9c3546">ExtractResultSets</a> () &amp;&amp;</td></tr>
+<tr class="memdesc:a60e12933b180aa25f640cf76cc9c3546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves all result sets out of this result.  <br /></td></tr>
 <tr class="separator:a60e12933b180aa25f640cf76cc9c3546"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aecac36377cdb760406bc379e56e1a6b1" id="r_aecac36377cdb760406bc379e56e1a6b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#aecac36377cdb760406bc379e56e1a6b1">GetResultSet</a> (size_t resultIndex) const</td></tr>
+<tr class="memdesc:aecac36377cdb760406bc379e56e1a6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a copy of the result set at the zero-based index. Throws if the index is out of range.  <br /></td></tr>
 <tr class="separator:aecac36377cdb760406bc379e56e1a6b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a02f92410174d2cc8332b6b224ff2b2b4" id="r_a02f92410174d2cc8332b6b224ff2b2b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TResultSetParser.html">TResultSetParser</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a02f92410174d2cc8332b6b224ff2b2b4">GetResultSetParser</a> (size_t resultIndex) const</td></tr>
+<tr class="memdesc:a02f92410174d2cc8332b6b224ff2b2b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a parser for the result set at the zero-based index.  <br /></td></tr>
 <tr class="separator:a02f92410174d2cc8332b6b224ff2b2b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7864f59e223699e9fca0e348cb7701d4" id="r_a7864f59e223699e9fca0e348cb7701d4"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html">TTransaction</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a7864f59e223699e9fca0e348cb7701d4">GetTransaction</a> () const</td></tr>
+<tr class="memdesc:a7864f59e223699e9fca0e348cb7701d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the transaction handle when the server returns transaction metadata.  <br /></td></tr>
 <tr class="separator:a7864f59e223699e9fca0e348cb7701d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad80047db33df54a63affc971495f983d" id="r_ad80047db33df54a63affc971495f983d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TDataQuery.html">TDataQuery</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#ad80047db33df54a63affc971495f983d">GetQuery</a> () const</td></tr>
+<tr class="memdesc:ad80047db33df54a63affc971495f983d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the prepared query handle when available.  <br /></td></tr>
 <tr class="separator:ad80047db33df54a63affc971495f983d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b4938787c4b994035b19e6c4c85c951" id="r_a9b4938787c4b994035b19e6c4c85c951"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#a9b4938787c4b994035b19e6c4c85c951">IsQueryFromCache</a> () const</td></tr>
+<tr class="memdesc:a9b4938787c4b994035b19e6c4c85c951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports whether the query came from the SDK's per-session cache.  <br /></td></tr>
 <tr class="separator:a9b4938787c4b994035b19e6c4c85c951"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb6d58e65a833934a4ea92b3e456a804" id="r_afb6d58e65a833934a4ea92b3e456a804"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a25d14db00ba49ce49ad547bf1c2bdda9">TQueryStats</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#afb6d58e65a833934a4ea92b3e456a804">GetStats</a> () const</td></tr>
+<tr class="memdesc:afb6d58e65a833934a4ea92b3e456a804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns execution statistics when collected.  <br /></td></tr>
 <tr class="separator:afb6d58e65a833934a4ea92b3e456a804"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace12d66f0833f5513a4bd7416afd05ad" id="r_ace12d66f0833f5513a4bd7416afd05ad"><td class="memItemLeft" align="right" valign="top">const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html#ace12d66f0833f5513a4bd7416afd05ad">GetQueryPlan</a> () const</td></tr>
+<tr class="memdesc:ace12d66f0833f5513a4bd7416afd05ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the execution plan from the statistics, or an empty string if no plan was collected.  <br /></td></tr>
 <tr class="separator:ace12d66f0833f5513a4bd7416afd05ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classNYdb_1_1TStatus"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classNYdb_1_1TStatus')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classNYdb_1_1TStatus.html">NYdb::TStatus</a></td></tr>
 <tr class="memitem:a1cd5fdf340863764047690255fa971f6 inherit pub_methods_classNYdb_1_1TStatus" id="r_a1cd5fdf340863764047690255fa971f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a1cd5fdf340863764047690255fa971f6">TStatus</a> (<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a> statusCode, <a class="el" href="classNYdb_1_1NIssue_1_1TIssues.html">NYdb::NIssue::TIssues</a> &amp;&amp;issues)</td></tr>
@@ -231,6 +240,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Moves all result sets out of this result. </p>
+
 </div>
 </div>
 <a id="ad80047db33df54a63affc971495f983d" name="ad80047db33df54a63affc971495f983d"></a>
@@ -248,6 +259,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the prepared query handle when available. </p>
+
 </div>
 </div>
 <a id="ace12d66f0833f5513a4bd7416afd05ad" name="ace12d66f0833f5513a4bd7416afd05ad"></a>
@@ -264,6 +277,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the execution plan from the statistics, or an empty string if no plan was collected. </p>
 
 </div>
 </div>
@@ -283,6 +298,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns a copy of the result set at the zero-based index. Throws if the index is out of range. </p>
+
 </div>
 </div>
 <a id="a02f92410174d2cc8332b6b224ff2b2b4" name="a02f92410174d2cc8332b6b224ff2b2b4"></a>
@@ -301,6 +318,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns a parser for the result set at the zero-based index. </p>
+
 </div>
 </div>
 <a id="a9b9c7a04f25bfdbd7aa34b1c1b03701b" name="a9b9c7a04f25bfdbd7aa34b1c1b03701b"></a>
@@ -317,6 +336,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns all result sets in statement order. </p>
 
 </div>
 </div>
@@ -335,6 +356,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns execution statistics when collected. </p>
+
 </div>
 </div>
 <a id="a7864f59e223699e9fca0e348cb7701d4" name="a7864f59e223699e9fca0e348cb7701d4"></a>
@@ -352,6 +375,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the transaction handle when the server returns transaction metadata. </p>
+
 </div>
 </div>
 <a id="a9b4938787c4b994035b19e6c4c85c951" name="a9b4938787c4b994035b19e6c4c85c951"></a>
@@ -368,6 +393,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Reports whether the query came from the SDK's per-session cache. </p>
 
 </div>
 </div>

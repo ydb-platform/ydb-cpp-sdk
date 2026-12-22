@@ -118,14 +118,17 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a193803a813ed25eed5e12c4a78a1c39a" id="r_a193803a813ed25eed5e12c4a78a1c39a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a193803a813ed25eed5e12c4a78a1c39a">TTtlSettings</a> (const std::vector&lt; <a class="el" href="classNYdb_1_1NTable_1_1TTtlTierSettings.html">TTtlTierSettings</a> &gt; &amp;tiers)</td></tr>
+<tr class="memdesc:a193803a813ed25eed5e12c4a78a1c39a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures TTL with explicit age thresholds and actions.  <br /></td></tr>
 <tr class="separator:a193803a813ed25eed5e12c4a78a1c39a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf3ffb55a2bd8b459d4690f9f3b2791f" id="r_acf3ffb55a2bd8b459d4690f9f3b2791f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#acf3ffb55a2bd8b459d4690f9f3b2791f">TTtlSettings</a> (const std::string &amp;columnName, const TDuration &amp;expireAfter)</td></tr>
+<tr class="memdesc:acf3ffb55a2bd8b459d4690f9f3b2791f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a single deletion tier based on a date or timestamp column.  <br /></td></tr>
 <tr class="separator:acf3ffb55a2bd8b459d4690f9f3b2791f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aff6fdd8df96bedf936c4c9e4c10b7649" id="r_aff6fdd8df96bedf936c4c9e4c10b7649"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTable_1_1TDateTypeColumnModeSettings.html">TDateTypeColumnModeSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#aff6fdd8df96bedf936c4c9e4c10b7649">GetDateTypeColumn</a> () const</td></tr>
 <tr class="separator:aff6fdd8df96bedf936c4c9e4c10b7649"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae24caccfca6aae5592df4702e927ae7" id="r_aae24caccfca6aae5592df4702e927ae7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#aae24caccfca6aae5592df4702e927ae7">TTtlSettings</a> (const Ydb::Table::DateTypeColumnModeSettings &amp;mode, uint32_t runIntervalSeconds)</td></tr>
 <tr class="separator:aae24caccfca6aae5592df4702e927ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac56309b43a60a75c3807817a945b237a" id="r_ac56309b43a60a75c3807817a945b237a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#ac56309b43a60a75c3807817a945b237a">TTtlSettings</a> (const std::string &amp;columnName, <a class="el" href="classNYdb_1_1NTable_1_1TValueSinceUnixEpochModeSettings.html#a8a23692617e1cbec40c9cbbb1b1c0d90">EUnit</a> columnUnit, const TDuration &amp;expireAfter)</td></tr>
+<tr class="memdesc:ac56309b43a60a75c3807817a945b237a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a single deletion tier based on a numeric Unix timestamp.  <br /></td></tr>
 <tr class="separator:ac56309b43a60a75c3807817a945b237a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a064bd09a9b3c94d9f3c82fec163843a3" id="r_a064bd09a9b3c94d9f3c82fec163843a3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTable_1_1TValueSinceUnixEpochModeSettings.html">TValueSinceUnixEpochModeSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a064bd09a9b3c94d9f3c82fec163843a3">GetValueSinceUnixEpoch</a> () const</td></tr>
 <tr class="separator:a064bd09a9b3c94d9f3c82fec163843a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -136,10 +139,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9f1e44c2a46ce8dbf25d9e6bcd2c22e1" id="r_a9f1e44c2a46ce8dbf25d9e6bcd2c22e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a2d9394ddbfb0f2c8b8b674847dfc45ad">EMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a9f1e44c2a46ce8dbf25d9e6bcd2c22e1">GetMode</a> () const</td></tr>
 <tr class="separator:a9f1e44c2a46ce8dbf25d9e6bcd2c22e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a113e0997a6f7c4634a116bbcd7b12a50" id="r_a113e0997a6f7c4634a116bbcd7b12a50"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html">TTtlSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a113e0997a6f7c4634a116bbcd7b12a50">SetRunInterval</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a113e0997a6f7c4634a116bbcd7b12a50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the interval between TTL runs.  <br /></td></tr>
 <tr class="separator:a113e0997a6f7c4634a116bbcd7b12a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c76f2e61ead473c8aa497c2d5bbefb3" id="r_a4c76f2e61ead473c8aa497c2d5bbefb3"><td class="memItemLeft" align="right" valign="top">const TDuration &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#a4c76f2e61ead473c8aa497c2d5bbefb3">GetRunInterval</a> () const</td></tr>
 <tr class="separator:a4c76f2e61ead473c8aa497c2d5bbefb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6762f190841f8ce27dd5e181bbdb876" id="r_ad6762f190841f8ce27dd5e181bbdb876"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classNYdb_1_1NTable_1_1TTtlTierSettings.html">TTtlTierSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html#ad6762f190841f8ce27dd5e181bbdb876">GetTiers</a> () const</td></tr>
+<tr class="memdesc:ad6762f190841f8ce27dd5e181bbdb876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the configured TTL tiers.  <br /></td></tr>
 <tr class="separator:ad6762f190841f8ce27dd5e181bbdb876"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -216,6 +221,8 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Configures TTL with explicit age thresholds and actions. </p>
+
 </div>
 </div>
 <a id="acf3ffb55a2bd8b459d4690f9f3b2791f" name="acf3ffb55a2bd8b459d4690f9f3b2791f"></a>
@@ -251,6 +258,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Creates a single deletion tier based on a date or timestamp column. </p>
 
 </div>
 </div>
@@ -329,6 +338,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Creates a single deletion tier based on a numeric Unix timestamp. </p>
 
 </div>
 </div>
@@ -461,6 +472,8 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the configured TTL tiers. </p>
+
 </div>
 </div>
 <a id="a064bd09a9b3c94d9f3c82fec163843a3" name="a064bd09a9b3c94d9f3c82fec163843a3"></a>
@@ -513,6 +526,8 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the interval between TTL runs. </p>
 
 </div>
 </div>

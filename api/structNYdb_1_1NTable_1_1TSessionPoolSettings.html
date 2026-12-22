@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TSessionPoolSe
 </div><!--header-->
 <div class="contents">
 
+<p>Controls session acquisition and idle session maintenance.  
+ <a href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -111,14 +114,19 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7706d37423517e82ad4148def408f532" id="r_a7706d37423517e82ad4148def408f532"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a588afb1b5b6e8e969240d801ff3148bb">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a7706d37423517e82ad4148def408f532">MaxActiveSessions</a> (const uint32_t &amp;value)</td></tr>
+<tr class="memdesc:a7706d37423517e82ad4148def408f532"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum number of sessions callers can hold from the pool.  <br /></td></tr>
 <tr class="separator:a7706d37423517e82ad4148def408f532"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26483ea0661d6c7c8d9400745d6804e1" id="r_a26483ea0661d6c7c8d9400745d6804e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a588afb1b5b6e8e969240d801ff3148bb">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a26483ea0661d6c7c8d9400745d6804e1">RetryLimit</a> (const uint32_t &amp;value)</td></tr>
+<tr class="memdesc:a26483ea0661d6c7c8d9400745d6804e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the retry limit for creating a pooled session after a retryable failure.  <br /></td></tr>
 <tr class="separator:a26483ea0661d6c7c8d9400745d6804e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fdd8a8c954f89cd68c1dd967ee20801" id="r_a9fdd8a8c954f89cd68c1dd967ee20801"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a588afb1b5b6e8e969240d801ff3148bb">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a9fdd8a8c954f89cd68c1dd967ee20801">KeepAliveIdleThreshold</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a9fdd8a8c954f89cd68c1dd967ee20801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets how long a pooled session may stay idle before it needs a keep-alive request.  <br /></td></tr>
 <tr class="separator:a9fdd8a8c954f89cd68c1dd967ee20801"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bbbd06f82aad069b92be4d913ecfd39" id="r_a9bbbd06f82aad069b92be4d913ecfd39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a588afb1b5b6e8e969240d801ff3148bb">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a9bbbd06f82aad069b92be4d913ecfd39">CloseIdleThreshold</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a9bbbd06f82aad069b92be4d913ecfd39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets how long a pooled session may stay idle before it is eligible for eviction.  <br /></td></tr>
 <tr class="separator:a9bbbd06f82aad069b92be4d913ecfd39"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af60abba3c96b23452c5f01f72440b314" id="r_af60abba3c96b23452c5f01f72440b314"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a588afb1b5b6e8e969240d801ff3148bb">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#af60abba3c96b23452c5f01f72440b314">MinPoolSize</a> (const uint32_t &amp;value)</td></tr>
+<tr class="memdesc:af60abba3c96b23452c5f01f72440b314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the minimum pool size protected from idle eviction by CloseIdleThreshold.  <br /></td></tr>
 <tr class="separator:af60abba3c96b23452c5f01f72440b314"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -134,7 +142,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a81559d448e07042356f3ccadd7ae59cf" id="r_a81559d448e07042356f3ccadd7ae59cf"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#a81559d448e07042356f3ccadd7ae59cf">MinPoolSize_</a> = 10</td></tr>
 <tr class="separator:a81559d448e07042356f3ccadd7ae59cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Controls session acquisition and idle session maintenance. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a588afb1b5b6e8e969240d801ff3148bb" name="a588afb1b5b6e8e969240d801ff3148bb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a588afb1b5b6e8e969240d801ff3148bb">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -166,6 +176,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets how long a pooled session may stay idle before it is eligible for eviction. </p>
+
 </div>
 </div>
 <a id="a9fdd8a8c954f89cd68c1dd967ee20801" name="a9fdd8a8c954f89cd68c1dd967ee20801"></a>
@@ -183,6 +195,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets how long a pooled session may stay idle before it needs a keep-alive request. </p>
 
 </div>
 </div>
@@ -202,6 +216,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the maximum number of sessions callers can hold from the pool. </p>
+<p>Zero means unlimited. </p>
+
 </div>
 </div>
 <a id="af60abba3c96b23452c5f01f72440b314" name="af60abba3c96b23452c5f01f72440b314"></a>
@@ -220,6 +237,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the minimum pool size protected from idle eviction by CloseIdleThreshold. </p>
+
 </div>
 </div>
 <a id="a26483ea0661d6c7c8d9400745d6804e1" name="a26483ea0661d6c7c8d9400745d6804e1"></a>
@@ -237,6 +256,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the retry limit for creating a pooled session after a retryable failure. </p>
 
 </div>
 </div>

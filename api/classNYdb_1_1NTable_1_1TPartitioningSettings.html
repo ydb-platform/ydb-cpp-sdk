@@ -113,14 +113,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adb0b7e05fc2373a3d847b63086176494" id="r_adb0b7e05fc2373a3d847b63086176494"><td class="memItemLeft" align="right" valign="top">const Ydb::Table::PartitioningSettings &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#adb0b7e05fc2373a3d847b63086176494">GetProto</a> () const</td></tr>
 <tr class="separator:adb0b7e05fc2373a3d847b63086176494"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae015afa82e2cfb46268997413e93c401" id="r_ae015afa82e2cfb46268997413e93c401"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#ae015afa82e2cfb46268997413e93c401">GetPartitioningBySize</a> () const</td></tr>
+<tr class="memdesc:ae015afa82e2cfb46268997413e93c401"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the setting for automatic splitting by partition size, when specified.  <br /></td></tr>
 <tr class="separator:ae015afa82e2cfb46268997413e93c401"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1cdd88264617e7439f1db0bc85ff15d1" id="r_a1cdd88264617e7439f1db0bc85ff15d1"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#a1cdd88264617e7439f1db0bc85ff15d1">GetPartitioningByLoad</a> () const</td></tr>
+<tr class="memdesc:a1cdd88264617e7439f1db0bc85ff15d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the setting for automatic partitioning by load, when specified.  <br /></td></tr>
 <tr class="separator:a1cdd88264617e7439f1db0bc85ff15d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a351855f020f5805d2452d29e180787b0" id="r_a351855f020f5805d2452d29e180787b0"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#a351855f020f5805d2452d29e180787b0">GetPartitionSizeMb</a> () const</td></tr>
+<tr class="memdesc:a351855f020f5805d2452d29e180787b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target partition size in MB.  <br /></td></tr>
 <tr class="separator:a351855f020f5805d2452d29e180787b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91c83c61af51453fd2f56be8b983f427" id="r_a91c83c61af51453fd2f56be8b983f427"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#a91c83c61af51453fd2f56be8b983f427">GetMinPartitionsCount</a> () const</td></tr>
+<tr class="memdesc:a91c83c61af51453fd2f56be8b983f427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the lower bound for automatic partitioning.  <br /></td></tr>
 <tr class="separator:a91c83c61af51453fd2f56be8b983f427"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac99f8d972bafdf77b62da37d05893258" id="r_ac99f8d972bafdf77b62da37d05893258"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#ac99f8d972bafdf77b62da37d05893258">GetMaxPartitionsCount</a> () const</td></tr>
+<tr class="memdesc:ac99f8d972bafdf77b62da37d05893258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the upper bound for automatic partitioning.  <br /></td></tr>
 <tr class="separator:ac99f8d972bafdf77b62da37d05893258"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -185,6 +190,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the upper bound for automatic partitioning. </p>
+
 </div>
 </div>
 <a id="a91c83c61af51453fd2f56be8b983f427" name="a91c83c61af51453fd2f56be8b983f427"></a>
@@ -201,6 +208,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the lower bound for automatic partitioning. </p>
 
 </div>
 </div>
@@ -219,6 +228,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the setting for automatic partitioning by load, when specified. </p>
+
 </div>
 </div>
 <a id="ae015afa82e2cfb46268997413e93c401" name="ae015afa82e2cfb46268997413e93c401"></a>
@@ -236,6 +247,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the setting for automatic splitting by partition size, when specified. </p>
+
 </div>
 </div>
 <a id="a351855f020f5805d2452d29e180787b0" name="a351855f020f5805d2452d29e180787b0"></a>
@@ -252,6 +265,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the target partition size in MB. </p>
 
 </div>
 </div>

@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TTopicDescripti
 </div><!--header-->
 <div class="contents">
 
+<p>Topic configuration and partition metadata returned by DescribeTopic().  
+ <a href="classNYdb_1_1NTopic_1_1TTopicDescription.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -109,24 +112,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8774acb9d0b8fb3abd7365f577a3f7b2" id="r_a8774acb9d0b8fb3abd7365f577a3f7b2"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a8774acb9d0b8fb3abd7365f577a3f7b2">GetOwner</a> () const</td></tr>
 <tr class="separator:a8774acb9d0b8fb3abd7365f577a3f7b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af8e164316aedd097248d7589f455b3d6" id="r_af8e164316aedd097248d7589f455b3d6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNYdb_1_1NScheme_1_1TVirtualTimestamp.html">NScheme::TVirtualTimestamp</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#af8e164316aedd097248d7589f455b3d6">GetCreationTimestamp</a> () const</td></tr>
+<tr class="memdesc:af8e164316aedd097248d7589f455b3d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the virtual timestamp at which the topic was created.  <br /></td></tr>
 <tr class="separator:af8e164316aedd097248d7589f455b3d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adfd9af04611c0cfc7a0b87f67bafcf12" id="r_adfd9af04611c0cfc7a0b87f67bafcf12"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structNYdb_1_1NScheme_1_1TPermissions.html">NScheme::TPermissions</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#adfd9af04611c0cfc7a0b87f67bafcf12">GetPermissions</a> () const</td></tr>
 <tr class="separator:adfd9af04611c0cfc7a0b87f67bafcf12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf063f523d6e9e55d32c7c834760ad6b" id="r_aaf063f523d6e9e55d32c7c834760ad6b"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structNYdb_1_1NScheme_1_1TPermissions.html">NScheme::TPermissions</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#aaf063f523d6e9e55d32c7c834760ad6b">GetEffectivePermissions</a> () const</td></tr>
+<tr class="memdesc:aaf063f523d6e9e55d32c7c834760ad6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the permissions effective on this topic, including inherited permissions.  <br /></td></tr>
 <tr class="separator:aaf063f523d6e9e55d32c7c834760ad6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55401a34f7dc15d53218cc1e17c48b79" id="r_a55401a34f7dc15d53218cc1e17c48b79"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a55401a34f7dc15d53218cc1e17c48b79">GetInterruptInheritance</a> () const</td></tr>
+<tr class="memdesc:a55401a34f7dc15d53218cc1e17c48b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the topic blocks permission inheritance.  <br /></td></tr>
 <tr class="separator:a55401a34f7dc15d53218cc1e17c48b79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57942ff5b3ebfe2063091c835d139d90" id="r_a57942ff5b3ebfe2063091c835d139d90"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html">TPartitioningSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a57942ff5b3ebfe2063091c835d139d90">GetPartitioningSettings</a> () const</td></tr>
 <tr class="separator:a57942ff5b3ebfe2063091c835d139d90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ca15bb2137869c0b986758ed2a54a45" id="r_a2ca15bb2137869c0b986758ed2a54a45"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a2ca15bb2137869c0b986758ed2a54a45">GetTotalPartitionsCount</a> () const</td></tr>
+<tr class="memdesc:a2ca15bb2137869c0b986758ed2a54a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the reported total partition count.  <br /></td></tr>
 <tr class="separator:a2ca15bb2137869c0b986758ed2a54a45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a16c35ff721808aa06874288a2c8194bf" id="r_a16c35ff721808aa06874288a2c8194bf"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classNYdb_1_1NTopic_1_1TPartitionInfo.html">TPartitionInfo</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a16c35ff721808aa06874288a2c8194bf">GetPartitions</a> () const</td></tr>
+<tr class="memdesc:a16c35ff721808aa06874288a2c8194bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns partition metadata and any requested per-partition statistics or locations.  <br /></td></tr>
 <tr class="separator:a16c35ff721808aa06874288a2c8194bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adbfd9387c3d3fc0e70ff92695f8b8967" id="r_adbfd9387c3d3fc0e70ff92695f8b8967"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#adbfd9387c3d3fc0e70ff92695f8b8967">GetSupportedCodecs</a> () const</td></tr>
 <tr class="separator:adbfd9387c3d3fc0e70ff92695f8b8967"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7bbfbc55ffeab968b7e1de7dcfff6472" id="r_a7bbfbc55ffeab968b7e1de7dcfff6472"><td class="memItemLeft" align="right" valign="top">const TDuration &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a7bbfbc55ffeab968b7e1de7dcfff6472">GetRetentionPeriod</a> () const</td></tr>
+<tr class="memdesc:a7bbfbc55ffeab968b7e1de7dcfff6472"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the configured time-based retention period.  <br /></td></tr>
 <tr class="separator:a7bbfbc55ffeab968b7e1de7dcfff6472"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a733037a08c6d8fe8c8e873508d4a69da" id="r_a733037a08c6d8fe8c8e873508d4a69da"><td class="memItemLeft" align="right" valign="top">std::optional&lt; uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a733037a08c6d8fe8c8e873508d4a69da">GetRetentionStorageMb</a> () const</td></tr>
+<tr class="memdesc:a733037a08c6d8fe8c8e873508d4a69da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the storage retention limit in MB, when reported.  <br /></td></tr>
 <tr class="separator:a733037a08c6d8fe8c8e873508d4a69da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c65c74747a46330e316429862ae06d9" id="r_a3c65c74747a46330e316429862ae06d9"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a3c65c74747a46330e316429862ae06d9">GetPartitionWriteSpeedBytesPerSecond</a> () const</td></tr>
 <tr class="separator:a3c65c74747a46330e316429862ae06d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -145,10 +155,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2bd2317cd906e1a7a844d59b2515224b" id="r_a2bd2317cd906e1a7a844d59b2515224b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50">EMeteringMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a2bd2317cd906e1a7a844d59b2515224b">GetMeteringMode</a> () const</td></tr>
 <tr class="separator:a2bd2317cd906e1a7a844d59b2515224b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6a8d4fa83c208378373fcd8c61901a6" id="r_ac6a8d4fa83c208378373fcd8c61901a6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html">TTopicStats</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#ac6a8d4fa83c208378373fcd8c61901a6">GetTopicStats</a> () const</td></tr>
+<tr class="memdesc:ac6a8d4fa83c208378373fcd8c61901a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the statistics payload. Request IncludeStats for populated statistics.  <br /></td></tr>
 <tr class="separator:ac6a8d4fa83c208378373fcd8c61901a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d3f6533e46cf80601783cd01439ea1d" id="r_a2d3f6533e46cf80601783cd01439ea1d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a3b612f33b5179d4823d41c9ffe90bd7b">EMetricsLevel</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a2d3f6533e46cf80601783cd01439ea1d">GetMetricsLevel</a> () const</td></tr>
+<tr class="memdesc:a2d3f6533e46cf80601783cd01439ea1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the topic metrics level override, if present.  <br /></td></tr>
 <tr class="separator:a2d3f6533e46cf80601783cd01439ea1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e38376c84f8b64554ed52b109e0bdff" id="r_a8e38376c84f8b64554ed52b109e0bdff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a8e38376c84f8b64554ed52b109e0bdff">SerializeTo</a> (Ydb::Topic::CreateTopicRequest &amp;request) const</td></tr>
+<tr class="memdesc:a8e38376c84f8b64554ed52b109e0bdff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the settings represented by this description into a create-topic request.  <br /></td></tr>
 <tr class="separator:a8e38376c84f8b64554ed52b109e0bdff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
@@ -156,7 +169,9 @@ Friends</h2></td></tr>
 <tr class="memitem:a1e263d24c84154bf1dbfc9017f5ddb92" id="r_a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html#a1e263d24c84154bf1dbfc9017f5ddb92">NYdb::TProtoAccessor</a></td></tr>
 <tr class="separator:a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Topic configuration and partition metadata returned by DescribeTopic(). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2d70611d7fab373fdfeadcd6e7c63ea3" name="a2d70611d7fab373fdfeadcd6e7c63ea3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2d70611d7fab373fdfeadcd6e7c63ea3">&#9670;&#160;</a></span>TTopicDescription()</h2>
 
@@ -242,6 +257,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the virtual timestamp at which the topic was created. </p>
+
 </div>
 </div>
 <a id="aaf063f523d6e9e55d32c7c834760ad6b" name="aaf063f523d6e9e55d32c7c834760ad6b"></a>
@@ -259,6 +276,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the permissions effective on this topic, including inherited permissions. </p>
+
 </div>
 </div>
 <a id="a55401a34f7dc15d53218cc1e17c48b79" name="a55401a34f7dc15d53218cc1e17c48b79"></a>
@@ -275,6 +294,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns whether the topic blocks permission inheritance. </p>
 
 </div>
 </div>
@@ -309,6 +330,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the topic metrics level override, if present. </p>
 
 </div>
 </div>
@@ -360,6 +383,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns partition metadata and any requested per-partition statistics or locations. </p>
 
 </div>
 </div>
@@ -463,6 +488,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the configured time-based retention period. </p>
+
 </div>
 </div>
 <a id="a733037a08c6d8fe8c8e873508d4a69da" name="a733037a08c6d8fe8c8e873508d4a69da"></a>
@@ -479,6 +506,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the storage retention limit in MB, when reported. </p>
 
 </div>
 </div>
@@ -514,6 +543,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the statistics payload. Request IncludeStats for populated statistics. </p>
+
 </div>
 </div>
 <a id="a2ca15bb2137869c0b986758ed2a54a45" name="a2ca15bb2137869c0b986758ed2a54a45"></a>
@@ -530,6 +561,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the reported total partition count. </p>
 
 </div>
 </div>
@@ -548,6 +581,9 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Copies the settings represented by this description into a create-topic request. </p>
+<p>Set partition_total_read_speed_bytes_per_second explicitly to preserve the aggregate read byte limit. </p>
 
 </div>
 </div>

@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TAlterAttribute
 </div><!--header-->
 <div class="contents">
 
+<p>Builds table attribute changes in an AlterTable request.  
+ <a href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,15 +109,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a83fc4e01a644054b30a105e65b909310" id="r_a83fc4e01a644054b30a105e65b909310"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#a83fc4e01a644054b30a105e65b909310">TAlterAttributesBuilder</a> (<a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">TAlterTableSettings</a> &amp;parent)</td></tr>
 <tr class="separator:a83fc4e01a644054b30a105e65b909310"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af6577f2b62020f54ff829e57a167ecbb" id="r_af6577f2b62020f54ff829e57a167ecbb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html">TAlterAttributesBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#af6577f2b62020f54ff829e57a167ecbb">Alter</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
+<tr class="memdesc:af6577f2b62020f54ff829e57a167ecbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces a table attribute in the request. An empty value requests removal.  <br /></td></tr>
 <tr class="separator:af6577f2b62020f54ff829e57a167ecbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b0535394f165312fb7ea103941c7794" id="r_a3b0535394f165312fb7ea103941c7794"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html">TAlterAttributesBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#a3b0535394f165312fb7ea103941c7794">Add</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
+<tr class="memdesc:a3b0535394f165312fb7ea103941c7794"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a table attribute or replaces its value if present. An empty value requests removal.  <br /></td></tr>
 <tr class="separator:a3b0535394f165312fb7ea103941c7794"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8e28a34ebac3c865fd7cad1ee1dacee" id="r_ae8e28a34ebac3c865fd7cad1ee1dacee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html">TAlterAttributesBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#ae8e28a34ebac3c865fd7cad1ee1dacee">Drop</a> (const std::string &amp;key)</td></tr>
+<tr class="memdesc:ae8e28a34ebac3c865fd7cad1ee1dacee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests removal of a table attribute.  <br /></td></tr>
 <tr class="separator:ae8e28a34ebac3c865fd7cad1ee1dacee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42d9f58021d97934bd17f0b60985363f" id="r_a42d9f58021d97934bd17f0b60985363f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">TAlterTableSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#a42d9f58021d97934bd17f0b60985363f">EndAlterAttributes</a> ()</td></tr>
+<tr class="memdesc:a42d9f58021d97934bd17f0b60985363f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the pending attribute changes in the parent request. Put all changes in one builder.  <br /></td></tr>
 <tr class="separator:a42d9f58021d97934bd17f0b60985363f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds table attribute changes in an AlterTable request. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a83fc4e01a644054b30a105e65b909310" name="a83fc4e01a644054b30a105e65b909310"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a83fc4e01a644054b30a105e65b909310">&#9670;&#160;</a></span>TAlterAttributesBuilder()</h2>
 
@@ -176,6 +185,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds a table attribute or replaces its value if present. An empty value requests removal. </p>
+
 </div>
 </div>
 <a id="af6577f2b62020f54ff829e57a167ecbb" name="af6577f2b62020f54ff829e57a167ecbb"></a>
@@ -212,6 +223,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds or replaces a table attribute in the request. An empty value requests removal. </p>
+
 </div>
 </div>
 <a id="ae8e28a34ebac3c865fd7cad1ee1dacee" name="ae8e28a34ebac3c865fd7cad1ee1dacee"></a>
@@ -238,6 +251,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Requests removal of a table attribute. </p>
+
 </div>
 </div>
 <a id="a42d9f58021d97934bd17f0b60985363f" name="a42d9f58021d97934bd17f0b60985363f"></a>
@@ -262,6 +277,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Replaces the pending attribute changes in the parent request. Put all changes in one builder. </p>
 
 </div>
 </div>

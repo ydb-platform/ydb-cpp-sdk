@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TTableBuilder.h
 </div><!--header-->
 <div class="contents">
 
+<p>Builds the schema and settings passed to <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#af4f87b36bf531e61313777b6b16c9a3e" title="Creates a table at path using the supplied schema and settings.">TSession::CreateTable()</a>.  
+ <a href="classNYdb_1_1NTable_1_1TTableBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,116 +109,171 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab58fb4657ef980580fd6f88041ca4154" id="r_ab58fb4657ef980580fd6f88041ca4154"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ab58fb4657ef980580fd6f88041ca4154">TTableBuilder</a> ()=default</td></tr>
 <tr class="separator:ab58fb4657ef980580fd6f88041ca4154"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adec4ce27243ee12329bd5982b1844bde" id="r_adec4ce27243ee12329bd5982b1844bde"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#adec4ce27243ee12329bd5982b1844bde">SetStoreType</a> (<a class="el" href="namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735">EStoreType</a> type)</td></tr>
+<tr class="memdesc:adec4ce27243ee12329bd5982b1844bde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects row-oriented or column-oriented storage.  <br /></td></tr>
 <tr class="separator:adec4ce27243ee12329bd5982b1844bde"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0bfc465b644907d549ca60dad27476d3" id="r_a0bfc465b644907d549ca60dad27476d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a0bfc465b644907d549ca60dad27476d3">AddNullableColumn</a> (const std::string &amp;name, const <a class="el" href="namespaceNYdb.html#adeb44b4335e26fb422c4c66768e4c6b9">EPrimitiveType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a0bfc465b644907d549ca60dad27476d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column that can contain NULL values. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a0bfc465b644907d549ca60dad27476d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a61cd0c5f6cded9b846b8bf4c40d1d3aa" id="r_a61cd0c5f6cded9b846b8bf4c40d1d3aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a61cd0c5f6cded9b846b8bf4c40d1d3aa">AddNullableColumn</a> (const std::string &amp;name, const <a class="el" href="structNYdb_1_1TDecimalType.html">TDecimalType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a61cd0c5f6cded9b846b8bf4c40d1d3aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column that can contain NULL values. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a61cd0c5f6cded9b846b8bf4c40d1d3aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38d0669dca39a5ec31db851edb5061ee" id="r_a38d0669dca39a5ec31db851edb5061ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a38d0669dca39a5ec31db851edb5061ee">AddNullableColumn</a> (const std::string &amp;name, const <a class="el" href="structNYdb_1_1TPgType.html">TPgType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a38d0669dca39a5ec31db851edb5061ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column that can contain NULL values. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a38d0669dca39a5ec31db851edb5061ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a454d60ca26e622280d8d94b6ff4cb10f" id="r_a454d60ca26e622280d8d94b6ff4cb10f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a454d60ca26e622280d8d94b6ff4cb10f">AddNonNullableColumn</a> (const std::string &amp;name, const <a class="el" href="namespaceNYdb.html#adeb44b4335e26fb422c4c66768e4c6b9">EPrimitiveType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a454d60ca26e622280d8d94b6ff4cb10f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column with a NOT NULL constraint. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a454d60ca26e622280d8d94b6ff4cb10f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e781f33a3714cc454e364ae6c23cb26" id="r_a7e781f33a3714cc454e364ae6c23cb26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a7e781f33a3714cc454e364ae6c23cb26">AddNonNullableColumn</a> (const std::string &amp;name, const <a class="el" href="structNYdb_1_1TDecimalType.html">TDecimalType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a7e781f33a3714cc454e364ae6c23cb26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column with a NOT NULL constraint. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a7e781f33a3714cc454e364ae6c23cb26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55e9aa431e96c52894e9e30b8c811d60" id="r_a55e9aa431e96c52894e9e30b8c811d60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a55e9aa431e96c52894e9e30b8c811d60">AddNonNullableColumn</a> (const std::string &amp;name, const <a class="el" href="structNYdb_1_1TPgType.html">TPgType</a> &amp;type, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a55e9aa431e96c52894e9e30b8c811d60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a column with a NOT NULL constraint. An empty family uses the default.  <br /></td></tr>
 <tr class="separator:a55e9aa431e96c52894e9e30b8c811d60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae70c9ab34d51a1863d3dfc8e68bc0170" id="r_ae70c9ab34d51a1863d3dfc8e68bc0170"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ae70c9ab34d51a1863d3dfc8e68bc0170">SetPrimaryKeyColumns</a> (const std::vector&lt; std::string &gt; &amp;primaryKeyColumns)</td></tr>
+<tr class="memdesc:ae70c9ab34d51a1863d3dfc8e68bc0170"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the primary-key columns in key order.  <br /></td></tr>
 <tr class="separator:ae70c9ab34d51a1863d3dfc8e68bc0170"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77a3a7f947e9556dea5819d0fadfc595" id="r_a77a3a7f947e9556dea5819d0fadfc595"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a77a3a7f947e9556dea5819d0fadfc595">SetPrimaryKeyColumn</a> (const std::string &amp;primaryKeyColumn)</td></tr>
+<tr class="memdesc:a77a3a7f947e9556dea5819d0fadfc595"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a single-column primary key.  <br /></td></tr>
 <tr class="separator:a77a3a7f947e9556dea5819d0fadfc595"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a377c49a365f09c815cca666347d9e096" id="r_a377c49a365f09c815cca666347d9e096"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a377c49a365f09c815cca666347d9e096">AddSerialColumn</a> (const std::string &amp;name, const <a class="el" href="namespaceNYdb.html#adeb44b4335e26fb422c4c66768e4c6b9">EPrimitiveType</a> &amp;type, <a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html">TSequenceDescription</a> sequenceDescription, const std::string &amp;family=std::string())</td></tr>
+<tr class="memdesc:a377c49a365f09c815cca666347d9e096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a sequence-backed column using the supplied sequence settings.  <br /></td></tr>
 <tr class="separator:a377c49a365f09c815cca666347d9e096"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af29319f42a68861d5eed69b5ef998c97" id="r_af29319f42a68861d5eed69b5ef998c97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#af29319f42a68861d5eed69b5ef998c97">AddSecondaryIndex</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a> &amp;indexDescription)</td></tr>
+<tr class="memdesc:af29319f42a68861d5eed69b5ef998c97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:af29319f42a68861d5eed69b5ef998c97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa819a761c2c51702dd4d6d8b2ff10d34" id="r_aa819a761c2c51702dd4d6d8b2ff10d34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#aa819a761c2c51702dd4d6d8b2ff10d34">AddSecondaryIndex</a> (const std::string &amp;indexName, <a class="el" href="namespaceNYdb_1_1NTable.html#a7e0b5998cf334b355d48ac2e07020283">EIndexType</a> type, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns)</td></tr>
+<tr class="memdesc:aa819a761c2c51702dd4d6d8b2ff10d34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:aa819a761c2c51702dd4d6d8b2ff10d34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31b1d6021bd830bec3e7a463a7dc649a" id="r_a31b1d6021bd830bec3e7a463a7dc649a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a31b1d6021bd830bec3e7a463a7dc649a">AddSecondaryIndex</a> (const std::string &amp;indexName, <a class="el" href="namespaceNYdb_1_1NTable.html#a7e0b5998cf334b355d48ac2e07020283">EIndexType</a> type, const std::vector&lt; std::string &gt; &amp;indexColumns)</td></tr>
+<tr class="memdesc:a31b1d6021bd830bec3e7a463a7dc649a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:a31b1d6021bd830bec3e7a463a7dc649a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aacd86c3a67db965663fae926e4558d30" id="r_aacd86c3a67db965663fae926e4558d30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#aacd86c3a67db965663fae926e4558d30">AddSecondaryIndex</a> (const std::string &amp;indexName, <a class="el" href="namespaceNYdb_1_1NTable.html#a7e0b5998cf334b355d48ac2e07020283">EIndexType</a> type, const std::string &amp;indexColumn)</td></tr>
+<tr class="memdesc:aacd86c3a67db965663fae926e4558d30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:aacd86c3a67db965663fae926e4558d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af82453bf1c48522bcdd674ba5716c981" id="r_af82453bf1c48522bcdd674ba5716c981"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#af82453bf1c48522bcdd674ba5716c981">AddSyncSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns)</td></tr>
+<tr class="memdesc:af82453bf1c48522bcdd674ba5716c981"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a synchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:af82453bf1c48522bcdd674ba5716c981"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acdf7d273c400fde2fdd81cada17a9541" id="r_acdf7d273c400fde2fdd81cada17a9541"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#acdf7d273c400fde2fdd81cada17a9541">AddSyncSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns)</td></tr>
+<tr class="memdesc:acdf7d273c400fde2fdd81cada17a9541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a synchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:acdf7d273c400fde2fdd81cada17a9541"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac11bd8ddbe4c94a94183ad63e0c37252" id="r_ac11bd8ddbe4c94a94183ad63e0c37252"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ac11bd8ddbe4c94a94183ad63e0c37252">AddSyncSecondaryIndex</a> (const std::string &amp;indexName, const std::string &amp;indexColumn)</td></tr>
+<tr class="memdesc:ac11bd8ddbe4c94a94183ad63e0c37252"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a synchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:ac11bd8ddbe4c94a94183ad63e0c37252"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4efe8d1febb062c880485eedc076ad0" id="r_ae4efe8d1febb062c880485eedc076ad0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ae4efe8d1febb062c880485eedc076ad0">AddAsyncSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns)</td></tr>
+<tr class="memdesc:ae4efe8d1febb062c880485eedc076ad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an asynchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:ae4efe8d1febb062c880485eedc076ad0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a730f67376bbed840c0bcfe4c42a8aa28" id="r_a730f67376bbed840c0bcfe4c42a8aa28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a730f67376bbed840c0bcfe4c42a8aa28">AddAsyncSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns)</td></tr>
+<tr class="memdesc:a730f67376bbed840c0bcfe4c42a8aa28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an asynchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:a730f67376bbed840c0bcfe4c42a8aa28"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac213579b56e6c0d83a2733692facaf8b" id="r_ac213579b56e6c0d83a2733692facaf8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ac213579b56e6c0d83a2733692facaf8b">AddAsyncSecondaryIndex</a> (const std::string &amp;indexName, const std::string &amp;indexColumn)</td></tr>
+<tr class="memdesc:ac213579b56e6c0d83a2733692facaf8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an asynchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:ac213579b56e6c0d83a2733692facaf8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae69dc78e5140f9f763bed77b79538e49" id="r_ae69dc78e5140f9f763bed77b79538e49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ae69dc78e5140f9f763bed77b79538e49">AddUniqueSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns)</td></tr>
+<tr class="memdesc:ae69dc78e5140f9f763bed77b79538e49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a synchronous global index that enforces unique keys.  <br /></td></tr>
 <tr class="separator:ae69dc78e5140f9f763bed77b79538e49"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a742305d3db78ca068c3ad93e9f25a7b3" id="r_a742305d3db78ca068c3ad93e9f25a7b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a742305d3db78ca068c3ad93e9f25a7b3">AddUniqueSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns)</td></tr>
+<tr class="memdesc:a742305d3db78ca068c3ad93e9f25a7b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a synchronous global index that enforces unique keys.  <br /></td></tr>
 <tr class="separator:a742305d3db78ca068c3ad93e9f25a7b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3bb0f245262c65b87823c0221a0c12b1" id="r_a3bb0f245262c65b87823c0221a0c12b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a3bb0f245262c65b87823c0221a0c12b1">AddVectorKMeansTreeIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:a3bb0f245262c65b87823c0221a0c12b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a K-means tree vector index. The vector column follows any prefix columns.  <br /></td></tr>
 <tr class="separator:a3bb0f245262c65b87823c0221a0c12b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf30a84ded1a3f573b25d7dadd384699" id="r_abf30a84ded1a3f573b25d7dadd384699"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#abf30a84ded1a3f573b25d7dadd384699">AddVectorKMeansTreeIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:abf30a84ded1a3f573b25d7dadd384699"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a K-means tree vector index. The vector column follows any prefix columns.  <br /></td></tr>
 <tr class="separator:abf30a84ded1a3f573b25d7dadd384699"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31ee369ef71deba9ecd4e132555ab6d2" id="r_a31ee369ef71deba9ecd4e132555ab6d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a31ee369ef71deba9ecd4e132555ab6d2">AddHnswIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:a31ee369ef71deba9ecd4e132555ab6d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an HNSW vector index. The vector column follows any prefix columns.  <br /></td></tr>
 <tr class="separator:a31ee369ef71deba9ecd4e132555ab6d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b59b5c6f300edeb15a66e1381fbc0d7" id="r_a9b59b5c6f300edeb15a66e1381fbc0d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a9b59b5c6f300edeb15a66e1381fbc0d7">AddHnswIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:a9b59b5c6f300edeb15a66e1381fbc0d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an HNSW vector index. The vector column follows any prefix columns.  <br /></td></tr>
 <tr class="separator:a9b59b5c6f300edeb15a66e1381fbc0d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acbfc98dc5843ea2c4e7ac617eb5b96e7" id="r_acbfc98dc5843ea2c4e7ac617eb5b96e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#acbfc98dc5843ea2c4e7ac617eb5b96e7">AddFulltextIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:acbfc98dc5843ea2c4e7ac617eb5b96e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a full-text index with the supplied analyzer configuration.  <br /></td></tr>
 <tr class="separator:acbfc98dc5843ea2c4e7ac617eb5b96e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeea35d8dfeb8e03c823f27aa96f4e0dd" id="r_aeea35d8dfeb8e03c823f27aa96f4e0dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#aeea35d8dfeb8e03c823f27aa96f4e0dd">AddFulltextIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:aeea35d8dfeb8e03c823f27aa96f4e0dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a full-text index with the supplied analyzer configuration.  <br /></td></tr>
 <tr class="separator:aeea35d8dfeb8e03c823f27aa96f4e0dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac6d1f9a1711507fa9cf3bacbb6b0bb3e" id="r_ac6d1f9a1711507fa9cf3bacbb6b0bb3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ac6d1f9a1711507fa9cf3bacbb6b0bb3e">AddFulltextRelevanceIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:ac6d1f9a1711507fa9cf3bacbb6b0bb3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a full-text index that supports relevance ranking.  <br /></td></tr>
 <tr class="separator:ac6d1f9a1711507fa9cf3bacbb6b0bb3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac96e456a22448e154044290e22097396" id="r_ac96e456a22448e154044290e22097396"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ac96e456a22448e154044290e22097396">AddFulltextRelevanceIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;indexSettings)</td></tr>
+<tr class="memdesc:ac96e456a22448e154044290e22097396"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a full-text index that supports relevance ranking.  <br /></td></tr>
 <tr class="separator:ac96e456a22448e154044290e22097396"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4eacb5399584787f5440661818274e52" id="r_a4eacb5399584787f5440661818274e52"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a4eacb5399584787f5440661818274e52">AddSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns)</td></tr>
+<tr class="memdesc:a4eacb5399584787f5440661818274e52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:a4eacb5399584787f5440661818274e52"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5d13603e9dff5192355bbe9909761caa" id="r_a5d13603e9dff5192355bbe9909761caa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a5d13603e9dff5192355bbe9909761caa">AddSecondaryIndex</a> (const std::string &amp;indexName, const std::vector&lt; std::string &gt; &amp;indexColumns)</td></tr>
+<tr class="memdesc:a5d13603e9dff5192355bbe9909761caa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:a5d13603e9dff5192355bbe9909761caa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a10d4244bbe30465a763bb8742c33ee9e" id="r_a10d4244bbe30465a763bb8742c33ee9e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a10d4244bbe30465a763bb8742c33ee9e">AddSecondaryIndex</a> (const std::string &amp;indexName, const std::string &amp;indexColumn)</td></tr>
+<tr class="memdesc:a10d4244bbe30465a763bb8742c33ee9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a secondary index. Overloads without an index type or description use a synchronous index.  <br /></td></tr>
 <tr class="separator:a10d4244bbe30465a763bb8742c33ee9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a220c36dde2a49f88fe5e61033dd02f29" id="r_a220c36dde2a49f88fe5e61033dd02f29"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a220c36dde2a49f88fe5e61033dd02f29">AddMultiColumnStatistics</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TMultiColumnStatisticsDescription.html">TMultiColumnStatisticsDescription</a> &amp;statisticsDescription)</td></tr>
+<tr class="memdesc:a220c36dde2a49f88fe5e61033dd02f29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds statistics to collect across a group of columns.  <br /></td></tr>
 <tr class="separator:a220c36dde2a49f88fe5e61033dd02f29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade80ef00219a0abe63d6360285102adf" id="r_ade80ef00219a0abe63d6360285102adf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ade80ef00219a0abe63d6360285102adf">SetTtlSettings</a> (<a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html">TTtlSettings</a> &amp;&amp;settings)</td></tr>
+<tr class="memdesc:ade80ef00219a0abe63d6360285102adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the row expiration policy.  <br /></td></tr>
 <tr class="separator:ade80ef00219a0abe63d6360285102adf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0bd37c311f6032ec651e99848c2b6ef4" id="r_a0bd37c311f6032ec651e99848c2b6ef4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a0bd37c311f6032ec651e99848c2b6ef4">SetTtlSettings</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html">TTtlSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a0bd37c311f6032ec651e99848c2b6ef4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the row expiration policy.  <br /></td></tr>
 <tr class="separator:a0bd37c311f6032ec651e99848c2b6ef4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89a805002142df6e73e0992eb7ae4fce" id="r_a89a805002142df6e73e0992eb7ae4fce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a89a805002142df6e73e0992eb7ae4fce">SetTtlSettings</a> (const std::string &amp;columnName, const TDuration &amp;expireAfter=TDuration::Zero())</td></tr>
+<tr class="memdesc:a89a805002142df6e73e0992eb7ae4fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the row expiration policy.  <br /></td></tr>
 <tr class="separator:a89a805002142df6e73e0992eb7ae4fce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a254c8ae2126ecd9527f5c82cae2e2242" id="r_a254c8ae2126ecd9527f5c82cae2e2242"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a254c8ae2126ecd9527f5c82cae2e2242">SetTtlSettings</a> (const std::string &amp;columnName, <a class="el" href="classNYdb_1_1NTable_1_1TValueSinceUnixEpochModeSettings.html#a8a23692617e1cbec40c9cbbb1b1c0d90">EUnit</a> columnUnit, const TDuration &amp;expireAfter=TDuration::Zero())</td></tr>
+<tr class="memdesc:a254c8ae2126ecd9527f5c82cae2e2242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the row expiration policy.  <br /></td></tr>
 <tr class="separator:a254c8ae2126ecd9527f5c82cae2e2242"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a009590b7d28f03e903a0d2ac638c9a" id="r_a2a009590b7d28f03e903a0d2ac638c9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a2a009590b7d28f03e903a0d2ac638c9a">SetStorageSettings</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html">TStorageSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a2a009590b7d28f03e903a0d2ac638c9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the storage media and external blob configuration.  <br /></td></tr>
 <tr class="separator:a2a009590b7d28f03e903a0d2ac638c9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4ca4be4819fa3ec2bbb15504e91cbc4" id="r_ab4ca4be4819fa3ec2bbb15504e91cbc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ab4ca4be4819fa3ec2bbb15504e91cbc4">AddColumnFamily</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TColumnFamilyDescription.html">TColumnFamilyDescription</a> &amp;desc)</td></tr>
+<tr class="memdesc:ab4ca4be4819fa3ec2bbb15504e91cbc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a named column family.  <br /></td></tr>
 <tr class="separator:ab4ca4be4819fa3ec2bbb15504e91cbc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a81ecc194da9c574736f6fe27e4bb219d" id="r_a81ecc194da9c574736f6fe27e4bb219d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a81ecc194da9c574736f6fe27e4bb219d">AddAttribute</a> (const std::string &amp;key, const std::string &amp;value)</td></tr>
+<tr class="memdesc:a81ecc194da9c574736f6fe27e4bb219d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets one table attribute.  <br /></td></tr>
 <tr class="separator:a81ecc194da9c574736f6fe27e4bb219d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27f75f10ce7f2c6eec414b4482719d7c" id="r_a27f75f10ce7f2c6eec414b4482719d7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a27f75f10ce7f2c6eec414b4482719d7c">SetAttributes</a> (const std::unordered_map&lt; std::string, std::string &gt; &amp;attrs)</td></tr>
+<tr class="memdesc:a27f75f10ce7f2c6eec414b4482719d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the table attributes.  <br /></td></tr>
 <tr class="separator:a27f75f10ce7f2c6eec414b4482719d7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99eebf43ae1a9476b8bcf88bba85c575" id="r_a99eebf43ae1a9476b8bcf88bba85c575"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a99eebf43ae1a9476b8bcf88bba85c575">SetAttributes</a> (std::unordered_map&lt; std::string, std::string &gt; &amp;&amp;attrs)</td></tr>
+<tr class="memdesc:a99eebf43ae1a9476b8bcf88bba85c575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the table attributes.  <br /></td></tr>
 <tr class="separator:a99eebf43ae1a9476b8bcf88bba85c575"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3041cf287309e9675eb1c237d2dd72c3" id="r_a3041cf287309e9675eb1c237d2dd72c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a3041cf287309e9675eb1c237d2dd72c3">SetCompactionPolicy</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a3041cf287309e9675eb1c237d2dd72c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a named compaction policy.  <br /></td></tr>
 <tr class="separator:a3041cf287309e9675eb1c237d2dd72c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac88632e4a7646b6f0da1860c15191cb2" id="r_ac88632e4a7646b6f0da1860c15191cb2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ac88632e4a7646b6f0da1860c15191cb2">SetUniformPartitions</a> (uint64_t partitionsCount)</td></tr>
+<tr class="memdesc:ac88632e4a7646b6f0da1860c15191cb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the specified number of evenly spaced initial partitions. Use with a compatible numeric primary key.  <br /></td></tr>
 <tr class="separator:ac88632e4a7646b6f0da1860c15191cb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a488052c33014264dda30c67220afbc7d" id="r_a488052c33014264dda30c67220afbc7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a488052c33014264dda30c67220afbc7d">SetPartitionAtKeys</a> (const <a class="el" href="structNYdb_1_1NTable_1_1TExplicitPartitions.html">TExplicitPartitions</a> &amp;keys)</td></tr>
+<tr class="memdesc:a488052c33014264dda30c67220afbc7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates initial partitions using the supplied primary-key split points.  <br /></td></tr>
 <tr class="separator:a488052c33014264dda30c67220afbc7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b859768c3b712cd4b37102e8db8bcd6" id="r_a0b859768c3b712cd4b37102e8db8bcd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a0b859768c3b712cd4b37102e8db8bcd6">SetPartitioningSettings</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html">TPartitioningSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a0b859768c3b712cd4b37102e8db8bcd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures automatic partitioning.  <br /></td></tr>
 <tr class="separator:a0b859768c3b712cd4b37102e8db8bcd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0224d97e33e245b049c76d41492cd48c" id="r_a0224d97e33e245b049c76d41492cd48c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a0224d97e33e245b049c76d41492cd48c">SetKeyBloomFilter</a> (bool enabled)</td></tr>
+<tr class="memdesc:a0224d97e33e245b049c76d41492cd48c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the primary-key Bloom filter.  <br /></td></tr>
 <tr class="separator:a0224d97e33e245b049c76d41492cd48c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa18974075c5667d394929cd0bd27c1a" id="r_afa18974075c5667d394929cd0bd27c1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#afa18974075c5667d394929cd0bd27c1a">SetReadReplicasSettings</a> (<a class="el" href="classNYdb_1_1NTable_1_1TReadReplicasSettings.html#a8f858d694670b96bb3a4733380d2127d">TReadReplicasSettings::EMode</a> mode, uint64_t readReplicasCount)</td></tr>
+<tr class="memdesc:afa18974075c5667d394929cd0bd27c1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the placement mode and count of read replicas.  <br /></td></tr>
 <tr class="separator:afa18974075c5667d394929cd0bd27c1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a258e64ba9d0a4811e33b691d5644ed3a" id="r_a258e64ba9d0a4811e33b691d5644ed3a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a258e64ba9d0a4811e33b691d5644ed3a">SetMetricsSettings</a> (<a class="el" href="classNYdb_1_1NTable_1_1TMetricsSettings.html#a082cb330ec02421492165d12e625af04">TMetricsSettings::EMetricsLevel</a> metricsLevel)</td></tr>
 <tr class="memdesc:a258e64ba9d0a4811e33b691d5644ed3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the metrics configuration for the given table.  <br /></td></tr>
 <tr class="separator:a258e64ba9d0a4811e33b691d5644ed3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec7ebe525fc3a421b308984de7845d17" id="r_aec7ebe525fc3a421b308984de7845d17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableStorageSettingsBuilder.html">TTableStorageSettingsBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#aec7ebe525fc3a421b308984de7845d17">BeginStorageSettings</a> ()</td></tr>
+<tr class="memdesc:aec7ebe525fc3a421b308984de7845d17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring the table storage media and external blobs.  <br /></td></tr>
 <tr class="separator:aec7ebe525fc3a421b308984de7845d17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad9b75d79d8da5409da46a37040b648f1" id="r_ad9b75d79d8da5409da46a37040b648f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableColumnFamilyBuilder.html">TTableColumnFamilyBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ad9b75d79d8da5409da46a37040b648f1">BeginColumnFamily</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:ad9b75d79d8da5409da46a37040b648f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring a column family with the supplied name.  <br /></td></tr>
 <tr class="separator:ad9b75d79d8da5409da46a37040b648f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8ba6b7077e60a4e60ed9dc504ee0650" id="r_ad8ba6b7077e60a4e60ed9dc504ee0650"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#ad8ba6b7077e60a4e60ed9dc504ee0650">BeginPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:ad8ba6b7077e60a4e60ed9dc504ee0650"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring automatic partitioning.  <br /></td></tr>
 <tr class="separator:ad8ba6b7077e60a4e60ed9dc504ee0650"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6aa80be346304284bc2e6fd3c84ad3f8" id="r_a6aa80be346304284bc2e6fd3c84ad3f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableDescription.html">TTableDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html#a6aa80be346304284bc2e6fd3c84ad3f8">Build</a> ()</td></tr>
+<tr class="memdesc:a6aa80be346304284bc2e6fd3c84ad3f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the table description for <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#af4f87b36bf531e61313777b6b16c9a3e" title="Creates a table at path using the supplied schema and settings.">TSession::CreateTable()</a>.  <br /></td></tr>
 <tr class="separator:a6aa80be346304284bc2e6fd3c84ad3f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds the schema and settings passed to <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#af4f87b36bf531e61313777b6b16c9a3e" title="Creates a table at path using the supplied schema and settings.">TSession::CreateTable()</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab58fb4657ef980580fd6f88041ca4154" name="ab58fb4657ef980580fd6f88041ca4154"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab58fb4657ef980580fd6f88041ca4154">&#9670;&#160;</a></span>TTableBuilder()</h2>
 
@@ -268,6 +326,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds an asynchronous global index with optional covered columns. </p>
+
 </div>
 </div>
 <a id="a730f67376bbed840c0bcfe4c42a8aa28" name="a730f67376bbed840c0bcfe4c42a8aa28"></a>
@@ -295,6 +355,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds an asynchronous global index with optional covered columns. </p>
 
 </div>
 </div>
@@ -330,6 +392,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds an asynchronous global index with optional covered columns. </p>
+
 </div>
 </div>
 <a id="a81ecc194da9c574736f6fe27e4bb219d" name="a81ecc194da9c574736f6fe27e4bb219d"></a>
@@ -358,6 +422,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets one table attribute. </p>
+
 </div>
 </div>
 <a id="ab4ca4be4819fa3ec2bbb15504e91cbc4" name="ab4ca4be4819fa3ec2bbb15504e91cbc4"></a>
@@ -375,6 +441,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a named column family. </p>
 
 </div>
 </div>
@@ -416,6 +484,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a full-text index with the supplied analyzer configuration. </p>
+
 </div>
 </div>
 <a id="acbfc98dc5843ea2c4e7ac617eb5b96e7" name="acbfc98dc5843ea2c4e7ac617eb5b96e7"></a>
@@ -449,6 +519,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a full-text index with the supplied analyzer configuration. </p>
 
 </div>
 </div>
@@ -490,6 +562,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a full-text index that supports relevance ranking. </p>
+
 </div>
 </div>
 <a id="ac6d1f9a1711507fa9cf3bacbb6b0bb3e" name="ac6d1f9a1711507fa9cf3bacbb6b0bb3e"></a>
@@ -523,6 +597,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a full-text index that supports relevance ranking. </p>
 
 </div>
 </div>
@@ -564,6 +640,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds an HNSW vector index. The vector column follows any prefix columns. </p>
+
 </div>
 </div>
 <a id="a31ee369ef71deba9ecd4e132555ab6d2" name="a31ee369ef71deba9ecd4e132555ab6d2"></a>
@@ -598,6 +676,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds an HNSW vector index. The vector column follows any prefix columns. </p>
+
 </div>
 </div>
 <a id="a220c36dde2a49f88fe5e61033dd02f29" name="a220c36dde2a49f88fe5e61033dd02f29"></a>
@@ -615,6 +695,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds statistics to collect across a group of columns. </p>
 
 </div>
 </div>
@@ -650,6 +732,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a column with a NOT NULL constraint. An empty family uses the default. </p>
+
 </div>
 </div>
 <a id="a7e781f33a3714cc454e364ae6c23cb26" name="a7e781f33a3714cc454e364ae6c23cb26"></a>
@@ -683,6 +767,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a column with a NOT NULL constraint. An empty family uses the default. </p>
 
 </div>
 </div>
@@ -718,6 +804,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a column with a NOT NULL constraint. An empty family uses the default. </p>
+
 </div>
 </div>
 <a id="a0bfc465b644907d549ca60dad27476d3" name="a0bfc465b644907d549ca60dad27476d3"></a>
@@ -751,6 +839,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a column that can contain NULL values. An empty family uses the default. </p>
 
 </div>
 </div>
@@ -786,6 +876,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a column that can contain NULL values. An empty family uses the default. </p>
+
 </div>
 </div>
 <a id="a38d0669dca39a5ec31db851edb5061ee" name="a38d0669dca39a5ec31db851edb5061ee"></a>
@@ -820,6 +912,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a column that can contain NULL values. An empty family uses the default. </p>
+
 </div>
 </div>
 <a id="a10d4244bbe30465a763bb8742c33ee9e" name="a10d4244bbe30465a763bb8742c33ee9e"></a>
@@ -848,6 +942,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
+
 </div>
 </div>
 <a id="a5d13603e9dff5192355bbe9909761caa" name="a5d13603e9dff5192355bbe9909761caa"></a>
@@ -875,6 +971,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
 
 </div>
 </div>
@@ -910,6 +1008,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
+
 </div>
 </div>
 <a id="aacd86c3a67db965663fae926e4558d30" name="aacd86c3a67db965663fae926e4558d30"></a>
@@ -944,6 +1044,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
+
 </div>
 </div>
 <a id="a31b1d6021bd830bec3e7a463a7dc649a" name="a31b1d6021bd830bec3e7a463a7dc649a"></a>
@@ -977,6 +1079,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
 
 </div>
 </div>
@@ -1018,6 +1122,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
+
 </div>
 </div>
 <a id="af29319f42a68861d5eed69b5ef998c97" name="af29319f42a68861d5eed69b5ef998c97"></a>
@@ -1035,6 +1141,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a secondary index. Overloads without an index type or description use a synchronous index. </p>
 
 </div>
 </div>
@@ -1076,6 +1184,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a sequence-backed column using the supplied sequence settings. </p>
+
 </div>
 </div>
 <a id="ac11bd8ddbe4c94a94183ad63e0c37252" name="ac11bd8ddbe4c94a94183ad63e0c37252"></a>
@@ -1104,6 +1214,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a synchronous global index with optional covered columns. </p>
+
 </div>
 </div>
 <a id="acdf7d273c400fde2fdd81cada17a9541" name="acdf7d273c400fde2fdd81cada17a9541"></a>
@@ -1131,6 +1243,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a synchronous global index with optional covered columns. </p>
 
 </div>
 </div>
@@ -1166,6 +1280,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a synchronous global index with optional covered columns. </p>
+
 </div>
 </div>
 <a id="ae69dc78e5140f9f763bed77b79538e49" name="ae69dc78e5140f9f763bed77b79538e49"></a>
@@ -1193,6 +1309,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a synchronous global index that enforces unique keys. </p>
 
 </div>
 </div>
@@ -1227,6 +1345,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Adds a synchronous global index that enforces unique keys. </p>
 
 </div>
 </div>
@@ -1268,6 +1388,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a K-means tree vector index. The vector column follows any prefix columns. </p>
+
 </div>
 </div>
 <a id="a3bb0f245262c65b87823c0221a0c12b1" name="a3bb0f245262c65b87823c0221a0c12b1"></a>
@@ -1302,6 +1424,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Adds a K-means tree vector index. The vector column follows any prefix columns. </p>
+
 </div>
 </div>
 <a id="ad9b75d79d8da5409da46a37040b648f1" name="ad9b75d79d8da5409da46a37040b648f1"></a>
@@ -1328,6 +1452,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring a column family with the supplied name. </p>
+
 </div>
 </div>
 <a id="ad8ba6b7077e60a4e60ed9dc504ee0650" name="ad8ba6b7077e60a4e60ed9dc504ee0650"></a>
@@ -1352,6 +1478,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Starts configuring automatic partitioning. </p>
 
 </div>
 </div>
@@ -1378,6 +1506,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring the table storage media and external blobs. </p>
+
 </div>
 </div>
 <a id="a6aa80be346304284bc2e6fd3c84ad3f8" name="a6aa80be346304284bc2e6fd3c84ad3f8"></a>
@@ -1394,6 +1524,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the table description for <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#af4f87b36bf531e61313777b6b16c9a3e" title="Creates a table at path using the supplied schema and settings.">TSession::CreateTable()</a>. </p>
 
 </div>
 </div>
@@ -1413,6 +1545,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Replaces the table attributes. </p>
+
 </div>
 </div>
 <a id="a99eebf43ae1a9476b8bcf88bba85c575" name="a99eebf43ae1a9476b8bcf88bba85c575"></a>
@@ -1430,6 +1564,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Replaces the table attributes. </p>
 
 </div>
 </div>
@@ -1449,6 +1585,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects a named compaction policy. </p>
+
 </div>
 </div>
 <a id="a0224d97e33e245b049c76d41492cd48c" name="a0224d97e33e245b049c76d41492cd48c"></a>
@@ -1466,6 +1604,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Enables or disables the primary-key Bloom filter. </p>
 
 </div>
 </div>
@@ -1512,6 +1652,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Creates initial partitions using the supplied primary-key split points. </p>
+
 </div>
 </div>
 <a id="a0b859768c3b712cd4b37102e8db8bcd6" name="a0b859768c3b712cd4b37102e8db8bcd6"></a>
@@ -1529,6 +1671,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Configures automatic partitioning. </p>
 
 </div>
 </div>
@@ -1548,6 +1692,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets a single-column primary key. </p>
+
 </div>
 </div>
 <a id="ae70c9ab34d51a1863d3dfc8e68bc0170" name="ae70c9ab34d51a1863d3dfc8e68bc0170"></a>
@@ -1565,6 +1711,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the primary-key columns in key order. </p>
 
 </div>
 </div>
@@ -1594,6 +1742,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the placement mode and count of read replicas. </p>
+
 </div>
 </div>
 <a id="a2a009590b7d28f03e903a0d2ac638c9a" name="a2a009590b7d28f03e903a0d2ac638c9a"></a>
@@ -1612,6 +1762,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the storage media and external blob configuration. </p>
+
 </div>
 </div>
 <a id="adec4ce27243ee12329bd5982b1844bde" name="adec4ce27243ee12329bd5982b1844bde"></a>
@@ -1629,6 +1781,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Selects row-oriented or column-oriented storage. </p>
 
 </div>
 </div>
@@ -1657,6 +1811,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the row expiration policy. </p>
 
 </div>
 </div>
@@ -1692,6 +1848,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the row expiration policy. </p>
+
 </div>
 </div>
 <a id="a0bd37c311f6032ec651e99848c2b6ef4" name="a0bd37c311f6032ec651e99848c2b6ef4"></a>
@@ -1709,6 +1867,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the row expiration policy. </p>
 
 </div>
 </div>
@@ -1728,6 +1888,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the row expiration policy. </p>
+
 </div>
 </div>
 <a id="ac88632e4a7646b6f0da1860c15191cb2" name="ac88632e4a7646b6f0da1860c15191cb2"></a>
@@ -1745,6 +1907,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Creates the specified number of evenly spaced initial partitions. Use with a compatible numeric primary key. </p>
 
 </div>
 </div>

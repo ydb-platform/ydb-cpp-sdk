@@ -110,11 +110,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3a62d9ea00147d7633d06000cb49c6eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main reader loop.  <br /></td></tr>
 <tr class="separator:a3a62d9ea00147d7633d06000cb49c6eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b1181a60c2497be4f181945bc3e7a04" id="r_a9b1181a60c2497be4f181945bc3e7a04"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#a8b69742999788acf874f3f48809bb665">TReadSessionEvent::TEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html#a9b1181a60c2497be4f181945bc3e7a04">GetEvents</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionGetEventSettings.html">TReadSessionGetEventSettings</a> &amp;settings)=0</td></tr>
+<tr class="memdesc:a9b1181a60c2497be4f181945bc3e7a04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves a batch using the supplied limits and optionally associates message offsets with a transaction.  <br /></td></tr>
 <tr class="separator:a9b1181a60c2497be4f181945bc3e7a04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a04a77facb2c4eb54f079741dedbbcf" id="r_a7a04a77facb2c4eb54f079741dedbbcf"><td class="memItemLeft" align="right" valign="top">virtual std::optional&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#a8b69742999788acf874f3f48809bb665">TReadSessionEvent::TEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html#a7a04a77facb2c4eb54f079741dedbbcf">GetEvent</a> (bool block=false, size_t maxByteSize=std::numeric_limits&lt; size_t &gt;::max())=0</td></tr>
 <tr class="memdesc:a7a04a77facb2c4eb54f079741dedbbcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get single event.  <br /></td></tr>
 <tr class="separator:a7a04a77facb2c4eb54f079741dedbbcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45db9e232705437a92db982d1c69cdff" id="r_a45db9e232705437a92db982d1c69cdff"><td class="memItemLeft" align="right" valign="top">virtual std::optional&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#a8b69742999788acf874f3f48809bb665">TReadSessionEvent::TEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html#a45db9e232705437a92db982d1c69cdff">GetEvent</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionGetEventSettings.html">TReadSessionGetEventSettings</a> &amp;settings)=0</td></tr>
+<tr class="memdesc:a45db9e232705437a92db982d1c69cdff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves one event and optionally associates its message offsets with a transaction.  <br /></td></tr>
 <tr class="separator:a45db9e232705437a92db982d1c69cdff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab11d367801e398611815772cbff17558" id="r_ab11d367801e398611815772cbff17558"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html#ab11d367801e398611815772cbff17558">Close</a> (TDuration timeout=TDuration::Max())=0</td></tr>
 <tr class="memdesc:ab11d367801e398611815772cbff17558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close read session.  <br /></td></tr>
@@ -273,6 +275,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Retrieves one event and optionally associates its message offsets with a transaction. </p>
+
 </div>
 </div>
 <a id="a3a62d9ea00147d7633d06000cb49c6eb" name="a3a62d9ea00147d7633d06000cb49c6eb"></a>
@@ -345,6 +349,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Retrieves a batch using the supplied limits and optionally associates message offsets with a transaction. </p>
 
 </div>
 </div>

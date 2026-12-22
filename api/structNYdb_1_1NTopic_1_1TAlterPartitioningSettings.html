@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TAlterPartitio
 </div><!--header-->
 <div class="contents">
 
+<p>Updates active partition counts and automatic scaling in an alter-topic request.  
+ <a href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -113,12 +116,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac12aa2dc3179a8017e28cd1c6c797a17" id="r_ac12aa2dc3179a8017e28cd1c6c797a17"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#ac12aa2dc3179a8017e28cd1c6c797a17">TAlterPartitioningSettings</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;parent)</td></tr>
 <tr class="separator:ac12aa2dc3179a8017e28cd1c6c797a17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4aede7f552ba242df112476c33c29a15" id="r_a4aede7f552ba242df112476c33c29a15"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a7d65ae5f759c26d20c5e1fe98785b2cc">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a4aede7f552ba242df112476c33c29a15">MinActivePartitions</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a4aede7f552ba242df112476c33c29a15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the minimum number of active partitions.  <br /></td></tr>
 <tr class="separator:a4aede7f552ba242df112476c33c29a15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93113d842713a91a7b35c0dbab7fabc7" id="r_a93113d842713a91a7b35c0dbab7fabc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a7d65ae5f759c26d20c5e1fe98785b2cc">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a93113d842713a91a7b35c0dbab7fabc7">MaxActivePartitions</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a93113d842713a91a7b35c0dbab7fabc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum number of active partitions.  <br /></td></tr>
 <tr class="separator:a93113d842713a91a7b35c0dbab7fabc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68ed345cc9d782f2747c4dd0cdafddcb" id="r_a68ed345cc9d782f2747c4dd0cdafddcb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a68ed345cc9d782f2747c4dd0cdafddcb">EndAlterTopicPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:a68ed345cc9d782f2747c4dd0cdafddcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent topic settings.  <br /></td></tr>
 <tr class="separator:a68ed345cc9d782f2747c4dd0cdafddcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d48ebdc79ba3a057dec8510238f1061" id="r_a2d48ebdc79ba3a057dec8510238f1061"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterAutoPartitioningSettings.html">TAlterAutoPartitioningSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a2d48ebdc79ba3a057dec8510238f1061">BeginAlterAutoPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:a2d48ebdc79ba3a057dec8510238f1061"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts editing the automatic split and merge policy.  <br /></td></tr>
 <tr class="separator:a2d48ebdc79ba3a057dec8510238f1061"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -130,7 +137,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0400e181f30f10f2c64a0d3e9e3fabf2" id="r_a0400e181f30f10f2c64a0d3e9e3fabf2"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterAutoPartitioningSettings.html">TAlterAutoPartitioningSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#a0400e181f30f10f2c64a0d3e9e3fabf2">AutoPartitioningSettings_</a></td></tr>
 <tr class="separator:a0400e181f30f10f2c64a0d3e9e3fabf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Updates active partition counts and automatic scaling in an alter-topic request. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a7d65ae5f759c26d20c5e1fe98785b2cc" name="a7d65ae5f759c26d20c5e1fe98785b2cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7d65ae5f759c26d20c5e1fe98785b2cc">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -196,6 +205,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts editing the automatic split and merge policy. </p>
+
 </div>
 </div>
 <a id="a68ed345cc9d782f2747c4dd0cdafddcb" name="a68ed345cc9d782f2747c4dd0cdafddcb"></a>
@@ -221,6 +232,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the parent topic settings. </p>
+
 </div>
 </div>
 <a id="a93113d842713a91a7b35c0dbab7fabc7" name="a93113d842713a91a7b35c0dbab7fabc7"></a>
@@ -239,6 +252,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the maximum number of active partitions. </p>
+<p>Zero uses the effective minimum. </p>
+
 </div>
 </div>
 <a id="a4aede7f552ba242df112476c33c29a15" name="a4aede7f552ba242df112476c33c29a15"></a>
@@ -256,6 +272,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the minimum number of active partitions. </p>
+<p>Automatic merges stop at this count. </p>
 
 </div>
 </div>

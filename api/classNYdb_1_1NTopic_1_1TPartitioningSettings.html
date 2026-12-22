@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TPartitioningSe
 </div><!--header-->
 <div class="contents">
 
+<p>Partition count bounds and automatic scaling policy of a topic.  
+ <a href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -113,10 +116,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aefcab8a637a9baf93ed0ae4dbd511b76" id="r_aefcab8a637a9baf93ed0ae4dbd511b76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#aefcab8a637a9baf93ed0ae4dbd511b76">SerializeTo</a> (Ydb::Topic::PartitioningSettings &amp;proto) const</td></tr>
 <tr class="separator:aefcab8a637a9baf93ed0ae4dbd511b76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a78b1e0247701a1e875f45cb17d5d175e" id="r_a78b1e0247701a1e875f45cb17d5d175e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#a78b1e0247701a1e875f45cb17d5d175e">GetMinActivePartitions</a> () const</td></tr>
+<tr class="memdesc:a78b1e0247701a1e875f45cb17d5d175e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the minimum number of active partitions for automatic scaling.  <br /></td></tr>
 <tr class="separator:a78b1e0247701a1e875f45cb17d5d175e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89751aa18f30cbe26d1ce23af15dd266" id="r_a89751aa18f30cbe26d1ce23af15dd266"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#a89751aa18f30cbe26d1ce23af15dd266">GetMaxActivePartitions</a> () const</td></tr>
+<tr class="memdesc:a89751aa18f30cbe26d1ce23af15dd266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of active partitions for automatic scaling.  <br /></td></tr>
 <tr class="separator:a89751aa18f30cbe26d1ce23af15dd266"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a72465370871ce141950f3dcc2d8750c0" id="r_a72465370871ce141950f3dcc2d8750c0"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#a72465370871ce141950f3dcc2d8750c0">GetPartitionCountLimit</a> () const</td></tr>
+<tr class="memdesc:a72465370871ce141950f3dcc2d8750c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy total partition limit, which counted read-only partitions.  <br /></td></tr>
 <tr class="separator:a72465370871ce141950f3dcc2d8750c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad64d228bb931c4ebecd4442f2168adc3" id="r_ad64d228bb931c4ebecd4442f2168adc3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html">TAutoPartitioningSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#ad64d228bb931c4ebecd4442f2168adc3">GetAutoPartitioningSettings</a> () const</td></tr>
 <tr class="separator:ad64d228bb931c4ebecd4442f2168adc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -126,7 +132,9 @@ Friends</h2></td></tr>
 <tr class="memitem:aeed94a03e72925dd94753b0dce41c8c7" id="r_aeed94a03e72925dd94753b0dce41c8c7"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#aeed94a03e72925dd94753b0dce41c8c7">TPartitioningSettingsBuilder</a></td></tr>
 <tr class="separator:aeed94a03e72925dd94753b0dce41c8c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Partition count bounds and automatic scaling policy of a topic. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a582794ae069e1573619c6194c02a64fc" name="a582794ae069e1573619c6194c02a64fc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a582794ae069e1573619c6194c02a64fc">&#9670;&#160;</a></span>TPartitioningSettings() <span class="overload">[1/3]</span></h2>
 
@@ -245,6 +253,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the maximum number of active partitions for automatic scaling. </p>
+
 </div>
 </div>
 <a id="a78b1e0247701a1e875f45cb17d5d175e" name="a78b1e0247701a1e875f45cb17d5d175e"></a>
@@ -262,6 +272,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the minimum number of active partitions for automatic scaling. </p>
+
 </div>
 </div>
 <a id="a72465370871ce141950f3dcc2d8750c0" name="a72465370871ce141950f3dcc2d8750c0"></a>
@@ -278,6 +290,9 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the legacy total partition limit, which counted read-only partitions. </p>
+<p>Returns zero if unset. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000019">Deprecated:</a></b></dt><dd>Use <a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#a89751aa18f30cbe26d1ce23af15dd266" title="Returns the maximum number of active partitions for automatic scaling.">GetMaxActivePartitions()</a> for the automatic split limit. </dd></dl>
 
 </div>
 </div>

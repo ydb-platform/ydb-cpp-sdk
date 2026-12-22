@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TFlushResult.h
 </div><!--header-->
 <div class="contents">
 
-<p>Result of flush operation.  
+<p>Result of a producer flush, including the last reported sequence number.  
  <a href="structNYdb_1_1NTopic_1_1TFlushResult.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="producer_8h_source.html">ydb-cpp-sdk/client/topic/producer.h</a>&gt;</code></p>
@@ -108,8 +108,10 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TFlushResult.h
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a268a6ffe98ce1b8b072f4fc5277b9745" id="r_a268a6ffe98ce1b8b072f4fc5277b9745"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TFlushResult.html#a268a6ffe98ce1b8b072f4fc5277b9745">IsSuccess</a> () const</td></tr>
+<tr class="memdesc:a268a6ffe98ce1b8b072f4fc5277b9745"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the flush completed successfully.  <br /></td></tr>
 <tr class="separator:a268a6ffe98ce1b8b072f4fc5277b9745"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38b2c1b63dfbd0c5dcb35a0712eda832" id="r_a38b2c1b63dfbd0c5dcb35a0712eda832"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TFlushResult.html#a38b2c1b63dfbd0c5dcb35a0712eda832">IsClosed</a> () const</td></tr>
+<tr class="memdesc:a38b2c1b63dfbd0c5dcb35a0712eda832"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the producer closed with an error before completing the flush.  <br /></td></tr>
 <tr class="separator:a38b2c1b63dfbd0c5dcb35a0712eda832"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -125,8 +127,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:ad66d6410291d9ad95483713b1236c047"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Result of flush operation. </p>
-<p>If flush was successful, returns Success. This status means that all messages in buffer were persistently written to the server. If flush was not successful because of closed session, returns Closed. If flush was not successful because of timeout, returns Timeout. </p>
+<div class="textblock"><p>Result of a producer flush, including the last reported sequence number. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a38b2c1b63dfbd0c5dcb35a0712eda832" name="a38b2c1b63dfbd0c5dcb35a0712eda832"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a38b2c1b63dfbd0c5dcb35a0712eda832">&#9670;&#160;</a></span>IsClosed()</h2>
@@ -150,6 +151,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether the producer closed with an error before completing the flush. </p>
 
 </div>
 </div>
@@ -175,6 +178,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether the flush completed successfully. </p>
 
 </div>
 </div>

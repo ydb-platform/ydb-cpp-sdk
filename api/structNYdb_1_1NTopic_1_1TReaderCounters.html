@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TReaderCounter
 </div><!--header-->
 <div class="contents">
 
+<p>Counters for read throughput, buffered messages, errors, and memory usage.  
+ <a href="structNYdb_1_1NTopic_1_1TReaderCounters.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="counters_8h_source.html">ydb-cpp-sdk/client/topic/counters.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TReaderCounters:</div>
@@ -136,6 +139,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aaa1b55f79ff48009e0aad77f79c4c312" id="r_aaa1b55f79ff48009e0aad77f79c4c312"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">TCounterPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html#aaa1b55f79ff48009e0aad77f79c4c312">BytesReadCompressed</a></td></tr>
 <tr class="separator:aaa1b55f79ff48009e0aad77f79c4c312"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ca7287223781f76ace8b2e8b5910bcb" id="r_a7ca7287223781f76ace8b2e8b5910bcb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">TCounterPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html#a7ca7287223781f76ace8b2e8b5910bcb">ReadSizeBudget</a></td></tr>
+<tr class="memdesc:a7ca7287223781f76ace8b2e8b5910bcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Client-side bytes available to grant in the next read request. Resets to zero when the grant is sent.  <br /></td></tr>
 <tr class="separator:a7ca7287223781f76ace8b2e8b5910bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe9d79f4da603b4ff44e2c3e1a8eea0f" id="r_afe9d79f4da603b4ff44e2c3e1a8eea0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a0efbca16c58f9860d73c46894c0e3608">TCounterPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html#afe9d79f4da603b4ff44e2c3e1a8eea0f">BytesInflightUncompressed</a></td></tr>
 <tr class="separator:afe9d79f4da603b4ff44e2c3e1a8eea0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -155,7 +159,9 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a16189c768f83674aeca0a3f268887c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Memory usage by compressed messages pending for decompression.  <br /></td></tr>
 <tr class="separator:a16189c768f83674aeca0a3f268887c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Counters for read throughput, buffered messages, errors, and memory usage. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a288001e54ea2fda0abafa3c6ab970dcf" name="a288001e54ea2fda0abafa3c6ab970dcf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a288001e54ea2fda0abafa3c6ab970dcf">&#9670;&#160;</a></span>TPtr</h2>
 
@@ -390,6 +396,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Client-side bytes available to grant in the next read request. Resets to zero when the grant is sent. </p>
 
 </div>
 </div>

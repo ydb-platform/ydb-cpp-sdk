@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TWriteResult.h
 </div><!--header-->
 <div class="contents">
 
-<p>Result of write operation.  
+<p>Result of submitting a message. Use Flush() or an acknowledgement handler to observe persistence.  
  <a href="structNYdb_1_1NTopic_1_1TWriteResult.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="producer_8h_source.html">ydb-cpp-sdk/client/topic/producer.h</a>&gt;</code></p>
@@ -108,10 +108,13 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TWriteResult.h
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a43114326628a5a1d8ebbdcc98c0cd354" id="r_a43114326628a5a1d8ebbdcc98c0cd354"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html#a43114326628a5a1d8ebbdcc98c0cd354">IsQueued</a> () const</td></tr>
+<tr class="memdesc:a43114326628a5a1d8ebbdcc98c0cd354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the producer accepted the message into its buffer.  <br /></td></tr>
 <tr class="separator:a43114326628a5a1d8ebbdcc98c0cd354"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aada92277affdfa84175f21c87e5bab46" id="r_aada92277affdfa84175f21c87e5bab46"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html#aada92277affdfa84175f21c87e5bab46">IsTimeout</a> () const</td></tr>
+<tr class="memdesc:aada92277affdfa84175f21c87e5bab46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether waiting for buffer capacity timed out.  <br /></td></tr>
 <tr class="separator:aada92277affdfa84175f21c87e5bab46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a527af2f22aa24d1cd73f93a57803f53b" id="r_a527af2f22aa24d1cd73f93a57803f53b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html#a527af2f22aa24d1cd73f93a57803f53b">IsError</a> () const</td></tr>
+<tr class="memdesc:a527af2f22aa24d1cd73f93a57803f53b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the producer rejected the write with an error.  <br /></td></tr>
 <tr class="separator:a527af2f22aa24d1cd73f93a57803f53b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -127,8 +130,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:aa50e76eb6f0a2732fbba02c9f06efdd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Result of write operation. </p>
-<p>If write was successful, returns Queued. This status means that write was successfully added to buffer. If write was not successful due to overloaded buffer, returns Overloaded. If write was not successful because of closed session, returns Closed. If write was not successful because of timeout, returns Timeout. Usually it means that the producer's buffer is overloaded. You can try to increase MaxBlock setting or try to write later. If write was not successful because of error, returns Error. </p>
+<div class="textblock"><p>Result of submitting a message. Use Flush() or an acknowledgement handler to observe persistence. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a527af2f22aa24d1cd73f93a57803f53b" name="a527af2f22aa24d1cd73f93a57803f53b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a527af2f22aa24d1cd73f93a57803f53b">&#9670;&#160;</a></span>IsError()</h2>
@@ -152,6 +154,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether the producer rejected the write with an error. </p>
 
 </div>
 </div>
@@ -178,6 +182,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns whether the producer accepted the message into its buffer. </p>
+
 </div>
 </div>
 <a id="aada92277affdfa84175f21c87e5bab46" name="aada92277affdfa84175f21c87e5bab46"></a>
@@ -202,6 +208,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether waiting for buffer capacity timed out. </p>
 
 </div>
 </div>

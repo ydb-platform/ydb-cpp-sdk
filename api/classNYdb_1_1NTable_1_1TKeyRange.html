@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TKeyRange.html'
 </div><!--header-->
 <div class="contents">
 
+<p>A primary-key range. An unset endpoint leaves that side unbounded.  
+ <a href="classNYdb_1_1NTable_1_1TKeyRange.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,11 +109,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5c7addeb7ebccf6326a964cf92c434d5" id="r_a5c7addeb7ebccf6326a964cf92c434d5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyRange.html#a5c7addeb7ebccf6326a964cf92c434d5">TKeyRange</a> (const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;from, const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;to)</td></tr>
 <tr class="separator:a5c7addeb7ebccf6326a964cf92c434d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae282be5e98fabd69c7fefca8b2095e94" id="r_ae282be5e98fabd69c7fefca8b2095e94"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyRange.html#ae282be5e98fabd69c7fefca8b2095e94">From</a> () const</td></tr>
+<tr class="memdesc:ae282be5e98fabd69c7fefca8b2095e94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the lower bound, if present.  <br /></td></tr>
 <tr class="separator:ae282be5e98fabd69c7fefca8b2095e94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a97e533efeb01a7d70cd8fec7aeac5476" id="r_a97e533efeb01a7d70cd8fec7aeac5476"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyRange.html#a97e533efeb01a7d70cd8fec7aeac5476">To</a> () const</td></tr>
+<tr class="memdesc:a97e533efeb01a7d70cd8fec7aeac5476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the upper bound, if present.  <br /></td></tr>
 <tr class="separator:a97e533efeb01a7d70cd8fec7aeac5476"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A primary-key range. An unset endpoint leaves that side unbounded. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5c7addeb7ebccf6326a964cf92c434d5" name="a5c7addeb7ebccf6326a964cf92c434d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5c7addeb7ebccf6326a964cf92c434d5">&#9670;&#160;</a></span>TKeyRange()</h2>
 
@@ -171,6 +178,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the lower bound, if present. </p>
+
 </div>
 </div>
 <a id="a97e533efeb01a7d70cd8fec7aeac5476" name="a97e533efeb01a7d70cd8fec7aeac5476"></a>
@@ -195,6 +204,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the upper bound, if present. </p>
 
 </div>
 </div>

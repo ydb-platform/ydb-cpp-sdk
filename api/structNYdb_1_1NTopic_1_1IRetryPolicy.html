@@ -119,6 +119,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a70cd6d64402862e0bdc5d4155d244120"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default implementations.  <br /></td></tr>
 <tr class="separator:a70cd6d64402862e0bdc5d4155d244120"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98969372436d85f216b0790d6d40371c" id="r_a98969372436d85f216b0790d6d40371c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structIRetryPolicy.html#aa7108d13cc3fddc584343863ca37ff0a">TPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1IRetryPolicy.html#a98969372436d85f216b0790d6d40371c">GetNoRetryPolicy</a> ()</td></tr>
+<tr class="memdesc:a98969372436d85f216b0790d6d40371c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a policy that disables retries.  <br /></td></tr>
 <tr class="separator:a98969372436d85f216b0790d6d40371c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d2604a5dfaa33313b2d1accb09516d4" id="r_a4d2604a5dfaa33313b2d1accb09516d4"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structIRetryPolicy.html#aa7108d13cc3fddc584343863ca37ff0a">TPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1IRetryPolicy.html#a4d2604a5dfaa33313b2d1accb09516d4">GetExponentialBackoffPolicy</a> (TDuration minDelay=TDuration::MilliSeconds(10), TDuration minLongRetryDelay=TDuration::MilliSeconds(200), TDuration maxDelay=TDuration::Seconds(30), size_t maxRetries=std::numeric_limits&lt; size_t &gt;::max(), TDuration maxTime=TDuration::Max(), double scaleFactor=2.0, std::function&lt; <a class="el" href="library_2retry_2retry__policy_8h.html#a2d10349cb57066617940c9c79e1a00a9">ERetryErrorClass</a>(<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a>)&gt; customRetryClassFunction={})</td></tr>
 <tr class="memdesc:a4d2604a5dfaa33313b2d1accb09516d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Randomized exponential backoff policy.  <br /></td></tr>
@@ -183,6 +184,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Default implementations. </p>
+<p>Returns the default exponential backoff policy for topic sessions. </p>
 
 </div>
 </div>
@@ -332,6 +334,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns a policy that disables retries. </p>
 
 </div>
 </div>

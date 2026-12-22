@@ -105,6 +105,8 @@ $(document).ready(function(){initNavTree('read__events_8h.html',''); initResizab
 <code>#include &lt;util/datetime/base.h&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;span&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div>
 <p><a href="read__events_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -114,16 +116,19 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partition session.  <a href="structNYdb_1_1NTopic_1_1TPartitionSession.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPartitionSessionControl.html">NYdb::NTopic::TPartitionSessionControl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implements commits and confirmations for the assigned partition session.  <a href="structNYdb_1_1NTopic_1_1TPartitionSessionControl.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html">NYdb::NTopic::TReadSessionEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events for read session.  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionAccessor.html">NYdb::NTopic::TReadSessionEvent::TPartitionSessionAccessor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides access to the partition assignment associated with an event or message.  <a href="classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionAccessor.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent.html">NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event with new data.  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html">NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::TMessageInformation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server and producer metadata associated with a message or encoded message batch.  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html">NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent::TMessageBase</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -143,6 +148,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TEndPartitionSessionEvent.html">NYdb::NTopic::TReadSessionEvent::TEndPartitionSessionEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server command for ending partition session.  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TEndPartitionSessionEvent.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TEndPartitionSessionEvent_1_1TPartitionKeyRange.html">NYdb::NTopic::TReadSessionEvent::TEndPartitionSessionEvent::TPartitionKeyRange</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionStatusEvent.html">NYdb::NTopic::TReadSessionEvent::TPartitionSessionStatusEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status for partition session requested via <a class="el" href="structNYdb_1_1NTopic_1_1TPartitionSession.html#a31d9d34b33699b2823518c7441899346" title="Request partition session status.">TPartitionSession::RequestStatus()</a>  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionStatusEvent.html#details">More...</a><br /></td></tr>
@@ -164,6 +171,7 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ac5f8c79333e81b4cfdbcc901b94dbe21" id="r_ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ac5f8c79333e81b4cfdbcc901b94dbe21">NYdb::NTopic::DebugString</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#a8b69742999788acf874f3f48809bb665">TReadSessionEvent::TEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a diagnostic representation of a read event.  <br /></td></tr>
 <tr class="separator:ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

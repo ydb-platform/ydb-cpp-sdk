@@ -120,15 +120,19 @@ $(document).ready(function(){initNavTree('codecs_8h.html',''); initResizable(); 
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html">NYdb::NTopic::TWriteBlockCompression</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inputs and output buffers for encoding a write block.  <a href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressedMessageMeta.html">NYdb::NTopic::TDecompressedMessageMeta</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-record metadata extracted from codec payload (e.g.  <a href="structNYdb_1_1NTopic_1_1TDecompressedMessageMeta.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressedMessage.html">NYdb::NTopic::TDecompressedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decoded payload and optional metadata extracted from an encoded record batch.  <a href="structNYdb_1_1NTopic_1_1TDecompressedMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">NYdb::NTopic::TDecompressionResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decoded records and optional base metadata from an encoded batch.  <a href="structNYdb_1_1NTopic_1_1TDecompressionResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">NYdb::NTopic::ICodec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for encoding and decoding topic message payloads.  <a href="classNYdb_1_1NTopic_1_1ICodec.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TGzipCodec.html">NYdb::NTopic::TGzipCodec</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -139,6 +143,7 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html">NYdb::NTopic::TKafkaBatchCodec</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html">NYdb::NTopic::TCodecMap</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-wide registry of SDK topic payload codecs.  <a href="classNYdb_1_1NTopic_1_1TCodecMap.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -160,13 +165,16 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a72baef04098f035e8a320b03ad197818">NYdb::NTopic::CUSTOM</a> = 10000
 <br />
  }</td></tr>
+<tr class="memdesc:a412bfdff039464f1fef7e64e4352dac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wire codec identifiers used by topic messages and topic configuration.  <a href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">More...</a><br /></td></tr>
 <tr class="separator:a412bfdff039464f1fef7e64e4352dac6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2f808b3b7d6b14fcd5d16e1bca6570f7" id="r_a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2f808b3b7d6b14fcd5d16e1bca6570f7">NYdb::NTopic::GetCodecId</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
+<tr class="memdesc:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy one-byte ID for RAW, GZIP, LZOP, or ZSTD.  <br /></td></tr>
 <tr class="separator:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af87397533749f5dbc323fd3217827f5c" id="r_af87397533749f5dbc323fd3217827f5c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c">NYdb::NTopic::TakeFirstDecompressedMessage</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a> &amp;&amp;result)</td></tr>
+<tr class="memdesc:af87397533749f5dbc323fd3217827f5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves out the first decoded payload. Throws if there are no decoded messages.  <br /></td></tr>
 <tr class="separator:af87397533749f5dbc323fd3217827f5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

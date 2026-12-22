@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TReadTableSett
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for streaming a primary-key range with <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a055d73f81ad39d9302bac3eec37ace33" title="Opens a stream of rows from a table, optionally restricted to a primary-key range.">TSession::ReadTable()</a>.  
+ <a href="structNYdb_1_1NTable_1_1TReadTableSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TReadTableSettings:</div>
@@ -125,22 +128,31 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a465b125a286f54a40ec3426f7ff12ab1" id="r_a465b125a286f54a40ec3426f7ff12ab1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a465b125a286f54a40ec3426f7ff12ab1">From</a> (const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:a465b125a286f54a40ec3426f7ff12ab1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the lower primary-key bound, including whether the bound itself is included.  <br /></td></tr>
 <tr class="separator:a465b125a286f54a40ec3426f7ff12ab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad39f613e25e17470628d018e4200b9e4" id="r_ad39f613e25e17470628d018e4200b9e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#ad39f613e25e17470628d018e4200b9e4">To</a> (const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:ad39f613e25e17470628d018e4200b9e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the upper primary-key bound, including whether the bound itself is included.  <br /></td></tr>
 <tr class="separator:ad39f613e25e17470628d018e4200b9e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abbfa58e45d62b4b733c23d15c36745d9" id="r_abbfa58e45d62b4b733c23d15c36745d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#abbfa58e45d62b4b733c23d15c36745d9">AppendColumns</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:abbfa58e45d62b4b733c23d15c36745d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a column to return.  <br /></td></tr>
 <tr class="separator:abbfa58e45d62b4b733c23d15c36745d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84a1d89e8d515387dc4e6797bebef845" id="r_a84a1d89e8d515387dc4e6797bebef845"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a84a1d89e8d515387dc4e6797bebef845">Ordered</a> (bool value=true)</td></tr>
+<tr class="memdesc:a84a1d89e8d515387dc4e6797bebef845"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests rows in primary-key order.  <br /></td></tr>
 <tr class="separator:a84a1d89e8d515387dc4e6797bebef845"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39665c54943980b9f79e1773e4ff0431" id="r_a39665c54943980b9f79e1773e4ff0431"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a39665c54943980b9f79e1773e4ff0431">RowLimit</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a39665c54943980b9f79e1773e4ff0431"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limits the total number of rows returned by the stream.  <br /></td></tr>
 <tr class="separator:a39665c54943980b9f79e1773e4ff0431"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2cb84f761508e6a5d8e46808c33e21a5" id="r_a2cb84f761508e6a5d8e46808c33e21a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a2cb84f761508e6a5d8e46808c33e21a5">UseSnapshot</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a2cb84f761508e6a5d8e46808c33e21a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">ReadTable always uses a server-side snapshot.  <br /></td></tr>
 <tr class="separator:a2cb84f761508e6a5d8e46808c33e21a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2f6ad88f03cd67d5ae1906644aba860" id="r_ad2f6ad88f03cd67d5ae1906644aba860"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#ad2f6ad88f03cd67d5ae1906644aba860">BatchLimitBytes</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:ad2f6ad88f03cd67d5ae1906644aba860"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the server a best-effort batch size limit in bytes.  <br /></td></tr>
 <tr class="separator:ad2f6ad88f03cd67d5ae1906644aba860"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2580ea95dacfe802ee35de8cee2e5922" id="r_a2580ea95dacfe802ee35de8cee2e5922"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a2580ea95dacfe802ee35de8cee2e5922">BatchLimitRows</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a2580ea95dacfe802ee35de8cee2e5922"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the server a best-effort limit on rows per batch.  <br /></td></tr>
 <tr class="separator:a2580ea95dacfe802ee35de8cee2e5922"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f9748bb7150ad040e0ba31083d8fc4e" id="r_a7f9748bb7150ad040e0ba31083d8fc4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a6da45d625c05a5b6fc0c5ee5bc311cd9">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html#a7f9748bb7150ad040e0ba31083d8fc4e">ReturnNotNullAsOptional</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a7f9748bb7150ad040e0ba31083d8fc4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps values from non-nullable columns in optional types in the result.  <br /></td></tr>
 <tr class="separator:a7f9748bb7150ad040e0ba31083d8fc4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TRequestSettings.html">NYdb::TRequestSettings&lt; TReadTableSettings &gt;</a></td></tr>
 <tr class="memitem:ac06c73bab0e062dee89800f69fd53ca3 inherit pub_methods_structNYdb_1_1TRequestSettings" id="r_ac06c73bab0e062dee89800f69fd53ca3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ac06c73bab0e062dee89800f69fd53ca3">ClientTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -194,7 +206,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings" id="r_ad37af410f22a8cbc80853066e3a31c00"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ad37af410f22a8cbc80853066e3a31c00">TraceParent_</a></td></tr>
 <tr class="separator:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for streaming a primary-key range with <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a055d73f81ad39d9302bac3eec37ace33" title="Opens a stream of rows from a table, optionally restricted to a primary-key range.">TSession::ReadTable()</a>. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a6da45d625c05a5b6fc0c5ee5bc311cd9" name="a6da45d625c05a5b6fc0c5ee5bc311cd9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6da45d625c05a5b6fc0c5ee5bc311cd9">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -226,6 +240,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Appends a column to return. </p>
+<p>An empty list selects all columns. </p>
+
 </div>
 </div>
 <a id="ad2f6ad88f03cd67d5ae1906644aba860" name="ad2f6ad88f03cd67d5ae1906644aba860"></a>
@@ -243,6 +260,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Gives the server a best-effort batch size limit in bytes. </p>
 
 </div>
 </div>
@@ -262,6 +281,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Gives the server a best-effort limit on rows per batch. </p>
+
 </div>
 </div>
 <a id="a465b125a286f54a40ec3426f7ff12ab1" name="a465b125a286f54a40ec3426f7ff12ab1"></a>
@@ -279,6 +300,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the lower primary-key bound, including whether the bound itself is included. </p>
 
 </div>
 </div>
@@ -298,6 +321,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Requests rows in primary-key order. </p>
+
 </div>
 </div>
 <a id="a7f9748bb7150ad040e0ba31083d8fc4e" name="a7f9748bb7150ad040e0ba31083d8fc4e"></a>
@@ -315,6 +340,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Wraps values from non-nullable columns in optional types in the result. </p>
 
 </div>
 </div>
@@ -334,6 +361,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Limits the total number of rows returned by the stream. </p>
+
 </div>
 </div>
 <a id="ad39f613e25e17470628d018e4200b9e4" name="ad39f613e25e17470628d018e4200b9e4"></a>
@@ -352,6 +381,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the upper primary-key bound, including whether the bound itself is included. </p>
+
 </div>
 </div>
 <a id="a2cb84f761508e6a5d8e46808c33e21a5" name="a2cb84f761508e6a5d8e46808c33e21a5"></a>
@@ -369,6 +400,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>ReadTable always uses a server-side snapshot. </p>
+<p>Passing false returns BAD_REQUEST. </p>
 
 </div>
 </div>

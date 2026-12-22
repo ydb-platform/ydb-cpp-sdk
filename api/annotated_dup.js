@@ -140,7 +140,9 @@ var annotated_dup =
         [ "IDeltaCounter", "classNYdb_1_1NMetrics_1_1IDeltaCounter.html", "classNYdb_1_1NMetrics_1_1IDeltaCounter" ],
         [ "IGauge", "classNYdb_1_1NMetrics_1_1IGauge.html", "classNYdb_1_1NMetrics_1_1IGauge" ],
         [ "IHistogram", "classNYdb_1_1NMetrics_1_1IHistogram.html", "classNYdb_1_1NMetrics_1_1IHistogram" ],
-        [ "IMetricRegistry", "classNYdb_1_1NMetrics_1_1IMetricRegistry.html", "classNYdb_1_1NMetrics_1_1IMetricRegistry" ]
+        [ "IMetricRegistry", "classNYdb_1_1NMetrics_1_1IMetricRegistry.html", "classNYdb_1_1NMetrics_1_1IMetricRegistry" ],
+        [ "IObservableGauge", "classNYdb_1_1NMetrics_1_1IObservableGauge.html", "classNYdb_1_1NMetrics_1_1IObservableGauge" ],
+        [ "IObservableGaugeRegistry", "classNYdb_1_1NMetrics_1_1IObservableGaugeRegistry.html", "classNYdb_1_1NMetrics_1_1IObservableGaugeRegistry" ]
       ] ],
       [ "NMonitoring", "namespaceNYdb_1_1NMonitoring.html", [
         [ "TClusterStateResult", "classNYdb_1_1NMonitoring_1_1TClusterStateResult.html", "classNYdb_1_1NMonitoring_1_1TClusterStateResult" ],

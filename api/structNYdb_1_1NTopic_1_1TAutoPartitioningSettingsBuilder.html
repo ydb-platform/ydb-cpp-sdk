@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TAutoPartition
 </div><!--header-->
 <div class="contents">
 
+<p>Configures split and merge policy while creating a topic.  
+ <a href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -112,17 +115,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0ed7784532bf154682915a558560138b" id="r_a0ed7784532bf154682915a558560138b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#a0ed7784532bf154682915a558560138b">TAutoPartitioningSettingsBuilder</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TPartitioningSettingsBuilder.html">TPartitioningSettingsBuilder</a> &amp;parent, <a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html">TAutoPartitioningSettings</a> &amp;settings)</td></tr>
 <tr class="separator:a0ed7784532bf154682915a558560138b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a501c220d962a34a39a98495ad29b2307" id="r_a501c220d962a34a39a98495ad29b2307"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#aaaf152f0a72b98b2764fb6eb7131fb36">TSelf</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#a501c220d962a34a39a98495ad29b2307">Strategy</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190df">EAutoPartitioningStrategy</a> value)</td></tr>
+<tr class="memdesc:a501c220d962a34a39a98495ad29b2307"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects which automatic split and merge actions are allowed.  <br /></td></tr>
 <tr class="separator:a501c220d962a34a39a98495ad29b2307"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad22fa246197014fa042880feb683fb22" id="r_ad22fa246197014fa042880feb683fb22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#aaaf152f0a72b98b2764fb6eb7131fb36">TSelf</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#ad22fa246197014fa042880feb683fb22">StabilizationWindow</a> (TDuration value)</td></tr>
+<tr class="memdesc:ad22fa246197014fa042880feb683fb22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the rolling window over which average write utilization is measured for automatic scaling.  <br /></td></tr>
 <tr class="separator:ad22fa246197014fa042880feb683fb22"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a67414c49fcf09d361c935299789b6efa" id="r_a67414c49fcf09d361c935299789b6efa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#aaaf152f0a72b98b2764fb6eb7131fb36">TSelf</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#a67414c49fcf09d361c935299789b6efa">DownUtilizationPercent</a> (ui32 value)</td></tr>
+<tr class="memdesc:a67414c49fcf09d361c935299789b6efa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the write utilization threshold below which a partition becomes a merge candidate.  <br /></td></tr>
 <tr class="separator:a67414c49fcf09d361c935299789b6efa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4a19bfb051794c4bf878085222d45e4" id="r_ab4a19bfb051794c4bf878085222d45e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#aaaf152f0a72b98b2764fb6eb7131fb36">TSelf</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#ab4a19bfb051794c4bf878085222d45e4">UpUtilizationPercent</a> (ui32 value)</td></tr>
+<tr class="memdesc:ab4a19bfb051794c4bf878085222d45e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the write utilization threshold above which a partition can split.  <br /></td></tr>
 <tr class="separator:ab4a19bfb051794c4bf878085222d45e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ece4b9225b7bf8f8112200de1deed6c" id="r_a7ece4b9225b7bf8f8112200de1deed6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TPartitioningSettingsBuilder.html">TPartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#a7ece4b9225b7bf8f8112200de1deed6c">EndConfigureAutoPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:a7ece4b9225b7bf8f8112200de1deed6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the enclosing partitioning settings builder.  <br /></td></tr>
 <tr class="separator:a7ece4b9225b7bf8f8112200de1deed6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures split and merge policy while creating a topic. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="aaaf152f0a72b98b2764fb6eb7131fb36" name="aaaf152f0a72b98b2764fb6eb7131fb36"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaaf152f0a72b98b2764fb6eb7131fb36">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -199,6 +209,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the write utilization threshold below which a partition becomes a merge candidate. </p>
+
 </div>
 </div>
 <a id="a7ece4b9225b7bf8f8112200de1deed6c" name="a7ece4b9225b7bf8f8112200de1deed6c"></a>
@@ -223,6 +235,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the enclosing partitioning settings builder. </p>
 
 </div>
 </div>
@@ -250,6 +264,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the rolling window over which average write utilization is measured for automatic scaling. </p>
+
 </div>
 </div>
 <a id="a501c220d962a34a39a98495ad29b2307" name="a501c220d962a34a39a98495ad29b2307"></a>
@@ -276,6 +292,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Selects which automatic split and merge actions are allowed. </p>
+
 </div>
 </div>
 <a id="ab4a19bfb051794c4bf878085222d45e4" name="ab4a19bfb051794c4bf878085222d45e4"></a>
@@ -301,6 +319,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Sets the write utilization threshold above which a partition can split. </p>
 
 </div>
 </div>

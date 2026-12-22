@@ -99,7 +99,7 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TTypedProducer.
 </div><!--header-->
 <div class="contents">
 
-<p>Typed producer — inherits from <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Producer is an abstraction that can write messages to the topic.">IProducer</a>; adds only <a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a1866cf8bc12e03fba3502e2667962154" title="Write single message. T converts to TWriteMessage, then IProducer::Write is called.">Write(T&amp;&amp;)</a>.  
+<p>Producer wrapper that converts each value of type T into a <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a> before writing.  
  <a href="classNYdb_1_1NTopic_1_1TTypedProducer.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="producer_8h_source.html">ydb-cpp-sdk/client/topic/producer.h</a>&gt;</code></p>
@@ -107,21 +107,24 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TTypedProducer.
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae03bb01f2032a79c3663199c5077c295" id="r_ae03bb01f2032a79c3663199c5077c295"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#ae03bb01f2032a79c3663199c5077c295">TTypedProducer</a> (std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html">IProducer</a> &gt; impl)</td></tr>
+<tr class="memdesc:ae03bb01f2032a79c3663199c5077c295"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shares ownership of the underlying producer.  <br /></td></tr>
 <tr class="separator:ae03bb01f2032a79c3663199c5077c295"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1866cf8bc12e03fba3502e2667962154" id="r_a1866cf8bc12e03fba3502e2667962154"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html">TWriteResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a1866cf8bc12e03fba3502e2667962154">Write</a> (T &amp;&amp;message)</td></tr>
-<tr class="memdesc:a1866cf8bc12e03fba3502e2667962154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write single message. T converts to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>, then <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html#a5c357e5ff40acd4aaf57f67adb114b46" title="Write single message to partition.">IProducer::Write</a> is called.  <br /></td></tr>
+<tr class="memdesc:a1866cf8bc12e03fba3502e2667962154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write single message. T converts to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>, then <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html#a5c357e5ff40acd4aaf57f67adb114b46" title="Queues a message for its selected partition.">IProducer::Write</a> is called.  <br /></td></tr>
 <tr class="separator:a1866cf8bc12e03fba3502e2667962154"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69e015cd3a901eb2455464bde0989264" id="r_a69e015cd3a901eb2455464bde0989264"><td class="memItemLeft" align="right" valign="top">NThreading::TFuture&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TFlushResult.html">TFlushResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a69e015cd3a901eb2455464bde0989264">Flush</a> ()</td></tr>
+<tr class="memdesc:a69e015cd3a901eb2455464bde0989264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits asynchronously for previously queued writes through the underlying producer.  <br /></td></tr>
 <tr class="separator:a69e015cd3a901eb2455464bde0989264"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada90796b37b526f64a39496968494941" id="r_ada90796b37b526f64a39496968494941"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TCloseResult.html">TCloseResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#ada90796b37b526f64a39496968494941">Close</a> (TDuration closeTimeout=TDuration::Max())</td></tr>
+<tr class="memdesc:ada90796b37b526f64a39496968494941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the underlying producer within the supplied timeout.  <br /></td></tr>
 <tr class="separator:ada90796b37b526f64a39496968494941"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe9ee558c2d0d127c00dce1bcf76c90a" id="r_abe9ee558c2d0d127c00dce1bcf76c90a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteStats.html">TWriteStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#abe9ee558c2d0d127c00dce1bcf76c90a">GetWriteStats</a> ()</td></tr>
+<tr class="memdesc:abe9ee558c2d0d127c00dce1bcf76c90a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying producer's write statistics.  <br /></td></tr>
 <tr class="separator:abe9ee558c2d0d127c00dce1bcf76c90a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
-class NYdb::NTopic::TTypedProducer&lt; T &gt;</div><p>Typed producer — inherits from <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Producer is an abstraction that can write messages to the topic.">IProducer</a>; adds only <a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a1866cf8bc12e03fba3502e2667962154" title="Write single message. T converts to TWriteMessage, then IProducer::Write is called.">Write(T&amp;&amp;)</a>. </p>
-<p>Type T is implicitly converted to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a> (e.g. via <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>'s template constructor). </p>
+class NYdb::NTopic::TTypedProducer&lt; T &gt;</div><p>Producer wrapper that converts each value of type T into a <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a> before writing. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae03bb01f2032a79c3663199c5077c295" name="ae03bb01f2032a79c3663199c5077c295"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae03bb01f2032a79c3663199c5077c295">&#9670;&#160;</a></span>TTypedProducer()</h2>
@@ -148,6 +151,8 @@ template&lt;typename T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Shares ownership of the underlying producer. </p>
 
 </div>
 </div>
@@ -178,6 +183,8 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Closes the underlying producer within the supplied timeout. </p>
+
 </div>
 </div>
 <a id="a69e015cd3a901eb2455464bde0989264" name="a69e015cd3a901eb2455464bde0989264"></a>
@@ -205,6 +212,8 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Waits asynchronously for previously queued writes through the underlying producer. </p>
+
 </div>
 </div>
 <a id="abe9ee558c2d0d127c00dce1bcf76c90a" name="abe9ee558c2d0d127c00dce1bcf76c90a"></a>
@@ -231,6 +240,8 @@ template&lt;typename T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the underlying producer's write statistics. </p>
 
 </div>
 </div>
@@ -260,7 +271,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Write single message. T converts to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>, then <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html#a5c357e5ff40acd4aaf57f67adb114b46" title="Write single message to partition.">IProducer::Write</a> is called. </p>
+<p>Write single message. T converts to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>, then <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html#a5c357e5ff40acd4aaf57f67adb114b46" title="Queues a message for its selected partition.">IProducer::Write</a> is called. </p>
 
 </div>
 </div>

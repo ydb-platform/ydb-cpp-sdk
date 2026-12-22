@@ -119,12 +119,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6f87689dd87b493b7d2c90e250fd3f9c" id="r_a6f87689dd87b493b7d2c90e250fd3f9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#ad6865d7404d90cf7d980fcdc36c6e1b4">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#a6f87689dd87b493b7d2c90e250fd3f9c">Enabled</a> (bool enabled)</td></tr>
 <tr class="separator:a6f87689dd87b493b7d2c90e250fd3f9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77e901a5f037c5c8c5fd77d0c463592b" id="r_a77e901a5f037c5c8c5fd77d0c463592b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyConditionBuilder.html">TDeadLetterPolicyConditionBuilder</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#ad6865d7404d90cf7d980fcdc36c6e1b4">TSelf</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#a77e901a5f037c5c8c5fd77d0c463592b">BeginCondition</a> ()</td></tr>
+<tr class="memdesc:a77e901a5f037c5c8c5fd77d0c463592b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring the processing-attempt threshold.  <br /></td></tr>
 <tr class="separator:a77e901a5f037c5c8c5fd77d0c463592b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a392320c7da366df4930428a2f50ff318" id="r_a392320c7da366df4930428a2f50ff318"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#ad6865d7404d90cf7d980fcdc36c6e1b4">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#a392320c7da366df4930428a2f50ff318">DeleteAction</a> ()</td></tr>
+<tr class="memdesc:a392320c7da366df4930428a2f50ff318"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects deletion when a message reaches the dead-letter threshold.  <br /></td></tr>
 <tr class="separator:a392320c7da366df4930428a2f50ff318"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a18c9859c36f8b879a8965dfae01b79da" id="r_a18c9859c36f8b879a8965dfae01b79da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#ad6865d7404d90cf7d980fcdc36c6e1b4">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#a18c9859c36f8b879a8965dfae01b79da">MoveAction</a> (const std::string &amp;deadLetterQueue)</td></tr>
+<tr class="memdesc:a18c9859c36f8b879a8965dfae01b79da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects moving messages that reach the threshold to the supplied queue.  <br /></td></tr>
 <tr class="separator:a18c9859c36f8b879a8965dfae01b79da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7084e44ef56c97f69245eec19427c09" id="r_ae7084e44ef56c97f69245eec19427c09"><td class="memItemLeft" align="right" valign="top">TParent &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html#ae7084e44ef56c97f69245eec19427c09">EndDeadLetterPolicy</a> ()</td></tr>
+<tr class="memdesc:ae7084e44ef56c97f69245eec19427c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent consumer settings.  <br /></td></tr>
 <tr class="separator:ae7084e44ef56c97f69245eec19427c09"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
@@ -204,6 +208,8 @@ template&lt;typename TParent &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring the processing-attempt threshold. </p>
+
 </div>
 </div>
 <a id="a392320c7da366df4930428a2f50ff318" name="a392320c7da366df4930428a2f50ff318"></a>
@@ -230,6 +236,8 @@ template&lt;typename TParent &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects deletion when a message reaches the dead-letter threshold. </p>
 
 </div>
 </div>
@@ -340,6 +348,8 @@ template&lt;typename TParent &gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the parent consumer settings. </p>
+
 </div>
 </div>
 <a id="a18c9859c36f8b879a8965dfae01b79da" name="a18c9859c36f8b879a8965dfae01b79da"></a>
@@ -367,6 +377,8 @@ template&lt;typename TParent &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects moving messages that reach the threshold to the supplied queue. </p>
 
 </div>
 </div>

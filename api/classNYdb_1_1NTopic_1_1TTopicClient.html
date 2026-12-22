@@ -100,45 +100,58 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TTopicClient.ht
 </div><!--header-->
 <div class="contents">
 
+<p>Manages topics and consumers and creates sessions for reading and writing messages.  
+ <a href="classNYdb_1_1NTopic_1_1TTopicClient.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="topic_2client_8h_source.html">ydb-cpp-sdk/client/topic/client.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad389e52e5e3fc2aa785ab66f20535707" id="r_ad389e52e5e3fc2aa785ab66f20535707"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#ad389e52e5e3fc2aa785ab66f20535707">TTopicClient</a> (const <a class="el" href="classNYdb_1_1TDriver.html">TDriver</a> &amp;driver, const <a class="el" href="structNYdb_1_1NTopic_1_1TTopicClientSettings.html">TTopicClientSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTopic_1_1TTopicClientSettings.html">TTopicClientSettings</a>())</td></tr>
+<tr class="memdesc:ad389e52e5e3fc2aa785ab66f20535707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a topic client using the supplied driver and settings.  <br /></td></tr>
 <tr class="separator:ad389e52e5e3fc2aa785ab66f20535707"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa6266c1beb1811c61280a48598665fe7" id="r_aa6266c1beb1811c61280a48598665fe7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa6266c1beb1811c61280a48598665fe7">ProvideCodec</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codecId, std::unique_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">ICodec</a> &gt; &amp;&amp;codecImpl)</td></tr>
+<tr class="memdesc:aa6266c1beb1811c61280a48598665fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legacy declaration for codec registration. Register custom codecs through <a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#a42340069870d1355c336f9788b48d37a" title="Registers a codec implementation for the supplied wire ID. Configure codecs before sessions use them.">TCodecMap::Set()</a>.  <br /></td></tr>
 <tr class="separator:aa6266c1beb1811c61280a48598665fe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a56830da01d99d518796873945289877d" id="r_a56830da01d99d518796873945289877d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a56830da01d99d518796873945289877d">CreateTopic</a> (const std::string &amp;path, const <a class="el" href="structNYdb_1_1NTopic_1_1TCreateTopicSettings.html">TCreateTopicSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a56830da01d99d518796873945289877d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a topic at path with the specified partitioning, retention, and initial consumers.  <br /></td></tr>
 <tr class="separator:a56830da01d99d518796873945289877d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82ea933af3e4f70cfaf27b4cc421ef2c" id="r_a82ea933af3e4f70cfaf27b4cc421ef2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a82ea933af3e4f70cfaf27b4cc421ef2c">AlterTopic</a> (const std::string &amp;path, const <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a82ea933af3e4f70cfaf27b4cc421ef2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies the specified changes to an existing topic or its consumers.  <br /></td></tr>
 <tr class="separator:a82ea933af3e4f70cfaf27b4cc421ef2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a512c17012cd5b4236d075bf114a7b5df" id="r_a512c17012cd5b4236d075bf114a7b5df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a512c17012cd5b4236d075bf114a7b5df">DropTopic</a> (const std::string &amp;path, const <a class="el" href="structNYdb_1_1NTopic_1_1TDropTopicSettings.html">TDropTopicSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a512c17012cd5b4236d075bf114a7b5df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes the topic at path, including its messages and consumer offsets.  <br /></td></tr>
 <tr class="separator:a512c17012cd5b4236d075bf114a7b5df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8931015727290765bc062484571f4dbc" id="r_a8931015727290765bc062484571f4dbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NFederatedTopic.html#ae0ab6bc575c6bccbba466e7304225ee3">TAsyncDescribeTopicResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a8931015727290765bc062484571f4dbc">DescribeTopic</a> (const std::string &amp;path, const <a class="el" href="structNYdb_1_1NTopic_1_1TDescribeTopicSettings.html">TDescribeTopicSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a8931015727290765bc062484571f4dbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the topic configuration, its consumers and partitions, and any requested statistics or locations.  <br /></td></tr>
 <tr class="separator:a8931015727290765bc062484571f4dbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac35e2e87de6c63ebb360446fd5dad2fd" id="r_ac35e2e87de6c63ebb360446fd5dad2fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#af4ef45b1b8912c6548466f4f9a4f8d5c">TAsyncDescribeConsumerResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#ac35e2e87de6c63ebb360446fd5dad2fd">DescribeConsumer</a> (const std::string &amp;path, const std::string &amp;consumer, const <a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html">TDescribeConsumerSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:ac35e2e87de6c63ebb360446fd5dad2fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the named consumer's configuration and any requested consumer or partition statistics.  <br /></td></tr>
 <tr class="separator:ac35e2e87de6c63ebb360446fd5dad2fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa4464bc5d1fd56153d8a334da3a606e2" id="r_aa4464bc5d1fd56153d8a334da3a606e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a44fb4dd2020b668ff72d06ef762c2a65">TAsyncDescribePartitionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa4464bc5d1fd56153d8a334da3a606e2">DescribePartition</a> (const std::string &amp;path, int64_t partitionId, const <a class="el" href="structNYdb_1_1NTopic_1_1TDescribePartitionSettings.html">TDescribePartitionSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:aa4464bc5d1fd56153d8a334da3a606e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns metadata for the partition identified by partitionId and any requested statistics or location.  <br /></td></tr>
 <tr class="separator:aa4464bc5d1fd56153d8a334da3a606e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4508e2e3c9a6664aad4240c27060a51f" id="r_a4508e2e3c9a6664aad4240c27060a51f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html">IReadSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a4508e2e3c9a6664aad4240c27060a51f">CreateReadSession</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html">TReadSessionSettings</a> &amp;settings)</td></tr>
-<tr class="memdesc:a4508e2e3c9a6664aad4240c27060a51f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create read session.  <br /></td></tr>
+<tr class="memdesc:a4508e2e3c9a6664aad4240c27060a51f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a read session for the topics and consumer specified in settings.  <br /></td></tr>
 <tr class="separator:a4508e2e3c9a6664aad4240c27060a51f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a808dad1bc4be456f569aa25c5971dc77" id="r_a808dad1bc4be456f569aa25c5971dc77"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html">ISimpleBlockingWriteSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a808dad1bc4be456f569aa25c5971dc77">CreateSimpleBlockingWriteSession</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html">TWriteSessionSettings</a> &amp;settings)</td></tr>
-<tr class="memdesc:a808dad1bc4be456f569aa25c5971dc77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create write session.  <br /></td></tr>
+<tr class="memdesc:a808dad1bc4be456f569aa25c5971dc77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a write session whose Write() call can block while it waits for buffer capacity.  <br /></td></tr>
 <tr class="separator:a808dad1bc4be456f569aa25c5971dc77"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a771b437adbbdab084f595646f87d4a55" id="r_a771b437adbbdab084f595646f87d4a55"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html">IProducer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a771b437adbbdab084f595646f87d4a55">CreateProducer</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TProducerSettings.html">TProducerSettings</a> &amp;settings)</td></tr>
-<tr class="memdesc:a771b437adbbdab084f595646f87d4a55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create producer. Experimental feature. DO NOT USE IN PRODUCTION.  <br /></td></tr>
+<tr class="memdesc:a771b437adbbdab084f595646f87d4a55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a producer that can route messages to different partitions of a topic.  <br /></td></tr>
 <tr class="separator:a771b437adbbdab084f595646f87d4a55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7776285c6ff65475604bb23d3a9ee3ea" id="r_a7776285c6ff65475604bb23d3a9ee3ea"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a7776285c6ff65475604bb23d3a9ee3ea"><td class="memTemplItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html">TTypedProducer</a>&lt; T &gt; &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a7776285c6ff65475604bb23d3a9ee3ea">CreateTypedProducer</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TProducerSettings.html">TProducerSettings</a> &amp;settings)</td></tr>
-<tr class="memdesc:a7776285c6ff65475604bb23d3a9ee3ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create typed producer.  <br /></td></tr>
+<tr class="memdesc:a7776285c6ff65475604bb23d3a9ee3ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a producer for values of type T that can be converted to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>.  <br /></td></tr>
 <tr class="separator:a7776285c6ff65475604bb23d3a9ee3ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2dbd90b115cbd1fbecb3d597a61d875c" id="r_a2dbd90b115cbd1fbecb3d597a61d875c"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1IWriteSession.html">IWriteSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a2dbd90b115cbd1fbecb3d597a61d875c">CreateWriteSession</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html">TWriteSessionSettings</a> &amp;settings)</td></tr>
-<tr class="memdesc:a2dbd90b115cbd1fbecb3d597a61d875c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create write session.  <br /></td></tr>
+<tr class="memdesc:a2dbd90b115cbd1fbecb3d597a61d875c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts an asynchronous write session.  <br /></td></tr>
 <tr class="separator:a2dbd90b115cbd1fbecb3d597a61d875c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4b9347f5e72f1ce7cfe58acc13e7251" id="r_ab4b9347f5e72f1ce7cfe58acc13e7251"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#ab4b9347f5e72f1ce7cfe58acc13e7251">CommitOffset</a> (const std::string &amp;path, uint64_t partitionId, const std::string &amp;consumerName, uint64_t offset, const <a class="el" href="structNYdb_1_1NTopic_1_1TCommitOffsetSettings.html">TCommitOffsetSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:ab4b9347f5e72f1ce7cfe58acc13e7251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commits a consumer's offset for the specified partition through a unary request.  <br /></td></tr>
 <tr class="separator:ab4b9347f5e72f1ce7cfe58acc13e7251"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2c2a50464a9ce13b342605d44f848c4" id="r_aa2c2a50464a9ce13b342605d44f848c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa2c2a50464a9ce13b342605d44f848c4">ResetOffset</a> (const std::string &amp;path, const std::string &amp;consumerName, const <a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html">TResetOffsetSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:aa2c2a50464a9ce13b342605d44f848c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets the consumer's committed offset on each partition, including inactive partitions.  <br /></td></tr>
 <tr class="separator:aa2c2a50464a9ce13b342605d44f848c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
@@ -146,7 +159,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a60fa5fe509c2503961d7314897ca9df8" id="r_a60fa5fe509c2503961d7314897ca9df8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#a60fa5fe509c2503961d7314897ca9df8">OverrideCodec</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codecId, std::unique_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">ICodec</a> &gt; &amp;&amp;codecImpl)</td></tr>
 <tr class="separator:a60fa5fe509c2503961d7314897ca9df8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manages topics and consumers and creates sessions for reading and writing messages. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad389e52e5e3fc2aa785ab66f20535707" name="ad389e52e5e3fc2aa785ab66f20535707"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad389e52e5e3fc2aa785ab66f20535707">&#9670;&#160;</a></span>TTopicClient()</h2>
 
@@ -172,6 +187,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Constructs a topic client using the supplied driver and settings. </p>
 
 </div>
 </div>
@@ -201,6 +218,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Applies the specified changes to an existing topic or its consumers. </p>
 
 </div>
 </div>
@@ -248,6 +267,18 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Commits a consumer's offset for the specified partition through a unary request. </p>
+<p>For a split or merged partition, the commit can also change offsets on related partitions. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Topic path. </td></tr>
+    <tr><td class="paramname">partitionId</td><td>ID of the topic partition. </td></tr>
+    <tr><td class="paramname">consumerName</td><td>Name of the consumer. </td></tr>
+    <tr><td class="paramname">offset</td><td>Next offset to read. Messages with smaller offsets are treated as processed. </td></tr>
+    <tr><td class="paramname">settings</td><td>Request settings, including an optional read session ID. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="a771b437adbbdab084f595646f87d4a55" name="a771b437adbbdab084f595646f87d4a55"></a>
@@ -266,7 +297,8 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create producer. Experimental feature. DO NOT USE IN PRODUCTION. </p>
+<p>Creates a producer that can route messages to different partitions of a topic. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Experimental API for non-production use. </dd></dl>
 
 </div>
 </div>
@@ -286,7 +318,8 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create read session. </p>
+<p>Starts a read session for the topics and consumer specified in settings. </p>
+<p>Read events can be retrieved from the session or delivered to configured handlers. </p>
 
 </div>
 </div>
@@ -306,7 +339,8 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create write session. </p>
+<p>Creates a write session whose Write() call can block while it waits for buffer capacity. </p>
+<p>Use Close() to wait for the server to acknowledge buffered writes. </p>
 
 </div>
 </div>
@@ -336,6 +370,8 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Creates a topic at path with the specified partitioning, retention, and initial consumers. </p>
+
 </div>
 </div>
 <a id="a7776285c6ff65475604bb23d3a9ee3ea" name="a7776285c6ff65475604bb23d3a9ee3ea"></a>
@@ -364,7 +400,8 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Create typed producer. </p>
+<p>Creates a producer for values of type T that can be converted to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Experimental API for non-production use. </dd></dl>
 
 </div>
 </div>
@@ -384,7 +421,8 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Create write session. </p>
+<p>Starts an asynchronous write session. </p>
+<p>Write() takes a continuation token from a ready-to-accept event. The session reports write acknowledgements through events. </p>
 
 </div>
 </div>
@@ -420,6 +458,8 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the named consumer's configuration and any requested consumer or partition statistics. </p>
+
 </div>
 </div>
 <a id="aa4464bc5d1fd56153d8a334da3a606e2" name="aa4464bc5d1fd56153d8a334da3a606e2"></a>
@@ -454,6 +494,8 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Returns metadata for the partition identified by partitionId and any requested statistics or location. </p>
+
 </div>
 </div>
 <a id="a8931015727290765bc062484571f4dbc" name="a8931015727290765bc062484571f4dbc"></a>
@@ -482,6 +524,8 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the topic configuration, its consumers and partitions, and any requested statistics or locations. </p>
+
 </div>
 </div>
 <a id="a512c17012cd5b4236d075bf114a7b5df" name="a512c17012cd5b4236d075bf114a7b5df"></a>
@@ -509,6 +553,8 @@ template&lt;typename T &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Deletes the topic at path, including its messages and consumer offsets. </p>
 
 </div>
 </div>
@@ -574,6 +620,8 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Legacy declaration for codec registration. Register custom codecs through <a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#a42340069870d1355c336f9788b48d37a" title="Registers a codec implementation for the supplied wire ID. Configure codecs before sessions use them.">TCodecMap::Set()</a>. </p>
+
 </div>
 </div>
 <a id="aa2c2a50464a9ce13b342605d44f848c4" name="aa2c2a50464a9ce13b342605d44f848c4"></a>
@@ -607,6 +655,9 @@ template&lt;typename T &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Resets the consumer's committed offset on each partition, including inactive partitions. </p>
+<p>Each partition is updated independently and drops the consumer's active read session on that partition. Success means all targeted partitions reported success. An error can leave some offsets reset. Select a position in settings before calling. </p>
 
 </div>
 </div>

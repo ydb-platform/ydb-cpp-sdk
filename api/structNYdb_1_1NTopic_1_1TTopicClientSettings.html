@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TTopicClientSe
 </div><!--header-->
 <div class="contents">
 
+<p>Configures the executors shared by sessions created by the topic client.  
+ <a href="structNYdb_1_1NTopic_1_1TTopicClientSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="topic_2client_8h_source.html">ydb-cpp-sdk/client/topic/client.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TTopicClientSettings:</div>
@@ -180,7 +183,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aa8f03a998fd1b424e0ec0b9baa74ab1b inherit pub_attribs_structNYdb_1_1TCommonClientSettings" id="r_aa8f03a998fd1b424e0ec0b9baa74ab1b"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structNYdb_1_1TSslCredentials.html">TSslCredentials</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TCommonClientSettings.html#aa8f03a998fd1b424e0ec0b9baa74ab1b">SslCredentials_</a></td></tr>
 <tr class="separator:aa8f03a998fd1b424e0ec0b9baa74ab1b inherit pub_attribs_structNYdb_1_1TCommonClientSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures the executors shared by sessions created by the topic client. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a0705d11602289cef1459474248355ab7" name="a0705d11602289cef1459474248355ab7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0705d11602289cef1459474248355ab7">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -213,6 +218,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Default executor for compression tasks. </p>
+<p>Read sessions use it for decompression. The default pool has two threads. </p>
 
 </div>
 </div>
@@ -233,6 +239,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Default executor for callbacks. </p>
+<p>The default pool has one thread. </p>
 
 </div>
 </div>

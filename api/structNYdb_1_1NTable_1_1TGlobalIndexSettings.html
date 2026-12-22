@@ -103,6 +103,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TGlobalIndexSe
 </div><!--header-->
 <div class="contents">
 
+<p>Partitioning, replica, and metrics options for a global index implementation table.  
+ <a href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -125,6 +128,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a66997d7181537fc73f2273a12b73e7fc" id="r_a66997d7181537fc73f2273a12b73e7fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html">TPartitioningSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a66997d7181537fc73f2273a12b73e7fc">PartitioningSettings</a></td></tr>
 <tr class="separator:a66997d7181537fc73f2273a12b73e7fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a174ca9f5157a718be5d93f59cf832f99" id="r_a174ca9f5157a718be5d93f59cf832f99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#aa21daf47576f569a511a6cf4695a4878">TUniformOrExplicitPartitions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a174ca9f5157a718be5d93f59cf832f99">Partitions</a></td></tr>
+<tr class="memdesc:a174ca9f5157a718be5d93f59cf832f99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial partition count or explicit split points. An empty alternative uses server defaults.  <br /></td></tr>
 <tr class="separator:a174ca9f5157a718be5d93f59cf832f99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a015051725041518b817af7bca8554af6" id="r_a015051725041518b817af7bca8554af6"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TReadReplicasSettings.html">TReadReplicasSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a015051725041518b817af7bca8554af6">ReadReplicasSettings</a></td></tr>
 <tr class="separator:a015051725041518b817af7bca8554af6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -148,7 +152,9 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a7d0ba8ac0e5d00517508393aa786ea39" id="r_a7d0ba8ac0e5d00517508393aa786ea39"><td class="memItemLeft" align="right" valign="top">static constexpr const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a7d0ba8ac0e5d00517508393aa786ea39">FulltextRelevancePostingTablePosition</a> = 3</td></tr>
 <tr class="separator:a7d0ba8ac0e5d00517508393aa786ea39"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Partitioning, replica, and metrics options for a global index implementation table. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="aa21daf47576f569a511a6cf4695a4878" name="aa21daf47576f569a511a6cf4695a4878"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa21daf47576f569a511a6cf4695a4878">&#9670;&#160;</a></span>TUniformOrExplicitPartitions</h2>
 
@@ -336,6 +342,8 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initial partition count or explicit split points. An empty alternative uses server defaults. </p>
 
 </div>
 </div>

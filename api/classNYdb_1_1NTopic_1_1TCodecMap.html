@@ -100,13 +100,18 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TCodecMap.html'
 </div><!--header-->
 <div class="contents">
 
+<p>Process-wide registry of SDK topic payload codecs.  
+ <a href="classNYdb_1_1NTopic_1_1TCodecMap.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="codecs_8h_source.html">ydb-cpp-sdk/client/topic/codecs.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a42340069870d1355c336f9788b48d37a" id="r_a42340069870d1355c336f9788b48d37a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#a42340069870d1355c336f9788b48d37a">Set</a> (uint32_t codecId, std::unique_ptr&lt; <a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">ICodec</a> &gt; &amp;&amp;codecImpl)</td></tr>
+<tr class="memdesc:a42340069870d1355c336f9788b48d37a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a codec implementation for the supplied wire ID. Configure codecs before sessions use them.  <br /></td></tr>
 <tr class="separator:a42340069870d1355c336f9788b48d37a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3912bfb994644c79df03488824722c27" id="r_a3912bfb994644c79df03488824722c27"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">ICodec</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#a3912bfb994644c79df03488824722c27">GetOrThrow</a> (uint32_t codecId) const</td></tr>
+<tr class="memdesc:a3912bfb994644c79df03488824722c27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a borrowed codec pointer. Throws if the wire ID is unregistered.  <br /></td></tr>
 <tr class="separator:a3912bfb994644c79df03488824722c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36ea68fc50cef13fb4530ffdb043f0e3" id="r_a36ea68fc50cef13fb4530ffdb043f0e3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#a36ea68fc50cef13fb4530ffdb043f0e3">TCodecMap</a> (const <a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html">TCodecMap</a> &amp;)=delete</td></tr>
 <tr class="separator:a36ea68fc50cef13fb4530ffdb043f0e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -122,7 +127,9 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aadb04cf7c791d2353e48edbf038febb9" id="r_aadb04cf7c791d2353e48edbf038febb9"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html">TCodecMap</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html#aadb04cf7c791d2353e48edbf038febb9">GetTheCodecMap</a> ()</td></tr>
 <tr class="separator:aadb04cf7c791d2353e48edbf038febb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Process-wide registry of SDK topic payload codecs. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a36ea68fc50cef13fb4530ffdb043f0e3" name="a36ea68fc50cef13fb4530ffdb043f0e3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36ea68fc50cef13fb4530ffdb043f0e3">&#9670;&#160;</a></span>TCodecMap() <span class="overload">[1/2]</span></h2>
 
@@ -199,6 +206,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns a borrowed codec pointer. Throws if the wire ID is unregistered. </p>
 
 </div>
 </div>
@@ -312,6 +321,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Registers a codec implementation for the supplied wire ID. Configure codecs before sessions use them. </p>
 
 </div>
 </div>

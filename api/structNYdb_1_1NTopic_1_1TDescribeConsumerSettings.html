@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TDescribeConsu
 </div><!--header-->
 <div class="contents">
 
+<p>Selects additional information to retrieve alongside the consumer configuration.  
+ <a href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TDescribeConsumerSettings:</div>
@@ -135,8 +138,10 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2c2c5d2b17e8dcbe9ca36d62ab44c917" id="r_a2c2c5d2b17e8dcbe9ca36d62ab44c917"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#a92657955e33dbcf21db7b83873012ecf">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#a2c2c5d2b17e8dcbe9ca36d62ab44c917">IncludeStats</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a2c2c5d2b17e8dcbe9ca36d62ab44c917"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes consumer statistics and partition-level statistics.  <br /></td></tr>
 <tr class="separator:a2c2c5d2b17e8dcbe9ca36d62ab44c917"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4fbfd93750fc4dc01ed31da0f54b9966" id="r_a4fbfd93750fc4dc01ed31da0f54b9966"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#a92657955e33dbcf21db7b83873012ecf">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#a4fbfd93750fc4dc01ed31da0f54b9966">IncludeLocation</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a4fbfd93750fc4dc01ed31da0f54b9966"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes the location of each partition.  <br /></td></tr>
 <tr class="separator:a4fbfd93750fc4dc01ed31da0f54b9966"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TDescribeConsumerSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -217,7 +222,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings" id="r_ad37af410f22a8cbc80853066e3a31c00"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ad37af410f22a8cbc80853066e3a31c00">TraceParent_</a></td></tr>
 <tr class="separator:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Selects additional information to retrieve alongside the consumer configuration. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a92657955e33dbcf21db7b83873012ecf" name="a92657955e33dbcf21db7b83873012ecf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a92657955e33dbcf21db7b83873012ecf">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -249,6 +256,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Includes the location of each partition. </p>
+
 </div>
 </div>
 <a id="a2c2c5d2b17e8dcbe9ca36d62ab44c917" name="a2c2c5d2b17e8dcbe9ca36d62ab44c917"></a>
@@ -266,6 +275,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes consumer statistics and partition-level statistics. </p>
 
 </div>
 </div>

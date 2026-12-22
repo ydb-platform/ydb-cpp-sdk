@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TAlterTtlSettin
 </div><!--header-->
 <div class="contents">
 
+<p>Represents replacing or dropping the TTL configuration of an existing table.  
+ <a href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -115,17 +118,22 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3933864ae9a5d0e3960b7b5f62dee1df" id="r_a3933864ae9a5d0e3960b7b5f62dee1df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#acadf687b09e3470e3bc7ec61329fdc4c">EAction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#a3933864ae9a5d0e3960b7b5f62dee1df">GetAction</a> () const</td></tr>
 <tr class="separator:a3933864ae9a5d0e3960b7b5f62dee1df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64db5bb7c6a01f651151f6eef71b3c2c" id="r_a64db5bb7c6a01f651151f6eef71b3c2c"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html">TTtlSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#a64db5bb7c6a01f651151f6eef71b3c2c">GetTtlSettings</a> () const</td></tr>
+<tr class="memdesc:a64db5bb7c6a01f651151f6eef71b3c2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the replacement settings. Requires <a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#acadf687b09e3470e3bc7ec61329fdc4ca5d5b78699e57104f2fa03bbdf7b9197b">EAction::Set</a>.  <br /></td></tr>
 <tr class="separator:a64db5bb7c6a01f651151f6eef71b3c2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a88aa420ea0ac07b2d4531847acd3676b" id="r_a88aa420ea0ac07b2d4531847acd3676b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html">TAlterTtlSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#a88aa420ea0ac07b2d4531847acd3676b">Drop</a> ()</td></tr>
+<tr class="memdesc:a88aa420ea0ac07b2d4531847acd3676b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests removal of the current TTL configuration.  <br /></td></tr>
 <tr class="separator:a88aa420ea0ac07b2d4531847acd3676b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5209be90844fbd402963d4d46ffe2378" id="r_a5209be90844fbd402963d4d46ffe2378"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
 <tr class="memitem:a5209be90844fbd402963d4d46ffe2378"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html">TAlterTtlSettings</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#a5209be90844fbd402963d4d46ffe2378">Set</a> (Args &amp;&amp;... args)</td></tr>
+<tr class="memdesc:a5209be90844fbd402963d4d46ffe2378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests replacement with the supplied TTL configuration.  <br /></td></tr>
 <tr class="separator:a5209be90844fbd402963d4d46ffe2378"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Represents replacing or dropping the TTL configuration of an existing table. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="acadf687b09e3470e3bc7ec61329fdc4c" name="acadf687b09e3470e3bc7ec61329fdc4c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acadf687b09e3470e3bc7ec61329fdc4c">&#9670;&#160;</a></span>EAction</h2>
 
@@ -176,6 +184,8 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Requests removal of the current TTL configuration. </p>
+
 </div>
 </div>
 <a id="a3933864ae9a5d0e3960b7b5f62dee1df" name="a3933864ae9a5d0e3960b7b5f62dee1df"></a>
@@ -210,6 +220,8 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the replacement settings. Requires <a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#acadf687b09e3470e3bc7ec61329fdc4ca5d5b78699e57104f2fa03bbdf7b9197b">EAction::Set</a>. </p>
+
 </div>
 </div>
 <a id="a5209be90844fbd402963d4d46ffe2378" name="a5209be90844fbd402963d4d46ffe2378"></a>
@@ -237,6 +249,8 @@ template&lt;typename... Args&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Requests replacement with the supplied TTL configuration. </p>
 
 </div>
 </div>

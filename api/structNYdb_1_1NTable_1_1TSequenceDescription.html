@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TSequenceDescr
 </div><!--header-->
 <div class="contents">
 
+<p>Configuration and optional current state of a sequence backing a serial column.  
+ <a href="structNYdb_1_1NTable_1_1TSequenceDescription.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -110,25 +113,35 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a2c96c64b73ccd5c34ffda10688d0bea9" id="r_a2c96c64b73ccd5c34ffda10688d0bea9"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription_1_1TSetVal.html">TSetVal</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a2c96c64b73ccd5c34ffda10688d0bea9">SetVal</a></td></tr>
+<tr class="memdesc:a2c96c64b73ccd5c34ffda10688d0bea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sequence state to apply on creation or returned by DescribeTable with WithSetVal.  <br /></td></tr>
 <tr class="separator:a2c96c64b73ccd5c34ffda10688d0bea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a623702cfb990f68543ddc5a8e4e96eff" id="r_a623702cfb990f68543ddc5a8e4e96eff"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a623702cfb990f68543ddc5a8e4e96eff">Name</a></td></tr>
 <tr class="separator:a623702cfb990f68543ddc5a8e4e96eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d24f213d95aa3e41e42c01a75495617" id="r_a4d24f213d95aa3e41e42c01a75495617"><td class="memItemLeft" align="right" valign="top">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a4d24f213d95aa3e41e42c01a75495617">MinValue</a></td></tr>
+<tr class="memdesc:a4d24f213d95aa3e41e42c01a75495617"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lower bound of the sequence.  <br /></td></tr>
 <tr class="separator:a4d24f213d95aa3e41e42c01a75495617"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41cc70450bf9c05f6d881cea28ef1c0d" id="r_a41cc70450bf9c05f6d881cea28ef1c0d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a41cc70450bf9c05f6d881cea28ef1c0d">MaxValue</a></td></tr>
+<tr class="memdesc:a41cc70450bf9c05f6d881cea28ef1c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper bound of the sequence.  <br /></td></tr>
 <tr class="separator:a41cc70450bf9c05f6d881cea28ef1c0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4918ef31e7c83948eae640d4520cdfc5" id="r_a4918ef31e7c83948eae640d4520cdfc5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a4918ef31e7c83948eae640d4520cdfc5">StartValue</a></td></tr>
+<tr class="memdesc:a4918ef31e7c83948eae640d4520cdfc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial value of a newly created sequence.  <br /></td></tr>
 <tr class="separator:a4918ef31e7c83948eae640d4520cdfc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fa512ddd8dc2d3fa163dcb4c8d57bf5" id="r_a0fa512ddd8dc2d3fa163dcb4c8d57bf5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a0fa512ddd8dc2d3fa163dcb4c8d57bf5">Cache</a></td></tr>
+<tr class="memdesc:a0fa512ddd8dc2d3fa163dcb4c8d57bf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of sequence values reserved at a time.  <br /></td></tr>
 <tr class="separator:a0fa512ddd8dc2d3fa163dcb4c8d57bf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4e8ac2b60f33d7c2ca675d139cf4bdcf" id="r_a4e8ac2b60f33d7c2ca675d139cf4bdcf"><td class="memItemLeft" align="right" valign="top">std::optional&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a4e8ac2b60f33d7c2ca675d139cf4bdcf">Increment</a></td></tr>
+<tr class="memdesc:a4e8ac2b60f33d7c2ca675d139cf4bdcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Step between successive sequence values.  <br /></td></tr>
 <tr class="separator:a4e8ac2b60f33d7c2ca675d139cf4bdcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a35ae29f4f718a83ae1f939004e259052" id="r_a35ae29f4f718a83ae1f939004e259052"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a35ae29f4f718a83ae1f939004e259052">Cycle</a></td></tr>
+<tr class="memdesc:a35ae29f4f718a83ae1f939004e259052"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allows the sequence to wrap when it reaches its limit.  <br /></td></tr>
 <tr class="separator:a35ae29f4f718a83ae1f939004e259052"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05a447ee221738d95390cf3857b8ed8d" id="r_a05a447ee221738d95390cf3857b8ed8d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classNYdb_1_1TType.html">TType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html#a05a447ee221738d95390cf3857b8ed8d">DataType</a></td></tr>
+<tr class="memdesc:a05a447ee221738d95390cf3857b8ed8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">YDB type of the sequence values.  <br /></td></tr>
 <tr class="separator:a05a447ee221738d95390cf3857b8ed8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Data Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configuration and optional current state of a sequence backing a serial column. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a0fa512ddd8dc2d3fa163dcb4c8d57bf5" name="a0fa512ddd8dc2d3fa163dcb4c8d57bf5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0fa512ddd8dc2d3fa163dcb4c8d57bf5">&#9670;&#160;</a></span>Cache</h2>
 
@@ -140,6 +153,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Number of sequence values reserved at a time. </p>
 
 </div>
 </div>
@@ -155,6 +170,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Allows the sequence to wrap when it reaches its limit. </p>
+
 </div>
 </div>
 <a id="a05a447ee221738d95390cf3857b8ed8d" name="a05a447ee221738d95390cf3857b8ed8d"></a>
@@ -168,6 +185,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>YDB type of the sequence values. </p>
 
 </div>
 </div>
@@ -183,6 +202,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Step between successive sequence values. </p>
+
 </div>
 </div>
 <a id="a41cc70450bf9c05f6d881cea28ef1c0d" name="a41cc70450bf9c05f6d881cea28ef1c0d"></a>
@@ -197,6 +218,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Upper bound of the sequence. </p>
+
 </div>
 </div>
 <a id="a4d24f213d95aa3e41e42c01a75495617" name="a4d24f213d95aa3e41e42c01a75495617"></a>
@@ -210,6 +233,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Lower bound of the sequence. </p>
 
 </div>
 </div>
@@ -239,6 +264,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sequence state to apply on creation or returned by DescribeTable with WithSetVal. </p>
+
 </div>
 </div>
 <a id="a4918ef31e7c83948eae640d4520cdfc5" name="a4918ef31e7c83948eae640d4520cdfc5"></a>
@@ -252,6 +279,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initial value of a newly created sequence. </p>
 
 </div>
 </div>

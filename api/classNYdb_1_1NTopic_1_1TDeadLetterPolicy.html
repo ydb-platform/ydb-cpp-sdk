@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TDeadLetterPoli
 </div><!--header-->
 <div class="contents">
 
+<p>Dead-letter configuration reported for a shared consumer.  
+ <a href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,15 +109,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a081b280de0ba9e63441053713c32e249" id="r_a081b280de0ba9e63441053713c32e249"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#a081b280de0ba9e63441053713c32e249">TDeadLetterPolicy</a> (const Ydb::Topic::DeadLetterPolicy &amp;)</td></tr>
 <tr class="separator:a081b280de0ba9e63441053713c32e249"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c1770ce830e4bf9435ef4c6a66e179b" id="r_a7c1770ce830e4bf9435ef4c6a66e179b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#a7c1770ce830e4bf9435ef4c6a66e179b">GetEnabled</a> () const</td></tr>
+<tr class="memdesc:a7c1770ce830e4bf9435ef4c6a66e179b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the policy is enabled.  <br /></td></tr>
 <tr class="separator:a7c1770ce830e4bf9435ef4c6a66e179b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a068aa12574801b635c91c530011619f6" id="r_a068aa12574801b635c91c530011619f6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicyCondition.html">TDeadLetterPolicyCondition</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#a068aa12574801b635c91c530011619f6">GetCondition</a> () const</td></tr>
 <tr class="separator:a068aa12574801b635c91c530011619f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e1ba0c998a0952c8579c7ca20ea36c4" id="r_a3e1ba0c998a0952c8579c7ca20ea36c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29">EDeadLetterAction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#a3e1ba0c998a0952c8579c7ca20ea36c4">GetAction</a> () const</td></tr>
+<tr class="memdesc:a3e1ba0c998a0952c8579c7ca20ea36c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the configured delete or move action.  <br /></td></tr>
 <tr class="separator:a3e1ba0c998a0952c8579c7ca20ea36c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57591040fb1e25b40a2efc240e05c8cd" id="r_a57591040fb1e25b40a2efc240e05c8cd"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#a57591040fb1e25b40a2efc240e05c8cd">GetDeadLetterQueue</a> () const</td></tr>
+<tr class="memdesc:a57591040fb1e25b40a2efc240e05c8cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the destination queue for the move action.  <br /></td></tr>
 <tr class="separator:a57591040fb1e25b40a2efc240e05c8cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Dead-letter configuration reported for a shared consumer. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a081b280de0ba9e63441053713c32e249" name="a081b280de0ba9e63441053713c32e249"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a081b280de0ba9e63441053713c32e249">&#9670;&#160;</a></span>TDeadLetterPolicy()</h2>
 
@@ -148,6 +156,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the configured delete or move action. </p>
 
 </div>
 </div>
@@ -183,6 +193,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the destination queue for the move action. </p>
+
 </div>
 </div>
 <a id="a7c1770ce830e4bf9435ef4c6a66e179b" name="a7c1770ce830e4bf9435ef4c6a66e179b"></a>
@@ -199,6 +211,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns whether the policy is enabled. </p>
 
 </div>
 </div>

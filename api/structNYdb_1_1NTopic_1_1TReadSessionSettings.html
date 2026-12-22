@@ -135,13 +135,13 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a39750d41ead1c8e16d971442125999a5" id="r_a39750d41ead1c8e16d971442125999a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a39750d41ead1c8e16d971442125999a5">ConsumerName</a> (const std::string &amp;name)</td></tr>
-<tr class="memdesc:a39750d41ead1c8e16d971442125999a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consumer.  <br /></td></tr>
+<tr class="memdesc:a39750d41ead1c8e16d971442125999a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the consumer whose offsets this session reads and commits.  <br /></td></tr>
 <tr class="separator:a39750d41ead1c8e16d971442125999a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a555a453e691a791a5eb83597faf64656" id="r_a555a453e691a791a5eb83597faf64656"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a555a453e691a791a5eb83597faf64656">WithoutConsumer</a> ()</td></tr>
-<tr class="memdesc:a555a453e691a791a5eb83597faf64656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read without consumer.  <br /></td></tr>
+<tr class="memdesc:a555a453e691a791a5eb83597faf64656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads without a consumer or committed consumer offsets.  <br /></td></tr>
 <tr class="separator:a555a453e691a791a5eb83597faf64656"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc9b79ddfd626c7d0ee9ce6e091715d2" id="r_acc9b79ddfd626c7d0ee9ce6e091715d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#acc9b79ddfd626c7d0ee9ce6e091715d2">AppendTopics</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TTopicReadSettings.html">TTopicReadSettings</a> &amp;value)</td></tr>
-<tr class="memdesc:acc9b79ddfd626c7d0ee9ce6e091715d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topics.  <br /></td></tr>
+<tr class="memdesc:acc9b79ddfd626c7d0ee9ce6e091715d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a topic and its optional partition and timestamp filters.  <br /></td></tr>
 <tr class="separator:acc9b79ddfd626c7d0ee9ce6e091715d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ec87a9804e194f1a103a6700dfee732" id="r_a4ec87a9804e194f1a103a6700dfee732"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a4ec87a9804e194f1a103a6700dfee732">MaxMemoryUsageBytes</a> (const size_t &amp;value)</td></tr>
 <tr class="memdesc:a4ec87a9804e194f1a103a6700dfee732"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum memory usage for read session.  <br /></td></tr>
@@ -168,18 +168,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aadf111d24038159529259acaf490f094"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counters.  <br /></td></tr>
 <tr class="separator:aadf111d24038159529259acaf490f094"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a014a5bdf867891c287b6119a4f29518e" id="r_a014a5bdf867891c287b6119a4f29518e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a014a5bdf867891c287b6119a4f29518e">ConnectTimeout</a> (const TDuration &amp;value)</td></tr>
+<tr class="memdesc:a014a5bdf867891c287b6119a4f29518e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserved setting.  <br /></td></tr>
 <tr class="separator:a014a5bdf867891c287b6119a4f29518e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a794ed06155cc203b0901532b0b974192" id="r_a794ed06155cc203b0901532b0b974192"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a794ed06155cc203b0901532b0b974192">AutoPartitioningSupport</a> (const bool &amp;value)</td></tr>
-<tr class="memdesc:a794ed06155cc203b0901532b0b974192"><td class="mdescLeft">&#160;</td><td class="mdescRight">AutoPartitioningSupport.  <br /></td></tr>
+<tr class="memdesc:a794ed06155cc203b0901532b0b974192"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells the server that the reader supports topics that split or merge partitions automatically.  <br /></td></tr>
 <tr class="separator:a794ed06155cc203b0901532b0b974192"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19b1ceb80a558e3b928e9ce0fa8a8709" id="r_a19b1ceb80a558e3b928e9ce0fa8a8709"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a19b1ceb80a558e3b928e9ce0fa8a8709">DirectRead</a> (const bool &amp;value)</td></tr>
 <tr class="memdesc:a19b1ceb80a558e3b928e9ce0fa8a8709"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct read from partition nodes. Experimental setting — not recommended for use.  <br /></td></tr>
 <tr class="separator:a19b1ceb80a558e3b928e9ce0fa8a8709"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1161e5f6ee9bbb9f08f44b324f9dbf38" id="r_a1161e5f6ee9bbb9f08f44b324f9dbf38"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a1161e5f6ee9bbb9f08f44b324f9dbf38">Log</a> (const std::optional&lt; TLog &gt; &amp;value)</td></tr>
-<tr class="memdesc:a1161e5f6ee9bbb9f08f44b324f9dbf38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log.  <br /></td></tr>
+<tr class="memdesc:a1161e5f6ee9bbb9f08f44b324f9dbf38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supplies a session-specific logger.  <br /></td></tr>
 <tr class="separator:a1161e5f6ee9bbb9f08f44b324f9dbf38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aac511c75c1b738b3b07deeb24ee665e7" id="r_aac511c75c1b738b3b07deeb24ee665e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#aac511c75c1b738b3b07deeb24ee665e7">PartitionMaxInFlightBytes</a> (const std::optional&lt; std::uint64_t &gt; &amp;value)</td></tr>
-<tr class="memdesc:aac511c75c1b738b3b07deeb24ee665e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">InFlightMemoryController.  <br /></td></tr>
+<tr class="memdesc:aac511c75c1b738b3b07deeb24ee665e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a limit on bytes in flight per partition.  <br /></td></tr>
 <tr class="separator:aac511c75c1b738b3b07deeb24ee665e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a751be439a4c3b4a0eec035508bd6b8" id="r_a6a751be439a4c3b4a0eec035508bd6b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a8305fe478b63b81732140b82deb65647">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#a6a751be439a4c3b4a0eec035508bd6b8">ReaderName</a> (const std::string &amp;value)</td></tr>
 <tr class="memdesc:a6a751be439a4c3b4a0eec035508bd6b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reader name for the <code>reader.name</code> metric label.  <br /></td></tr>
@@ -286,7 +287,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Topics. </p>
+<p>Appends a topic and its optional partition and timestamp filters. </p>
 
 </div>
 </div>
@@ -306,7 +307,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>AutoPartitioningSupport. </p>
+<p>Tells the server that the reader supports topics that split or merge partitions automatically. </p>
 
 </div>
 </div>
@@ -325,6 +326,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Reserved setting. </p>
+<p>The SDK currently uses a fixed 30-second connection timeout. </p>
 
 </div>
 </div>
@@ -352,7 +356,7 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Consumer. </p>
+<p>Sets the consumer whose offsets this session reads and commits. </p>
 
 </div>
 </div>
@@ -475,7 +479,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Log. </p>
+<p>Supplies a session-specific logger. </p>
 
 </div>
 </div>
@@ -535,7 +539,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>InFlightMemoryController. </p>
+<p>Requests a limit on bytes in flight per partition. </p>
 
 </div>
 </div>
@@ -624,7 +628,7 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Read without consumer. </p>
+<p>Reads without a consumer or committed consumer offsets. </p>
 
 </div>
 </div>

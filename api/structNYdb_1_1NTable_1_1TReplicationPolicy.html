@@ -111,12 +111,16 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a70f40e1e0c879701b2c6c550b90da80e" id="r_a70f40e1e0c879701b2c6c550b90da80e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a180a1fd1078c341e177bc08e6c342abd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a70f40e1e0c879701b2c6c550b90da80e">PresetName</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:a70f40e1e0c879701b2c6c550b90da80e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a named replication policy preset.  <br /></td></tr>
 <tr class="separator:a70f40e1e0c879701b2c6c550b90da80e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80d93ab29b8758d672043fb996807154" id="r_a80d93ab29b8758d672043fb996807154"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a180a1fd1078c341e177bc08e6c342abd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a80d93ab29b8758d672043fb996807154">ReplicasCount</a> (const std::optional&lt; uint32_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a80d93ab29b8758d672043fb996807154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the number of read-only replicas.  <br /></td></tr>
 <tr class="separator:a80d93ab29b8758d672043fb996807154"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa66b470586feea7b601c221ef9c397a7" id="r_aa66b470586feea7b601c221ef9c397a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a180a1fd1078c341e177bc08e6c342abd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#aa66b470586feea7b601c221ef9c397a7">CreatePerAvailabilityZone</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:aa66b470586feea7b601c221ef9c397a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the requested number of replicas in each availability zone.  <br /></td></tr>
 <tr class="separator:aa66b470586feea7b601c221ef9c397a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a10e44cde34767610a0685b809c5417bf" id="r_a10e44cde34767610a0685b809c5417bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a180a1fd1078c341e177bc08e6c342abd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html#a10e44cde34767610a0685b809c5417bf">AllowPromotion</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a10e44cde34767610a0685b809c5417bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allows a read-only replica to be promoted to leader.  <br /></td></tr>
 <tr class="separator:a10e44cde34767610a0685b809c5417bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -162,6 +166,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Allows a read-only replica to be promoted to leader. </p>
+
 </div>
 </div>
 <a id="aa66b470586feea7b601c221ef9c397a7" name="aa66b470586feea7b601c221ef9c397a7"></a>
@@ -179,6 +185,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Creates the requested number of replicas in each availability zone. </p>
 
 </div>
 </div>
@@ -198,6 +206,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects a named replication policy preset. </p>
+
 </div>
 </div>
 <a id="a80d93ab29b8758d672043fb996807154" name="a80d93ab29b8758d672043fb996807154"></a>
@@ -215,6 +225,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the number of read-only replicas. </p>
+<p>Zero uses the preset's count. </p>
 
 </div>
 </div>

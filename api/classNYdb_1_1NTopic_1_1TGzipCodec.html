@@ -105,7 +105,7 @@ Inheritance diagram for NYdb::NTopic::TGzipCodec:</div>
  <div class="center">
   <img src="classNYdb_1_1NTopic_1_1TGzipCodec.png" usemap="#NYdb::NTopic::TGzipCodec_map" alt=""/>
   <map id="NYdb::NTopic::TGzipCodec_map" name="NYdb::NTopic::TGzipCodec_map">
-<area href="classNYdb_1_1NTopic_1_1ICodec.html" alt="NYdb::NTopic::ICodec" shape="rect" coords="0,0,165,24"/>
+<area href="classNYdb_1_1NTopic_1_1ICodec.html" title="Interface for encoding and decoding topic message payloads." alt="NYdb::NTopic::ICodec" shape="rect" coords="0,0,165,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -115,8 +115,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a8ae1975900fd6224b05108afa2409032 inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec" id="r_a8ae1975900fd6224b05108afa2409032"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a8ae1975900fd6224b05108afa2409032">~ICodec</a> ()=default</td></tr>
 <tr class="separator:a8ae1975900fd6224b05108afa2409032 inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a520229d2ae9467febc581dbd10d68a7f inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec" id="r_a520229d2ae9467febc581dbd10d68a7f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a520229d2ae9467febc581dbd10d68a7f">DecompressData</a> (const std::string &amp;data) const</td></tr>
+<tr class="memdesc:a520229d2ae9467febc581dbd10d68a7f inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes a payload into one or more messages with optional per-record metadata.  <br /></td></tr>
 <tr class="separator:a520229d2ae9467febc581dbd10d68a7f inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6bf01b4236d5d717fef5ec69e204a081 inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec" id="r_a6bf01b4236d5d717fef5ec69e204a081"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a6bf01b4236d5d717fef5ec69e204a081">CompressWriteBlock</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html">TWriteBlockCompression</a> &amp;ctx) const</td></tr>
+<tr class="memdesc:a6bf01b4236d5d717fef5ec69e204a081 inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes a write block and updates its wire codec ID and compression state.  <br /></td></tr>
 <tr class="separator:a6bf01b4236d5d717fef5ec69e204a081 inherit pub_methods_classNYdb_1_1NTopic_1_1ICodec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following file:<ul>

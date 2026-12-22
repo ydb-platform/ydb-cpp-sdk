@@ -115,12 +115,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8245a931a6ced860ceb488cdcdac11d0" id="r_a8245a931a6ced860ceb488cdcdac11d0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#a8245a931a6ced860ceb488cdcdac11d0">TDeadLetterPolicySettings</a> (const Ydb::Topic::DeadLetterPolicy &amp;)</td></tr>
 <tr class="separator:a8245a931a6ced860ceb488cdcdac11d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af73cdd098c1ac5d96876d1f1ff3ddb91" id="r_af73cdd098c1ac5d96876d1f1ff3ddb91"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#aa7d1af0e7941beda95deb5ee35c74c5e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#af73cdd098c1ac5d96876d1f1ff3ddb91">Enabled</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:af73cdd098c1ac5d96876d1f1ff3ddb91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the dead-letter policy.  <br /></td></tr>
 <tr class="separator:af73cdd098c1ac5d96876d1f1ff3ddb91"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa4af62583f62499e2b30b0b05c481c05" id="r_aa4af62583f62499e2b30b0b05c481c05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#aa7d1af0e7941beda95deb5ee35c74c5e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#aa4af62583f62499e2b30b0b05c481c05">Condition</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyConditionSettings.html">TDeadLetterPolicyConditionSettings</a> &amp;value)</td></tr>
+<tr class="memdesc:aa4af62583f62499e2b30b0b05c481c05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the condition that triggers the dead-letter action.  <br /></td></tr>
 <tr class="separator:aa4af62583f62499e2b30b0b05c481c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0f3fd42b8ed15ebcc0d2fb601ff91d42" id="r_a0f3fd42b8ed15ebcc0d2fb601ff91d42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#aa7d1af0e7941beda95deb5ee35c74c5e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#a0f3fd42b8ed15ebcc0d2fb601ff91d42">Action</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29">EDeadLetterAction</a> &amp;value)</td></tr>
+<tr class="memdesc:a0f3fd42b8ed15ebcc0d2fb601ff91d42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects whether to delete or move messages that meet the condition.  <br /></td></tr>
 <tr class="separator:a0f3fd42b8ed15ebcc0d2fb601ff91d42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11c31d456c5a332098af2a461bc0f1e9" id="r_a11c31d456c5a332098af2a461bc0f1e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#aa7d1af0e7941beda95deb5ee35c74c5e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html#a11c31d456c5a332098af2a461bc0f1e9">DeadLetterQueue</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:a11c31d456c5a332098af2a461bc0f1e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the destination queue for the move action.  <br /></td></tr>
 <tr class="separator:a11c31d456c5a332098af2a461bc0f1e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -210,6 +214,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects whether to delete or move messages that meet the condition. </p>
+
 </div>
 </div>
 <a id="aa4af62583f62499e2b30b0b05c481c05" name="aa4af62583f62499e2b30b0b05c481c05"></a>
@@ -227,6 +233,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the condition that triggers the dead-letter action. </p>
 
 </div>
 </div>
@@ -246,6 +254,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the destination queue for the move action. </p>
+
 </div>
 </div>
 <a id="af73cdd098c1ac5d96876d1f1ff3ddb91" name="af73cdd098c1ac5d96876d1f1ff3ddb91"></a>
@@ -263,6 +273,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Enables or disables the dead-letter policy. </p>
 
 </div>
 </div>

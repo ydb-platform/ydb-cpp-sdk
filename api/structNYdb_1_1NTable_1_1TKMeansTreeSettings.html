@@ -102,6 +102,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TKMeansTreeSet
 </div><!--header-->
 <div class="contents">
 
+<p>Vector settings and clustering parameters for a K-means tree index.  
+ <a href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -152,17 +155,23 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ae24b4c2c7f72a4a64c1a0ca7b776119a" id="r_ae24b4c2c7f72a4a64c1a0ca7b776119a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html">TVectorIndexSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#ae24b4c2c7f72a4a64c1a0ca7b776119a">Settings</a></td></tr>
 <tr class="separator:ae24b4c2c7f72a4a64c1a0ca7b776119a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0c6262add735d91ca1a89f4f68d5edc3" id="r_a0c6262add735d91ca1a89f4f68d5edc3"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#a0c6262add735d91ca1a89f4f68d5edc3">Clusters</a> = 0</td></tr>
+<tr class="memdesc:a0c6262add735d91ca1a89f4f68d5edc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of clusters at each branching step.  <br /></td></tr>
 <tr class="separator:a0c6262add735d91ca1a89f4f68d5edc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ad5b152a31c637c12742de70802ec52" id="r_a4ad5b152a31c637c12742de70802ec52"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#a4ad5b152a31c637c12742de70802ec52">Levels</a> = 0</td></tr>
+<tr class="memdesc:a4ad5b152a31c637c12742de70802ec52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of levels in the clustering tree.  <br /></td></tr>
 <tr class="separator:a4ad5b152a31c637c12742de70802ec52"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5f3df3f09f7473737d5e33f8ca3322f" id="r_aa5f3df3f09f7473737d5e33f8ca3322f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#aa5f3df3f09f7473737d5e33f8ca3322f">OverlapClusters</a> = 0</td></tr>
+<tr class="memdesc:aa5f3df3f09f7473737d5e33f8ca3322f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets how many nearest leaf clusters can contain a vector.  <br /></td></tr>
 <tr class="separator:aa5f3df3f09f7473737d5e33f8ca3322f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3bbec08dc78256631af29fa059b84c08" id="r_a3bbec08dc78256631af29fa059b84c08"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#a3bbec08dc78256631af29fa059b84c08">OverlapRatio</a> = 0</td></tr>
+<tr class="memdesc:a3bbec08dc78256631af29fa059b84c08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the distance ratio threshold for adding a vector to additional clusters. Zero disables the threshold.  <br /></td></tr>
 <tr class="separator:a3bbec08dc78256631af29fa059b84c08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac411cad3588380e21d25c5bad0dc90d5" id="r_ac411cad3588380e21d25c5bad0dc90d5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#ac411cad3588380e21d25c5bad0dc90d5">AutoUpdate</a> = std::nullopt</td></tr>
 <tr class="separator:ac411cad3588380e21d25c5bad0dc90d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Vector settings and clustering parameters for a K-means tree index. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="ae90c9f208789f0c6cfb59d20795d119c" name="ae90c9f208789f0c6cfb59d20795d119c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae90c9f208789f0c6cfb59d20795d119c">&#9670;&#160;</a></span>EMetric</h2>
 
@@ -318,6 +327,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Number of clusters at each branching step. </p>
+
 </div>
 </div>
 <a id="a4ad5b152a31c637c12742de70802ec52" name="a4ad5b152a31c637c12742de70802ec52"></a>
@@ -331,6 +342,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Number of levels in the clustering tree. </p>
 
 </div>
 </div>
@@ -346,6 +359,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets how many nearest leaf clusters can contain a vector. </p>
+
 </div>
 </div>
 <a id="a3bbec08dc78256631af29fa059b84c08" name="a3bbec08dc78256631af29fa059b84c08"></a>
@@ -359,6 +374,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the distance ratio threshold for adding a vector to additional clusters. Zero disables the threshold. </p>
 
 </div>
 </div>

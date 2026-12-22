@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TTablePartition
 </div><!--header-->
 <div class="contents">
 
+<p>Configures automatic partitioning within a table creation builder.  
+ <a href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,19 +109,27 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a25d897d4440c57915b2ca57e9d30212c" id="r_a25d897d4440c57915b2ca57e9d30212c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#a25d897d4440c57915b2ca57e9d30212c">TTablePartitioningSettingsBuilder</a> (<a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;parent)</td></tr>
 <tr class="separator:a25d897d4440c57915b2ca57e9d30212c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa10cde2514b989e3eea5439c5bb63ae7" id="r_aa10cde2514b989e3eea5439c5bb63ae7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#aa10cde2514b989e3eea5439c5bb63ae7">SetPartitioningBySize</a> (bool enabled)</td></tr>
+<tr class="memdesc:aa10cde2514b989e3eea5439c5bb63ae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls automatic partitioning based on partition size.    <br /></td></tr>
 <tr class="separator:aa10cde2514b989e3eea5439c5bb63ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38328b3df68a4b9441f3cef118eda158" id="r_a38328b3df68a4b9441f3cef118eda158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#a38328b3df68a4b9441f3cef118eda158">SetPartitioningByLoad</a> (bool enabled)</td></tr>
+<tr class="memdesc:a38328b3df68a4b9441f3cef118eda158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls automatic partitioning based on load.    <br /></td></tr>
 <tr class="separator:a38328b3df68a4b9441f3cef118eda158"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a00f47a5b537fc9e9019ef63a90a661e6" id="r_a00f47a5b537fc9e9019ef63a90a661e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#a00f47a5b537fc9e9019ef63a90a661e6">SetPartitionSizeMb</a> (uint64_t sizeMb)</td></tr>
+<tr class="memdesc:a00f47a5b537fc9e9019ef63a90a661e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the target partition size in MB.    <br /></td></tr>
 <tr class="separator:a00f47a5b537fc9e9019ef63a90a661e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab1a929fb6591c5d581f41e2c943ab164" id="r_ab1a929fb6591c5d581f41e2c943ab164"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#ab1a929fb6591c5d581f41e2c943ab164">SetMinPartitionsCount</a> (uint64_t count)</td></tr>
+<tr class="memdesc:ab1a929fb6591c5d581f41e2c943ab164"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the minimum partition count for automatic partitioning.    <br /></td></tr>
 <tr class="separator:ab1a929fb6591c5d581f41e2c943ab164"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8353ff36be58a411795788606d88752" id="r_ab8353ff36be58a411795788606d88752"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">TTablePartitioningSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#ab8353ff36be58a411795788606d88752">SetMaxPartitionsCount</a> (uint64_t count)</td></tr>
+<tr class="memdesc:ab8353ff36be58a411795788606d88752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum partition count for automatic partitioning.    <br /></td></tr>
 <tr class="separator:ab8353ff36be58a411795788606d88752"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc351a52b827ca1e56d61a19745c0ed9" id="r_afc351a52b827ca1e56d61a19745c0ed9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#afc351a52b827ca1e56d61a19745c0ed9">EndPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:afc351a52b827ca1e56d61a19745c0ed9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies these settings to the table and returns the parent builder.  <br /></td></tr>
 <tr class="separator:afc351a52b827ca1e56d61a19745c0ed9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures automatic partitioning within a table creation builder. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a25d897d4440c57915b2ca57e9d30212c" name="a25d897d4440c57915b2ca57e9d30212c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a25d897d4440c57915b2ca57e9d30212c">&#9670;&#160;</a></span>TTablePartitioningSettingsBuilder()</h2>
 
@@ -169,6 +180,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Applies these settings to the table and returns the parent builder. </p>
+
 </div>
 </div>
 <a id="ab8353ff36be58a411795788606d88752" name="ab8353ff36be58a411795788606d88752"></a>
@@ -194,6 +207,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Sets the maximum partition count for automatic partitioning.   </p>
 
 </div>
 </div>
@@ -221,6 +236,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the minimum partition count for automatic partitioning.   </p>
+
 </div>
 </div>
 <a id="a38328b3df68a4b9441f3cef118eda158" name="a38328b3df68a4b9441f3cef118eda158"></a>
@@ -246,6 +263,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Controls automatic partitioning based on load.   </p>
 
 </div>
 </div>
@@ -273,6 +292,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Controls automatic partitioning based on partition size.   </p>
+
 </div>
 </div>
 <a id="a00f47a5b537fc9e9019ef63a90a661e6" name="a00f47a5b537fc9e9019ef63a90a661e6"></a>
@@ -298,6 +319,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Sets the target partition size in MB.   </p>
 
 </div>
 </div>

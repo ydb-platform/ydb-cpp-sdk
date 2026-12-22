@@ -120,16 +120,21 @@ $(document).ready(function(){initNavTree('table_8h.html',''); initResizable(); }
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">NYdb::NTable::TKeyBound</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A primary-key range endpoint with inclusive or exclusive comparison.  <a href="classNYdb_1_1NTable_1_1TKeyBound.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyRange.html">NYdb::NTable::TKeyRange</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A primary-key range. An unset endpoint leaves that side unbounded.  <a href="classNYdb_1_1NTable_1_1TKeyRange.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html">NYdb::NTable::TSequenceDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration and optional current state of a sequence backing a serial column.  <a href="structNYdb_1_1NTable_1_1TSequenceDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription_1_1TSetVal.html">NYdb::NTable::TSequenceDescription::TSetVal</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTableColumn.html">NYdb::NTable::TTableColumn</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Definition of a table column, including its type and optional storage settings.  <a href="structNYdb_1_1NTable_1_1TTableColumn.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableColumn.html">NYdb::NTable::TAlterTableColumn</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes to an existing column identified by name.  <a href="structNYdb_1_1NTable_1_1TAlterTableColumn.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettings.html">NYdb::NTable::TPartitioningSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents table partitioning settings.  <a href="classNYdb_1_1NTable_1_1TPartitioningSettings.html#details">More...</a><br /></td></tr>
@@ -143,71 +148,96 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The parameters for the detailed metrics for the given table.  <a href="classNYdb_1_1NTable_1_1TMetricsSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">NYdb::NTable::TGlobalIndexSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partitioning, replica, and metrics options for a global index implementation table.  <a href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html">NYdb::NTable::TVectorIndexSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector encoding and distance settings, with graph construction parameters for HNSW.  <a href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">NYdb::NTable::TKMeansTreeSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector settings and clustering parameters for a K-means tree index.  <a href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1THnswIndexSettings.html">NYdb::NTable::THnswIndexSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector parameters, covered columns, and implementation tables for an HNSW index.  <a href="structNYdb_1_1NTable_1_1THnswIndexSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">NYdb::NTable::TFulltextIndexSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text analysis configuration for columns of a full-text index.  <a href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html">NYdb::NTable::TFulltextIndexSettings::TAnalyzers</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tokenizer and optional filters applied to the tokens of an indexed column.  <a href="structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TColumnAnalyzers.html">NYdb::NTable::TFulltextIndexSettings::TColumnAnalyzers</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Associates analyzer settings with one indexed column.  <a href="structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TColumnAnalyzers.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TLocalBloomFilterSettings.html">NYdb::NTable::TLocalBloomFilterSettings</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents index description.  <a href="structNYdb_1_1NTable_1_1TLocalBloomFilterSettings.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures a local Bloom filter index.  <a href="structNYdb_1_1NTable_1_1TLocalBloomFilterSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TLocalBloomNgramFilterSettings.html">NYdb::NTable::TLocalBloomNgramFilterSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures a local Bloom filter over text n-grams.  <a href="structNYdb_1_1NTable_1_1TLocalBloomNgramFilterSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">NYdb::NTable::TIndexDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines an index for creation or describes an existing index returned by DescribeTable.  <a href="classNYdb_1_1NTable_1_1TIndexDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TRenameIndex.html">NYdb::NTable::TRenameIndex</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames an index as part of an AlterTable request.  <a href="structNYdb_1_1NTable_1_1TRenameIndex.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TBuildIndexOperation.html">NYdb::NTable::TBuildIndexOperation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks the progress and outcome of a background index build.  <a href="classNYdb_1_1NTable_1_1TBuildIndexOperation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBuildIndexOperation_1_1TMetadata.html">NYdb::NTable::TBuildIndexOperation::TMetadata</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TCompact.html">NYdb::NTable::TCompact</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specifies the table data to compact in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TCompact.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TCompactionOperation.html">NYdb::NTable::TCompactionOperation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks a background table compaction.  <a href="classNYdb_1_1NTable_1_1TCompactionOperation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCompactionOperation_1_1TMetadata.html">NYdb::NTable::TCompactionOperation::TMetadata</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAnalyzeOperation.html">NYdb::NTable::TAnalyzeOperation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks collection of table statistics.  <a href="classNYdb_1_1NTable_1_1TAnalyzeOperation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TAnalyzeOperation_1_1TMetadata.html">NYdb::NTable::TAnalyzeOperation::TMetadata</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TSetNotNullOperation.html">NYdb::NTable::TSetNotNullOperation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks validation and application of a NOT NULL constraint.  <a href="classNYdb_1_1NTable_1_1TSetNotNullOperation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSetNotNullOperation_1_1TMetadata.html">NYdb::NTable::TSetNotNullOperation::TMetadata</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TChangefeedCompressionNone.html">NYdb::NTable::TChangefeedCompressionNone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores change records without compression.  <a href="structNYdb_1_1NTable_1_1TChangefeedCompressionNone.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TChangefeedCompressionZstd.html">NYdb::NTable::TChangefeedCompressionZstd</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compresses change records with Zstandard. An unset level uses the server default.  <a href="structNYdb_1_1NTable_1_1TChangefeedCompressionZstd.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription.html">NYdb::NTable::TChangefeedDescription</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents changefeed description.  <a href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents changefeed description Configures change data capture and describes the state of an existing changefeed.  <a href="classNYdb_1_1NTable_1_1TChangefeedDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TChangefeedDescription_1_1TInitialScanProgress.html">NYdb::NTable::TChangefeedDescription::TInitialScanProgress</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of partition completion for the changefeed initial scan.  <a href="classNYdb_1_1NTable_1_1TChangefeedDescription_1_1TInitialScanProgress.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitionStats.html">NYdb::NTable::TPartitionStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated row count, storage size, and leader location for a table partition.  <a href="structNYdb_1_1NTable_1_1TPartitionStats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDateTypeColumnModeSettings.html">NYdb::NTable::TDateTypeColumnModeSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes row expiration from a date or timestamp column and an expiration interval.  <a href="classNYdb_1_1NTable_1_1TDateTypeColumnModeSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TValueSinceUnixEpochModeSettings.html">NYdb::NTable::TValueSinceUnixEpochModeSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes row expiration from a numeric Unix timestamp column with an explicit unit.  <a href="classNYdb_1_1NTable_1_1TValueSinceUnixEpochModeSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlDeleteAction.html">NYdb::NTable::TTtlDeleteAction</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes rows that reach the expiration threshold of a TTL tier.  <a href="classNYdb_1_1NTable_1_1TTtlDeleteAction.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlEvictToExternalStorageAction.html">NYdb::NTable::TTtlEvictToExternalStorageAction</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves rows that reach a TTL threshold to external storage.  <a href="classNYdb_1_1NTable_1_1TTtlEvictToExternalStorageAction.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlTierSettings.html">NYdb::NTable::TTtlTierSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pairs a TTL expiration expression with the action to apply when a row expires.  <a href="classNYdb_1_1NTable_1_1TTtlTierSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTtlSettings.html">NYdb::NTable::TTtlSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents ttl settings.  <a href="classNYdb_1_1NTable_1_1TTtlSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html">NYdb::NTable::TAlterTtlSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents replacing or dropping the TTL configuration of an existing table.  <a href="classNYdb_1_1NTable_1_1TAlterTtlSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterMetricsSettings.html">NYdb::NTable::TAlterMetricsSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The holder for the detailed metrics configuration for the ALTER TABLE request.  <a href="classNYdb_1_1NTable_1_1TAlterMetricsSettings.html#details">More...</a><br /></td></tr>
@@ -225,36 +255,52 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents table description.  <a href="classNYdb_1_1NTable_1_1TTableDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">NYdb::NTable::TStorageSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds storage settings for table creation or alteration.  <a href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPartitioningSettingsBuilder.html">NYdb::NTable::TPartitioningSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds automatic partitioning settings.  <a href="classNYdb_1_1NTable_1_1TPartitioningSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TColumnFamilyBuilder.html">NYdb::NTable::TColumnFamilyBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the storage and compression settings of a named column family.  <a href="classNYdb_1_1NTable_1_1TColumnFamilyBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableStorageSettingsBuilder.html">NYdb::NTable::TTableStorageSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures storage settings within a table creation builder.  <a href="classNYdb_1_1NTable_1_1TTableStorageSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableColumnFamilyBuilder.html">NYdb::NTable::TTableColumnFamilyBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures one column family within a table creation builder.  <a href="classNYdb_1_1NTable_1_1TTableColumnFamilyBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html">NYdb::NTable::TTablePartitioningSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures automatic partitioning within a table creation builder.  <a href="classNYdb_1_1NTable_1_1TTablePartitioningSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">NYdb::NTable::TTableBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the schema and settings passed to <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#af4f87b36bf531e61313777b6b16c9a3e" title="Creates a table at path using the supplied schema and settings.">TSession::CreateTable()</a>.  <a href="classNYdb_1_1NTable_1_1TTableBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TCopyItem.html">NYdb::NTable::TCopyItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source and destination for an entry in <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#aaf1f385c78f9badaf5a25c1acdcfe93d" title="Creates consistent copies of the tables identified by the source and destination pairs.">TSession::CopyTables()</a>.  <a href="classNYdb_1_1NTable_1_1TCopyItem.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TRenameItem.html">NYdb::NTable::TRenameItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source and destination for an entry in <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a2bca7dfd60b12ba575d146e9ce859968" title="Moves or renames the supplied tables in a single operation.">TSession::RenameTables()</a>.  <a href="classNYdb_1_1NTable_1_1TRenameItem.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCreateSessionSettings.html">NYdb::NTable::TCreateSessionSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for creating or acquiring a Table Service session.  <a href="structNYdb_1_1NTable_1_1TCreateSessionSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html">NYdb::NTable::TSessionPoolSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls session acquisition and idle session maintenance.  <a href="structNYdb_1_1NTable_1_1TSessionPoolSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html">NYdb::NTable::TClientSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for a Table Service client and its session pool.  <a href="structNYdb_1_1NTable_1_1TClientSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">NYdb::NTable::TBulkUpsertSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for writing a batch of rows with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a95a844739eb5d941f5f10334ce635d54" title="Upserts a batch without an explicit session or transaction.">TTableClient::BulkUpsert()</a>.  <a href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadRowsSettings.html">NYdb::NTable::TReadRowsSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for reading rows by primary key with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ad655c116d31704c06c2b17188c35208f" title="Reads rows from a row-oriented table by primary key without a transaction.">TTableClient::ReadRows()</a>.  <a href="structNYdb_1_1NTable_1_1TReadRowsSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html">NYdb::NTable::TStreamExecScanQuerySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for streaming a legacy scan query.  <a href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html">NYdb::NTable::TTableClient</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manages Table Service sessions and performs table operations such as bulk upserts and key reads.  <a href="classNYdb_1_1NTable_1_1TTableClient.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTxOnlineSettings.html">NYdb::NTable::TTxOnlineSettings</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -269,71 +315,97 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReplicationPolicy.html">NYdb::NTable::TReplicationPolicy</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCreateTableSettings.html">NYdb::NTable::TCreateTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a table profile and overrides individual policies when creating a table.  <a href="structNYdb_1_1NTable_1_1TCreateTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDropTableSettings.html">NYdb::NTable::TDropTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for dropping a table.  <a href="structNYdb_1_1NTable_1_1TDropTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterStorageSettingsBuilder.html">NYdb::NTable::TAlterStorageSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures storage changes in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TAlterStorageSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">NYdb::NTable::TAlterColumnFamilyBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures creation or alteration of a column family in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterTtlSettingsBuilder.html">NYdb::NTable::TAlterTtlSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a TTL change in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TAlterTtlSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterMetricsSettingsBuilder.html">NYdb::NTable::TAlterMetricsSettingsBuilder</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The builder for the metrics configuration for the ALTER TABLE request.  <a href="classNYdb_1_1NTable_1_1TAlterMetricsSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html">NYdb::NTable::TAlterAttributesBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds table attribute changes in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TAlterAttributesBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterPartitioningSettingsBuilder.html">NYdb::NTable::TAlterPartitioningSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds changes to automatic partitioning in an AlterTable request.  <a href="classNYdb_1_1NTable_1_1TAlterPartitioningSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">NYdb::NTable::TAlterTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schema and settings changes for <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a7279301af84c457c69a9270fb3939ef2" title="Applies schema or configuration changes and returns their status.">TSession::AlterTable()</a> and <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a1d1714946840c2cf8016a6ebdf2e2702" title="Applies schema or configuration changes and returns the operation for tracking long-running work.">TSession::AlterTableLong()</a>.  <a href="structNYdb_1_1NTable_1_1TAlterTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCopyTableSettings.html">NYdb::NTable::TCopyTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for copying one table.  <a href="structNYdb_1_1NTable_1_1TCopyTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCopyTablesSettings.html">NYdb::NTable::TCopyTablesSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for a consistent copy of several tables.  <a href="structNYdb_1_1NTable_1_1TCopyTablesSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TRenameTablesSettings.html">NYdb::NTable::TRenameTablesSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for renaming tables together.  <a href="structNYdb_1_1NTable_1_1TRenameTablesSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html">NYdb::NTable::TDescribeTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects additional metadata to fetch alongside the table schema.  <a href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeExternalDataSourceSettings.html">NYdb::NTable::TDescribeExternalDataSourceSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for describing an external data source.  <a href="structNYdb_1_1NTable_1_1TDescribeExternalDataSourceSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeExternalTableSettings.html">NYdb::NTable::TDescribeExternalTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for describing an external table.  <a href="structNYdb_1_1NTable_1_1TDescribeExternalTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeSystemViewSettings.html">NYdb::NTable::TDescribeSystemViewSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for describing a system view.  <a href="structNYdb_1_1NTable_1_1TDescribeSystemViewSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TExplainDataQuerySettings.html">NYdb::NTable::TExplainDataQuerySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for explaining a query through Table Service.  <a href="structNYdb_1_1NTable_1_1TExplainDataQuerySettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPrepareDataQuerySettings.html">NYdb::NTable::TPrepareDataQuerySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for preparing a query in a Table Service session.  <a href="structNYdb_1_1NTable_1_1TPrepareDataQuerySettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TExecDataQuerySettings.html">NYdb::NTable::TExecDataQuerySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for executing a data query through Table Service.  <a href="structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TExecSchemeQuerySettings.html">NYdb::NTable::TExecSchemeQuerySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for executing a schema query through Table Service.  <a href="structNYdb_1_1NTable_1_1TExecSchemeQuerySettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBeginTxSettings.html">NYdb::NTable::TBeginTxSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for starting an interactive transaction.  <a href="structNYdb_1_1NTable_1_1TBeginTxSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCommitTxSettings.html">NYdb::NTable::TCommitTxSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for committing an interactive transaction.  <a href="structNYdb_1_1NTable_1_1TCommitTxSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TRollbackTxSettings.html">NYdb::NTable::TRollbackTxSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for rolling back an interactive transaction.  <a href="structNYdb_1_1NTable_1_1TRollbackTxSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TCloseSessionSettings.html">NYdb::NTable::TCloseSessionSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for explicitly closing a session.  <a href="structNYdb_1_1NTable_1_1TCloseSessionSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TKeepAliveSettings.html">NYdb::NTable::TKeepAliveSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for keeping a session alive.  <a href="structNYdb_1_1NTable_1_1TKeepAliveSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadTableSettings.html">NYdb::NTable::TReadTableSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for streaming a primary-key range with <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a055d73f81ad39d9302bac3eec37ace33" title="Opens a stream of rows from a table, optionally restricted to a primary-key range.">TSession::ReadTable()</a>.  <a href="structNYdb_1_1NTable_1_1TReadTableSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TSession.html">NYdb::NTable::TSession</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents all session operations Session is transparent logic representation of connection.  <a href="classNYdb_1_1NTable_1_1TSession.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a server-side Table Service session.  <a href="classNYdb_1_1NTable_1_1TSession.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html">NYdb::NTable::TTransaction</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents data transaction.  <a href="classNYdb_1_1NTable_1_1TTransaction.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents an interactive transaction bound to a Table Service session.  <a href="classNYdb_1_1NTable_1_1TTransaction.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html">NYdb::NTable::TTxControl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects how a data query participates in a transaction.  <a href="classNYdb_1_1NTable_1_1TTxControl.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQuery.html">NYdb::NTable::TDataQuery</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents query identificator (e.g. used for prepared query)  <a href="classNYdb_1_1NTable_1_1TDataQuery.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds a prepared data query and the Table Service session used to execute it.  <a href="classNYdb_1_1NTable_1_1TDataQuery.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TPrepareQueryResult.html">NYdb::NTable::TPrepareQueryResult</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents result of PrepareDataQuery call.  <a href="classNYdb_1_1NTable_1_1TPrepareQueryResult.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contains the status of preparing a data query and its prepared handle.  <a href="classNYdb_1_1NTable_1_1TPrepareQueryResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TExplainQueryResult.html">NYdb::NTable::TExplainQueryResult</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents result of ExplainDataQuery call.  <a href="classNYdb_1_1NTable_1_1TExplainQueryResult.html#details">More...</a><br /></td></tr>
@@ -344,12 +416,15 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDataQueryResult.html">NYdb::NTable::TDataQueryResult</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TReadTableSnapshot.html">NYdb::NTable::TReadTableSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual timestamp of a snapshot used to read table rows.  <a href="classNYdb_1_1NTable_1_1TReadTableSnapshot.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TSimpleStreamPart.html">NYdb::NTable::TSimpleStreamPart&lt; TPart &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One response from a streaming read. Check the status before accessing its payload.  <a href="classNYdb_1_1NTable_1_1TSimpleStreamPart.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTablePartIterator.html">NYdb::NTable::TTablePartIterator</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html">NYdb::NTable::TScanQueryPart</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One scan-query response. A part may carry rows, statistics, or the end-of-stream status.  <a href="classNYdb_1_1NTable_1_1TScanQueryPart.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPartIterator.html">NYdb::NTable::TScanQueryPartIterator</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -366,11 +441,13 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TReadRowsResult.html">NYdb::NTable::TReadRowsResult</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TExternalDataSourceDescription.html">NYdb::NTable::TExternalDataSourceDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds external data source metadata returned by Table Service.  <a href="classNYdb_1_1NTable_1_1TExternalDataSourceDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDescribeExternalDataSourceResult.html">NYdb::NTable::TDescribeExternalDataSourceResult</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the result of a DescribeExternalDataSource call.  <a href="classNYdb_1_1NTable_1_1TDescribeExternalDataSourceResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TExternalTableDescription.html">NYdb::NTable::TExternalTableDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds external table metadata returned by Table Service.  <a href="classNYdb_1_1NTable_1_1TExternalTableDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TDescribeExternalTableResult.html">NYdb::NTable::TDescribeExternalTableResult</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents the result of a DescribeExternalTable call.  <a href="classNYdb_1_1NTable_1_1TDescribeExternalTableResult.html#details">More...</a><br /></td></tr>
@@ -454,15 +531,18 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a1353e1f9278a6fbbb5eae6279029e735" id="r_a1353e1f9278a6fbbb5eae6279029e735"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735">NYdb::NTable::EStoreType</a> { <a class="el" href="namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735aa70367aa7cb74e510f4f9413ccf059d3">NYdb::NTable::Row</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735a1976d7f704de389d9fe064e08ea35b2d">NYdb::NTable::Column</a> = 1
  }</td></tr>
+<tr class="memdesc:a1353e1f9278a6fbbb5eae6279029e735"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects row-oriented or column-oriented table storage.  <a href="namespaceNYdb_1_1NTable.html#a1353e1f9278a6fbbb5eae6279029e735">More...</a><br /></td></tr>
 <tr class="separator:a1353e1f9278a6fbbb5eae6279029e735"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af961d8345eebaf183d2f80d85d16bd4e" id="r_af961d8345eebaf183d2f80d85d16bd4e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4e">NYdb::NTable::EMultiColumnStatisticsType</a> { <a class="el" href="namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea88183b946cc5f0e8c96b2e66e1c74a7e">NYdb::NTable::Unknown</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea8d676f940ea721fd173f3cfd33ffc764">NYdb::NTable::CountMinSketch</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4ea8de53735912d3c61875f6a012b7b0a2c">NYdb::NTable::EqHeightHistogram</a> = 2
  }</td></tr>
+<tr class="memdesc:af961d8345eebaf183d2f80d85d16bd4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the kind of statistic to collect across a group of columns.  <a href="namespaceNYdb_1_1NTable.html#af961d8345eebaf183d2f80d85d16bd4e">More...</a><br /></td></tr>
 <tr class="separator:af961d8345eebaf183d2f80d85d16bd4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad75017ad5eeeef250e2fdf096dd0730c" id="r_ad75017ad5eeeef250e2fdf096dd0730c"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730c">NYdb::NTable::EDataFormat</a> { <a class="el" href="namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730caf66b42cbba872e588af0c07742d1e5ac">NYdb::NTable::ApacheArrow</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730cacc8d68c551c4a9a6d5313e07de4deafd">NYdb::NTable::CSV</a> = 2
  }</td></tr>
+<tr class="memdesc:ad75017ad5eeeef250e2fdf096dd0730c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specifies the input encoding for a serialized BulkUpsert batch.  <a href="namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730c">More...</a><br /></td></tr>
 <tr class="separator:ad75017ad5eeeef250e2fdf096dd0730c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17ffc72b1beaffc7b0c8ddf06c6e5853" id="r_a17ffc72b1beaffc7b0c8ddf06c6e5853"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853">NYdb::NTable::EAutoPartitioningPolicy</a> { <a class="el" href="namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab9f5c797ebbf55adccdd8539a65a0241">NYdb::NTable::Disabled</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853ab65b80fa916a56a54ff3357a2f5cc8f7">NYdb::NTable::AutoSplit</a> = 2

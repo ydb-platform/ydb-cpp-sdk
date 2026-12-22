@@ -110,7 +110,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac169bece50741bd53643a3d5f91cd7a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write single message.  <br /></td></tr>
 <tr class="separator:ac169bece50741bd53643a3d5f91cd7a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0d61bed37cd30312b66e824fe95d75f" id="r_ab0d61bed37cd30312b66e824fe95d75f"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html#ab0d61bed37cd30312b66e824fe95d75f">Write</a> (std::string_view data, std::optional&lt; uint64_t &gt; seqNo=std::nullopt, std::optional&lt; TInstant &gt; createTimestamp=std::nullopt, const TDuration &amp;blockTimeout=TDuration::Max())=0</td></tr>
-<tr class="memdesc:ab0d61bed37cd30312b66e824fe95d75f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write single message. Deprecated method with only basic message options.  <br /></td></tr>
+<tr class="memdesc:ab0d61bed37cd30312b66e824fe95d75f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enqueues a message with the basic payload, sequence number, and creation timestamp options.  <br /></td></tr>
 <tr class="separator:ab0d61bed37cd30312b66e824fe95d75f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adba261978cdb4a3d694744b6aaa64851" id="r_adba261978cdb4a3d694744b6aaa64851"><td class="memItemLeft" align="right" valign="top">virtual uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html#adba261978cdb4a3d694744b6aaa64851">GetInitSeqNo</a> ()=0</td></tr>
 <tr class="memdesc:adba261978cdb4a3d694744b6aaa64851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks till SeqNo is discovered from server. Returns 0 in case of failure on init.  <br /></td></tr>
@@ -122,6 +122,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a27c6c8157d77ea3bf04e53a0bf91d947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if write session is alive and active. False if session was closed.  <br /></td></tr>
 <tr class="separator:a27c6c8157d77ea3bf04e53a0bf91d947"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8e2cdbb5a176cdea9494dc2f0bd633a" id="r_aa8e2cdbb5a176cdea9494dc2f0bd633a"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structNYdb_1_1NTopic_1_1TWriterCounters.html#a0fbb91aae2af3d1276c7b18cd186c7c8">TWriterCounters::TPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html#aa8e2cdbb5a176cdea9494dc2f0bd633a">GetCounters</a> ()=0</td></tr>
+<tr class="memdesc:aa8e2cdbb5a176cdea9494dc2f0bd633a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the counters collected for this write session.  <br /></td></tr>
 <tr class="separator:aa8e2cdbb5a176cdea9494dc2f0bd633a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab672f9c053621d482d8d27e97b5c6bbd" id="r_ab672f9c053621d482d8d27e97b5c6bbd"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html#ab672f9c053621d482d8d27e97b5c6bbd">~ISimpleBlockingWriteSession</a> ()=default</td></tr>
 <tr class="memdesc:ab672f9c053621d482d8d27e97b5c6bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close immediately and destroy, don't wait for anything.  <br /></td></tr>
@@ -209,6 +210,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the counters collected for this write session. </p>
 
 </div>
 </div>
@@ -312,7 +315,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Write single message. Deprecated method with only basic message options. </p>
+<p>Enqueues a message with the basic payload, sequence number, and creation timestamp options. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000021">Deprecated:</a></b></dt><dd>Use <a class="el" href="classNYdb_1_1NTopic_1_1ISimpleBlockingWriteSession.html#ac169bece50741bd53643a3d5f91cd7a6" title="Write single message.">Write()</a> with a <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a>. </dd></dl>
 
 </div>
 </div>

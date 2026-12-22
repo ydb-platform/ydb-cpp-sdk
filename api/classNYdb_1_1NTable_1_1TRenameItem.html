@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TRenameItem.htm
 </div><!--header-->
 <div class="contents">
 
+<p>Source and destination for an entry in <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a2bca7dfd60b12ba575d146e9ce859968" title="Moves or renames the supplied tables in a single operation.">TSession::RenameTables()</a>.  
+ <a href="classNYdb_1_1NTable_1_1TRenameItem.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -110,11 +113,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a44203b5dc57f68bf8005df283eb4ff79" id="r_a44203b5dc57f68bf8005df283eb4ff79"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TRenameItem.html#a44203b5dc57f68bf8005df283eb4ff79">DestinationPath</a> () const</td></tr>
 <tr class="separator:a44203b5dc57f68bf8005df283eb4ff79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abdd243b5948e3d402de0b584e436842e" id="r_abdd243b5948e3d402de0b584e436842e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TRenameItem.html">TRenameItem</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TRenameItem.html#abdd243b5948e3d402de0b584e436842e">SetReplaceDestination</a> ()</td></tr>
+<tr class="memdesc:abdd243b5948e3d402de0b584e436842e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allows the rename to replace an existing destination table.  <br /></td></tr>
 <tr class="separator:abdd243b5948e3d402de0b584e436842e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0767b4f43ce8fb32d938258be88f4428" id="r_a0767b4f43ce8fb32d938258be88f4428"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TRenameItem.html#a0767b4f43ce8fb32d938258be88f4428">ReplaceDestination</a> () const</td></tr>
+<tr class="memdesc:a0767b4f43ce8fb32d938258be88f4428"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the rename may replace the destination.  <br /></td></tr>
 <tr class="separator:a0767b4f43ce8fb32d938258be88f4428"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Source and destination for an entry in <a class="el" href="classNYdb_1_1NTable_1_1TSession.html#a2bca7dfd60b12ba575d146e9ce859968" title="Moves or renames the supplied tables in a single operation.">TSession::RenameTables()</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7f7a1271d26494fb6ed75e0043a6ee9d" name="a7f7a1271d26494fb6ed75e0043a6ee9d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7f7a1271d26494fb6ed75e0043a6ee9d">&#9670;&#160;</a></span>TRenameItem()</h2>
 
@@ -176,6 +183,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns whether the rename may replace the destination. </p>
+
 </div>
 </div>
 <a id="abdd243b5948e3d402de0b584e436842e" name="abdd243b5948e3d402de0b584e436842e"></a>
@@ -192,6 +201,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Allows the rename to replace an existing destination table. </p>
 
 </div>
 </div>

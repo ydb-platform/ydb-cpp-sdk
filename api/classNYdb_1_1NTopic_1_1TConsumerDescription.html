@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TConsumerDescri
 </div><!--header-->
 <div class="contents">
 
+<p>Consumer settings and per-partition information returned by DescribeConsumer().  
+ <a href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -107,6 +110,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a328a4c7a9dd6e8ed30e6efa5853f1035" id="r_a328a4c7a9dd6e8ed30e6efa5853f1035"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#a328a4c7a9dd6e8ed30e6efa5853f1035">TConsumerDescription</a> (Ydb::Topic::DescribeConsumerResult &amp;&amp;desc)</td></tr>
 <tr class="separator:a328a4c7a9dd6e8ed30e6efa5853f1035"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0d5866d8ba9cd289f0686123f1e19f1" id="r_ac0d5866d8ba9cd289f0686123f1e19f1"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classNYdb_1_1NTopic_1_1TPartitionInfo.html">TPartitionInfo</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#ac0d5866d8ba9cd289f0686123f1e19f1">GetPartitions</a> () const</td></tr>
+<tr class="memdesc:ac0d5866d8ba9cd289f0686123f1e19f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns partition metadata and requested consumer statistics for each partition.  <br /></td></tr>
 <tr class="separator:ac0d5866d8ba9cd289f0686123f1e19f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6314011b4233aec53d7b7872f869b2d3" id="r_a6314011b4233aec53d7b7872f869b2d3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1NTopic_1_1TConsumer.html">TConsumer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#a6314011b4233aec53d7b7872f869b2d3">GetConsumer</a> () const</td></tr>
 <tr class="separator:a6314011b4233aec53d7b7872f869b2d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -116,7 +120,9 @@ Friends</h2></td></tr>
 <tr class="memitem:a1e263d24c84154bf1dbfc9017f5ddb92" id="r_a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#a1e263d24c84154bf1dbfc9017f5ddb92">NYdb::TProtoAccessor</a></td></tr>
 <tr class="separator:a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Consumer settings and per-partition information returned by DescribeConsumer(). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a328a4c7a9dd6e8ed30e6efa5853f1035" name="a328a4c7a9dd6e8ed30e6efa5853f1035"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a328a4c7a9dd6e8ed30e6efa5853f1035">&#9670;&#160;</a></span>TConsumerDescription()</h2>
 
@@ -167,6 +173,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns partition metadata and requested consumer statistics for each partition. </p>
 
 </div>
 </div>

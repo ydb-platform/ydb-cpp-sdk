@@ -103,6 +103,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TVectorIndexSe
 </div><!--header-->
 <div class="contents">
 
+<p>Vector encoding and distance settings, with graph construction parameters for HNSW.  
+ <a href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -151,16 +154,22 @@ Static Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a1a84d54afce0880c36ed8380bf6f5df5" id="r_a1a84d54afce0880c36ed8380bf6f5df5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a4c0b468d0b5f2be6f469a037597b2baa">EMetric</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a1a84d54afce0880c36ed8380bf6f5df5">Metric</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a4c0b468d0b5f2be6f469a037597b2baaa6fcdc090caeade09d0efd6253932b6f5">EMetric::Unspecified</a></td></tr>
+<tr class="memdesc:a1a84d54afce0880c36ed8380bf6f5df5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance or similarity measure used to compare vectors.  <br /></td></tr>
 <tr class="separator:a1a84d54afce0880c36ed8380bf6f5df5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe325be031732fa57d34594bca293e0e" id="r_afe325be031732fa57d34594bca293e0e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#aa8a858c09cbc8581be13d69402f453c0">EVectorType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#afe325be031732fa57d34594bca293e0e">VectorType</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#aa8a858c09cbc8581be13d69402f453c0a6fcdc090caeade09d0efd6253932b6f5">EVectorType::Unspecified</a></td></tr>
+<tr class="memdesc:afe325be031732fa57d34594bca293e0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encoding of individual vector coordinates.  <br /></td></tr>
 <tr class="separator:afe325be031732fa57d34594bca293e0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc89bad3268dd5f4b53703d4f7de3364" id="r_afc89bad3268dd5f4b53703d4f7de3364"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#afc89bad3268dd5f4b53703d4f7de3364">VectorDimension</a> = 0</td></tr>
+<tr class="memdesc:afc89bad3268dd5f4b53703d4f7de3364"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of coordinates per vector.  <br /></td></tr>
 <tr class="separator:afc89bad3268dd5f4b53703d4f7de3364"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad238ef3ce70809d6ae187767e62edcf4" id="r_ad238ef3ce70809d6ae187767e62edcf4"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#ad238ef3ce70809d6ae187767e62edcf4">MinRows</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a608a2a15eca4e8722ed4d31b7f7bc22b">DefaultMinRows</a></td></tr>
+<tr class="memdesc:ad238ef3ce70809d6ae187767e62edcf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum partition row count for the initial HNSW graph build.  <br /></td></tr>
 <tr class="separator:ad238ef3ce70809d6ae187767e62edcf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a673313eaf6009be4b6df95a473e0de" id="r_a2a673313eaf6009be4b6df95a473e0de"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a2a673313eaf6009be4b6df95a473e0de">M</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a0d9b05c698848aedd5dd2e4ebfdad4ec">DefaultM</a></td></tr>
+<tr class="memdesc:a2a673313eaf6009be4b6df95a473e0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls the number of graph neighbors stored per node.  <br /></td></tr>
 <tr class="separator:a2a673313eaf6009be4b6df95a473e0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0cccc88d38f1c33cf4d075b4330ce4c" id="r_ad0cccc88d38f1c33cf4d075b4330ce4c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#ad0cccc88d38f1c33cf4d075b4330ce4c">EfConstruction</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#aec423a3f65451e2dfdf492d9052a24b2">DefaultEfConstruction</a></td></tr>
+<tr class="memdesc:ad0cccc88d38f1c33cf4d075b4330ce4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls the HNSW candidate search size during graph construction.  <br /></td></tr>
 <tr class="separator:ad0cccc88d38f1c33cf4d075b4330ce4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5938f7bb0179fa8c58b11d821cdb649" id="r_ab5938f7bb0179fa8c58b11d821cdb649"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#ab5938f7bb0179fa8c58b11d821cdb649">DeltaRows</a> = <a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a10ecf1a85db79eaeb0c79da173da8d9a">DefaultDeltaRows</a></td></tr>
 <tr class="separator:ab5938f7bb0179fa8c58b11d821cdb649"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -176,7 +185,9 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a10ecf1a85db79eaeb0c79da173da8d9a" id="r_a10ecf1a85db79eaeb0c79da173da8d9a"><td class="memItemLeft" align="right" valign="top">static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TVectorIndexSettings.html#a10ecf1a85db79eaeb0c79da173da8d9a">DefaultDeltaRows</a> = 10000</td></tr>
 <tr class="separator:a10ecf1a85db79eaeb0c79da173da8d9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Vector encoding and distance settings, with graph construction parameters for HNSW. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="a4c0b468d0b5f2be6f469a037597b2baa" name="a4c0b468d0b5f2be6f469a037597b2baa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c0b468d0b5f2be6f469a037597b2baa">&#9670;&#160;</a></span>EMetric</h2>
 
@@ -420,6 +431,8 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Controls the HNSW candidate search size during graph construction. </p>
+
 </div>
 </div>
 <a id="a2a673313eaf6009be4b6df95a473e0de" name="a2a673313eaf6009be4b6df95a473e0de"></a>
@@ -433,6 +446,8 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Controls the number of graph neighbors stored per node. </p>
 
 </div>
 </div>
@@ -448,6 +463,8 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Distance or similarity measure used to compare vectors. </p>
+
 </div>
 </div>
 <a id="ad238ef3ce70809d6ae187767e62edcf4" name="ad238ef3ce70809d6ae187767e62edcf4"></a>
@@ -461,6 +478,8 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Minimum partition row count for the initial HNSW graph build. </p>
 
 </div>
 </div>
@@ -476,6 +495,8 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Number of coordinates per vector. </p>
+
 </div>
 </div>
 <a id="afe325be031732fa57d34594bca293e0e" name="afe325be031732fa57d34594bca293e0e"></a>
@@ -489,6 +510,8 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Encoding of individual vector coordinates. </p>
 
 </div>
 </div>

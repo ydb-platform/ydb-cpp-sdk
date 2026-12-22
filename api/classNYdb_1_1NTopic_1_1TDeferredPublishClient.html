@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TDeferredPublis
 </div><!--header-->
 <div class="contents">
 
+<p>Manages deferred topic writes.  
+ <a href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="deferred__publications_8h_source.html">ydb-cpp-sdk/client/topic/deferred_publications.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,17 +109,25 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6776f42553aa52b83ea22101ac926035" id="r_a6776f42553aa52b83ea22101ac926035"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#a6776f42553aa52b83ea22101ac926035">TDeferredPublishClient</a> (const <a class="el" href="classNYdb_1_1TDriver.html">TDriver</a> &amp;driver, const <a class="el" href="structNYdb_1_1TCommonClientSettings.html">TCommonClientSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1TCommonClientSettings.html">TCommonClientSettings</a>())</td></tr>
 <tr class="separator:a6776f42553aa52b83ea22101ac926035"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3779d7fc566914abd8136e956597240a" id="r_a3779d7fc566914abd8136e956597240a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#ac18117f9e6a20492991f1caaeb6b71c4">TAsyncBeginPublicationResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#a3779d7fc566914abd8136e956597240a">BeginPublication</a> (const std::string &amp;extPublicationId, const <a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationSettings.html">TBeginPublicationSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a3779d7fc566914abd8136e956597240a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a publication for a non-empty external ID and returns its write handle.  <br /></td></tr>
 <tr class="separator:a3779d7fc566914abd8136e956597240a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af73a0e4d8a0d1ba3aee66353ba5bd8a7" id="r_af73a0e4d8a0d1ba3aee66353ba5bd8a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2eb4102e79d7948c91e6cc7913f918ce">TAsyncPublishResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#af73a0e4d8a0d1ba3aee66353ba5bd8a7">Publish</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &amp;publication, const <a class="el" href="structNYdb_1_1NTopic_1_1TPublishSettings.html">TPublishSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:af73a0e4d8a0d1ba3aee66353ba5bd8a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Makes a deferred publication visible. Waits for outstanding write acknowledgements tracked by this handle.  <br /></td></tr>
 <tr class="separator:af73a0e4d8a0d1ba3aee66353ba5bd8a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33d94991025b6274f780daf59da18a7b" id="r_a33d94991025b6274f780daf59da18a7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#ae05b0b2d68bc0dc98f17f799840687dc">TAsyncCancelPublicationResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#a33d94991025b6274f780daf59da18a7b">CancelPublication</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &amp;publication, const <a class="el" href="structNYdb_1_1NTopic_1_1TCancelPublicationSettings.html">TCancelPublicationSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a33d94991025b6274f780daf59da18a7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discards a deferred publication.  <br /></td></tr>
 <tr class="separator:a33d94991025b6274f780daf59da18a7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69759e9461ae863aa6d7078beb1d26ea" id="r_a69759e9461ae863aa6d7078beb1d26ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#ad13eeb0231a987385b15466c9131c398">TAsyncListPublicationsResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#a69759e9461ae863aa6d7078beb1d26ea">ListPublications</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TListPublicationsSettings.html">TListPublicationsSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:a69759e9461ae863aa6d7078beb1d26ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lists deferred publications matching the supplied filter.  <br /></td></tr>
 <tr class="separator:a69759e9461ae863aa6d7078beb1d26ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3cc7e2d2bd77f0993c24cb6536a9fa2" id="r_ad3cc7e2d2bd77f0993c24cb6536a9fa2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a3dadd6731f45e7b820bced96b22039ba">TAsyncDescribePublicationResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#ad3cc7e2d2bd77f0993c24cb6536a9fa2">DescribePublication</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &amp;publication, const <a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationSettings.html">TDescribePublicationSettings</a> &amp;settings={})</td></tr>
+<tr class="memdesc:ad3cc7e2d2bd77f0993c24cb6536a9fa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns publication metadata and the destination partitions recorded by the server.  <br /></td></tr>
 <tr class="separator:ad3cc7e2d2bd77f0993c24cb6536a9fa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manages deferred topic writes. </p>
+<p>Attach the handle returned by <a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#a3779d7fc566914abd8136e956597240a" title="Allocates a publication for a non-empty external ID and returns its write handle.">BeginPublication()</a> to <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a477295fcbfc77ea251b0550de588ed18" title="Deferred publication identity. Incompatible with Tx.">TWriteMessage::DeferredPublication()</a> and call <a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#af73a0e4d8a0d1ba3aee66353ba5bd8a7" title="Makes a deferred publication visible. Waits for outstanding write acknowledgements tracked by this ha...">Publish()</a> to make the writes visible. Requires the server feature flag EnableTopicDeferredPublish for all publication requests and writes. The feature flag defaults to false. After queuing writes through <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Writes to a topic through per-partition write sessions managed by the SDK.">IProducer</a>, wait for a successful Flush() before calling <a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#af73a0e4d8a0d1ba3aee66353ba5bd8a7" title="Makes a deferred publication visible. Waits for outstanding write acknowledgements tracked by this ha...">Publish()</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6776f42553aa52b83ea22101ac926035" name="a6776f42553aa52b83ea22101ac926035"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6776f42553aa52b83ea22101ac926035">&#9670;&#160;</a></span>TDeferredPublishClient()</h2>
 
@@ -172,6 +183,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Allocates a publication for a non-empty external ID and returns its write handle. </p>
+
 </div>
 </div>
 <a id="a33d94991025b6274f780daf59da18a7b" name="a33d94991025b6274f780daf59da18a7b"></a>
@@ -199,6 +212,9 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Discards a deferred publication. </p>
+<p>Waits for outstanding write acknowledgements tracked by this handle. Producer writes that are still queued can race with cancellation. If a write session aborts with unacknowledged writes during the wait, this returns SESSION_EXPIRED before sending the cancellation request. Use the same handle to retry cancellation. </p>
 
 </div>
 </div>
@@ -228,6 +244,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns publication metadata and the destination partitions recorded by the server. </p>
+
 </div>
 </div>
 <a id="a69759e9461ae863aa6d7078beb1d26ea" name="a69759e9461ae863aa6d7078beb1d26ea"></a>
@@ -245,6 +263,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Lists deferred publications matching the supplied filter. </p>
 
 </div>
 </div>
@@ -273,6 +293,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Makes a deferred publication visible. Waits for outstanding write acknowledgements tracked by this handle. </p>
 
 </div>
 </div>

@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TKeyBound.html'
 </div><!--header-->
 <div class="contents">
 
+<p>A primary-key range endpoint with inclusive or exclusive comparison.  
+ <a href="classNYdb_1_1NTable_1_1TKeyBound.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -112,11 +115,15 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a21a582b4a5eda1a4c5988ec813c0139a" id="r_a21a582b4a5eda1a4c5988ec813c0139a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html#a21a582b4a5eda1a4c5988ec813c0139a">Inclusive</a> (const <a class="el" href="classNYdb_1_1TValue.html">TValue</a> &amp;value)</td></tr>
+<tr class="memdesc:a21a582b4a5eda1a4c5988ec813c0139a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a bound that includes the supplied key.  <br /></td></tr>
 <tr class="separator:a21a582b4a5eda1a4c5988ec813c0139a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a750be32aed2fd8007573a8aa9fba308e" id="r_a750be32aed2fd8007573a8aa9fba308e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html">TKeyBound</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TKeyBound.html#a750be32aed2fd8007573a8aa9fba308e">Exclusive</a> (const <a class="el" href="classNYdb_1_1TValue.html">TValue</a> &amp;value)</td></tr>
+<tr class="memdesc:a750be32aed2fd8007573a8aa9fba308e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a bound that excludes the supplied key.  <br /></td></tr>
 <tr class="separator:a750be32aed2fd8007573a8aa9fba308e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A primary-key range endpoint with inclusive or exclusive comparison. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a750be32aed2fd8007573a8aa9fba308e" name="a750be32aed2fd8007573a8aa9fba308e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a750be32aed2fd8007573a8aa9fba308e">&#9670;&#160;</a></span>Exclusive()</h2>
 
@@ -140,6 +147,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Creates a bound that excludes the supplied key. </p>
 
 </div>
 </div>
@@ -191,6 +200,8 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Creates a bound that includes the supplied key. </p>
 
 </div>
 </div>

@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TAlterTopicSet
 </div><!--header-->
 <div class="contents">
 
+<p>Configures changes to an existing topic or its consumers.  
+ <a href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TAlterTopicSettings:</div>
@@ -137,60 +140,88 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a8f48a2543446bd4ee10b73a99d96bb22" id="r_a8f48a2543446bd4ee10b73a99d96bb22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a8f48a2543446bd4ee10b73a99d96bb22">SetRetentionPeriod</a> (const std::optional&lt; TDuration &gt; &amp;value)</td></tr>
+<tr class="memdesc:a8f48a2543446bd4ee10b73a99d96bb22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the time-based retention period.  <br /></td></tr>
 <tr class="separator:a8f48a2543446bd4ee10b73a99d96bb22"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d4042be0708f0a4f48b23a1bd4662db" id="r_a2d4042be0708f0a4f48b23a1bd4662db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a2d4042be0708f0a4f48b23a1bd4662db">SetContentBasedDeduplication</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a2d4042be0708f0a4f48b23a1bd4662db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls payload-based deduplication for SQS FIFO sends that omit a deduplication ID.  <br /></td></tr>
 <tr class="separator:a2d4042be0708f0a4f48b23a1bd4662db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1c88310d197cd71aa8c5447e5484eb95" id="r_a1c88310d197cd71aa8c5447e5484eb95"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a1c88310d197cd71aa8c5447e5484eb95">AppendSetSupportedCodecs</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &amp;value)</td></tr>
+<tr class="memdesc:a1c88310d197cd71aa8c5447e5484eb95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a codec to the replacement list of codecs writers may use.  <br /></td></tr>
 <tr class="separator:a1c88310d197cd71aa8c5447e5484eb95"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab9b039823508e86dc64f45c17ec32125" id="r_ab9b039823508e86dc64f45c17ec32125"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#ab9b039823508e86dc64f45c17ec32125">SetRetentionStorageMb</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:ab9b039823508e86dc64f45c17ec32125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the storage retention limit per partition in MB.  <br /></td></tr>
 <tr class="separator:ab9b039823508e86dc64f45c17ec32125"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31056bd3aa67fb840df6d680ea55f625" id="r_a31056bd3aa67fb840df6d680ea55f625"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a31056bd3aa67fb840df6d680ea55f625">SetPartitionWriteSpeedBytesPerSecond</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a31056bd3aa67fb840df6d680ea55f625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the write rate per partition in bytes per second.  <br /></td></tr>
 <tr class="separator:a31056bd3aa67fb840df6d680ea55f625"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1f93c039cbfe5937bd9dff7cd4c849eb" id="r_a1f93c039cbfe5937bd9dff7cd4c849eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a1f93c039cbfe5937bd9dff7cd4c849eb">SetPartitionWriteBurstBytes</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a1f93c039cbfe5937bd9dff7cd4c849eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the allowed write burst per partition in bytes.  <br /></td></tr>
 <tr class="separator:a1f93c039cbfe5937bd9dff7cd4c849eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2096f301e01d7356af64c59e63db22b" id="r_aa2096f301e01d7356af64c59e63db22b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#aa2096f301e01d7356af64c59e63db22b">SetPartitionWriteSpeedMessagesPerSecond</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:aa2096f301e01d7356af64c59e63db22b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the write rate per partition in messages per second.  <br /></td></tr>
 <tr class="separator:aa2096f301e01d7356af64c59e63db22b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adbce5469276f5d17170d47ec154acbe0" id="r_adbce5469276f5d17170d47ec154acbe0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#adbce5469276f5d17170d47ec154acbe0">SetPartitionWriteBurstMessages</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:adbce5469276f5d17170d47ec154acbe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the allowed write burst per partition in messages.  <br /></td></tr>
 <tr class="separator:adbce5469276f5d17170d47ec154acbe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a81f15a2719f568316fe2961280be3362" id="r_a81f15a2719f568316fe2961280be3362"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a81f15a2719f568316fe2961280be3362">SetMeteringMode</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50">EMeteringMode</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:a81f15a2719f568316fe2961280be3362"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes how usage is metered for a topic in a serverless database.  <br /></td></tr>
 <tr class="separator:a81f15a2719f568316fe2961280be3362"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaea62207595e8cf0d7b27e6a1f8be765" id="r_aaea62207595e8cf0d7b27e6a1f8be765"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#aaea62207595e8cf0d7b27e6a1f8be765">AppendAddConsumers</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:aaea62207595e8cf0d7b27e6a1f8be765"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a consumer to create.  <br /></td></tr>
 <tr class="separator:aaea62207595e8cf0d7b27e6a1f8be765"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26ebed300596bb6da88bd044fdc9d07f" id="r_a26ebed300596bb6da88bd044fdc9d07f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a26ebed300596bb6da88bd044fdc9d07f">AppendDropConsumers</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:a26ebed300596bb6da88bd044fdc9d07f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the name of a consumer to remove.  <br /></td></tr>
 <tr class="separator:a26ebed300596bb6da88bd044fdc9d07f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3c19c03c96c748640ef4c83c840e28b" id="r_ad3c19c03c96c748640ef4c83c840e28b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#ad3c19c03c96c748640ef4c83c840e28b">AppendAlterConsumers</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;value)</td></tr>
+<tr class="memdesc:ad3c19c03c96c748640ef4c83c840e28b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends changes to an existing consumer.  <br /></td></tr>
 <tr class="separator:ad3c19c03c96c748640ef4c83c840e28b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24e1d526dcf06ed18b2fc5d92a6c3f2e" id="r_a24e1d526dcf06ed18b2fc5d92a6c3f2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7d4d78a75750e889814a9c45fd6e86bd">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a24e1d526dcf06ed18b2fc5d92a6c3f2e">AlterAttributes</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a15ab6f3ee7823e8e6e9241a624cdf273">TAlterAttributes</a> &amp;value)</td></tr>
+<tr class="memdesc:a24e1d526dcf06ed18b2fc5d92a6c3f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets topic attribute changes.  <br /></td></tr>
 <tr class="separator:a24e1d526dcf06ed18b2fc5d92a6c3f2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0f44aaa0c1e2b2f1c65847720f3500c0" id="r_a0f44aaa0c1e2b2f1c65847720f3500c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a636c6b6b085b96bcd71ebf4f24090579">TAlterTopicAttributesBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a0f44aaa0c1e2b2f1c65847720f3500c0">BeginAlterAttributes</a> ()</td></tr>
+<tr class="memdesc:a0f44aaa0c1e2b2f1c65847720f3500c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring topic attribute changes.  <br /></td></tr>
 <tr class="separator:a0f44aaa0c1e2b2f1c65847720f3500c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aee685b75d00596a8c810bc4a06231c5f" id="r_aee685b75d00596a8c810bc4a06231c5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#aee685b75d00596a8c810bc4a06231c5f">SetSupportedCodecs</a> (std::vector&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;&amp;codecs)</td></tr>
+<tr class="memdesc:aee685b75d00596a8c810bc4a06231c5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the replacement list of codecs topic writers can use. An empty list keeps the current list.  <br /></td></tr>
 <tr class="separator:aee685b75d00596a8c810bc4a06231c5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b6fcaaf91b1b95f7b5b8571783d2740" id="r_a4b6fcaaf91b1b95f7b5b8571783d2740"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a4b6fcaaf91b1b95f7b5b8571783d2740">SetSupportedCodecs</a> (const std::vector&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;codecs)</td></tr>
+<tr class="memdesc:a4b6fcaaf91b1b95f7b5b8571783d2740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the replacement list of codecs topic writers can use. An empty list keeps the current list.  <br /></td></tr>
 <tr class="separator:a4b6fcaaf91b1b95f7b5b8571783d2740"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a226fcef8ca5f6c451df6a7767f14ca74" id="r_a226fcef8ca5f6c451df6a7767f14ca74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a226fcef8ca5f6c451df6a7767f14ca74">BeginAddSharedConsumer</a> ()</td></tr>
+<tr class="memdesc:a226fcef8ca5f6c451df6a7767f14ca74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new shared consumer and returns them for configuration.  <br /></td></tr>
 <tr class="separator:a226fcef8ca5f6c451df6a7767f14ca74"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9c0d10b5b67d696304f19e848aee0ae" id="r_aa9c0d10b5b67d696304f19e848aee0ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#aa9c0d10b5b67d696304f19e848aee0ae">BeginAddStreamingConsumer</a> ()</td></tr>
+<tr class="memdesc:aa9c0d10b5b67d696304f19e848aee0ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new streaming consumer and returns them for configuration.  <br /></td></tr>
 <tr class="separator:aa9c0d10b5b67d696304f19e848aee0ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ddc8e57142233cac92e41c569215ff9" id="r_a9ddc8e57142233cac92e41c569215ff9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a9ddc8e57142233cac92e41c569215ff9">BeginAddConsumer</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2">EConsumerType</a> consumerType=<a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d">EConsumerType::Streaming</a>)</td></tr>
+<tr class="memdesc:a9ddc8e57142233cac92e41c569215ff9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new consumer of the selected type and returns them for configuration.  <br /></td></tr>
 <tr class="separator:a9ddc8e57142233cac92e41c569215ff9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3331b43aaa72031139a7715458e36e2c" id="r_a3331b43aaa72031139a7715458e36e2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a3331b43aaa72031139a7715458e36e2c">BeginAddSharedConsumer</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a3331b43aaa72031139a7715458e36e2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new shared consumer and returns them for configuration.  <br /></td></tr>
 <tr class="separator:a3331b43aaa72031139a7715458e36e2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7722c13736a16c266820272bb91c8fcc" id="r_a7722c13736a16c266820272bb91c8fcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a7722c13736a16c266820272bb91c8fcc">BeginAddStreamingConsumer</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a7722c13736a16c266820272bb91c8fcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new streaming consumer and returns them for configuration.  <br /></td></tr>
 <tr class="separator:a7722c13736a16c266820272bb91c8fcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0f173a095c6d59b9fb502c7cf7a0da7e" id="r_a0f173a095c6d59b9fb502c7cf7a0da7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a0f173a095c6d59b9fb502c7cf7a0da7e">BeginAddConsumer</a> (const std::string &amp;name, <a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2">EConsumerType</a> consumerType=<a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d">EConsumerType::Streaming</a>)</td></tr>
+<tr class="memdesc:a0f173a095c6d59b9fb502c7cf7a0da7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds settings for a new consumer of the selected type and returns them for configuration.  <br /></td></tr>
 <tr class="separator:a0f173a095c6d59b9fb502c7cf7a0da7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2546aa66fcb885372d03238c05e7b462" id="r_a2546aa66fcb885372d03238c05e7b462"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a2546aa66fcb885372d03238c05e7b462">BeginAlterConsumer</a> ()</td></tr>
+<tr class="memdesc:a2546aa66fcb885372d03238c05e7b462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds changes to an existing consumer and returns the settings for those changes.  <br /></td></tr>
 <tr class="separator:a2546aa66fcb885372d03238c05e7b462"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a92b26ec0387a662e6220d53e7defbc36" id="r_a92b26ec0387a662e6220d53e7defbc36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a92b26ec0387a662e6220d53e7defbc36">BeginAlterConsumer</a> (const std::string &amp;name)</td></tr>
+<tr class="memdesc:a92b26ec0387a662e6220d53e7defbc36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds changes to an existing consumer and returns the settings for those changes.  <br /></td></tr>
 <tr class="separator:a92b26ec0387a662e6220d53e7defbc36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc79ae39230d6e8213013c7a21cb25ed" id="r_abc79ae39230d6e8213013c7a21cb25ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html">TAlterPartitioningSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#abc79ae39230d6e8213013c7a21cb25ed">BeginAlterPartitioningSettings</a> ()</td></tr>
+<tr class="memdesc:abc79ae39230d6e8213013c7a21cb25ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring changes to partition bounds and automatic scaling.  <br /></td></tr>
 <tr class="separator:abc79ae39230d6e8213013c7a21cb25ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a216e122a8d8582d4690ea41901b5815a" id="r_a216e122a8d8582d4690ea41901b5815a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a216e122a8d8582d4690ea41901b5815a">AlterPartitioningSettings</a> (uint64_t minActivePartitions, uint64_t maxActivePartitions)</td></tr>
+<tr class="memdesc:a216e122a8d8582d4690ea41901b5815a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the minimum and maximum number of active partitions.  <br /></td></tr>
 <tr class="separator:a216e122a8d8582d4690ea41901b5815a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1968ba0db4435ec8edc58ce223a2c1d2" id="r_a1968ba0db4435ec8edc58ce223a2c1d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#a1968ba0db4435ec8edc58ce223a2c1d2">SetMetricsLevel</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#a3b612f33b5179d4823d41c9ffe90bd7b">EMetricsLevel</a> level)</td></tr>
+<tr class="memdesc:a1968ba0db4435ec8edc58ce223a2c1d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the topic's metrics level override.  <br /></td></tr>
 <tr class="separator:a1968ba0db4435ec8edc58ce223a2c1d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad05a458638101f02acddb644072e5c53" id="r_ad05a458638101f02acddb644072e5c53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#ad05a458638101f02acddb644072e5c53">ResetMetricsLevel</a> ()</td></tr>
+<tr class="memdesc:ad05a458638101f02acddb644072e5c53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores inheritance of the database's topic metrics level.  <br /></td></tr>
 <tr class="separator:ad05a458638101f02acddb644072e5c53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TAlterTopicSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -297,7 +328,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings" id="r_ad37af410f22a8cbc80853066e3a31c00"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ad37af410f22a8cbc80853066e3a31c00">TraceParent_</a></td></tr>
 <tr class="separator:ad37af410f22a8cbc80853066e3a31c00 inherit pub_attribs_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures changes to an existing topic or its consumers. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a15ab6f3ee7823e8e6e9241a624cdf273" name="a15ab6f3ee7823e8e6e9241a624cdf273"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15ab6f3ee7823e8e6e9241a624cdf273">&#9670;&#160;</a></span>TAlterAttributes</h2>
 
@@ -343,6 +376,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets topic attribute changes. </p>
+<p>An empty value removes the corresponding attribute. </p>
+
 </div>
 </div>
 <a id="a216e122a8d8582d4690ea41901b5815a" name="a216e122a8d8582d4690ea41901b5815a"></a>
@@ -379,6 +415,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Changes the minimum and maximum number of active partitions. </p>
+
 </div>
 </div>
 <a id="aaea62207595e8cf0d7b27e6a1f8be765" name="aaea62207595e8cf0d7b27e6a1f8be765"></a>
@@ -396,6 +434,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Appends a consumer to create. </p>
 
 </div>
 </div>
@@ -415,6 +455,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Appends changes to an existing consumer. </p>
+
 </div>
 </div>
 <a id="a26ebed300596bb6da88bd044fdc9d07f" name="a26ebed300596bb6da88bd044fdc9d07f"></a>
@@ -433,6 +475,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Appends the name of a consumer to remove. </p>
+
 </div>
 </div>
 <a id="a1c88310d197cd71aa8c5447e5484eb95" name="a1c88310d197cd71aa8c5447e5484eb95"></a>
@@ -450,6 +494,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Appends a codec to the replacement list of codecs writers may use. </p>
 
 </div>
 </div>
@@ -487,6 +533,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds settings for a new consumer of the selected type and returns them for configuration. </p>
+
 </div>
 </div>
 <a id="a9ddc8e57142233cac92e41c569215ff9" name="a9ddc8e57142233cac92e41c569215ff9"></a>
@@ -513,6 +561,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds settings for a new consumer of the selected type and returns them for configuration. </p>
+
 </div>
 </div>
 <a id="a226fcef8ca5f6c451df6a7767f14ca74" name="a226fcef8ca5f6c451df6a7767f14ca74"></a>
@@ -537,6 +587,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Adds settings for a new shared consumer and returns them for configuration. </p>
 
 </div>
 </div>
@@ -564,6 +616,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds settings for a new shared consumer and returns them for configuration. </p>
+
 </div>
 </div>
 <a id="aa9c0d10b5b67d696304f19e848aee0ae" name="aa9c0d10b5b67d696304f19e848aee0ae"></a>
@@ -588,6 +642,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Adds settings for a new streaming consumer and returns them for configuration. </p>
 
 </div>
 </div>
@@ -615,6 +671,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds settings for a new streaming consumer and returns them for configuration. </p>
+
 </div>
 </div>
 <a id="a0f44aaa0c1e2b2f1c65847720f3500c0" name="a0f44aaa0c1e2b2f1c65847720f3500c0"></a>
@@ -640,6 +698,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring topic attribute changes. </p>
+
 </div>
 </div>
 <a id="a2546aa66fcb885372d03238c05e7b462" name="a2546aa66fcb885372d03238c05e7b462"></a>
@@ -664,6 +724,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Adds changes to an existing consumer and returns the settings for those changes. </p>
 
 </div>
 </div>
@@ -691,6 +753,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds changes to an existing consumer and returns the settings for those changes. </p>
+
 </div>
 </div>
 <a id="abc79ae39230d6e8213013c7a21cb25ed" name="abc79ae39230d6e8213013c7a21cb25ed"></a>
@@ -715,6 +779,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Starts configuring changes to partition bounds and automatic scaling. </p>
 
 </div>
 </div>
@@ -741,6 +807,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Restores inheritance of the database's topic metrics level. </p>
+
 </div>
 </div>
 <a id="a2d4042be0708f0a4f48b23a1bd4662db" name="a2d4042be0708f0a4f48b23a1bd4662db"></a>
@@ -759,6 +827,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Controls payload-based deduplication for SQS FIFO sends that omit a deduplication ID. </p>
+
 </div>
 </div>
 <a id="a81f15a2719f568316fe2961280be3362" name="a81f15a2719f568316fe2961280be3362"></a>
@@ -776,6 +846,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes how usage is metered for a topic in a serverless database. </p>
 
 </div>
 </div>
@@ -803,6 +875,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the topic's metrics level override. </p>
+
 </div>
 </div>
 <a id="a1f93c039cbfe5937bd9dff7cd4c849eb" name="a1f93c039cbfe5937bd9dff7cd4c849eb"></a>
@@ -820,6 +894,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes the allowed write burst per partition in bytes. </p>
 
 </div>
 </div>
@@ -839,6 +915,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Changes the allowed write burst per partition in messages. </p>
+
 </div>
 </div>
 <a id="a31056bd3aa67fb840df6d680ea55f625" name="a31056bd3aa67fb840df6d680ea55f625"></a>
@@ -856,6 +934,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes the write rate per partition in bytes per second. </p>
 
 </div>
 </div>
@@ -875,6 +955,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Changes the write rate per partition in messages per second. </p>
+
 </div>
 </div>
 <a id="a8f48a2543446bd4ee10b73a99d96bb22" name="a8f48a2543446bd4ee10b73a99d96bb22"></a>
@@ -893,6 +975,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Changes the time-based retention period. </p>
+<p>A nonzero storage limit takes precedence. </p>
+
 </div>
 </div>
 <a id="ab9b039823508e86dc64f45c17ec32125" name="ab9b039823508e86dc64f45c17ec32125"></a>
@@ -910,6 +995,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes the storage retention limit per partition in MB. </p>
+<p>A nonzero value takes precedence over time-based retention. Zero selects time-based retention. </p>
 
 </div>
 </div>
@@ -937,6 +1025,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the replacement list of codecs topic writers can use. An empty list keeps the current list. </p>
+
 </div>
 </div>
 <a id="aee685b75d00596a8c810bc4a06231c5f" name="aee685b75d00596a8c810bc4a06231c5f"></a>
@@ -962,6 +1052,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Sets the replacement list of codecs topic writers can use. An empty list keeps the current list. </p>
 
 </div>
 </div>

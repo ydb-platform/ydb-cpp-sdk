@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TTopicStats.htm
 </div><!--header-->
 <div class="contents">
 
+<p>Aggregate statistics returned when topic statistics are requested.  
+ <a href="classNYdb_1_1NTopic_1_1TTopicStats.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,10 +109,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad10de1c121300c2395a7c35dd67b7778" id="r_ad10de1c121300c2395a7c35dd67b7778"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#ad10de1c121300c2395a7c35dd67b7778">TTopicStats</a> (const Ydb::Topic::DescribeTopicResult::TopicStats &amp;topicStats)</td></tr>
 <tr class="separator:ad10de1c121300c2395a7c35dd67b7778"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0e6ec4c4024932146050504836ee0047" id="r_a0e6ec4c4024932146050504836ee0047"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#a0e6ec4c4024932146050504836ee0047">GetStoreSizeBytes</a> () const</td></tr>
+<tr class="memdesc:a0e6ec4c4024932146050504836ee0047"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the approximate storage size of the topic in bytes.  <br /></td></tr>
 <tr class="separator:a0e6ec4c4024932146050504836ee0047"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19231c8b29152a109e3d11bb07ddd206" id="r_a19231c8b29152a109e3d11bb07ddd206"><td class="memItemLeft" align="right" valign="top">TDuration&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#a19231c8b29152a109e3d11bb07ddd206">GetMaxWriteTimeLag</a> () const</td></tr>
+<tr class="memdesc:a19231c8b29152a109e3d11bb07ddd206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum reported delay between message creation and writing.  <br /></td></tr>
 <tr class="separator:a19231c8b29152a109e3d11bb07ddd206"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef76388ef93e5e5589b2d35073118fd9" id="r_aef76388ef93e5e5589b2d35073118fd9"><td class="memItemLeft" align="right" valign="top">TInstant&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#aef76388ef93e5e5589b2d35073118fd9">GetMinLastWriteTime</a> () const</td></tr>
+<tr class="memdesc:aef76388ef93e5e5589b2d35073118fd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the earliest last-write timestamp across the topic partitions.  <br /></td></tr>
 <tr class="separator:aef76388ef93e5e5589b2d35073118fd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0cac024a1909e70cc7dc38e209c7ce46" id="r_a0cac024a1909e70cc7dc38e209c7ce46"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#a0cac024a1909e70cc7dc38e209c7ce46">GetBytesWrittenPerMinute</a> () const</td></tr>
 <tr class="separator:a0cac024a1909e70cc7dc38e209c7ce46"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -118,7 +124,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac51eed417361f50f9ef8ff43b8e6d8b5" id="r_ac51eed417361f50f9ef8ff43b8e6d8b5"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html#ac51eed417361f50f9ef8ff43b8e6d8b5">GetBytesWrittenPerDay</a> () const</td></tr>
 <tr class="separator:ac51eed417361f50f9ef8ff43b8e6d8b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Aggregate statistics returned when topic statistics are requested. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad10de1c121300c2395a7c35dd67b7778" name="ad10de1c121300c2395a7c35dd67b7778"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad10de1c121300c2395a7c35dd67b7778">&#9670;&#160;</a></span>TTopicStats()</h2>
 
@@ -204,6 +212,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the maximum reported delay between message creation and writing. </p>
+
 </div>
 </div>
 <a id="aef76388ef93e5e5589b2d35073118fd9" name="aef76388ef93e5e5589b2d35073118fd9"></a>
@@ -221,6 +231,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the earliest last-write timestamp across the topic partitions. </p>
+
 </div>
 </div>
 <a id="a0e6ec4c4024932146050504836ee0047" name="a0e6ec4c4024932146050504836ee0047"></a>
@@ -237,6 +249,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the approximate storage size of the topic in bytes. </p>
 
 </div>
 </div>

@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TTableClient.ht
 </div><!--header-->
 <div class="contents">
 
+<p>Manages Table Service sessions and performs table operations such as bulk upserts and key reads.  
+ <a href="classNYdb_1_1NTable_1_1TTableClient.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -125,25 +128,28 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a04755fa14711201284c985e653331628" id="r_a04755fa14711201284c985e653331628"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a04755fa14711201284c985e653331628">TTableClient</a> (const <a class="el" href="classNYdb_1_1TDriver.html">TDriver</a> &amp;driver, const <a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html">TClientSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html">TClientSettings</a>())</td></tr>
+<tr class="memdesc:a04755fa14711201284c985e653331628"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a Table Service client using the supplied driver and settings.  <br /></td></tr>
 <tr class="separator:a04755fa14711201284c985e653331628"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0648277e514dae67710e7daacdc53651" id="r_a0648277e514dae67710e7daacdc53651"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a2e0eda0c1b548dd1eeefe3d306d1e94e">TAsyncCreateSessionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a0648277e514dae67710e7daacdc53651">CreateSession</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a1d8bdae4e5e995d2eb5cf4edc4c8bfad">TCreateSessionSettings</a> &amp;settings=<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a1d8bdae4e5e995d2eb5cf4edc4c8bfad">TCreateSessionSettings</a>())</td></tr>
-<tr class="memdesc:a0648277e514dae67710e7daacdc53651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates new session.  <br /></td></tr>
+<tr class="memdesc:a0648277e514dae67710e7daacdc53651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a standalone server session outside the client's session pool.  <br /></td></tr>
 <tr class="separator:a0648277e514dae67710e7daacdc53651"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aad8de6f7cfc0548133a742dbacf5339f" id="r_aad8de6f7cfc0548133a742dbacf5339f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a2e0eda0c1b548dd1eeefe3d306d1e94e">TAsyncCreateSessionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#aad8de6f7cfc0548133a742dbacf5339f">GetSession</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a1d8bdae4e5e995d2eb5cf4edc4c8bfad">TCreateSessionSettings</a> &amp;settings=<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a1d8bdae4e5e995d2eb5cf4edc4c8bfad">TCreateSessionSettings</a>())</td></tr>
-<tr class="memdesc:aad8de6f7cfc0548133a742dbacf5339f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns session from session pool, if all sessions are occupied will be generated session with CLIENT_RESOURCE_EXHAUSTED status.  <br /></td></tr>
+<tr class="memdesc:aad8de6f7cfc0548133a742dbacf5339f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquires a pooled session or creates one if no idle session is available.  <br /></td></tr>
 <tr class="separator:aad8de6f7cfc0548133a742dbacf5339f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0227180408e8494cf88eaeaad268273c" id="r_a0227180408e8494cf88eaeaad268273c"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a0227180408e8494cf88eaeaad268273c">GetActiveSessionCount</a> () const</td></tr>
-<tr class="memdesc:a0227180408e8494cf88eaeaad268273c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns number of active sessions given via session pool.  <br /></td></tr>
+<tr class="memdesc:a0227180408e8494cf88eaeaad268273c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of active sessions held by callers of <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#aad8de6f7cfc0548133a742dbacf5339f" title="Acquires a pooled session or creates one if no idle session is available.">GetSession()</a>.  <br /></td></tr>
 <tr class="separator:a0227180408e8494cf88eaeaad268273c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8106c9ea14f953788c12e7ca02188d24" id="r_a8106c9ea14f953788c12e7ca02188d24"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a8106c9ea14f953788c12e7ca02188d24">GetActiveSessionsLimit</a> () const</td></tr>
-<tr class="memdesc:a8106c9ea14f953788c12e7ca02188d24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of sessions in session pool.  <br /></td></tr>
+<tr class="memdesc:a8106c9ea14f953788c12e7ca02188d24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the maximum number of active sessions callers may hold from the pool. Zero means unlimited.  <br /></td></tr>
 <tr class="separator:a8106c9ea14f953788c12e7ca02188d24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ade0f994ffa4c2154dd36632fc21eb9" id="r_a4ade0f994ffa4c2154dd36632fc21eb9"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a4ade0f994ffa4c2154dd36632fc21eb9">GetCurrentPoolSize</a> () const</td></tr>
-<tr class="memdesc:a4ade0f994ffa4c2154dd36632fc21eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of session pool.  <br /></td></tr>
+<tr class="memdesc:a4ade0f994ffa4c2154dd36632fc21eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of idle sessions currently available in the pool.  <br /></td></tr>
 <tr class="separator:a4ade0f994ffa4c2154dd36632fc21eb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab033740f168d894185f9603f78607b60" id="r_ab033740f168d894185f9603f78607b60"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ab033740f168d894185f9603f78607b60">GetInRetryOperationContext</a> () const</td></tr>
+<tr class="memdesc:ab033740f168d894185f9603f78607b60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the current thread is running a retry callback.  <br /></td></tr>
 <tr class="separator:ab033740f168d894185f9603f78607b60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85e06adad5975d40badf896fea802dab" id="r_a85e06adad5975d40badf896fea802dab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a85e06adad5975d40badf896fea802dab">SetInRetryOperationContext</a> (bool value)</td></tr>
+<tr class="memdesc:a85e06adad5975d40badf896fea802dab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the thread-local flag used by SDK retry wrappers to suppress nested retries.  <br /></td></tr>
 <tr class="separator:a85e06adad5975d40badf896fea802dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a04fe9c1ac725e799da7b99853ae81775" id="r_a04fe9c1ac725e799da7b99853ae81775"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTableBuilder.html">TTableBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a04fe9c1ac725e799da7b99853ae81775">GetTableBuilder</a> ()</td></tr>
 <tr class="memdesc:a04fe9c1ac725e799da7b99853ae81775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns new table builder.  <br /></td></tr>
@@ -155,38 +161,50 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af95811c4ed2893e8ebd5cf206c9bf4e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns new type builder.  <br /></td></tr>
 <tr class="separator:af95811c4ed2893e8ebd5cf206c9bf4e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a995510e275466e6b08ffe697ffcd0403" id="r_a995510e275466e6b08ffe697ffcd0403"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a995510e275466e6b08ffe697ffcd0403">RetryOperation</a> (<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ac8fab0f12d25f5bbb34c79f51422a616">TOperationFunc</a> &amp;&amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:a995510e275466e6b08ffe697ffcd0403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs an asynchronous callback with a pooled session and retries retryable failures.  <br /></td></tr>
 <tr class="separator:a995510e275466e6b08ffe697ffcd0403"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa877e203540358ccee88ac423c3ef878" id="r_aa877e203540358ccee88ac423c3ef878"><td class="memTemplParams" colspan="2">template&lt;typename TResult &gt; </td></tr>
 <tr class="memitem:aa877e203540358ccee88ac423c3ef878"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#aa877e203540358ccee88ac423c3ef878">RetryOperation</a> (std::function&lt; NThreading::TFuture&lt; TResult &gt;(<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ab1683c2d5e2726626af9eb3b7505f396">TSession</a> session)&gt; &amp;&amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:aa877e203540358ccee88ac423c3ef878"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retries an asynchronous callback with a pooled session and returns only its final status.  <br /></td></tr>
 <tr class="separator:aa877e203540358ccee88ac423c3ef878"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d9edb6f61fc89d65b547da5de25c444" id="r_a2d9edb6f61fc89d65b547da5de25c444"><td class="memTemplParams" colspan="2">template&lt;typename TResult &gt; </td></tr>
 <tr class="memitem:a2d9edb6f61fc89d65b547da5de25c444"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a2d9edb6f61fc89d65b547da5de25c444">RetryOperation</a> (const std::function&lt; NThreading::TFuture&lt; TResult &gt;(<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ab1683c2d5e2726626af9eb3b7505f396">TSession</a> session)&gt; &amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:a2d9edb6f61fc89d65b547da5de25c444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retries a copy of an asynchronous callback with a pooled session and returns only its final status.  <br /></td></tr>
 <tr class="separator:a2d9edb6f61fc89d65b547da5de25c444"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af2cde308db878375e7c06262f820e3d8" id="r_af2cde308db878375e7c06262f820e3d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TStatus.html">TStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#af2cde308db878375e7c06262f820e3d8">RetryOperationSync</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a32750a9cc4502eb9c27919d136414a38">TOperationSyncFunc</a> &amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:af2cde308db878375e7c06262f820e3d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a blocking retry loop for a synchronous callback with a pooled session.  <br /></td></tr>
 <tr class="separator:af2cde308db878375e7c06262f820e3d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a59f314a74c15c53797648e534e935eb3" id="r_a59f314a74c15c53797648e534e935eb3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a59f314a74c15c53797648e534e935eb3">RetryOperation</a> (<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a3cb4d80f40972798a057232cf6fbea26">TOperationWithoutSessionFunc</a> &amp;&amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:a59f314a74c15c53797648e534e935eb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs an asynchronous callback with this client and retries retryable failures without acquiring a session.  <br /></td></tr>
 <tr class="separator:a59f314a74c15c53797648e534e935eb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2f80b227226cbf01605c972dcb52a6a" id="r_ae2f80b227226cbf01605c972dcb52a6a"><td class="memTemplParams" colspan="2">template&lt;typename TResult &gt; </td></tr>
 <tr class="memitem:ae2f80b227226cbf01605c972dcb52a6a"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ae2f80b227226cbf01605c972dcb52a6a">RetryOperation</a> (std::function&lt; NThreading::TFuture&lt; TResult &gt;(<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html">TTableClient</a> &amp;tableClient)&gt; &amp;&amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:ae2f80b227226cbf01605c972dcb52a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retries an asynchronous callback with this client and returns only its final status.  <br /></td></tr>
 <tr class="separator:ae2f80b227226cbf01605c972dcb52a6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38dd070ca62564254cd0122bebc94d5b" id="r_a38dd070ca62564254cd0122bebc94d5b"><td class="memTemplParams" colspan="2">template&lt;typename TResult &gt; </td></tr>
 <tr class="memitem:a38dd070ca62564254cd0122bebc94d5b"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a38dd070ca62564254cd0122bebc94d5b">RetryOperation</a> (const std::function&lt; NThreading::TFuture&lt; TResult &gt;(<a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html">TTableClient</a> &amp;tableClient)&gt; &amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:a38dd070ca62564254cd0122bebc94d5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retries a copy of an asynchronous callback with this client and returns only its final status.  <br /></td></tr>
 <tr class="separator:a38dd070ca62564254cd0122bebc94d5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a347e2c1011ea6d22575ac42a83878645" id="r_a347e2c1011ea6d22575ac42a83878645"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TStatus.html">TStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a347e2c1011ea6d22575ac42a83878645">RetryOperationSync</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a3820cd46c5b606fbeafed67dcf15215f">TOperationWithoutSessionSyncFunc</a> &amp;operation, const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;settings=<a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a>())</td></tr>
+<tr class="memdesc:a347e2c1011ea6d22575ac42a83878645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a blocking retry loop for a synchronous callback with this client, without acquiring a session.  <br /></td></tr>
 <tr class="separator:a347e2c1011ea6d22575ac42a83878645"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5be9bd5f7b8adba6a317431fe50bf4a" id="r_aa5be9bd5f7b8adba6a317431fe50bf4a"><td class="memItemLeft" align="right" valign="top">NThreading::TFuture&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#aa5be9bd5f7b8adba6a317431fe50bf4a">Stop</a> ()</td></tr>
 <tr class="memdesc:aa5be9bd5f7b8adba6a317431fe50bf4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop all client internal routines, drain session pools Sessions returned to the session pool after this call will be closed Using the client after call this method causes UB.  <br /></td></tr>
 <tr class="separator:aa5be9bd5f7b8adba6a317431fe50bf4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a95a844739eb5d941f5f10334ce635d54" id="r_a95a844739eb5d941f5f10334ce635d54"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a317d7ba78efd9a57ea95265bb538cbb4">TAsyncBulkUpsertResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a95a844739eb5d941f5f10334ce635d54">BulkUpsert</a> (const std::string &amp;table, <a class="el" href="classNYdb_1_1TValue.html">TValue</a> &amp;&amp;rows, const <a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">TBulkUpsertSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">TBulkUpsertSettings</a>())</td></tr>
-<tr class="memdesc:a95a844739eb5d941f5f10334ce635d54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-transactional fast bulk write.  <br /></td></tr>
+<tr class="memdesc:a95a844739eb5d941f5f10334ce635d54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upserts a batch without an explicit session or transaction.  <br /></td></tr>
 <tr class="separator:a95a844739eb5d941f5f10334ce635d54"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5f0dcfa047facec12431c61ebc33fbe" id="r_ad5f0dcfa047facec12431c61ebc33fbe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a317d7ba78efd9a57ea95265bb538cbb4">TAsyncBulkUpsertResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ad5f0dcfa047facec12431c61ebc33fbe">BulkUpsert</a> (const std::string &amp;table, <a class="el" href="namespaceNYdb_1_1NTable.html#ad75017ad5eeeef250e2fdf096dd0730c">EDataFormat</a> format, const std::string &amp;data, const std::string &amp;schema={}, const <a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">TBulkUpsertSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">TBulkUpsertSettings</a>())</td></tr>
+<tr class="memdesc:ad5f0dcfa047facec12431c61ebc33fbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upserts a serialized batch without a transaction.  <br /></td></tr>
 <tr class="separator:ad5f0dcfa047facec12431c61ebc33fbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad655c116d31704c06c2b17188c35208f" id="r_ad655c116d31704c06c2b17188c35208f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a1521b1f85f54f3d708242b735b327a1b">TAsyncReadRowsResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ad655c116d31704c06c2b17188c35208f">ReadRows</a> (const std::string &amp;table, <a class="el" href="classNYdb_1_1TValue.html">TValue</a> &amp;&amp;keys, const std::vector&lt; std::string &gt; &amp;columns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TReadRowsSettings.html">TReadRowsSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TReadRowsSettings.html">TReadRowsSettings</a>())</td></tr>
+<tr class="memdesc:ad655c116d31704c06c2b17188c35208f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads rows from a row-oriented table by primary key without a transaction.  <br /></td></tr>
 <tr class="separator:ad655c116d31704c06c2b17188c35208f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab679f51a02d7bbc35bf8ef3a1dc8bd3c" id="r_ab679f51a02d7bbc35bf8ef3a1dc8bd3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a4ed9e1f6434a73f8a98a0af32063ca07">TAsyncScanQueryPartIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ab679f51a02d7bbc35bf8ef3a1dc8bd3c">StreamExecuteScanQuery</a> (const std::string &amp;query, const <a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html">TStreamExecScanQuerySettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html">TStreamExecScanQuerySettings</a>())</td></tr>
+<tr class="memdesc:ab679f51a02d7bbc35bf8ef3a1dc8bd3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Streams results from a read-only scan query without parameters.  <br /></td></tr>
 <tr class="separator:ab679f51a02d7bbc35bf8ef3a1dc8bd3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf9a744265c5f3139f7f02dbe6d00bea" id="r_acf9a744265c5f3139f7f02dbe6d00bea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a4ed9e1f6434a73f8a98a0af32063ca07">TAsyncScanQueryPartIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#acf9a744265c5f3139f7f02dbe6d00bea">StreamExecuteScanQuery</a> (const std::string &amp;query, const <a class="el" href="classNYdb_1_1TParams.html">TParams</a> &amp;params, const <a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html">TStreamExecScanQuerySettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html">TStreamExecScanQuerySettings</a>())</td></tr>
+<tr class="memdesc:acf9a744265c5f3139f7f02dbe6d00bea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Streams results from a parameterized read-only scan query.  <br /></td></tr>
 <tr class="separator:acf9a744265c5f3139f7f02dbe6d00bea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
@@ -204,7 +222,10 @@ Friends</h2></td></tr>
 <tr class="memitem:ab41ce9282efddba8f6ef9db8229515df" id="r_ab41ce9282efddba8f6ef9db8229515df"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ab41ce9282efddba8f6ef9db8229515df">TSessionPool</a></td></tr>
 <tr class="separator:ab41ce9282efddba8f6ef9db8229515df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manages Table Service sessions and performs table operations such as bulk upserts and key reads. </p>
+<p>Use <a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html" title="Client for executing queries and scripts through YDB Query Service.">NYdb::NQuery::TQueryClient</a> for new query execution code. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a2e0eda0c1b548dd1eeefe3d306d1e94e" name="a2e0eda0c1b548dd1eeefe3d306d1e94e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2e0eda0c1b548dd1eeefe3d306d1e94e">&#9670;&#160;</a></span>TAsyncCreateSessionResult</h2>
 
@@ -344,6 +365,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Constructs a Table Service client using the supplied driver and settings. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
@@ -391,6 +414,18 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Upserts a serialized batch without a transaction. </p>
+<p>A failed request may have written some rows. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>Path to the table. </td></tr>
+    <tr><td class="paramname">format</td><td>Encoding of the batch. </td></tr>
+    <tr><td class="paramname">data</td><td>Serialized Arrow record batch or CSV data. </td></tr>
+    <tr><td class="paramname">schema</td><td>Serialized Arrow schema for ApacheArrow input. CSV ignores this parameter. </td></tr>
+    <tr><td class="paramname">settings</td><td>Request, format, and retry settings. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="a95a844739eb5d941f5f10334ce635d54" name="a95a844739eb5d941f5f10334ce635d54"></a>
@@ -425,8 +460,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Non-transactional fast bulk write. </p>
-<p>Interanlly it uses an implicit session and thus doesn't need a session to be passed. "rows" parameter must be a list of structs where each stuct represents one row. It must contain all key columns but not necessarily all non-key columns. Similar to UPSERT statement only values of specified columns will be updated. </p>
+<p>Upserts a batch without an explicit session or transaction. </p>
+<p>A failed request may have written some rows. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>Path to the table. </td></tr>
+    <tr><td class="paramname">rows</td><td>List of structs with every primary-key column and the non-key columns to update. </td></tr>
+    <tr><td class="paramname">settings</td><td>Request and retry settings. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -446,7 +488,7 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Creates new session. </p>
+<p>Creates a standalone server session outside the client's session pool. </p>
 
 </div>
 </div>
@@ -465,7 +507,7 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns number of active sessions given via session pool. </p>
+<p>Returns the number of active sessions held by callers of <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#aad8de6f7cfc0548133a742dbacf5339f" title="Acquires a pooled session or creates one if no idle session is available.">GetSession()</a>. </p>
 
 </div>
 </div>
@@ -484,7 +526,7 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the maximum number of sessions in session pool. </p>
+<p>Returns the maximum number of active sessions callers may hold from the pool. Zero means unlimited. </p>
 
 </div>
 </div>
@@ -503,7 +545,7 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns the size of session pool. </p>
+<p>Returns the number of idle sessions currently available in the pool. </p>
 
 </div>
 </div>
@@ -521,6 +563,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns whether the current thread is running a retry callback. </p>
 
 </div>
 </div>
@@ -559,7 +603,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Returns session from session pool, if all sessions are occupied will be generated session with CLIENT_RESOURCE_EXHAUSTED status. </p>
+<p>Acquires a pooled session or creates one if no idle session is available. </p>
+<p>The result may carry CLIENT_RESOURCE_EXHAUSTED when the pool's active-session limit is reached. </p>
 
 </div>
 </div>
@@ -639,6 +684,17 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Reads rows from a row-oriented table by primary key without a transaction. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>Path to the table. </td></tr>
+    <tr><td class="paramname">keys</td><td>List of structs with all primary-key columns for each requested row. </td></tr>
+    <tr><td class="paramname">columns</td><td>Columns to return. An empty list selects all columns. </td></tr>
+    <tr><td class="paramname">settings</td><td>Request and retry settings. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 </div>
 </div>
 <a id="a2d9edb6f61fc89d65b547da5de25c444" name="a2d9edb6f61fc89d65b547da5de25c444"></a>
@@ -668,6 +724,8 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Retries a copy of an asynchronous callback with a pooled session and returns only its final status. </p>
 
 </div>
 </div>
@@ -699,6 +757,8 @@ template&lt;typename TResult &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Retries a copy of an asynchronous callback with this client and returns only its final status. </p>
+
 </div>
 </div>
 <a id="aa877e203540358ccee88ac423c3ef878" name="aa877e203540358ccee88ac423c3ef878"></a>
@@ -728,6 +788,8 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Retries an asynchronous callback with a pooled session and returns only its final status. </p>
 
 </div>
 </div>
@@ -759,6 +821,8 @@ template&lt;typename TResult &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Retries an asynchronous callback with this client and returns only its final status. </p>
+
 </div>
 </div>
 <a id="a995510e275466e6b08ffe697ffcd0403" name="a995510e275466e6b08ffe697ffcd0403"></a>
@@ -786,6 +850,9 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Runs an asynchronous callback with a pooled session and retries retryable failures. </p>
+<p>The callback may run multiple times and must honor the configured idempotency. </p>
 
 </div>
 </div>
@@ -815,6 +882,9 @@ template&lt;typename TResult &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Runs an asynchronous callback with this client and retries retryable failures without acquiring a session. </p>
+<p>The callback may run multiple times and must honor the configured idempotency. </p>
+
 </div>
 </div>
 <a id="af2cde308db878375e7c06262f820e3d8" name="af2cde308db878375e7c06262f820e3d8"></a>
@@ -842,6 +912,8 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Runs a blocking retry loop for a synchronous callback with a pooled session. </p>
 
 </div>
 </div>
@@ -871,6 +943,8 @@ template&lt;typename TResult &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Runs a blocking retry loop for a synchronous callback with this client, without acquiring a session. </p>
+
 </div>
 </div>
 <a id="a85e06adad5975d40badf896fea802dab" name="a85e06adad5975d40badf896fea802dab"></a>
@@ -888,6 +962,8 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the thread-local flag used by SDK retry wrappers to suppress nested retries. </p>
 
 </div>
 </div>
@@ -942,6 +1018,9 @@ template&lt;typename TResult &gt; </div>
       </table>
 </div><div class="memdoc">
 
+<p>Streams results from a parameterized read-only scan query. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000006">Deprecated:</a></b></dt><dd>Prefer <a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#ac0c1243cf2267ed4d63c30aaff5a5320" title="Starts streaming a query without parameters or an explicit session.">NYdb::NQuery::TQueryClient::StreamExecuteQuery()</a> for new code. Scan queries remain useful for long-running reads of row tables. </dd></dl>
+
 </div>
 </div>
 <a id="ab679f51a02d7bbc35bf8ef3a1dc8bd3c" name="ab679f51a02d7bbc35bf8ef3a1dc8bd3c"></a>
@@ -969,6 +1048,9 @@ template&lt;typename TResult &gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Streams results from a read-only scan query without parameters. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000005">Deprecated:</a></b></dt><dd>Prefer <a class="el" href="classNYdb_1_1NQuery_1_1TQueryClient.html#ac0c1243cf2267ed4d63c30aaff5a5320" title="Starts streaming a query without parameters or an explicit session.">NYdb::NQuery::TQueryClient::StreamExecuteQuery()</a> for new code. Scan queries remain useful for long-running reads of row tables. </dd></dl>
 
 </div>
 </div>

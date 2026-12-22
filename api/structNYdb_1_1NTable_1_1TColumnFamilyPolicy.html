@@ -111,14 +111,19 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af6c1e2d0da8040f4f26a5e320d11f509" id="r_af6c1e2d0da8040f4f26a5e320d11f509"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a7b6643b1643ce0b740947b7540d2da3f">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#af6c1e2d0da8040f4f26a5e320d11f509">Name</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:af6c1e2d0da8040f4f26a5e320d11f509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the name of the column family to configure.  <br /></td></tr>
 <tr class="separator:af6c1e2d0da8040f4f26a5e320d11f509"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93522bdf4e2e0c1c2324a959d664eeaf" id="r_a93522bdf4e2e0c1c2324a959d664eeaf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a7b6643b1643ce0b740947b7540d2da3f">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a93522bdf4e2e0c1c2324a959d664eeaf">Data</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:a93522bdf4e2e0c1c2324a959d664eeaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the storage pool kind for column data.  <br /></td></tr>
 <tr class="separator:a93522bdf4e2e0c1c2324a959d664eeaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a438824bb09562aee98959e2fa081e625" id="r_a438824bb09562aee98959e2fa081e625"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a7b6643b1643ce0b740947b7540d2da3f">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a438824bb09562aee98959e2fa081e625">External</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:a438824bb09562aee98959e2fa081e625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the storage pool kind for external data.  <br /></td></tr>
 <tr class="separator:a438824bb09562aee98959e2fa081e625"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f32e7cfbf58e3c9ae36e9519a4266ab" id="r_a4f32e7cfbf58e3c9ae36e9519a4266ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a7b6643b1643ce0b740947b7540d2da3f">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a4f32e7cfbf58e3c9ae36e9519a4266ab">KeepInMemory</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a4f32e7cfbf58e3c9ae36e9519a4266ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests that the column family's data be kept in memory.  <br /></td></tr>
 <tr class="separator:a4f32e7cfbf58e3c9ae36e9519a4266ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a214eebe74c3d9b99963876da2fe38bd4" id="r_a214eebe74c3d9b99963876da2fe38bd4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a7b6643b1643ce0b740947b7540d2da3f">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TColumnFamilyPolicy.html#a214eebe74c3d9b99963876da2fe38bd4">Compressed</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a214eebe74c3d9b99963876da2fe38bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables compression for the column family.  <br /></td></tr>
 <tr class="separator:a214eebe74c3d9b99963876da2fe38bd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -166,6 +171,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Enables compression for the column family. </p>
+
 </div>
 </div>
 <a id="a93522bdf4e2e0c1c2324a959d664eeaf" name="a93522bdf4e2e0c1c2324a959d664eeaf"></a>
@@ -183,6 +190,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the storage pool kind for column data. </p>
 
 </div>
 </div>
@@ -202,6 +211,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the storage pool kind for external data. </p>
+
 </div>
 </div>
 <a id="a4f32e7cfbf58e3c9ae36e9519a4266ab" name="a4f32e7cfbf58e3c9ae36e9519a4266ab"></a>
@@ -220,6 +231,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Requests that the column family's data be kept in memory. </p>
+
 </div>
 </div>
 <a id="af6c1e2d0da8040f4f26a5e320d11f509" name="af6c1e2d0da8040f4f26a5e320d11f509"></a>
@@ -237,6 +250,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the name of the column family to configure. </p>
 
 </div>
 </div>

@@ -106,9 +106,10 @@ $(document).ready(function(){initNavTree('namespaceNYdb_1_1NTopic.html',''); ini
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html">ICodec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for encoding and decoding topic message payloads.  <a href="classNYdb_1_1NTopic_1_1ICodec.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html">IProducer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Producer is an abstraction that can write messages to the topic.  <a href="classNYdb_1_1NTopic_1_1IProducer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes to a topic through per-partition write sessions managed by the SDK.  <a href="classNYdb_1_1NTopic_1_1IProducer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IReadSession.html">IReadSession</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -124,28 +125,38 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TAlterAttributesBuilderImpl.html">TAlterAttributesBuilderImpl</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterAutoPartitioningSettings.html">TAlterAutoPartitioningSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the automatic split and merge policy in an alter-topic request.  <a href="structNYdb_1_1NTopic_1_1TAlterAutoPartitioningSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures changes to an existing consumer.  <a href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterDeadLetterPolicyBuilder.html">TAlterDeadLetterPolicyBuilder</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterDeadLetterPolicySettings.html">TAlterDeadLetterPolicySettings</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html">TAlterPartitioningSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates active partition counts and automatic scaling in an alter-topic request.  <a href="structNYdb_1_1NTopic_1_1TAlterPartitioningSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures changes to an existing topic or its consumers.  <a href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html">TAutoPartitioningSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Automatic split and merge policy based on partition write load.  <a href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html">TAutoPartitioningSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures split and merge policy while creating a topic.  <a href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html">TBeginPublicationResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of allocating the publication and the resulting write handle.  <a href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationSettings.html">TBeginPublicationSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for allocating a deferred publication.  <a href="structNYdb_1_1NTopic_1_1TBeginPublicationSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TCancelPublicationResult.html">TCancelPublicationResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status of cancelling a deferred publication.  <a href="structNYdb_1_1NTopic_1_1TCancelPublicationResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TCancelPublicationSettings.html">TCancelPublicationSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for discarding a deferred publication.  <a href="structNYdb_1_1NTopic_1_1TCancelPublicationSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TCloseDescription.html">TCloseDescription</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Description why session was closed.  <a href="structNYdb_1_1NTopic_1_1TCloseDescription.html#details">More...</a><br /></td></tr>
@@ -154,26 +165,36 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of close operation.  <a href="structNYdb_1_1NTopic_1_1TCloseResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TCodecMap.html">TCodecMap</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-wide registry of SDK topic payload codecs.  <a href="classNYdb_1_1NTopic_1_1TCodecMap.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TCommitOffsetSettings.html">TCommitOffsetSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for committing a consumer offset.  <a href="structNYdb_1_1NTopic_1_1TCommitOffsetSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumer.html">TConsumer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration of one consumer as reported by a describe request.  <a href="classNYdb_1_1NTopic_1_1TConsumer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TConsumerDescription.html">TConsumerDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consumer settings and per-partition information returned by DescribeConsumer().  <a href="classNYdb_1_1NTopic_1_1TConsumerDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TConsumerSettings.html">TConsumerSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures a consumer to add when creating or altering a topic.  <a href="structNYdb_1_1NTopic_1_1TConsumerSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TContinuationToken.html">TContinuationToken</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-use credit received in a ready event and consumed by an asynchronous write.  <a href="classNYdb_1_1NTopic_1_1TContinuationToken.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TContinuationTokenIssuer.html">TContinuationTokenIssuer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Issues write credits for write session implementations.  <a href="classNYdb_1_1NTopic_1_1TContinuationTokenIssuer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TCreateTopicSettings.html">TCreateTopicSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures a new topic, including its initial consumers.  <a href="structNYdb_1_1NTopic_1_1TCreateTopicSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html">TDeadLetterPolicy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dead-letter configuration reported for a shared consumer.  <a href="classNYdb_1_1NTopic_1_1TDeadLetterPolicy.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyBuilder.html">TDeadLetterPolicyBuilder</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeadLetterPolicyCondition.html">TDeadLetterPolicyCondition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Condition that triggers a shared consumer dead-letter action.  <a href="classNYdb_1_1NTopic_1_1TDeadLetterPolicyCondition.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicyConditionBuilder.html">TDeadLetterPolicyConditionBuilder</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -182,11 +203,13 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDeadLetterPolicySettings.html">TDeadLetterPolicySettings</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressedMessage.html">TDecompressedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decoded payload and optional metadata extracted from an encoded record batch.  <a href="structNYdb_1_1NTopic_1_1TDecompressedMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressedMessageMeta.html">TDecompressedMessageMeta</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-record metadata extracted from codec payload (e.g.  <a href="structNYdb_1_1NTopic_1_1TDecompressedMessageMeta.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decoded records and optional base metadata from an encoded batch.  <a href="structNYdb_1_1NTopic_1_1TDecompressionResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredCommit.html">TDeferredCommit</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set of offsets to commit.  <a href="classNYdb_1_1NTopic_1_1TDeferredCommit.html#details">More...</a><br /></td></tr>
@@ -195,111 +218,147 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deferred publication for StreamWrite and deferred-publish control RPCs.  <a href="structNYdb_1_1NTopic_1_1TDeferredPublication.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html">TDeferredPublishClient</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manages deferred topic writes.  <a href="classNYdb_1_1NTopic_1_1TDeferredPublishClient.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerResult.html">TDescribeConsumerResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of describing a consumer.  <a href="structNYdb_1_1NTopic_1_1TDescribeConsumerResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html">TDescribeConsumerSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects additional information to retrieve alongside the consumer configuration.  <a href="structNYdb_1_1NTopic_1_1TDescribeConsumerSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePartitionResult.html">TDescribePartitionResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of describing a partition.  <a href="structNYdb_1_1NTopic_1_1TDescribePartitionResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePartitionSettings.html">TDescribePartitionSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects additional information to retrieve for a single partition.  <a href="structNYdb_1_1NTopic_1_1TDescribePartitionSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html">TDescribePublicationResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status and metadata of a described deferred publication.  <a href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationSettings.html">TDescribePublicationSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for fetching deferred publication metadata.  <a href="structNYdb_1_1NTopic_1_1TDescribePublicationSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeTopicResult.html">TDescribeTopicResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of describing a topic.  <a href="structNYdb_1_1NTopic_1_1TDescribeTopicResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribeTopicSettings.html">TDescribeTopicSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects additional information to retrieve alongside the topic configuration.  <a href="structNYdb_1_1NTopic_1_1TDescribeTopicSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDestination.html">TDestination</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topic and partitions targeted by a deferred publication.  <a href="structNYdb_1_1NTopic_1_1TDestination.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDropTopicSettings.html">TDropTopicSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for dropping a topic.  <a href="structNYdb_1_1NTopic_1_1TDropTopicSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TFlushResult.html">TFlushResult</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of flush operation.  <a href="structNYdb_1_1NTopic_1_1TFlushResult.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of a producer flush, including the last reported sequence number.  <a href="structNYdb_1_1NTopic_1_1TFlushResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TGzipCodec.html">TGzipCodec</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html">TKafkaBatchCodec</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TListPublicationsResult.html">TListPublicationsResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status and publication summaries returned by ListPublications().  <a href="structNYdb_1_1NTopic_1_1TListPublicationsResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TListPublicationsSettings.html">TListPublicationsSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filters deferred publications returned by ListPublications().  <a href="structNYdb_1_1NTopic_1_1TListPublicationsSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TMessageMeta.html">TMessageMeta</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application-supplied key-value metadata carried by one topic message.  <a href="structNYdb_1_1NTopic_1_1TMessageMeta.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html">TPartitionConsumerStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reported read and commit positions of a consumer on one partition.  <a href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionDescription.html">TPartitionDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One partition and its requested statistics or location.  <a href="classNYdb_1_1NTopic_1_1TPartitionDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionInfo.html">TPartitionInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Metadata for a topic partition, including split and merge lineage.  <a href="classNYdb_1_1NTopic_1_1TPartitionInfo.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html">TPartitioningSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partition count bounds and automatic scaling policy of a topic.  <a href="classNYdb_1_1NTopic_1_1TPartitioningSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPartitioningSettingsBuilder.html">TPartitioningSettingsBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures active partition bounds and scaling while creating a topic.  <a href="structNYdb_1_1NTopic_1_1TPartitioningSettingsBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionLocation.html">TPartitionLocation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Location of a topic partition and the generation of that assignment.  <a href="classNYdb_1_1NTopic_1_1TPartitionLocation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPartitionSession.html">TPartitionSession</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Partition session.  <a href="structNYdb_1_1NTopic_1_1TPartitionSession.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPartitionSessionControl.html">TPartitionSessionControl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implements commits and confirmations for the assigned partition session.  <a href="structNYdb_1_1NTopic_1_1TPartitionSessionControl.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html">TPartitionStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Statistics for the retained data and write activity of one partition.  <a href="classNYdb_1_1NTopic_1_1TPartitionStats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPrintable.html">TPrintable</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TProducerSettings.html">TProducerSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures partition routing, write buffering, and the per-partition sessions of a producer.  <a href="structNYdb_1_1NTopic_1_1TProducerSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPublicationDescription.html">TPublicationDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deferred publication metadata, including creation details and destinations.  <a href="structNYdb_1_1NTopic_1_1TPublicationDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPublicationSummary.html">TPublicationSummary</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publication identifiers and writer identity returned by ListPublications().  <a href="structNYdb_1_1NTopic_1_1TPublicationSummary.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPublishResult.html">TPublishResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status of making a deferred publication visible.  <a href="structNYdb_1_1NTopic_1_1TPublishResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TPublishSettings.html">TPublishSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request settings for making a deferred publication visible.  <a href="structNYdb_1_1NTopic_1_1TPublishSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html">TReaderCounters</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counters for read throughput, buffered messages, errors, and memory usage.  <a href="structNYdb_1_1NTopic_1_1TReaderCounters.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html">TReadSessionEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events for read session.  <a href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionGetEventSettings.html">TReadSessionGetEventSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls event retrieval and optional transactional offset commits.  <a href="structNYdb_1_1NTopic_1_1TReadSessionGetEventSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html">TReadSessionSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for read session.  <a href="structNYdb_1_1NTopic_1_1TReadSessionSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html">TResetOffsetSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the target position for <a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html#aa2c2a50464a9ce13b342605d44f848c4" title="Resets the consumer&#39;s committed offset on each partition, including inactive partitions.">TTopicClient::ResetOffset()</a>.  <a href="structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TSessionClosedEvent.html">TSessionClosedEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event that is sent to client during session destruction.  <a href="structNYdb_1_1NTopic_1_1TSessionClosedEvent.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicClient.html">TTopicClient</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manages topics and consumers and creates sessions for reading and writing messages.  <a href="classNYdb_1_1NTopic_1_1TTopicClient.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TTopicClientSettings.html">TTopicClientSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the executors shared by sessions created by the topic client.  <a href="structNYdb_1_1NTopic_1_1TTopicClientSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicDescription.html">TTopicDescription</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topic configuration and partition metadata returned by DescribeTopic().  <a href="classNYdb_1_1NTopic_1_1TTopicDescription.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TTopicReadSettings.html">TTopicReadSettings</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read settings for single topic.  <a href="structNYdb_1_1NTopic_1_1TTopicReadSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTopicStats.html">TTopicStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggregate statistics returned when topic statistics are requested.  <a href="classNYdb_1_1NTopic_1_1TTopicStats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html">TTypedProducer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed producer — inherits from <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Producer is an abstraction that can write messages to the topic.">IProducer</a>; adds only <a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a1866cf8bc12e03fba3502e2667962154" title="Write single message. T converts to TWriteMessage, then IProducer::Write is called.">Write(T&amp;&amp;)</a>.  <a href="classNYdb_1_1NTopic_1_1TTypedProducer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Producer wrapper that converts each value of type T into a <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a> before writing.  <a href="classNYdb_1_1NTopic_1_1TTypedProducer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TUnsupportedCodec.html">TUnsupportedCodec</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html">TWriteBlockCompression</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inputs and output buffers for encoding a write block.  <a href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html">TWriteMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contains the message to write and all the options.  <a href="structNYdb_1_1NTopic_1_1TWriteMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriterCounters.html">TWriterCounters</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counters for write throughput, buffered messages, errors, and memory usage.  <a href="structNYdb_1_1NTopic_1_1TWriterCounters.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html">TWriteResult</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of write operation.  <a href="structNYdb_1_1NTopic_1_1TWriteResult.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of submitting a message. Use Flush() or an acknowledgement handler to observe persistence.  <a href="structNYdb_1_1NTopic_1_1TWriteResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent.html">TWriteSessionEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events for write session.  <a href="structNYdb_1_1NTopic_1_1TWriteSessionEvent.html#details">More...</a><br /></td></tr>
@@ -311,6 +370,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settings for write session.  <a href="structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteStat.html">TWriteStat</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server-reported write latency, queue time, and time spent waiting for quota.  <a href="structNYdb_1_1NTopic_1_1TWriteStat.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteStats.html">TWriteStats</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Statistics of write operations.  <a href="structNYdb_1_1NTopic_1_1TWriteStats.html#details">More...</a><br /></td></tr>
@@ -326,6 +386,7 @@ Concepts</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:a3b612f33b5179d4823d41c9ffe90bd7b" id="r_a3b612f33b5179d4823d41c9ffe90bd7b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a3b612f33b5179d4823d41c9ffe90bd7b">EMetricsLevel</a> = uint32_t</td></tr>
+<tr class="memdesc:a3b612f33b5179d4823d41c9ffe90bd7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topic metrics granularity. 0 disables metrics, 1 selects database, 2 selects object, and 3 selects detailed metrics.  <br /></td></tr>
 <tr class="separator:a3b612f33b5179d4823d41c9ffe90bd7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a35ac2a0f4ad231248bede43a4cac2f24" id="r_a35ac2a0f4ad231248bede43a4cac2f24"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a35ac2a0f4ad231248bede43a4cac2f24">TAsyncDescribeTopicResult</a> = NThreading::TFuture&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TDescribeTopicResult.html">TDescribeTopicResult</a> &gt;</td></tr>
 <tr class="separator:a35ac2a0f4ad231248bede43a4cac2f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -350,6 +411,7 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a3dadd6731f45e7b820bced96b22039ba" id="r_a3dadd6731f45e7b820bced96b22039ba"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a3dadd6731f45e7b820bced96b22039ba">TAsyncDescribePublicationResult</a> = NThreading::TFuture&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html">TDescribePublicationResult</a> &gt;</td></tr>
 <tr class="separator:a3dadd6731f45e7b820bced96b22039ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a163f04f158d3c74f74bfce7e7d6bc6ac" id="r_a163f04f158d3c74f74bfce7e7d6bc6ac"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a163f04f158d3c74f74bfce7e7d6bc6ac">TSessionClosedHandler</a> = std::function&lt; void(const <a class="el" href="structNYdb_1_1NTopic_1_1TSessionClosedEvent.html">TSessionClosedEvent</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a163f04f158d3c74f74bfce7e7d6bc6ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback for the terminal status of a topic session.  <br /></td></tr>
 <tr class="separator:a163f04f158d3c74f74bfce7e7d6bc6ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -364,12 +426,14 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a72baef04098f035e8a320b03ad197818">CUSTOM</a> = 10000
 <br />
  }</td></tr>
+<tr class="memdesc:a412bfdff039464f1fef7e64e4352dac6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wire codec identifiers used by topic messages and topic configuration.  <a href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">More...</a><br /></td></tr>
 <tr class="separator:a412bfdff039464f1fef7e64e4352dac6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6d96af73d452bc98c1937991b929ec50" id="r_a6d96af73d452bc98c1937991b929ec50"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50">EMeteringMode</a> : uint32_t { <a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50a6fcdc090caeade09d0efd6253932b6f5">Unspecified</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf">ReservedCapacity</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50ac32c71ef4560c6b47235222d3d271859">RequestUnits</a> = 2
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = std::numeric_limits&lt;int&gt;::max()
  }</td></tr>
+<tr class="memdesc:a6d96af73d452bc98c1937991b929ec50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the metering model for topics in serverless databases.  <a href="namespaceNYdb_1_1NTopic.html#a6d96af73d452bc98c1937991b929ec50">More...</a><br /></td></tr>
 <tr class="separator:a6d96af73d452bc98c1937991b929ec50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad23a8f40519be264f2439b74f9b190df" id="r_ad23a8f40519be264f2439b74f9b190df"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190df">EAutoPartitioningStrategy</a> : uint32_t { <br />
 &#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfa6fcdc090caeade09d0efd6253932b6f5">Unspecified</a> = 0
@@ -380,27 +444,30 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190dfae99180abf47a8b3a856e0bcb2656990a">Paused</a> = 4
 <br />
  }</td></tr>
+<tr class="memdesc:ad23a8f40519be264f2439b74f9b190df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls whether topic partitions can split, merge, or pause automatic scaling.  <a href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190df">More...</a><br /></td></tr>
 <tr class="separator:ad23a8f40519be264f2439b74f9b190df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aced74b09cf4cd6e0f63338d9d4732cd2" id="r_aced74b09cf4cd6e0f63338d9d4732cd2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2">EConsumerType</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2a6fcdc090caeade09d0efd6253932b6f5">Unspecified</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d">Streaming</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2aa6156ea9d66fef24e87e841fbabf7cca">Shared</a> = 2
  }</td></tr>
+<tr class="memdesc:aced74b09cf4cd6e0f63338d9d4732cd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects streaming consumption or shared queue-style consumption.  <a href="namespaceNYdb_1_1NTopic.html#aced74b09cf4cd6e0f63338d9d4732cd2">More...</a><br /></td></tr>
 <tr class="separator:aced74b09cf4cd6e0f63338d9d4732cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11cfa7e9a4de2cc8a1f4c3c4ad0cff29" id="r_a11cfa7e9a4de2cc8a1f4c3c4ad0cff29"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29">EDeadLetterAction</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6fcdc090caeade09d0efd6253932b6f5">Unspecified</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29af2a6c498fb90ee345d997f888fce3b18">Delete</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6bc362dbf494c61ea117fe3c71ca48a5">Move</a> = 2
  }</td></tr>
+<tr class="memdesc:a11cfa7e9a4de2cc8a1f4c3c4ad0cff29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Action to apply when a message reaches the shared consumer dead-letter threshold.  <a href="namespaceNYdb_1_1NTopic.html#a11cfa7e9a4de2cc8a1f4c3c4ad0cff29">More...</a><br /></td></tr>
 <tr class="separator:a11cfa7e9a4de2cc8a1f4c3c4ad0cff29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82411188c4aa6ca0c6f118ec3385d615" id="r_a82411188c4aa6ca0c6f118ec3385d615"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615">EWriteStatus</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615a7b2f31b90fe1c2cc33a52233c1925df3">Queued</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398">Timeout</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd">Error</a> = 2
  }</td></tr>
-<tr class="memdesc:a82411188c4aa6ca0c6f118ec3385d615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write status.  <a href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615">More...</a><br /></td></tr>
+<tr class="memdesc:a82411188c4aa6ca0c6f118ec3385d615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of attempting to queue a message for writing.  <a href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615">More...</a><br /></td></tr>
 <tr class="separator:a82411188c4aa6ca0c6f118ec3385d615"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaab3856cdef5331df159742cfd86dadd" id="r_aaab3856cdef5331df159742cfd86dadd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">EFlushStatus</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38">Success</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c">ProducerClosed</a> = 1
  }</td></tr>
-<tr class="memdesc:aaab3856cdef5331df159742cfd86dadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flush status.  <a href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">More...</a><br /></td></tr>
+<tr class="memdesc:aaab3856cdef5331df159742cfd86dadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of waiting for buffered writes to finish.  <a href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">More...</a><br /></td></tr>
 <tr class="separator:aaab3856cdef5331df159742cfd86dadd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aadee2f76fbf4a9f94131fb503e3d90f2" id="r_aadee2f76fbf4a9f94131fb503e3d90f2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#aadee2f76fbf4a9f94131fb503e3d90f2">ECloseStatus</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#aadee2f76fbf4a9f94131fb503e3d90f2a505a83f220c02df2f85c3810cd9ceb38">Success</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#aadee2f76fbf4a9f94131fb503e3d90f2ac85a251cc457840f1e032f1b733e9398">Timeout</a> = 1
@@ -413,27 +480,37 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2f808b3b7d6b14fcd5d16e1bca6570f7" id="r_a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2f808b3b7d6b14fcd5d16e1bca6570f7">GetCodecId</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
+<tr class="memdesc:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy one-byte ID for RAW, GZIP, LZOP, or ZSTD.  <br /></td></tr>
 <tr class="separator:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af87397533749f5dbc323fd3217827f5c" id="r_af87397533749f5dbc323fd3217827f5c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c">TakeFirstDecompressedMessage</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a> &amp;&amp;result)</td></tr>
+<tr class="memdesc:af87397533749f5dbc323fd3217827f5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves out the first decoded payload. Throws if there are no decoded messages.  <br /></td></tr>
 <tr class="separator:af87397533749f5dbc323fd3217827f5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae1e592a3dfd8f5003ebf24089b9888a1" id="r_ae1e592a3dfd8f5003ebf24089b9888a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ae1e592a3dfd8f5003ebf24089b9888a1">MakeCountersNotNull</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html">TReaderCounters</a> &amp;counters)</td></tr>
+<tr class="memdesc:ae1e592a3dfd8f5003ebf24089b9888a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes any missing reader counters and histograms.  <br /></td></tr>
 <tr class="separator:ae1e592a3dfd8f5003ebf24089b9888a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34ed057bbd947b82809f05c09954fbc5" id="r_a34ed057bbd947b82809f05c09954fbc5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a34ed057bbd947b82809f05c09954fbc5">HasNullCounters</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TReaderCounters.html">TReaderCounters</a> &amp;counters)</td></tr>
+<tr class="memdesc:a34ed057bbd947b82809f05c09954fbc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether any reader counter or histogram is missing.  <br /></td></tr>
 <tr class="separator:a34ed057bbd947b82809f05c09954fbc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cad10920abfcd48396ae51f875b462b" id="r_a6cad10920abfcd48396ae51f875b462b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="library_2retry_2retry__policy_8h.html#a2d10349cb57066617940c9c79e1a00a9">ERetryErrorClass</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a6cad10920abfcd48396ae51f875b462b">GetRetryErrorClass</a> (<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a> status)</td></tr>
+<tr class="memdesc:a6cad10920abfcd48396ae51f875b462b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classifies a topic operation status for the default topic retry policy.  <br /></td></tr>
 <tr class="separator:a6cad10920abfcd48396ae51f875b462b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82dc9fea4361e1a9db1fd226a5710710" id="r_a82dc9fea4361e1a9db1fd226a5710710"><td class="memItemLeft" align="right" valign="top"><a class="el" href="library_2retry_2retry__policy_8h.html#a2d10349cb57066617940c9c79e1a00a9">ERetryErrorClass</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a82dc9fea4361e1a9db1fd226a5710710">GetRetryErrorClassV2</a> (<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a> status)</td></tr>
+<tr class="memdesc:a82dc9fea4361e1a9db1fd226a5710710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classifies a topic operation status using the updated topic retry rules.  <br /></td></tr>
 <tr class="separator:a82dc9fea4361e1a9db1fd226a5710710"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2aed3378a26504809ca69821011f01c0" id="r_a2aed3378a26504809ca69821011f01c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1IExecutor.html#a9c0abfbce4d186c6340b62b8de8e5b6a">IExecutor::TPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2aed3378a26504809ca69821011f01c0">CreateSyncExecutor</a> ()</td></tr>
+<tr class="memdesc:a2aed3378a26504809ca69821011f01c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an executor that runs tasks inline on the submitting thread.  <br /></td></tr>
 <tr class="separator:a2aed3378a26504809ca69821011f01c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5f8c79333e81b4cfdbcc901b94dbe21" id="r_ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ac5f8c79333e81b4cfdbcc901b94dbe21">DebugString</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TReadSessionEvent.html#a8b69742999788acf874f3f48809bb665">TReadSessionEvent::TEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a diagnostic representation of a read event.  <br /></td></tr>
 <tr class="separator:ac5f8c79333e81b4cfdbcc901b94dbe21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a687c02bca8b6a4f906e64771120a91e4" id="r_a687c02bca8b6a4f906e64771120a91e4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a687c02bca8b6a4f906e64771120a91e4">DebugString</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent.html#a214d6a5e8c7ddf8e14b19f28c6557b09">TWriteSessionEvent::TEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:a687c02bca8b6a4f906e64771120a91e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a diagnostic representation of a write event.  <br /></td></tr>
 <tr class="separator:a687c02bca8b6a4f906e64771120a91e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a59a8101be8da77610d084e3aa1660177" id="r_a59a8101be8da77610d084e3aa1660177"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a59a8101be8da77610d084e3aa1660177">MaxDeferredPublishExtIdLength</a> = 2048</td></tr>
+<tr class="memdesc:a59a8101be8da77610d084e3aa1660177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum external publication identifier size in bytes.  <br /></td></tr>
 <tr class="separator:a59a8101be8da77610d084e3aa1660177"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68b19b1c03e77ac46432466a7b3701f2" id="r_a68b19b1c03e77ac46432466a7b3701f2"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a68b19b1c03e77ac46432466a7b3701f2">MaxExtPublicationIdLength</a> = <a class="el" href="namespaceNYdb_1_1NTopic.html#a59a8101be8da77610d084e3aa1660177">MaxDeferredPublishExtIdLength</a></td></tr>
 <tr class="separator:a68b19b1c03e77ac46432466a7b3701f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -450,6 +527,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Topic metrics granularity. 0 disables metrics, 1 selects database, 2 selects object, and 3 selects detailed metrics. </p>
 
 </div>
 </div>
@@ -619,6 +698,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Callback for the terminal status of a topic session. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
@@ -641,6 +722,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Controls whether topic partitions can split, merge, or pause automatic scaling. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad23a8f40519be264f2439b74f9b190dfa6fcdc090caeade09d0efd6253932b6f5" name="ad23a8f40519be264f2439b74f9b190dfa6fcdc090caeade09d0efd6253932b6f5"></a>Unspecified&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ad23a8f40519be264f2439b74f9b190dfab9f5c797ebbf55adccdd8539a65a0241" name="ad23a8f40519be264f2439b74f9b190dfab9f5c797ebbf55adccdd8539a65a0241"></a>Disabled&#160;</td><td class="fielddoc"></td></tr>
@@ -701,6 +784,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Wire codec identifiers used by topic messages and topic configuration. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a412bfdff039464f1fef7e64e4352dac6a633d6abff0a3fc22404347728d195059" name="a412bfdff039464f1fef7e64e4352dac6a633d6abff0a3fc22404347728d195059"></a>RAW&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a412bfdff039464f1fef7e64e4352dac6af1cd28417b03cfab3a8e16d66e34e18a" name="a412bfdff039464f1fef7e64e4352dac6af1cd28417b03cfab3a8e16d66e34e18a"></a>GZIP&#160;</td><td class="fielddoc"></td></tr>
@@ -731,6 +816,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects streaming consumption or shared queue-style consumption. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aced74b09cf4cd6e0f63338d9d4732cd2a6fcdc090caeade09d0efd6253932b6f5" name="aced74b09cf4cd6e0f63338d9d4732cd2a6fcdc090caeade09d0efd6253932b6f5"></a>Unspecified&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d" name="aced74b09cf4cd6e0f63338d9d4732cd2aac21d502848247aa2f578d0f718f5d1d"></a>Streaming&#160;</td><td class="fielddoc"></td></tr>
@@ -758,6 +845,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Action to apply when a message reaches the shared consumer dead-letter threshold. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6fcdc090caeade09d0efd6253932b6f5" name="a11cfa7e9a4de2cc8a1f4c3c4ad0cff29a6fcdc090caeade09d0efd6253932b6f5"></a>Unspecified&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a11cfa7e9a4de2cc8a1f4c3c4ad0cff29af2a6c498fb90ee345d997f888fce3b18" name="a11cfa7e9a4de2cc8a1f4c3c4ad0cff29af2a6c498fb90ee345d997f888fce3b18"></a>Delete&#160;</td><td class="fielddoc"></td></tr>
@@ -786,11 +875,12 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Flush status. </p>
-<p>If flush was successful, returns Success. This status means that all messages in buffer were persistently written to the server. If flush was not successful because of closed session, returns Closed. If flush was not successful because of timeout, returns Timeout. </p>
+<p>Outcome of waiting for buffered writes to finish. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38" name="aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38"></a>Success&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c" name="aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c"></a>ProducerClosed&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38" name="aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38"></a>Success&#160;</td><td class="fielddoc"><p>The flush completed successfully. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c" name="aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c"></a>ProducerClosed&#160;</td><td class="fielddoc"><p>The producer closed with an error before completing the flush. </p>
+</td></tr>
 </table>
 
 </div>
@@ -814,6 +904,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects the metering model for topics in serverless databases. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6d96af73d452bc98c1937991b929ec50a6fcdc090caeade09d0efd6253932b6f5" name="a6d96af73d452bc98c1937991b929ec50a6fcdc090caeade09d0efd6253932b6f5"></a>Unspecified&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf" name="a6d96af73d452bc98c1937991b929ec50aade7f7194c6c4a2943499377a3bcfaaf"></a>ReservedCapacity&#160;</td><td class="fielddoc"></td></tr>
@@ -843,12 +935,14 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Write status. </p>
-<p>If write was successfully added to buffer, returns Queued. If write was not successful because of closed session, returns Closed. If write was not successful because of timeout, returns Timeout. Usually it means that the producer's buffer is overloaded. You can try to increase MaxBlock setting or try to write later. If write was not successful because of error, returns Error. </p>
+<p>Outcome of attempting to queue a message for writing. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615a7b2f31b90fe1c2cc33a52233c1925df3" name="a82411188c4aa6ca0c6f118ec3385d615a7b2f31b90fe1c2cc33a52233c1925df3"></a>Queued&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398" name="a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398"></a>Timeout&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd" name="a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd"></a>Error&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615a7b2f31b90fe1c2cc33a52233c1925df3" name="a82411188c4aa6ca0c6f118ec3385d615a7b2f31b90fe1c2cc33a52233c1925df3"></a>Queued&#160;</td><td class="fielddoc"><p>The producer accepted the message into its buffer. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398" name="a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398"></a>Timeout&#160;</td><td class="fielddoc"><p>Buffer capacity was unavailable within the configured wait time. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd" name="a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd"></a>Error&#160;</td><td class="fielddoc"><p>The producer rejected the write, for example because it had closed. </p>
+</td></tr>
 </table>
 
 </div>
@@ -869,6 +963,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Creates an executor that runs tasks inline on the submitting thread. </p>
+
 </div>
 </div>
 <a id="ac5f8c79333e81b4cfdbcc901b94dbe21" name="ac5f8c79333e81b4cfdbcc901b94dbe21"></a>
@@ -887,6 +983,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns a diagnostic representation of a read event. </p>
+
 </div>
 </div>
 <a id="a687c02bca8b6a4f906e64771120a91e4" name="a687c02bca8b6a4f906e64771120a91e4"></a>
@@ -904,6 +1002,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns a diagnostic representation of a write event. </p>
 
 </div>
 </div>
@@ -931,6 +1031,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the legacy one-byte ID for RAW, GZIP, LZOP, or ZSTD. </p>
+
 </div>
 </div>
 <a id="a6cad10920abfcd48396ae51f875b462b" name="a6cad10920abfcd48396ae51f875b462b"></a>
@@ -949,6 +1051,8 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Classifies a topic operation status for the default topic retry policy. </p>
+
 </div>
 </div>
 <a id="a82dc9fea4361e1a9db1fd226a5710710" name="a82dc9fea4361e1a9db1fd226a5710710"></a>
@@ -966,6 +1070,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Classifies a topic operation status using the updated topic retry rules. </p>
 
 </div>
 </div>
@@ -993,6 +1099,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns whether any reader counter or histogram is missing. </p>
+
 </div>
 </div>
 <a id="ae1e592a3dfd8f5003ebf24089b9888a1" name="ae1e592a3dfd8f5003ebf24089b9888a1"></a>
@@ -1018,6 +1126,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Initializes any missing reader counters and histograms. </p>
 
 </div>
 </div>
@@ -1045,6 +1155,8 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Moves out the first decoded payload. Throws if there are no decoded messages. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
@@ -1067,6 +1179,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Maximum external publication identifier size in bytes. </p>
 
 </div>
 </div>

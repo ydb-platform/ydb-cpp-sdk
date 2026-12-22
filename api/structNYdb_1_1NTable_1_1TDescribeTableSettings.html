@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TDescribeTable
 </div><!--header-->
 <div class="contents">
 
+<p>Selects additional metadata to fetch alongside the table schema.  
+ <a href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TDescribeTableSettings:</div>
@@ -116,14 +119,19 @@ Inheritance diagram for NYdb::NTable::TDescribeTableSettings:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1f08b0b3b1e7b87e0c5ac1b0728a2b75" id="r_a1f08b0b3b1e7b87e0c5ac1b0728a2b75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#a1f08b0b3b1e7b87e0c5ac1b0728a2b75">WithKeyShardBoundary</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a1f08b0b3b1e7b87e0c5ac1b0728a2b75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes the primary-key boundaries between partitions.  <br /></td></tr>
 <tr class="separator:a1f08b0b3b1e7b87e0c5ac1b0728a2b75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a727cef7712a0a6ef2185af428e478fbe" id="r_a727cef7712a0a6ef2185af428e478fbe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#a727cef7712a0a6ef2185af428e478fbe">WithTableStatistics</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a727cef7712a0a6ef2185af428e478fbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes table-level statistics, such as estimated row count and storage size.  <br /></td></tr>
 <tr class="separator:a727cef7712a0a6ef2185af428e478fbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30c15e2d7686e11c0169a474ba7f224b" id="r_a30c15e2d7686e11c0169a474ba7f224b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#a30c15e2d7686e11c0169a474ba7f224b">WithPartitionStatistics</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a30c15e2d7686e11c0169a474ba7f224b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes per-partition statistics.  <br /></td></tr>
 <tr class="separator:a30c15e2d7686e11c0169a474ba7f224b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6916b8df6bed2b76bd7221092594d8e3" id="r_a6916b8df6bed2b76bd7221092594d8e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#a6916b8df6bed2b76bd7221092594d8e3">WithSetVal</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a6916b8df6bed2b76bd7221092594d8e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes current sequence state in column definitions.  <br /></td></tr>
 <tr class="separator:a6916b8df6bed2b76bd7221092594d8e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a442b3cb463cd60b9c182622db20b2a0f" id="r_a442b3cb463cd60b9c182622db20b2a0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TDescribeTableSettings.html#a442b3cb463cd60b9c182622db20b2a0f">WithShardNodesInfo</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a442b3cb463cd60b9c182622db20b2a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Includes partition leader node IDs.  <br /></td></tr>
 <tr class="separator:a442b3cb463cd60b9c182622db20b2a0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TDescribeTableSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -226,7 +234,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings" id="r_a19f99ea4d137534e3d72f00725a6da8c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#a19f99ea4d137534e3d72f00725a6da8c">THeader</a> = std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</td></tr>
 <tr class="separator:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Selects additional metadata to fetch alongside the table schema. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a1f08b0b3b1e7b87e0c5ac1b0728a2b75" name="a1f08b0b3b1e7b87e0c5ac1b0728a2b75"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1f08b0b3b1e7b87e0c5ac1b0728a2b75">&#9670;&#160;</a></span>WithKeyShardBoundary()</h2>
 
@@ -242,6 +252,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes the primary-key boundaries between partitions. </p>
 
 </div>
 </div>
@@ -261,6 +273,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Includes per-partition statistics. </p>
+<p>Requires WithTableStatistics. </p>
+
 </div>
 </div>
 <a id="a6916b8df6bed2b76bd7221092594d8e3" name="a6916b8df6bed2b76bd7221092594d8e3"></a>
@@ -278,6 +293,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes current sequence state in column definitions. </p>
 
 </div>
 </div>
@@ -297,6 +314,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Includes partition leader node IDs. </p>
+<p>Requires WithPartitionStatistics. </p>
+
 </div>
 </div>
 <a id="a727cef7712a0a6ef2185af428e478fbe" name="a727cef7712a0a6ef2185af428e478fbe"></a>
@@ -314,6 +334,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Includes table-level statistics, such as estimated row count and storage size. </p>
 
 </div>
 </div>

@@ -7,7 +7,7 @@ var structNYdb_1_1NTopic_1_1TConsumerSettings =
     [ "TConsumerSettings", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#a6785e81e0a712685bc7984edaff0bb02", null ],
     [ "AddAttribute", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#a3c885fd3773325048d5e4b2423034f9b", null ],
     [ "AppendSupportedCodecs", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#a9f9b39e3a480ebcf38d5fcb19e65be9e", null ],
-    [ "Attributes", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#aabc4cd957cb01160046e175e2b1f7232", null ],
+    [ "Attributes", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#a784fe25446e87c2b23c082bf2c1e676e", null ],
     [ "AvailabilityPeriod", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#aca8a5392dbb3acc0dea170dec28293fd", null ],
     [ "BeginDeadLetterPolicy", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#a84012dab3ee318f98a594fc6233a2dfa", null ],
     [ "ConsumerName", "structNYdb_1_1NTopic_1_1TConsumerSettings.html#ae5b43080b44920e63ea7cf931a5d48be", null ],

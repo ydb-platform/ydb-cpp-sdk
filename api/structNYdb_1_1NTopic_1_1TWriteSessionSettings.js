@@ -30,6 +30,7 @@ var structNYdb_1_1NTopic_1_1TWriteSessionSettings =
     [ "RetryPolicy", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#aeff312d1effd0a2b1ad5f1a6be8348ca", null ],
     [ "SetTrackProducerIdInTx", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ad5b46166e62bb1af3cbdb247509f87e4", null ],
     [ "ValidateSeqNo", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a5df50a14fef8e9c4bacd64ff1a02bc4e", null ],
+    [ "WriterName", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a06bfeda9c3eff076f6f01d1a9647f8a8", null ],
     [ "BatchFlushInterval_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a378549342b3d4e0a7818d916df80a7c2", null ],
     [ "BatchFlushMessageCount_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a70466d30327f6ec3248d9c5d4ec830dc", null ],
     [ "BatchFlushSizeBytes_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a5a4e9db875e6045b0e2193949c0ea223", null ],
@@ -50,5 +51,6 @@ var structNYdb_1_1NTopic_1_1TWriteSessionSettings =
     [ "Path_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ac29a4d82a060c88855b4b26f95299173", null ],
     [ "ProducerId_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a53d453a7bd825b589f7379860e036f10", null ],
     [ "RetryPolicy_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a18065bd0e790e8a687848ec8e076d909", null ],
-    [ "ValidateSeqNo_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a7b9c98115f6f659d5e4280b66d4c774a", null ]
+    [ "ValidateSeqNo_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#a7b9c98115f6f659d5e4280b66d4c774a", null ],
+    [ "WriterName_", "structNYdb_1_1NTopic_1_1TWriteSessionSettings.html#ad25afc73d5a204fe62e8e1df2d964390", null ]
 ];

@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TStorageSetting
 </div><!--header-->
 <div class="contents">
 
+<p>Builds storage settings for table creation or alteration.  
+ <a href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -108,19 +111,27 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a25b2b46537cb16c9ed50d19f8a3b3e1d" id="r_a25b2b46537cb16c9ed50d19f8a3b3e1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#a25b2b46537cb16c9ed50d19f8a3b3e1d">~TStorageSettingsBuilder</a> ()</td></tr>
 <tr class="separator:a25b2b46537cb16c9ed50d19f8a3b3e1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05cffced2bd3fb3bfc574353551f9d18" id="r_a05cffced2bd3fb3bfc574353551f9d18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">TStorageSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#a05cffced2bd3fb3bfc574353551f9d18">SetTabletCommitLog0</a> (const std::string &amp;media)</td></tr>
+<tr class="memdesc:a05cffced2bd3fb3bfc574353551f9d18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the storage media for the first tablet commit log channel.  <br /></td></tr>
 <tr class="separator:a05cffced2bd3fb3bfc574353551f9d18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8717eab2f65e73423e4b9745e8c8bfc" id="r_ad8717eab2f65e73423e4b9745e8c8bfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">TStorageSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#ad8717eab2f65e73423e4b9745e8c8bfc">SetTabletCommitLog1</a> (const std::string &amp;media)</td></tr>
+<tr class="memdesc:ad8717eab2f65e73423e4b9745e8c8bfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the storage media for the second tablet commit log channel.  <br /></td></tr>
 <tr class="separator:ad8717eab2f65e73423e4b9745e8c8bfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5bb8eba25c31ce966a66d2bb8feb8301" id="r_a5bb8eba25c31ce966a66d2bb8feb8301"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">TStorageSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#a5bb8eba25c31ce966a66d2bb8feb8301">SetExternal</a> (const std::string &amp;media)</td></tr>
+<tr class="memdesc:a5bb8eba25c31ce966a66d2bb8feb8301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the storage media for external data.  <br /></td></tr>
 <tr class="separator:a5bb8eba25c31ce966a66d2bb8feb8301"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1a4a5f4d702b3f2ce586c09d3e26efa" id="r_ac1a4a5f4d702b3f2ce586c09d3e26efa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">TStorageSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#ac1a4a5f4d702b3f2ce586c09d3e26efa">SetStoreExternalBlobs</a> (bool enabled)</td></tr>
+<tr class="memdesc:ac1a4a5f4d702b3f2ce586c09d3e26efa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls whether to store large blobs externally.  <br /></td></tr>
 <tr class="separator:ac1a4a5f4d702b3f2ce586c09d3e26efa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad24c6af6a5de050b9ad5d0ba7b8f03fd" id="r_ad24c6af6a5de050b9ad5d0ba7b8f03fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html">TStorageSettingsBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#ad24c6af6a5de050b9ad5d0ba7b8f03fd">SetExternalDataChannelsCount</a> (uint32_t count)</td></tr>
+<tr class="memdesc:ad24c6af6a5de050b9ad5d0ba7b8f03fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the number of external data channels.  <br /></td></tr>
 <tr class="separator:ad24c6af6a5de050b9ad5d0ba7b8f03fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3258e69f9f86c042dc8b1aa750a74768" id="r_a3258e69f9f86c042dc8b1aa750a74768"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html">TStorageSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettingsBuilder.html#a3258e69f9f86c042dc8b1aa750a74768">Build</a> () const</td></tr>
+<tr class="memdesc:a3258e69f9f86c042dc8b1aa750a74768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the configured storage settings.  <br /></td></tr>
 <tr class="separator:a3258e69f9f86c042dc8b1aa750a74768"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds storage settings for table creation or alteration. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a56a3ee1f06f0bd6eeb93175c2d003a0d" name="a56a3ee1f06f0bd6eeb93175c2d003a0d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a56a3ee1f06f0bd6eeb93175c2d003a0d">&#9670;&#160;</a></span>TStorageSettingsBuilder()</h2>
 
@@ -171,6 +182,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the configured storage settings. </p>
+
 </div>
 </div>
 <a id="a5bb8eba25c31ce966a66d2bb8feb8301" name="a5bb8eba25c31ce966a66d2bb8feb8301"></a>
@@ -188,6 +201,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Selects the storage media for external data. </p>
 
 </div>
 </div>
@@ -207,6 +222,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the number of external data channels. </p>
+
 </div>
 </div>
 <a id="ac1a4a5f4d702b3f2ce586c09d3e26efa" name="ac1a4a5f4d702b3f2ce586c09d3e26efa"></a>
@@ -224,6 +241,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Controls whether to store large blobs externally. </p>
 
 </div>
 </div>
@@ -243,6 +262,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects the storage media for the first tablet commit log channel. </p>
+
 </div>
 </div>
 <a id="ad8717eab2f65e73423e4b9745e8c8bfc" name="ad8717eab2f65e73423e4b9745e8c8bfc"></a>
@@ -260,6 +281,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Selects the storage media for the second tablet commit log channel. </p>
 
 </div>
 </div>

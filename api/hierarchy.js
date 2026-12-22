@@ -36,6 +36,8 @@ var hierarchy =
     [ "NYdb::NMetrics::IGauge", "classNYdb_1_1NMetrics_1_1IGauge.html", null ],
     [ "NYdb::NMetrics::IHistogram", "classNYdb_1_1NMetrics_1_1IHistogram.html", null ],
     [ "NYdb::NMetrics::IMetricRegistry", "classNYdb_1_1NMetrics_1_1IMetricRegistry.html", null ],
+    [ "NYdb::NMetrics::IObservableGauge", "classNYdb_1_1NMetrics_1_1IObservableGauge.html", null ],
+    [ "NYdb::NMetrics::IObservableGaugeRegistry", "classNYdb_1_1NMetrics_1_1IObservableGaugeRegistry.html", null ],
     [ "NYdb::NTopic::IProducer", "classNYdb_1_1NTopic_1_1IProducer.html", null ],
     [ "NYdb::NTopic::IReadSession", "classNYdb_1_1NTopic_1_1IReadSession.html", null ],
     [ "IRetryPolicy< TArgs >", "structIRetryPolicy.html", null ],
@@ -291,6 +293,7 @@ var hierarchy =
     [ "NYdb::NDataStreams::V1::TPartitioningSettingsBuilder< TSettings >", "structNYdb_1_1NDataStreams_1_1V1_1_1TPartitioningSettingsBuilder.html", null ],
     [ "NYdb::NTable::TPartitioningSettingsBuilder", "classNYdb_1_1NTable_1_1TPartitioningSettingsBuilder.html", null ],
     [ "NYdb::NTopic::TPartitioningSettingsBuilder", "structNYdb_1_1NTopic_1_1TPartitioningSettingsBuilder.html", null ],
+    [ "NYdb::NTopic::TReadSessionEvent::TEndPartitionSessionEvent::TPartitionKeyRange", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TEndPartitionSessionEvent_1_1TPartitionKeyRange.html", null ],
     [ "NYdb::NTopic::TPartitionLocation", "classNYdb_1_1NTopic_1_1TPartitionLocation.html", null ],
     [ "NYdb::NTopic::TReadSessionEvent::TPartitionSessionAccessor", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TPartitionSessionAccessor.html", [
       [ "NYdb::NFederatedTopic::TReadSessionEvent::TDataReceivedEvent", "structNYdb_1_1NFederatedTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent.html", null ],

@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TPartitionConsu
 </div><!--header-->
 <div class="contents">
 
+<p>Reported read and commit positions of a consumer on one partition.  
+ <a href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,23 +109,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a96851d6711eddcb1d661f20f1b8caa32" id="r_a96851d6711eddcb1d661f20f1b8caa32"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#a96851d6711eddcb1d661f20f1b8caa32">TPartitionConsumerStats</a> (const Ydb::Topic::DescribeConsumerResult::PartitionConsumerStats &amp;partitionStats)</td></tr>
 <tr class="separator:a96851d6711eddcb1d661f20f1b8caa32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9444cb9758a50eb540d5fb86e26b4ce8" id="r_a9444cb9758a50eb540d5fb86e26b4ce8"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#a9444cb9758a50eb540d5fb86e26b4ce8">GetCommittedOffset</a> () const</td></tr>
+<tr class="memdesc:a9444cb9758a50eb540d5fb86e26b4ce8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the next offset after the committed range.  <br /></td></tr>
 <tr class="separator:a9444cb9758a50eb540d5fb86e26b4ce8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7fe194a74a107df25deb2c3ee504a9fc" id="r_a7fe194a74a107df25deb2c3ee504a9fc"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#a7fe194a74a107df25deb2c3ee504a9fc">GetLastReadOffset</a> () const</td></tr>
+<tr class="memdesc:a7fe194a74a107df25deb2c3ee504a9fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the next offset after the last message read. Before a read, returns the committed offset.  <br /></td></tr>
 <tr class="separator:a7fe194a74a107df25deb2c3ee504a9fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af3f0eb6ab2450e687966bd682d7497dc" id="r_af3f0eb6ab2450e687966bd682d7497dc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#af3f0eb6ab2450e687966bd682d7497dc">GetReaderName</a> () const</td></tr>
 <tr class="separator:af3f0eb6ab2450e687966bd682d7497dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe9027114b16d49e8e8bd9e339d7a570" id="r_afe9027114b16d49e8e8bd9e339d7a570"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#afe9027114b16d49e8e8bd9e339d7a570">GetReadSessionId</a> () const</td></tr>
+<tr class="memdesc:afe9027114b16d49e8e8bd9e339d7a570"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the read session currently associated with this partition.  <br /></td></tr>
 <tr class="separator:afe9027114b16d49e8e8bd9e339d7a570"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad572157782bf9c914073ba694d8f3165" id="r_ad572157782bf9c914073ba694d8f3165"><td class="memItemLeft" align="right" valign="top">const TInstant &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#ad572157782bf9c914073ba694d8f3165">GetLastReadTime</a> () const</td></tr>
 <tr class="separator:ad572157782bf9c914073ba694d8f3165"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae5dd4ad984791a97b88ae8407d3c0781" id="r_ae5dd4ad984791a97b88ae8407d3c0781"><td class="memItemLeft" align="right" valign="top">const TDuration &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#ae5dd4ad984791a97b88ae8407d3c0781">GetMaxReadTimeLag</a> () const</td></tr>
+<tr class="memdesc:ae5dd4ad984791a97b88ae8407d3c0781"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the estimated read lag for this partition. Returns zero when the consumer is caught up.  <br /></td></tr>
 <tr class="separator:ae5dd4ad984791a97b88ae8407d3c0781"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a43d438b3e796d0520521ce0684d91fe0" id="r_a43d438b3e796d0520521ce0684d91fe0"><td class="memItemLeft" align="right" valign="top">const TDuration &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#a43d438b3e796d0520521ce0684d91fe0">GetMaxWriteTimeLag</a> () const</td></tr>
+<tr class="memdesc:a43d438b3e796d0520521ce0684d91fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the reported maximum delay from message creation to server write.  <br /></td></tr>
 <tr class="separator:a43d438b3e796d0520521ce0684d91fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad206a953306b2a8a42496951ef229d25" id="r_ad206a953306b2a8a42496951ef229d25"><td class="memItemLeft" align="right" valign="top">const TDuration &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionConsumerStats.html#ad206a953306b2a8a42496951ef229d25">GetMaxCommittedTimeLag</a> () const</td></tr>
+<tr class="memdesc:ad206a953306b2a8a42496951ef229d25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the reported age of the last committed message.  <br /></td></tr>
 <tr class="separator:ad206a953306b2a8a42496951ef229d25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Reported read and commit positions of a consumer on one partition. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a96851d6711eddcb1d661f20f1b8caa32" name="a96851d6711eddcb1d661f20f1b8caa32"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a96851d6711eddcb1d661f20f1b8caa32">&#9670;&#160;</a></span>TPartitionConsumerStats()</h2>
 
@@ -157,6 +168,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the next offset after the committed range. </p>
+
 </div>
 </div>
 <a id="a7fe194a74a107df25deb2c3ee504a9fc" name="a7fe194a74a107df25deb2c3ee504a9fc"></a>
@@ -173,6 +186,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the next offset after the last message read. Before a read, returns the committed offset. </p>
 
 </div>
 </div>
@@ -208,6 +223,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the reported age of the last committed message. </p>
+
 </div>
 </div>
 <a id="ae5dd4ad984791a97b88ae8407d3c0781" name="ae5dd4ad984791a97b88ae8407d3c0781"></a>
@@ -225,6 +242,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the estimated read lag for this partition. Returns zero when the consumer is caught up. </p>
+
 </div>
 </div>
 <a id="a43d438b3e796d0520521ce0684d91fe0" name="a43d438b3e796d0520521ce0684d91fe0"></a>
@@ -241,6 +260,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the reported maximum delay from message creation to server write. </p>
 
 </div>
 </div>
@@ -275,6 +296,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the read session currently associated with this partition. </p>
 
 </div>
 </div>

@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TReadRowsSetti
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for reading rows by primary key with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ad655c116d31704c06c2b17188c35208f" title="Reads rows from a row-oriented table by primary key without a transaction.">TTableClient::ReadRows()</a>.  
+ <a href="structNYdb_1_1NTable_1_1TReadRowsSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TReadRowsSettings:</div>
@@ -116,6 +119,7 @@ Inheritance diagram for NYdb::NTable::TReadRowsSettings:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af211b9091c555685d55f731f5886382d" id="r_af211b9091c555685d55f731f5886382d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TReadRowsSettings.html#af211b9091c555685d55f731f5886382d">RetrySettings</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:af211b9091c555685d55f731f5886382d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overrides the client's default retry policy for this request.  <br /></td></tr>
 <tr class="separator:af211b9091c555685d55f731f5886382d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TReadRowsSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -210,7 +214,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings" id="r_a19f99ea4d137534e3d72f00725a6da8c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#a19f99ea4d137534e3d72f00725a6da8c">THeader</a> = std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</td></tr>
 <tr class="separator:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for reading rows by primary key with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#ad655c116d31704c06c2b17188c35208f" title="Reads rows from a row-oriented table by primary key without a transaction.">TTableClient::ReadRows()</a>. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="af211b9091c555685d55f731f5886382d" name="af211b9091c555685d55f731f5886382d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af211b9091c555685d55f731f5886382d">&#9670;&#160;</a></span>RetrySettings()</h2>
 
@@ -226,6 +232,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Overrides the client's default retry policy for this request. </p>
 
 </div>
 </div>

@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TAlterColumnFam
 </div><!--header-->
 <div class="contents">
 
+<p>Configures creation or alteration of a column family in an AlterTable request.  
+ <a href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,21 +109,30 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a97baa5b99c64674eba30347761fc28bb" id="r_a97baa5b99c64674eba30347761fc28bb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a97baa5b99c64674eba30347761fc28bb">TAlterColumnFamilyBuilder</a> (<a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">TAlterTableSettings</a> &amp;parent, const std::string &amp;name)</td></tr>
 <tr class="separator:a97baa5b99c64674eba30347761fc28bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b9c11a6b496d1316caf05b3820bdcba" id="r_a4b9c11a6b496d1316caf05b3820bdcba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">TAlterColumnFamilyBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a4b9c11a6b496d1316caf05b3820bdcba">SetData</a> (const std::string &amp;media)</td></tr>
+<tr class="memdesc:a4b9c11a6b496d1316caf05b3820bdcba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the storage media for the column family data.    <br /></td></tr>
 <tr class="separator:a4b9c11a6b496d1316caf05b3820bdcba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1858d27f6436374796bf92b291ce74a6" id="r_a1858d27f6436374796bf92b291ce74a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">TAlterColumnFamilyBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a1858d27f6436374796bf92b291ce74a6">SetCompression</a> (<a class="el" href="namespaceNYdb_1_1NTable.html#aea55a1bad8348d374062725767d352a9">EColumnFamilyCompression</a> compression)</td></tr>
+<tr class="memdesc:a1858d27f6436374796bf92b291ce74a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the column family compression codec.    <br /></td></tr>
 <tr class="separator:a1858d27f6436374796bf92b291ce74a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab820d13c60bf41d14ebb1072da03dffe" id="r_ab820d13c60bf41d14ebb1072da03dffe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">TAlterColumnFamilyBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#ab820d13c60bf41d14ebb1072da03dffe">SetCompressionLevel</a> (std::int32_t level)</td></tr>
+<tr class="memdesc:ab820d13c60bf41d14ebb1072da03dffe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the level used by the selected compression codec.    <br /></td></tr>
 <tr class="separator:ab820d13c60bf41d14ebb1072da03dffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a657c4e24451c0badd753e8ace8de1785" id="r_a657c4e24451c0badd753e8ace8de1785"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">TAlterColumnFamilyBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a657c4e24451c0badd753e8ace8de1785">SetCacheMode</a> (<a class="el" href="namespaceNYdb_1_1NTable.html#a3d60a000aeb4561c9386b68efa64e484">EColumnFamilyCacheMode</a> cacheMode)</td></tr>
+<tr class="memdesc:a657c4e24451c0badd753e8ace8de1785"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the column family cache policy.    <br /></td></tr>
 <tr class="separator:a657c4e24451c0badd753e8ace8de1785"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8bb9cba13dd5a9ae62e89fc591bbd3aa" id="r_a8bb9cba13dd5a9ae62e89fc591bbd3aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html">TAlterColumnFamilyBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a8bb9cba13dd5a9ae62e89fc591bbd3aa">SetKeepInMemory</a> (bool enabled)</td></tr>
+<tr class="memdesc:a8bb9cba13dd5a9ae62e89fc591bbd3aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls whether to keep column family data in memory.    <br /></td></tr>
 <tr class="separator:a8bb9cba13dd5a9ae62e89fc591bbd3aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb4798cae5dab096eba983f2e2377399" id="r_afb4798cae5dab096eba983f2e2377399"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">TAlterTableSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#afb4798cae5dab096eba983f2e2377399">EndAddColumnFamily</a> ()</td></tr>
+<tr class="memdesc:afb4798cae5dab096eba983f2e2377399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a new column family to the parent request settings.  <br /></td></tr>
 <tr class="separator:afb4798cae5dab096eba983f2e2377399"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a10dc86b3d396447422a8e42b84e94b" id="r_a2a10dc86b3d396447422a8e42b84e94b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableSettings.html">TAlterTableSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TAlterColumnFamilyBuilder.html#a2a10dc86b3d396447422a8e42b84e94b">EndAlterColumnFamily</a> ()</td></tr>
+<tr class="memdesc:a2a10dc86b3d396447422a8e42b84e94b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds changes to an existing column family to the parent request settings.  <br /></td></tr>
 <tr class="separator:a2a10dc86b3d396447422a8e42b84e94b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures creation or alteration of a column family in an AlterTable request. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a97baa5b99c64674eba30347761fc28bb" name="a97baa5b99c64674eba30347761fc28bb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97baa5b99c64674eba30347761fc28bb">&#9670;&#160;</a></span>TAlterColumnFamilyBuilder()</h2>
 
@@ -181,6 +193,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Adds a new column family to the parent request settings. </p>
+
 </div>
 </div>
 <a id="a2a10dc86b3d396447422a8e42b84e94b" name="a2a10dc86b3d396447422a8e42b84e94b"></a>
@@ -205,6 +219,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Adds changes to an existing column family to the parent request settings. </p>
 
 </div>
 </div>
@@ -232,6 +248,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Selects the column family cache policy.   </p>
+
 </div>
 </div>
 <a id="a1858d27f6436374796bf92b291ce74a6" name="a1858d27f6436374796bf92b291ce74a6"></a>
@@ -257,6 +275,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Selects the column family compression codec.   </p>
 
 </div>
 </div>
@@ -284,6 +304,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the level used by the selected compression codec.   </p>
+
 </div>
 </div>
 <a id="a4b9c11a6b496d1316caf05b3820bdcba" name="a4b9c11a6b496d1316caf05b3820bdcba"></a>
@@ -310,6 +332,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Selects the storage media for the column family data.   </p>
+
 </div>
 </div>
 <a id="a8bb9cba13dd5a9ae62e89fc591bbd3aa" name="a8bb9cba13dd5a9ae62e89fc591bbd3aa"></a>
@@ -335,6 +359,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Controls whether to keep column family data in memory.   </p>
 
 </div>
 </div>

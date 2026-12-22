@@ -108,6 +108,7 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TWriteSessionE
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TAcksEvent.html">TAcksEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A batch of acknowledgements for one or more submitted messages.  <a href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TAcksEvent.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TReadyToAcceptEvent.html">TReadyToAcceptEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates that a writer is ready to accept new message(s).  <a href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TReadyToAcceptEvent.html#details">More...</a><br /></td></tr>
@@ -119,6 +120,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a214d6a5e8c7ddf8e14b19f28c6557b09" id="r_a214d6a5e8c7ddf8e14b19f28c6557b09"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent.html#a214d6a5e8c7ddf8e14b19f28c6557b09">TEvent</a> = std::variant&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TAcksEvent.html">TAcksEvent</a>, <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionEvent_1_1TReadyToAcceptEvent.html">TReadyToAcceptEvent</a>, <a class="el" href="structNYdb_1_1NTopic_1_1TSessionClosedEvent.html">TSessionClosedEvent</a> &gt;</td></tr>
+<tr class="memdesc:a214d6a5e8c7ddf8e14b19f28c6557b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">An acknowledgement batch, write credit, or terminal session status.  <br /></td></tr>
 <tr class="separator:a214d6a5e8c7ddf8e14b19f28c6557b09"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -135,6 +137,8 @@ Public Types</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>An acknowledgement batch, write credit, or terminal session status. </p>
 
 </div>
 </div>

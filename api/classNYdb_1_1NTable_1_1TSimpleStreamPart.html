@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TSimpleStreamPa
 </div><!--header-->
 <div class="contents">
 
+<p>One response from a streaming read. Check the status before accessing its payload.  
+ <a href="classNYdb_1_1NTable_1_1TSimpleStreamPart.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TSimpleStreamPart&lt; TPart &gt;:</div>
@@ -120,6 +123,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a20947deb9b622be256aaac41d3d2a54b" id="r_a20947deb9b622be256aaac41d3d2a54b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TSimpleStreamPart.html#a20947deb9b622be256aaac41d3d2a54b">TSimpleStreamPart</a> (TPart &amp;&amp;part, <a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status, std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TReadTableSnapshot.html">TReadTableSnapshot</a> &gt; snapshot=std::nullopt)</td></tr>
 <tr class="separator:a20947deb9b622be256aaac41d3d2a54b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0f85ba43dddd8f1e0f98926c5ca4b391" id="r_a0f85ba43dddd8f1e0f98926c5ca4b391"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; <a class="el" href="classNYdb_1_1NTable_1_1TReadTableSnapshot.html">TReadTableSnapshot</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TSimpleStreamPart.html#a0f85ba43dddd8f1e0f98926c5ca4b391">GetSnapshot</a> ()</td></tr>
+<tr class="memdesc:a0f85ba43dddd8f1e0f98926c5ca4b391"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the virtual timestamp of the snapshot, when the server reports one.  <br /></td></tr>
 <tr class="separator:a0f85ba43dddd8f1e0f98926c5ca4b391"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classNYdb_1_1TStreamPartStatus"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classNYdb_1_1TStreamPartStatus')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classNYdb_1_1TStreamPartStatus.html">NYdb::TStreamPartStatus</a></td></tr>
 <tr class="memitem:a2f8e58886bfb6b7f36224acfceded373 inherit pub_methods_classNYdb_1_1TStreamPartStatus" id="r_a2f8e58886bfb6b7f36224acfceded373"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStreamPartStatus.html#a2f8e58886bfb6b7f36224acfceded373">TStreamPartStatus</a> (<a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status)</td></tr>
@@ -156,7 +160,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus" id="r_a066baa1a10660eae65835b1f2773c51b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a066baa1a10660eae65835b1f2773c51b">RaiseError</a> (const std::string &amp;str) const</td></tr>
 <tr class="separator:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename TPart&gt;<br />
+class NYdb::NTable::TSimpleStreamPart&lt; TPart &gt;</div><p>One response from a streaming read. Check the status before accessing its payload. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a20947deb9b622be256aaac41d3d2a54b" name="a20947deb9b622be256aaac41d3d2a54b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20947deb9b622be256aaac41d3d2a54b">&#9670;&#160;</a></span>TSimpleStreamPart()</h2>
 
@@ -280,6 +287,8 @@ template&lt;typename TPart &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the virtual timestamp of the snapshot, when the server reports one. </p>
 
 </div>
 </div>

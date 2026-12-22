@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TScanQueryPart.
 </div><!--header-->
 <div class="contents">
 
+<p>One scan-query response. A part may carry rows, statistics, or the end-of-stream status.  
+ <a href="classNYdb_1_1NTable_1_1TScanQueryPart.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TScanQueryPart:</div>
@@ -114,28 +117,40 @@ Inheritance diagram for NYdb::NTable::TScanQueryPart:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae3892ca560cdd3250a842b0eeec4e781" id="r_ae3892ca560cdd3250a842b0eeec4e781"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781">HasResultSet</a> () const</td></tr>
+<tr class="memdesc:ae3892ca560cdd3250a842b0eeec4e781"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this part carries result rows.  <br /></td></tr>
 <tr class="separator:ae3892ca560cdd3250a842b0eeec4e781"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a097b23fa35e2727ac060e631ef92e752" id="r_a097b23fa35e2727ac060e631ef92e752"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a097b23fa35e2727ac060e631ef92e752">GetResultSet</a> () const</td></tr>
+<tr class="memdesc:a097b23fa35e2727ac060e631ef92e752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the result rows. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781" title="Returns whether this part carries result rows.">HasResultSet()</a>.  <br /></td></tr>
 <tr class="separator:a097b23fa35e2727ac060e631ef92e752"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a86f70bf2905dd209243df73791079ad6" id="r_a86f70bf2905dd209243df73791079ad6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TResultSet.html">TResultSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a86f70bf2905dd209243df73791079ad6">ExtractResultSet</a> ()</td></tr>
+<tr class="memdesc:a86f70bf2905dd209243df73791079ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the result rows out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781" title="Returns whether this part carries result rows.">HasResultSet()</a>.  <br /></td></tr>
 <tr class="separator:a86f70bf2905dd209243df73791079ad6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a22c59a06633ec07095dcde7066d3b7" id="r_a2a22c59a06633ec07095dcde7066d3b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7">HasQueryStats</a> () const</td></tr>
+<tr class="memdesc:a2a22c59a06633ec07095dcde7066d3b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this part carries query statistics.  <br /></td></tr>
 <tr class="separator:a2a22c59a06633ec07095dcde7066d3b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85407bc526d6e4ec1f1f7c783ad1cec8" id="r_a85407bc526d6e4ec1f1f7c783ad1cec8"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceNYdb_1_1NTable.html#a25d14db00ba49ce49ad547bf1c2bdda9">TQueryStats</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a85407bc526d6e4ec1f1f7c783ad1cec8">GetQueryStats</a> () const</td></tr>
+<tr class="memdesc:a85407bc526d6e4ec1f1f7c783ad1cec8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the query statistics. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>.  <br /></td></tr>
 <tr class="separator:a85407bc526d6e4ec1f1f7c783ad1cec8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13c3ade390ede204432dd695c6c0bb2e" id="r_a13c3ade390ede204432dd695c6c0bb2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a25d14db00ba49ce49ad547bf1c2bdda9">TQueryStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a13c3ade390ede204432dd695c6c0bb2e">ExtractQueryStats</a> ()</td></tr>
+<tr class="memdesc:a13c3ade390ede204432dd695c6c0bb2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the query statistics out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>.  <br /></td></tr>
 <tr class="separator:a13c3ade390ede204432dd695c6c0bb2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa74f7adebb720af9e6f95add1cedf33" id="r_afa74f7adebb720af9e6f95add1cedf33"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#afa74f7adebb720af9e6f95add1cedf33">HasDiagnostics</a> () const</td></tr>
+<tr class="memdesc:afa74f7adebb720af9e6f95add1cedf33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the legacy diagnostics field is present.  <br /></td></tr>
 <tr class="separator:afa74f7adebb720af9e6f95add1cedf33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb3fefa889208f817ee8fe937140c415" id="r_abb3fefa889208f817ee8fe937140c415"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#abb3fefa889208f817ee8fe937140c415">GetDiagnostics</a> () const</td></tr>
+<tr class="memdesc:abb3fefa889208f817ee8fe937140c415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy diagnostics string.  <br /></td></tr>
 <tr class="separator:abb3fefa889208f817ee8fe937140c415"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac40c5e9c213dd870078289e3fb5b435c" id="r_ac40c5e9c213dd870078289e3fb5b435c"><td class="memItemLeft" align="right" valign="top">std::string &amp;&amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ac40c5e9c213dd870078289e3fb5b435c">ExtractDiagnostics</a> ()</td></tr>
+<tr class="memdesc:ac40c5e9c213dd870078289e3fb5b435c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the legacy diagnostics string out of this part.  <br /></td></tr>
 <tr class="separator:ac40c5e9c213dd870078289e3fb5b435c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af50da5b6c6ad4c5e0bf23d51d2e922fb" id="r_af50da5b6c6ad4c5e0bf23d51d2e922fb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb">HasVirtualTimestamp</a> () const</td></tr>
+<tr class="memdesc:af50da5b6c6ad4c5e0bf23d51d2e922fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the server supplied a snapshot timestamp in this part.  <br /></td></tr>
 <tr class="separator:af50da5b6c6ad4c5e0bf23d51d2e922fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aceac1c09b3497fdebdb50940a422f2f9" id="r_aceac1c09b3497fdebdb50940a422f2f9"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceNYdb_1_1NTable.html#abbe3d40c00b5eaa6dc39a24cc4f593d9">TVirtualTimestamp</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#aceac1c09b3497fdebdb50940a422f2f9">GetVirtualTimestamp</a> () const</td></tr>
+<tr class="memdesc:aceac1c09b3497fdebdb50940a422f2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the snapshot timestamp. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb" title="Returns whether the server supplied a snapshot timestamp in this part.">HasVirtualTimestamp()</a>.  <br /></td></tr>
 <tr class="separator:aceac1c09b3497fdebdb50940a422f2f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85d1ce775d7194c9736e6dd0aaf2bb73" id="r_a85d1ce775d7194c9736e6dd0aaf2bb73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#abbe3d40c00b5eaa6dc39a24cc4f593d9">TVirtualTimestamp</a> &amp;&amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a85d1ce775d7194c9736e6dd0aaf2bb73">ExtractVirtualTimestamp</a> ()</td></tr>
+<tr class="memdesc:a85d1ce775d7194c9736e6dd0aaf2bb73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the snapshot timestamp out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb" title="Returns whether the server supplied a snapshot timestamp in this part.">HasVirtualTimestamp()</a>.  <br /></td></tr>
 <tr class="separator:a85d1ce775d7194c9736e6dd0aaf2bb73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60d35f7cfc3e491eb44a2bcb40a1d2e5" id="r_a60d35f7cfc3e491eb44a2bcb40a1d2e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a60d35f7cfc3e491eb44a2bcb40a1d2e5">TScanQueryPart</a> (<a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status)</td></tr>
 <tr class="separator:a60d35f7cfc3e491eb44a2bcb40a1d2e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,7 +193,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus" id="r_a066baa1a10660eae65835b1f2773c51b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a066baa1a10660eae65835b1f2773c51b">RaiseError</a> (const std::string &amp;str) const</td></tr>
 <tr class="separator:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One scan-query response. A part may carry rows, statistics, or the end-of-stream status. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a60d35f7cfc3e491eb44a2bcb40a1d2e5" name="a60d35f7cfc3e491eb44a2bcb40a1d2e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a60d35f7cfc3e491eb44a2bcb40a1d2e5">&#9670;&#160;</a></span>TScanQueryPart() <span class="overload">[1/3]</span></h2>
 
@@ -325,6 +342,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Moves the legacy diagnostics string out of this part. </p>
+<p>Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#afa74f7adebb720af9e6f95add1cedf33" title="Returns whether the legacy diagnostics field is present.">HasDiagnostics()</a>. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000018">Deprecated:</a></b></dt><dd>For query metadata, use <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a85407bc526d6e4ec1f1f7c783ad1cec8" title="Returns the query statistics. Requires HasQueryStats().">GetQueryStats()</a>.GetMeta() after checking <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>. </dd></dl>
+
 </div>
 </div>
 <a id="a13c3ade390ede204432dd695c6c0bb2e" name="a13c3ade390ede204432dd695c6c0bb2e"></a>
@@ -349,6 +369,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Moves the query statistics out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>. </p>
 
 </div>
 </div>
@@ -375,6 +397,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Moves the result rows out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781" title="Returns whether this part carries result rows.">HasResultSet()</a>. </p>
+
 </div>
 </div>
 <a id="a85d1ce775d7194c9736e6dd0aaf2bb73" name="a85d1ce775d7194c9736e6dd0aaf2bb73"></a>
@@ -399,6 +423,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Moves the snapshot timestamp out of this part. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb" title="Returns whether the server supplied a snapshot timestamp in this part.">HasVirtualTimestamp()</a>. </p>
 
 </div>
 </div>
@@ -425,6 +451,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the legacy diagnostics string. </p>
+<p>Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#afa74f7adebb720af9e6f95add1cedf33" title="Returns whether the legacy diagnostics field is present.">HasDiagnostics()</a>. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000017">Deprecated:</a></b></dt><dd>For query metadata, use <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a85407bc526d6e4ec1f1f7c783ad1cec8" title="Returns the query statistics. Requires HasQueryStats().">GetQueryStats()</a>.GetMeta() after checking <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>. </dd></dl>
+
 </div>
 </div>
 <a id="a85407bc526d6e4ec1f1f7c783ad1cec8" name="a85407bc526d6e4ec1f1f7c783ad1cec8"></a>
@@ -449,6 +478,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the query statistics. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a>. </p>
 
 </div>
 </div>
@@ -475,6 +506,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the result rows. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#ae3892ca560cdd3250a842b0eeec4e781" title="Returns whether this part carries result rows.">HasResultSet()</a>. </p>
+
 </div>
 </div>
 <a id="aceac1c09b3497fdebdb50940a422f2f9" name="aceac1c09b3497fdebdb50940a422f2f9"></a>
@@ -499,6 +532,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the snapshot timestamp. Requires <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#af50da5b6c6ad4c5e0bf23d51d2e922fb" title="Returns whether the server supplied a snapshot timestamp in this part.">HasVirtualTimestamp()</a>. </p>
 
 </div>
 </div>
@@ -525,6 +560,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns whether the legacy diagnostics field is present. </p>
+<p>The string may be empty. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000016">Deprecated:</a></b></dt><dd>For query metadata, check <a class="el" href="classNYdb_1_1NTable_1_1TScanQueryPart.html#a2a22c59a06633ec07095dcde7066d3b7" title="Returns whether this part carries query statistics.">HasQueryStats()</a> and then inspect <a class="el" href="classNYdb_1_1NQuery_1_1TExecStats.html#a076a8aa9ff996e593bfa467f322c5cdd" title="Returns additional query compilation metadata when it was collected.">TQueryStats::GetMeta()</a>. </dd></dl>
+
 </div>
 </div>
 <a id="a2a22c59a06633ec07095dcde7066d3b7" name="a2a22c59a06633ec07095dcde7066d3b7"></a>
@@ -549,6 +587,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether this part carries query statistics. </p>
 
 </div>
 </div>
@@ -575,6 +615,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns whether this part carries result rows. </p>
+
 </div>
 </div>
 <a id="af50da5b6c6ad4c5e0bf23d51d2e922fb" name="af50da5b6c6ad4c5e0bf23d51d2e922fb"></a>
@@ -599,6 +641,8 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether the server supplied a snapshot timestamp in this part. </p>
 
 </div>
 </div>

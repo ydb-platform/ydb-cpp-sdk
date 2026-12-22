@@ -99,18 +99,26 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TPartitionStat
 </div><!--header-->
 <div class="contents">
 
+<p>Estimated row count, storage size, and leader location for a table partition.  
+ <a href="structNYdb_1_1NTable_1_1TPartitionStats.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ad20bc15b701e80669e513a1cd3128afd" id="r_ad20bc15b701e80669e513a1cd3128afd"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitionStats.html#ad20bc15b701e80669e513a1cd3128afd">Rows</a> = 0</td></tr>
+<tr class="memdesc:ad20bc15b701e80669e513a1cd3128afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated row count.  <br /></td></tr>
 <tr class="separator:ad20bc15b701e80669e513a1cd3128afd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab049ecc482176211716598f43fb7effb" id="r_ab049ecc482176211716598f43fb7effb"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitionStats.html#ab049ecc482176211716598f43fb7effb">Size</a> = 0</td></tr>
+<tr class="memdesc:ab049ecc482176211716598f43fb7effb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimated storage size in bytes.  <br /></td></tr>
 <tr class="separator:ab049ecc482176211716598f43fb7effb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab618272579b65626f1aa62fc85ef67c4" id="r_ab618272579b65626f1aa62fc85ef67c4"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitionStats.html#ab618272579b65626f1aa62fc85ef67c4">LeaderNodeId</a> = 0</td></tr>
+<tr class="memdesc:ab618272579b65626f1aa62fc85ef67c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leader node ID when shard node information was requested.  <br /></td></tr>
 <tr class="separator:ab618272579b65626f1aa62fc85ef67c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Data Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Estimated row count, storage size, and leader location for a table partition. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ab618272579b65626f1aa62fc85ef67c4" name="ab618272579b65626f1aa62fc85ef67c4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab618272579b65626f1aa62fc85ef67c4">&#9670;&#160;</a></span>LeaderNodeId</h2>
 
@@ -122,6 +130,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Leader node ID when shard node information was requested. </p>
 
 </div>
 </div>
@@ -137,6 +147,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Estimated row count. </p>
+
 </div>
 </div>
 <a id="ab049ecc482176211716598f43fb7effb" name="ab049ecc482176211716598f43fb7effb"></a>
@@ -150,6 +162,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Estimated storage size in bytes. </p>
 
 </div>
 </div>

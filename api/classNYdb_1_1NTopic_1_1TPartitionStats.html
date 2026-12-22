@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1TPartitionStats
 </div><!--header-->
 <div class="contents">
 
+<p>Statistics for the retained data and write activity of one partition.  
+ <a href="classNYdb_1_1NTopic_1_1TPartitionStats.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -106,14 +109,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6872f8814181e06e69b29f22c48519cb" id="r_a6872f8814181e06e69b29f22c48519cb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a6872f8814181e06e69b29f22c48519cb">TPartitionStats</a> (const Ydb::Topic::PartitionStats &amp;partitionStats)</td></tr>
 <tr class="separator:a6872f8814181e06e69b29f22c48519cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5f6fdb716ed03db3c82bad6e9d9fbe97" id="r_a5f6fdb716ed03db3c82bad6e9d9fbe97"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a5f6fdb716ed03db3c82bad6e9d9fbe97">GetStartOffset</a> () const</td></tr>
+<tr class="memdesc:a5f6fdb716ed03db3c82bad6e9d9fbe97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the start of the partition offset range.  <br /></td></tr>
 <tr class="separator:a5f6fdb716ed03db3c82bad6e9d9fbe97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab513c680d13556e7d92b6eaf4a4475e9" id="r_ab513c680d13556e7d92b6eaf4a4475e9"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#ab513c680d13556e7d92b6eaf4a4475e9">GetEndOffset</a> () const</td></tr>
+<tr class="memdesc:ab513c680d13556e7d92b6eaf4a4475e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the exclusive end of the partition offset range.  <br /></td></tr>
 <tr class="separator:ab513c680d13556e7d92b6eaf4a4475e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f250222f43da1b96fae94b570eb59f9" id="r_a6f250222f43da1b96fae94b570eb59f9"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a6f250222f43da1b96fae94b570eb59f9">GetStoreSizeBytes</a> () const</td></tr>
+<tr class="memdesc:a6f250222f43da1b96fae94b570eb59f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the approximate partition storage size in bytes.  <br /></td></tr>
 <tr class="separator:a6f250222f43da1b96fae94b570eb59f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ce97a6eda067328fbc87e3e3795c756" id="r_a7ce97a6eda067328fbc87e3e3795c756"><td class="memItemLeft" align="right" valign="top">TDuration&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a7ce97a6eda067328fbc87e3e3795c756">GetMaxWriteTimeLag</a> () const</td></tr>
 <tr class="separator:a7ce97a6eda067328fbc87e3e3795c756"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f10c5081f7fe2cfc0d9e15b31c7ce8a" id="r_a3f10c5081f7fe2cfc0d9e15b31c7ce8a"><td class="memItemLeft" align="right" valign="top">TInstant&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a3f10c5081f7fe2cfc0d9e15b31c7ce8a">GetLastWriteTime</a> () const</td></tr>
+<tr class="memdesc:a3f10c5081f7fe2cfc0d9e15b31c7ce8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the timestamp of the most recent partition write.  <br /></td></tr>
 <tr class="separator:a3f10c5081f7fe2cfc0d9e15b31c7ce8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad237baca62bc5f6be31b841c101e34c1" id="r_ad237baca62bc5f6be31b841c101e34c1"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#ad237baca62bc5f6be31b841c101e34c1">GetBytesWrittenPerMinute</a> () const</td></tr>
 <tr class="separator:ad237baca62bc5f6be31b841c101e34c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -122,7 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0921f4dfdbcd8ea64365cc39b0224672" id="r_a0921f4dfdbcd8ea64365cc39b0224672"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TPartitionStats.html#a0921f4dfdbcd8ea64365cc39b0224672">GetBytesWrittenPerDay</a> () const</td></tr>
 <tr class="separator:a0921f4dfdbcd8ea64365cc39b0224672"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Statistics for the retained data and write activity of one partition. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6872f8814181e06e69b29f22c48519cb" name="a6872f8814181e06e69b29f22c48519cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6872f8814181e06e69b29f22c48519cb">&#9670;&#160;</a></span>TPartitionStats()</h2>
 
@@ -208,6 +217,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the exclusive end of the partition offset range. </p>
+
 </div>
 </div>
 <a id="a3f10c5081f7fe2cfc0d9e15b31c7ce8a" name="a3f10c5081f7fe2cfc0d9e15b31c7ce8a"></a>
@@ -224,6 +235,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the timestamp of the most recent partition write. </p>
 
 </div>
 </div>
@@ -259,6 +272,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the start of the partition offset range. </p>
+
 </div>
 </div>
 <a id="a6f250222f43da1b96fae94b570eb59f9" name="a6f250222f43da1b96fae94b570eb59f9"></a>
@@ -275,6 +290,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the approximate partition storage size in bytes. </p>
 
 </div>
 </div>

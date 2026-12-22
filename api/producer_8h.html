@@ -109,21 +109,22 @@ $(document).ready(function(){initNavTree('producer_8h.html',''); initResizable()
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TProducerSettings.html">NYdb::NTopic::TProducerSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures partition routing, write buffering, and the per-partition sessions of a producer.  <a href="structNYdb_1_1NTopic_1_1TProducerSettings.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteResult.html">NYdb::NTopic::TWriteResult</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of write operation.  <a href="structNYdb_1_1NTopic_1_1TWriteResult.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of submitting a message. Use Flush() or an acknowledgement handler to observe persistence.  <a href="structNYdb_1_1NTopic_1_1TWriteResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TFlushResult.html">NYdb::NTopic::TFlushResult</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of flush operation.  <a href="structNYdb_1_1NTopic_1_1TFlushResult.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of a producer flush, including the last reported sequence number.  <a href="structNYdb_1_1NTopic_1_1TFlushResult.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteStats.html">NYdb::NTopic::TWriteStats</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Statistics of write operations.  <a href="structNYdb_1_1NTopic_1_1TWriteStats.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html">NYdb::NTopic::IProducer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Producer is an abstraction that can write messages to the topic.  <a href="classNYdb_1_1NTopic_1_1IProducer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes to a topic through per-partition write sessions managed by the SDK.  <a href="classNYdb_1_1NTopic_1_1IProducer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html">NYdb::NTopic::TTypedProducer&lt; T &gt;</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed producer — inherits from <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Producer is an abstraction that can write messages to the topic.">IProducer</a>; adds only <a class="el" href="classNYdb_1_1NTopic_1_1TTypedProducer.html#a1866cf8bc12e03fba3502e2667962154" title="Write single message. T converts to TWriteMessage, then IProducer::Write is called.">Write(T&amp;&amp;)</a>.  <a href="classNYdb_1_1NTopic_1_1TTypedProducer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Producer wrapper that converts each value of type T into a <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html" title="Contains the message to write and all the options.">TWriteMessage</a> before writing.  <a href="classNYdb_1_1NTopic_1_1TTypedProducer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -139,12 +140,12 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615ac85a251cc457840f1e032f1b733e9398">NYdb::NTopic::Timeout</a> = 1
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615a902b0d55fddef6f8d651fe1035b7d4bd">NYdb::NTopic::Error</a> = 2
  }</td></tr>
-<tr class="memdesc:a82411188c4aa6ca0c6f118ec3385d615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write status.  <a href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615">More...</a><br /></td></tr>
+<tr class="memdesc:a82411188c4aa6ca0c6f118ec3385d615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of attempting to queue a message for writing.  <a href="namespaceNYdb_1_1NTopic.html#a82411188c4aa6ca0c6f118ec3385d615">More...</a><br /></td></tr>
 <tr class="separator:a82411188c4aa6ca0c6f118ec3385d615"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaab3856cdef5331df159742cfd86dadd" id="r_aaab3856cdef5331df159742cfd86dadd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">NYdb::NTopic::EFlushStatus</a> { <a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadda505a83f220c02df2f85c3810cd9ceb38">NYdb::NTopic::Success</a> = 0
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadda4ac7c320c89a10e59026df3a182dd77c">NYdb::NTopic::ProducerClosed</a> = 1
  }</td></tr>
-<tr class="memdesc:aaab3856cdef5331df159742cfd86dadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flush status.  <a href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">More...</a><br /></td></tr>
+<tr class="memdesc:aaab3856cdef5331df159742cfd86dadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of waiting for buffered writes to finish.  <a href="namespaceNYdb_1_1NTopic.html#aaab3856cdef5331df159742cfd86dadd">More...</a><br /></td></tr>
 <tr class="separator:aaab3856cdef5331df159742cfd86dadd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TIndexDescripti
 </div><!--header-->
 <div class="contents">
 
+<p>Defines an index for creation or describes an existing index returned by DescribeTable.  
+ <a href="classNYdb_1_1NTable_1_1TIndexDescription.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -114,14 +117,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae7e6d36690fbe4c355855eb1ed2a1a78" id="r_ae7e6d36690fbe4c355855eb1ed2a1a78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#a7e0b5998cf334b355d48ac2e07020283">EIndexType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#ae7e6d36690fbe4c355855eb1ed2a1a78">GetIndexType</a> () const</td></tr>
 <tr class="separator:ae7e6d36690fbe4c355855eb1ed2a1a78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41e58f32e969f879aa26c04d94cc8df6" id="r_a41e58f32e969f879aa26c04d94cc8df6"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a41e58f32e969f879aa26c04d94cc8df6">GetIndexColumns</a> () const</td></tr>
+<tr class="memdesc:a41e58f32e969f879aa26c04d94cc8df6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the index key columns in declaration order.  <br /></td></tr>
 <tr class="separator:a41e58f32e969f879aa26c04d94cc8df6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a676e62e5dd0c17b0ad381de6c7b6f197" id="r_a676e62e5dd0c17b0ad381de6c7b6f197"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a676e62e5dd0c17b0ad381de6c7b6f197">GetDataColumns</a> () const</td></tr>
+<tr class="memdesc:a676e62e5dd0c17b0ad381de6c7b6f197"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns additional columns stored with the index entries.  <br /></td></tr>
 <tr class="separator:a676e62e5dd0c17b0ad381de6c7b6f197"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a407dececded37443451dbfe8e6d14a33" id="r_a407dececded37443451dbfe8e6d14a33"><td class="memItemLeft" align="right" valign="top">const std::variant&lt; std::monostate, <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a>, <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a>, <a class="el" href="structNYdb_1_1NTable_1_1TLocalBloomFilterSettings.html">TLocalBloomFilterSettings</a>, <a class="el" href="structNYdb_1_1NTable_1_1TLocalBloomNgramFilterSettings.html">TLocalBloomNgramFilterSettings</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a407dececded37443451dbfe8e6d14a33">GetIndexSettings</a> () const</td></tr>
+<tr class="memdesc:a407dececded37443451dbfe8e6d14a33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns settings specific to the index kind, when present.  <br /></td></tr>
 <tr class="separator:a407dececded37443451dbfe8e6d14a33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0a7a590bb591f73aba4d5568721953a0" id="r_a0a7a590bb591f73aba4d5568721953a0"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a0a7a590bb591f73aba4d5568721953a0">GetSizeBytes</a> () const</td></tr>
+<tr class="memdesc:a0a7a590bb591f73aba4d5568721953a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the reported index size in bytes.  <br /></td></tr>
 <tr class="separator:a0a7a590bb591f73aba4d5568721953a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e1c92a63fb43130cdd07f24d06025d9" id="r_a7e1c92a63fb43130cdd07f24d06025d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a7e1c92a63fb43130cdd07f24d06025d9">SetParallel</a> (uint32_t parallel)</td></tr>
+<tr class="memdesc:a7e1c92a63fb43130cdd07f24d06025d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the requested parallelism for index building.  <br /></td></tr>
 <tr class="separator:a7e1c92a63fb43130cdd07f24d06025d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3241d487c1d4b07d11790383d76a5164" id="r_a3241d487c1d4b07d11790383d76a5164"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a3241d487c1d4b07d11790383d76a5164">SerializeTo</a> (Ydb::Table::TableIndex &amp;proto) const</td></tr>
 <tr class="separator:a3241d487c1d4b07d11790383d76a5164"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -133,22 +141,31 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a2cab771df415f0874dc9707805dc3994" id="r_a2cab771df415f0874dc9707805dc3994"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a2cab771df415f0874dc9707805dc3994">CreateGlobalIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;indexTableSettings={})</td></tr>
+<tr class="memdesc:a2cab771df415f0874dc9707805dc3994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a synchronous global index with optional covered columns.  <br /></td></tr>
 <tr class="separator:a2cab771df415f0874dc9707805dc3994"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abacab09bb4718aa83b877326137bf760" id="r_abacab09bb4718aa83b877326137bf760"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#abacab09bb4718aa83b877326137bf760">CreateGlobalAsyncIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;indexTableSettings={})</td></tr>
+<tr class="memdesc:abacab09bb4718aa83b877326137bf760"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a global index whose updates are applied asynchronously.  <br /></td></tr>
 <tr class="separator:abacab09bb4718aa83b877326137bf760"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a628f16b143fd0e481a7da466f2ac44bd" id="r_a628f16b143fd0e481a7da466f2ac44bd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a628f16b143fd0e481a7da466f2ac44bd">CreateGlobalUniqueIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;indexTableSettings={})</td></tr>
+<tr class="memdesc:a628f16b143fd0e481a7da466f2ac44bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a global index that enforces uniqueness of the indexed keys.  <br /></td></tr>
 <tr class="separator:a628f16b143fd0e481a7da466f2ac44bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae9fabf6cbb465f7f4fbb62b729bea2b" id="r_aae9fabf6cbb465f7f4fbb62b729bea2b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#aae9fabf6cbb465f7f4fbb62b729bea2b">CreateVectorIndex</a> (const std::string &amp;name, const std::string &amp;vectorColumn, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;specializedIndexSettings, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;levelTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;postingTableSettings={})</td></tr>
+<tr class="memdesc:aae9fabf6cbb465f7f4fbb62b729bea2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a K-means tree index on a single vector column.  <br /></td></tr>
 <tr class="separator:aae9fabf6cbb465f7f4fbb62b729bea2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38fda2beb559c279dc87c6b2081cb84e" id="r_a38fda2beb559c279dc87c6b2081cb84e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a38fda2beb559c279dc87c6b2081cb84e">CreatePrefixedVectorIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TKMeansTreeSettings.html">TKMeansTreeSettings</a> &amp;specializedIndexSettings, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;levelTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;postingTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;prefixTableSettings={})</td></tr>
+<tr class="memdesc:a38fda2beb559c279dc87c6b2081cb84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a K-means tree index with prefix keys preceding the vector column.  <br /></td></tr>
 <tr class="separator:a38fda2beb559c279dc87c6b2081cb84e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a245a847302fe7411b05be53a0014f14c" id="r_a245a847302fe7411b05be53a0014f14c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a245a847302fe7411b05be53a0014f14c">CreateHnswIndex</a> (const std::string &amp;name, const std::string &amp;vectorColumn, const <a class="el" href="structNYdb_1_1NTable_1_1THnswIndexSettings.html">THnswIndexSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a245a847302fe7411b05be53a0014f14c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines an HNSW index on a single vector column.  <br /></td></tr>
 <tr class="separator:a245a847302fe7411b05be53a0014f14c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9209ed6bacb12cefeb95082305afc114" id="r_a9209ed6bacb12cefeb95082305afc114"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a9209ed6bacb12cefeb95082305afc114">CreatePrefixedHnswIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1THnswIndexSettings.html">THnswIndexSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a9209ed6bacb12cefeb95082305afc114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines an HNSW index with prefix keys preceding the vector column.  <br /></td></tr>
 <tr class="separator:a9209ed6bacb12cefeb95082305afc114"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b710a9fa9582d1989702f58268e0716" id="r_a3b710a9fa9582d1989702f58268e0716"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a3b710a9fa9582d1989702f58268e0716">CreateFulltextPlainIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;specializedIndexSettings, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;indexTableSettings={})</td></tr>
+<tr class="memdesc:a3b710a9fa9582d1989702f58268e0716"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a full-text index with per-column analyzer settings.  <br /></td></tr>
 <tr class="separator:a3b710a9fa9582d1989702f58268e0716"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa3fa5937268220f7241cfb1edfa6e539" id="r_aa3fa5937268220f7241cfb1edfa6e539"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html">TIndexDescription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#aa3fa5937268220f7241cfb1edfa6e539">CreateFulltextRelevanceIndex</a> (const std::string &amp;name, const std::vector&lt; std::string &gt; &amp;indexColumns, const <a class="el" href="structNYdb_1_1NTable_1_1TFulltextIndexSettings.html">TFulltextIndexSettings</a> &amp;specializedIndexSettings, const std::vector&lt; std::string &gt; &amp;dataColumns={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;postingTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;dictTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;docsTableSettings={}, const <a class="el" href="structNYdb_1_1NTable_1_1TGlobalIndexSettings.html">TGlobalIndexSettings</a> &amp;statsTableSettings={})</td></tr>
+<tr class="memdesc:aa3fa5937268220f7241cfb1edfa6e539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines a full-text index with relevance ranking and settings for its backing tables.  <br /></td></tr>
 <tr class="separator:aa3fa5937268220f7241cfb1edfa6e539"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
@@ -156,7 +173,9 @@ Friends</h2></td></tr>
 <tr class="memitem:a1e263d24c84154bf1dbfc9017f5ddb92" id="r_a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TIndexDescription.html#a1e263d24c84154bf1dbfc9017f5ddb92">NYdb::TProtoAccessor</a></td></tr>
 <tr class="separator:a1e263d24c84154bf1dbfc9017f5ddb92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Defines an index for creation or describes an existing index returned by DescribeTable. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adb6b34760eeb13ce3c8d996e687f1a7d" name="adb6b34760eeb13ce3c8d996e687f1a7d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adb6b34760eeb13ce3c8d996e687f1a7d">&#9670;&#160;</a></span>TIndexDescription() <span class="overload">[1/2]</span></h2>
 
@@ -302,6 +321,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a full-text index with per-column analyzer settings. </p>
+
 </div>
 </div>
 <a id="aa3fa5937268220f7241cfb1edfa6e539" name="aa3fa5937268220f7241cfb1edfa6e539"></a>
@@ -374,6 +395,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a full-text index with relevance ranking and settings for its backing tables. </p>
+
 </div>
 </div>
 <a id="abacab09bb4718aa83b877326137bf760" name="abacab09bb4718aa83b877326137bf760"></a>
@@ -421,6 +444,8 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Defines a global index whose updates are applied asynchronously. </p>
 
 </div>
 </div>
@@ -470,6 +495,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a synchronous global index with optional covered columns. </p>
+
 </div>
 </div>
 <a id="a628f16b143fd0e481a7da466f2ac44bd" name="a628f16b143fd0e481a7da466f2ac44bd"></a>
@@ -518,6 +545,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a global index that enforces uniqueness of the indexed keys. </p>
+
 </div>
 </div>
 <a id="a245a847302fe7411b05be53a0014f14c" name="a245a847302fe7411b05be53a0014f14c"></a>
@@ -560,6 +589,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines an HNSW index on a single vector column. </p>
+
 </div>
 </div>
 <a id="a9209ed6bacb12cefeb95082305afc114" name="a9209ed6bacb12cefeb95082305afc114"></a>
@@ -601,6 +632,8 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Defines an HNSW index with prefix keys preceding the vector column. </p>
 
 </div>
 </div>
@@ -668,6 +701,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a K-means tree index with prefix keys preceding the vector column. </p>
+
 </div>
 </div>
 <a id="aae9fabf6cbb465f7f4fbb62b729bea2b" name="aae9fabf6cbb465f7f4fbb62b729bea2b"></a>
@@ -728,6 +763,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Defines a K-means tree index on a single vector column. </p>
+
 </div>
 </div>
 <a id="a676e62e5dd0c17b0ad381de6c7b6f197" name="a676e62e5dd0c17b0ad381de6c7b6f197"></a>
@@ -745,6 +782,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns additional columns stored with the index entries. </p>
+
 </div>
 </div>
 <a id="a41e58f32e969f879aa26c04d94cc8df6" name="a41e58f32e969f879aa26c04d94cc8df6"></a>
@@ -761,6 +800,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the index key columns in declaration order. </p>
 
 </div>
 </div>
@@ -796,6 +837,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns settings specific to the index kind, when present. </p>
+
 </div>
 </div>
 <a id="ae7e6d36690fbe4c355855eb1ed2a1a78" name="ae7e6d36690fbe4c355855eb1ed2a1a78"></a>
@@ -829,6 +872,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the reported index size in bytes. </p>
 
 </div>
 </div>
@@ -883,6 +928,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the requested parallelism for index building. </p>
 
 </div>
 </div>

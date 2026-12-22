@@ -113,14 +113,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a24b92c9c68da8e44d89c089c23923250" id="r_a24b92c9c68da8e44d89c089c23923250"><td class="memItemLeft" align="right" valign="top">const Ydb::Table::StorageSettings &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#a24b92c9c68da8e44d89c089c23923250">GetProto</a> () const</td></tr>
 <tr class="separator:a24b92c9c68da8e44d89c089c23923250"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55d8ae3977bad9711c353db31fdd7a29" id="r_a55d8ae3977bad9711c353db31fdd7a29"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#a55d8ae3977bad9711c353db31fdd7a29">GetTabletCommitLog0</a> () const</td></tr>
+<tr class="memdesc:a55d8ae3977bad9711c353db31fdd7a29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the storage media for the first tablet commit log channel, if configured.  <br /></td></tr>
 <tr class="separator:a55d8ae3977bad9711c353db31fdd7a29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4bf992c3361334075214cf4e71d0e1ef" id="r_a4bf992c3361334075214cf4e71d0e1ef"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#a4bf992c3361334075214cf4e71d0e1ef">GetTabletCommitLog1</a> () const</td></tr>
+<tr class="memdesc:a4bf992c3361334075214cf4e71d0e1ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the storage media for the second tablet commit log channel, if configured.  <br /></td></tr>
 <tr class="separator:a4bf992c3361334075214cf4e71d0e1ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5d5dc700889df9c40d8f48fa3d4237b" id="r_ab5d5dc700889df9c40d8f48fa3d4237b"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#ab5d5dc700889df9c40d8f48fa3d4237b">GetExternal</a> () const</td></tr>
+<tr class="memdesc:ab5d5dc700889df9c40d8f48fa3d4237b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the media used for external data, if configured.  <br /></td></tr>
 <tr class="separator:ab5d5dc700889df9c40d8f48fa3d4237b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab1ca2063a01ec1f96f9ce21284a2c24d" id="r_ab1ca2063a01ec1f96f9ce21284a2c24d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#ab1ca2063a01ec1f96f9ce21284a2c24d">GetStoreExternalBlobs</a> () const</td></tr>
+<tr class="memdesc:ab1ca2063a01ec1f96f9ce21284a2c24d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the external blob setting, if present.  <br /></td></tr>
 <tr class="separator:ab1ca2063a01ec1f96f9ce21284a2c24d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab2041cba0befc96502818b729aaad971" id="r_ab2041cba0befc96502818b729aaad971"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TStorageSettings.html#ab2041cba0befc96502818b729aaad971">GetExternalDataChannelsCount</a> () const</td></tr>
+<tr class="memdesc:ab2041cba0befc96502818b729aaad971"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of external data channels, if configured.  <br /></td></tr>
 <tr class="separator:ab2041cba0befc96502818b729aaad971"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -185,6 +190,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the media used for external data, if configured. </p>
+
 </div>
 </div>
 <a id="ab2041cba0befc96502818b729aaad971" name="ab2041cba0befc96502818b729aaad971"></a>
@@ -201,6 +208,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the number of external data channels, if configured. </p>
 
 </div>
 </div>
@@ -236,6 +245,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the external blob setting, if present. </p>
+
 </div>
 </div>
 <a id="a55d8ae3977bad9711c353db31fdd7a29" name="a55d8ae3977bad9711c353db31fdd7a29"></a>
@@ -253,6 +264,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the storage media for the first tablet commit log channel, if configured. </p>
+
 </div>
 </div>
 <a id="a4bf992c3361334075214cf4e71d0e1ef" name="a4bf992c3361334075214cf4e71d0e1ef"></a>
@@ -269,6 +282,8 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the storage media for the second tablet commit log channel, if configured. </p>
 
 </div>
 </div>

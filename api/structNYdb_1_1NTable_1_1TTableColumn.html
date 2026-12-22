@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TTableColumn.h
 </div><!--header-->
 <div class="contents">
 
+<p>Definition of a table column, including its type and optional storage settings.  
+ <a href="structNYdb_1_1NTable_1_1TTableColumn.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -122,13 +125,18 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ac3fcd6c520fa1881c2c52ea652f53c4a" id="r_ac3fcd6c520fa1881c2c52ea652f53c4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TType.html">TType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTableColumn.html#ac3fcd6c520fa1881c2c52ea652f53c4a">Type</a></td></tr>
 <tr class="separator:ac3fcd6c520fa1881c2c52ea652f53c4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab809fa65a0a813def26d3f9a387fbc0f" id="r_ab809fa65a0a813def26d3f9a387fbc0f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTableColumn.html#ab809fa65a0a813def26d3f9a387fbc0f">Family</a></td></tr>
+<tr class="memdesc:ab809fa65a0a813def26d3f9a387fbc0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Column family name. An empty name uses the default family.  <br /></td></tr>
 <tr class="separator:ab809fa65a0a813def26d3f9a387fbc0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6b97f3df0939caa495c79cbf1c6df0fb" id="r_a6b97f3df0939caa495c79cbf1c6df0fb"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTableColumn.html#a6b97f3df0939caa495c79cbf1c6df0fb">NotNull</a></td></tr>
+<tr class="memdesc:a6b97f3df0939caa495c79cbf1c6df0fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit nullability constraint, when supplied.  <br /></td></tr>
 <tr class="separator:a6b97f3df0939caa495c79cbf1c6df0fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1c67a1e85ca8ef1afc36907005d5665" id="r_af1c67a1e85ca8ef1afc36907005d5665"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structNYdb_1_1NTable_1_1TSequenceDescription.html">TSequenceDescription</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TTableColumn.html#af1c67a1e85ca8ef1afc36907005d5665">SequenceDescription</a></td></tr>
+<tr class="memdesc:af1c67a1e85ca8ef1afc36907005d5665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sequence that supplies values for a serial column.  <br /></td></tr>
 <tr class="separator:af1c67a1e85ca8ef1afc36907005d5665"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Definition of a table column, including its type and optional storage settings. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a71d27327535ec43146d8baa7ba795425" name="a71d27327535ec43146d8baa7ba795425"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a71d27327535ec43146d8baa7ba795425">&#9670;&#160;</a></span>TTableColumn() <span class="overload">[1/4]</span></h2>
 
@@ -299,6 +307,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Column family name. An empty name uses the default family. </p>
+
 </div>
 </div>
 <a id="a765402105e6f82757280662b657b34dc" name="a765402105e6f82757280662b657b34dc"></a>
@@ -327,6 +337,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Explicit nullability constraint, when supplied. </p>
+
 </div>
 </div>
 <a id="af1c67a1e85ca8ef1afc36907005d5665" name="af1c67a1e85ca8ef1afc36907005d5665"></a>
@@ -340,6 +352,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sequence that supplies values for a serial column. </p>
 
 </div>
 </div>

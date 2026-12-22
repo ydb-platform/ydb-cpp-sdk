@@ -111,12 +111,16 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a32cf9b14a26aa1c8907bb9698d3e0d64" id="r_a32cf9b14a26aa1c8907bb9698d3e0d64"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#ab7485e35621efacc9f36ead1cf16b2d0">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#a32cf9b14a26aa1c8907bb9698d3e0d64">PresetName</a> (const std::optional&lt; std::string &gt; &amp;value)</td></tr>
+<tr class="memdesc:a32cf9b14a26aa1c8907bb9698d3e0d64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects a named partitioning policy preset.  <br /></td></tr>
 <tr class="separator:a32cf9b14a26aa1c8907bb9698d3e0d64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a220d81b773e80dc4c80b5bbefe4d74b6" id="r_a220d81b773e80dc4c80b5bbefe4d74b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#ab7485e35621efacc9f36ead1cf16b2d0">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#a220d81b773e80dc4c80b5bbefe4d74b6">AutoPartitioning</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a17ffc72b1beaffc7b0c8ddf06c6e5853">EAutoPartitioningPolicy</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:a220d81b773e80dc4c80b5bbefe4d74b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects whether partitions can split automatically or both split and merge.  <br /></td></tr>
 <tr class="separator:a220d81b773e80dc4c80b5bbefe4d74b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a87e26ec46b429997c291619f51cc71d0" id="r_a87e26ec46b429997c291619f51cc71d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#ab7485e35621efacc9f36ead1cf16b2d0">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#a87e26ec46b429997c291619f51cc71d0">UniformPartitions</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
+<tr class="memdesc:a87e26ec46b429997c291619f51cc71d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the table with the given number of evenly spaced partitions.  <br /></td></tr>
 <tr class="separator:a87e26ec46b429997c291619f51cc71d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a678af0441e974694a22694148fae1831" id="r_a678af0441e974694a22694148fae1831"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#ab7485e35621efacc9f36ead1cf16b2d0">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TPartitioningPolicy.html#a678af0441e974694a22694148fae1831">ExplicitPartitions</a> (const std::optional&lt; <a class="el" href="structNYdb_1_1NTable_1_1TExplicitPartitions.html">TExplicitPartitions</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:a678af0441e974694a22694148fae1831"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes partitions using explicit primary-key boundaries.  <br /></td></tr>
 <tr class="separator:a678af0441e974694a22694148fae1831"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -162,6 +166,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects whether partitions can split automatically or both split and merge. </p>
+
 </div>
 </div>
 <a id="a678af0441e974694a22694148fae1831" name="a678af0441e974694a22694148fae1831"></a>
@@ -179,6 +185,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initializes partitions using explicit primary-key boundaries. </p>
+<p>Use instead of UniformPartitions. </p>
 
 </div>
 </div>
@@ -198,6 +207,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects a named partitioning policy preset. </p>
+
 </div>
 </div>
 <a id="a87e26ec46b429997c291619f51cc71d0" name="a87e26ec46b429997c291619f51cc71d0"></a>
@@ -215,6 +226,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initializes the table with the given number of evenly spaced partitions. </p>
+<p>Requires the leading primary-key column to be Uint32 or Uint64. </p>
 
 </div>
 </div>

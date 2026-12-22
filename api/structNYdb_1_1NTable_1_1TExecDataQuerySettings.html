@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TExecDataQuery
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for executing a data query through Table Service.  
+ <a href="structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TExecDataQuerySettings:</div>
@@ -116,8 +119,10 @@ Inheritance diagram for NYdb::NTable::TExecDataQuerySettings:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a17d4366b052d0535f3ca0375888d8d35" id="r_a17d4366b052d0535f3ca0375888d8d35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#a17d4366b052d0535f3ca0375888d8d35">KeepInQueryCache</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:a17d4366b052d0535f3ca0375888d8d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controls whether the server retains the query in its cache.  <br /></td></tr>
 <tr class="separator:a17d4366b052d0535f3ca0375888d8d35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae82f69bda7fcc0f876d8c6f48520bcf" id="r_aae82f69bda7fcc0f876d8c6f48520bcf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TExecDataQuerySettings.html#aae82f69bda7fcc0f876d8c6f48520bcf">CollectQueryStats</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a2654c0b934864e089333c341758dec95">ECollectQueryStatsMode</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:aae82f69bda7fcc0f876d8c6f48520bcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects which execution statistics to collect.  <br /></td></tr>
 <tr class="separator:aae82f69bda7fcc0f876d8c6f48520bcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TExecDataQuerySettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -214,7 +219,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings" id="r_a19f99ea4d137534e3d72f00725a6da8c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#a19f99ea4d137534e3d72f00725a6da8c">THeader</a> = std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</td></tr>
 <tr class="separator:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for executing a data query through Table Service. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="aae82f69bda7fcc0f876d8c6f48520bcf" name="aae82f69bda7fcc0f876d8c6f48520bcf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae82f69bda7fcc0f876d8c6f48520bcf">&#9670;&#160;</a></span>CollectQueryStats()</h2>
 
@@ -230,6 +237,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Selects which execution statistics to collect. </p>
 
 </div>
 </div>
@@ -248,6 +257,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Controls whether the server retains the query in its cache. </p>
 
 </div>
 </div>

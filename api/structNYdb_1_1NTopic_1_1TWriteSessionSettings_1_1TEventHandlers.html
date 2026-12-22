@@ -253,7 +253,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Executor for handlers. </p>
-<p>If not set, default single threaded executor will be used. </p>
+<p>Uses the topic client's default handler executor when unset for an asynchronous write session. </p>
 
 </div>
 </div>
@@ -280,6 +280,7 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000020">Deprecated:</a></b></dt><dd>Use <a class="el" href="structNYdb_1_1NTopic_1_1TWriteSessionSettings_1_1TEventHandlers.html#ae9f1c337420c742862a9bd0cad8b2dbc" title="Function to handle ReadyToAccept event.">ReadyToAcceptHandler()</a>. </dd></dl>
 
 </div>
 </div>
@@ -300,7 +301,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Function to handle ReadyToAccept event. </p>
-<p>If this handler is set, write these events will be handled by handler, otherwise sent to TWriteSession::GetEvent(). NOTE: DO NOT USE THIS HANDLER IN <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Producer is an abstraction that can write messages to the topic.">IProducer</a> INTERFACE. </p>
+<p>If this handler is set, write these events will be handled by handler, otherwise sent to TWriteSession::GetEvent(). NOTE: DO NOT USE THIS HANDLER IN <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Writes to a topic through per-partition write sessions managed by the SDK.">IProducer</a> INTERFACE. </p>
 
 </div>
 </div>

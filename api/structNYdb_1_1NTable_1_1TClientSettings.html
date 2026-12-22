@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TClientSetting
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for a Table Service client and its session pool.  
+ <a href="structNYdb_1_1NTable_1_1TClientSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TClientSettings:</div>
@@ -126,20 +129,28 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a248ea7940fee8a5d2268fa2bcdd0c35a" id="r_a248ea7940fee8a5d2268fa2bcdd0c35a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a248ea7940fee8a5d2268fa2bcdd0c35a">UseQueryCache</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a248ea7940fee8a5d2268fa2bcdd0c35a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables the per-session cache that maps query text to prepared query IDs.  <br /></td></tr>
 <tr class="separator:a248ea7940fee8a5d2268fa2bcdd0c35a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af14f14b65fae5b16c225215d585d0cb4" id="r_af14f14b65fae5b16c225215d585d0cb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#af14f14b65fae5b16c225215d585d0cb4">QueryCacheSize</a> (const uint32_t &amp;value)</td></tr>
+<tr class="memdesc:af14f14b65fae5b16c225215d585d0cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the maximum number of entries in each session's client-side query cache.  <br /></td></tr>
 <tr class="separator:af14f14b65fae5b16c225215d585d0cb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6992289f805b48b2b96bcd3837f17a9" id="r_ad6992289f805b48b2b96bcd3837f17a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#ad6992289f805b48b2b96bcd3837f17a9">KeepDataQueryText</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:ad6992289f805b48b2b96bcd3837f17a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retains the original text in prepared query handles.  <br /></td></tr>
 <tr class="separator:ad6992289f805b48b2b96bcd3837f17a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aefc89c596efe234a5947920f939213a7" id="r_aefc89c596efe234a5947920f939213a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#aefc89c596efe234a5947920f939213a7">MinSessionCV</a> (const uint32_t &amp;value)</td></tr>
+<tr class="memdesc:aefc89c596efe234a5947920f939213a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the session-count coefficient of variation across hosts, as a percentage, above which the client starts balancing sessions.  <br /></td></tr>
 <tr class="separator:aefc89c596efe234a5947920f939213a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5fda79bb0dc13e687b3a540c7e3484c0" id="r_a5fda79bb0dc13e687b3a540c7e3484c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a5fda79bb0dc13e687b3a540c7e3484c0">AllowRequestMigration</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a5fda79bb0dc13e687b3a540c7e3484c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uses the original query text as the prepared-query cache key when true and its SHA-256 hash when false.  <br /></td></tr>
 <tr class="separator:a5fda79bb0dc13e687b3a540c7e3484c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4070eaaa73d664e7b82d084db046b184" id="r_a4070eaaa73d664e7b82d084db046b184"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a4070eaaa73d664e7b82d084db046b184">SessionPoolSettings</a> (const <a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a8a20cc1528eef0576e508a4ec2d887dd">TSessionPoolSettings</a> &amp;value)</td></tr>
+<tr class="memdesc:a4070eaaa73d664e7b82d084db046b184"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the Table Service session pool.  <br /></td></tr>
 <tr class="separator:a4070eaaa73d664e7b82d084db046b184"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa5d49860f0c70063c5a45a4deea58ef" id="r_afa5d49860f0c70063c5a45a4deea58ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#afa5d49860f0c70063c5a45a4deea58ef">PoolName</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:afa5d49860f0c70063c5a45a4deea58ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the value of the ydb.table.session.pool.name OpenTelemetry tag.  <br /></td></tr>
 <tr class="separator:afa5d49860f0c70063c5a45a4deea58ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af832caf571988f100e78b4721ffafa08" id="r_af832caf571988f100e78b4721ffafa08"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#a82d3ad02fe34a5d89794604cbf44df45">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TClientSettings.html#af832caf571988f100e78b4721ffafa08">RetrySettings</a> (const <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &amp;value)</td></tr>
+<tr class="memdesc:af832caf571988f100e78b4721ffafa08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the default retry policy for BulkUpsert and ReadRows.  <br /></td></tr>
 <tr class="separator:af832caf571988f100e78b4721ffafa08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TCommonClientSettingsBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TCommonClientSettingsBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TCommonClientSettingsBase.html">NYdb::TCommonClientSettingsBase&lt; TClientSettings &gt;</a></td></tr>
 <tr class="memitem:a545d5b5a9c441170684adab78cd07396 inherit pub_methods_structNYdb_1_1TCommonClientSettingsBase" id="r_a545d5b5a9c441170684adab78cd07396"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TCommonClientSettingsBase.html#a545d5b5a9c441170684adab78cd07396">COMMON_CLIENT_SETTINGS_TO_DERIVED</a> (std::string, Database)</td></tr>
@@ -204,7 +215,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aa8f03a998fd1b424e0ec0b9baa74ab1b inherit pub_attribs_structNYdb_1_1TCommonClientSettings" id="r_aa8f03a998fd1b424e0ec0b9baa74ab1b"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structNYdb_1_1TSslCredentials.html">TSslCredentials</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TCommonClientSettings.html#aa8f03a998fd1b424e0ec0b9baa74ab1b">SslCredentials_</a></td></tr>
 <tr class="separator:aa8f03a998fd1b424e0ec0b9baa74ab1b inherit pub_attribs_structNYdb_1_1TCommonClientSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for a Table Service client and its session pool. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a82d3ad02fe34a5d89794604cbf44df45" name="a82d3ad02fe34a5d89794604cbf44df45"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a82d3ad02fe34a5d89794604cbf44df45">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -250,6 +263,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Uses the original query text as the prepared-query cache key when true and its SHA-256 hash when false. </p>
+
 </div>
 </div>
 <a id="ad6992289f805b48b2b96bcd3837f17a9" name="ad6992289f805b48b2b96bcd3837f17a9"></a>
@@ -267,6 +282,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Retains the original text in prepared query handles. </p>
 
 </div>
 </div>
@@ -286,6 +303,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the session-count coefficient of variation across hosts, as a percentage, above which the client starts balancing sessions. </p>
+<p>Zero disables this check. </p>
+
 </div>
 </div>
 <a id="afa5d49860f0c70063c5a45a4deea58ef" name="afa5d49860f0c70063c5a45a4deea58ef"></a>
@@ -303,6 +323,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the value of the ydb.table.session.pool.name OpenTelemetry tag. </p>
+<p>An empty value uses "&lt;database&gt;@&lt;endpoint&gt;". </p>
 
 </div>
 </div>
@@ -322,6 +345,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the maximum number of entries in each session's client-side query cache. </p>
+
 </div>
 </div>
 <a id="af832caf571988f100e78b4721ffafa08" name="af832caf571988f100e78b4721ffafa08"></a>
@@ -339,6 +364,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the default retry policy for BulkUpsert and ReadRows. </p>
 
 </div>
 </div>
@@ -358,6 +385,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Configures the Table Service session pool. </p>
+
 </div>
 </div>
 <a id="a248ea7940fee8a5d2268fa2bcdd0c35a" name="a248ea7940fee8a5d2268fa2bcdd0c35a"></a>
@@ -375,6 +404,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Enables the per-session cache that maps query text to prepared query IDs. </p>
+<p>The default uses the server-side query cache. </p>
 
 </div>
 </div>

@@ -21,9 +21,10 @@ var searchData=
   ['format_5f_18',['format_',['../structNYdb_1_1NExport_1_1TExportToS3Settings.html#adb3db3385fec63cb30d5662fe6bbb42c',1,'NYdb::NExport::TExportToS3Settings::Format_'],['../structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a3fd441bea3a448559d539a1675ce87c8',1,'NYdb::NQuery::TExecuteQuerySettings::Format_']]],
   ['formatsettings_5f_19',['FormatSettings_',['../structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#ac10ed1fc9f835e55c7c9f2aefba2fb9e',1,'NYdb::NTable::TBulkUpsertSettings']]],
   ['from_5f_20',['From_',['../structNYdb_1_1NTable_1_1TReadTableSettings.html#a8504058a4d0ef148a1bf4c3bb3bfa80c',1,'NYdb::NTable::TReadTableSettings']]],
-  ['fromwrittenat_5f_21',['FromWrittenAt_',['../structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a5de7f234fee1c2c0ddd9d464af2bcbfe',1,'NYdb::NTopic::TResetOffsetSettings']]],
-  ['fulltextrelevancedicttableposition_22',['FulltextRelevanceDictTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#ac9d82f9133c853b68ff082430fd91355',1,'NYdb::NTable::TGlobalIndexSettings']]],
-  ['fulltextrelevancedocstableposition_23',['FulltextRelevanceDocsTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a28547a27640a4fb88048f5e52bee59f0',1,'NYdb::NTable::TGlobalIndexSettings']]],
-  ['fulltextrelevancepostingtableposition_24',['FulltextRelevancePostingTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a7d0ba8ac0e5d00517508393aa786ea39',1,'NYdb::NTable::TGlobalIndexSettings']]],
-  ['fulltextrelevancestatstableposition_25',['FulltextRelevanceStatsTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a262da3eda99dfd0b547af89c546f23fe',1,'NYdb::NTable::TGlobalIndexSettings']]]
+  ['frombound_21',['FromBound',['../structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TEndPartitionSessionEvent_1_1TPartitionKeyRange.html#a66041cd113f4c9205bb709889467602a',1,'NYdb::NTopic::TReadSessionEvent::TEndPartitionSessionEvent::TPartitionKeyRange']]],
+  ['fromwrittenat_5f_22',['FromWrittenAt_',['../structNYdb_1_1NTopic_1_1TResetOffsetSettings.html#a5de7f234fee1c2c0ddd9d464af2bcbfe',1,'NYdb::NTopic::TResetOffsetSettings']]],
+  ['fulltextrelevancedicttableposition_23',['FulltextRelevanceDictTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#ac9d82f9133c853b68ff082430fd91355',1,'NYdb::NTable::TGlobalIndexSettings']]],
+  ['fulltextrelevancedocstableposition_24',['FulltextRelevanceDocsTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a28547a27640a4fb88048f5e52bee59f0',1,'NYdb::NTable::TGlobalIndexSettings']]],
+  ['fulltextrelevancepostingtableposition_25',['FulltextRelevancePostingTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a7d0ba8ac0e5d00517508393aa786ea39',1,'NYdb::NTable::TGlobalIndexSettings']]],
+  ['fulltextrelevancestatstableposition_26',['FulltextRelevanceStatsTablePosition',['../structNYdb_1_1NTable_1_1TGlobalIndexSettings.html#a262da3eda99dfd0b547af89c546f23fe',1,'NYdb::NTable::TGlobalIndexSettings']]]
 ];

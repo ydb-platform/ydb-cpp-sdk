@@ -119,10 +119,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab605600fba97f984508ec1b162e54baa" id="r_ab605600fba97f984508ec1b162e54baa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#ab605600fba97f984508ec1b162e54baa">TWriteMessage</a> ()=delete</td></tr>
 <tr class="separator:ab605600fba97f984508ec1b162e54baa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc5fecb009c6878ea2d47d4111b4fdd4" id="r_afc5fecb009c6878ea2d47d4111b4fdd4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#afc5fecb009c6878ea2d47d4111b4fdd4">TWriteMessage</a> (std::string_view data)</td></tr>
+<tr class="memdesc:afc5fecb009c6878ea2d47d4111b4fdd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a message from a payload view. Keep the payload alive until the write call returns.  <br /></td></tr>
 <tr class="separator:afc5fecb009c6878ea2d47d4111b4fdd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae02094c6933ff759b313576da96ebc75" id="r_ae02094c6933ff759b313576da96ebc75"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#ae02094c6933ff759b313576da96ebc75">TWriteMessage</a> (const std::string &amp;key, std::string_view data)</td></tr>
+<tr class="memdesc:ae02094c6933ff759b313576da96ebc75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a message with a producer routing key and a borrowed payload.  <br /></td></tr>
 <tr class="separator:ae02094c6933ff759b313576da96ebc75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac880618d019ccc28f51e4cdc5da18d1e" id="r_ac880618d019ccc28f51e4cdc5da18d1e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#ac880618d019ccc28f51e4cdc5da18d1e">TWriteMessage</a> (uint32_t partition, std::string_view data)</td></tr>
+<tr class="memdesc:ac880618d019ccc28f51e4cdc5da18d1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a message for an explicit producer partition with a borrowed payload.  <br /></td></tr>
 <tr class="separator:ac880618d019ccc28f51e4cdc5da18d1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a045064f8b739fd59bb692a001eea0f29" id="r_a045064f8b739fd59bb692a001eea0f29"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a045064f8b739fd59bb692a001eea0f29">TWriteMessage</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html">TWriteMessage</a> &amp;other)</td></tr>
 <tr class="separator:a045064f8b739fd59bb692a001eea0f29"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -134,8 +137,10 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:af2b3e164d0154e7d06898700def1d926"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0edd153ff374f4e867778e86fc2f1190" id="r_a0edd153ff374f4e867778e86fc2f1190"><td class="memTemplParams" colspan="2">template&lt;Serializable T&gt; </td></tr>
 <tr class="memitem:a0edd153ff374f4e867778e86fc2f1190"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a0edd153ff374f4e867778e86fc2f1190">TWriteMessage</a> (const T &amp;data)</td></tr>
+<tr class="memdesc:a0edd153ff374f4e867778e86fc2f1190"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes a value using Serialize() and owns the resulting payload.  <br /></td></tr>
 <tr class="separator:a0edd153ff374f4e867778e86fc2f1190"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4e3ba6602c3ccd98d9d126958e71ea5" id="r_ae4e3ba6602c3ccd98d9d126958e71ea5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#ae4e3ba6602c3ccd98d9d126958e71ea5">Compressed</a> () const</td></tr>
+<tr class="memdesc:ae4e3ba6602c3ccd98d9d126958e71ea5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the message already carries encoded data and a codec ID.  <br /></td></tr>
 <tr class="separator:ae4e3ba6602c3ccd98d9d126958e71ea5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75ad03b7bf2510b9888d9440e7f86e17" id="r_a75ad03b7bf2510b9888d9440e7f86e17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a2b299170dfb3993372b04d6b6cf65073">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a75ad03b7bf2510b9888d9440e7f86e17">SeqNo</a> (const std::optional&lt; uint64_t &gt; &amp;value)</td></tr>
 <tr class="memdesc:a75ad03b7bf2510b9888d9440e7f86e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message SeqNo, optional.  <br /></td></tr>
@@ -147,16 +152,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a99cf9d00a913d166aa756a40e31a94f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message metadata. Limited to 4096 characters overall (all keys and values combined).  <br /></td></tr>
 <tr class="separator:a99cf9d00a913d166aa756a40e31a94f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a908caaed456be4ad266ef6a87068d16b" id="r_a908caaed456be4ad266ef6a87068d16b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a2b299170dfb3993372b04d6b6cf65073">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a908caaed456be4ad266ef6a87068d16b">Tx</a> (const std::optional&lt; std::reference_wrapper&lt; <a class="el" href="classNYdb_1_1TTransactionBase.html">TTransactionBase</a> &gt; &gt; &amp;value)</td></tr>
-<tr class="memdesc:a908caaed456be4ad266ef6a87068d16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transaction id.  <br /></td></tr>
+<tr class="memdesc:a908caaed456be4ad266ef6a87068d16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Associates the write with a transaction.  <br /></td></tr>
 <tr class="separator:a908caaed456be4ad266ef6a87068d16b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a477295fcbfc77ea251b0550de588ed18" id="r_a477295fcbfc77ea251b0550de588ed18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a2b299170dfb3993372b04d6b6cf65073">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a477295fcbfc77ea251b0550de588ed18">DeferredPublication</a> (const std::optional&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &gt; &amp;value)</td></tr>
 <tr class="memdesc:a477295fcbfc77ea251b0550de588ed18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deferred publication identity. Incompatible with Tx.  <br /></td></tr>
 <tr class="separator:a477295fcbfc77ea251b0550de588ed18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0b64738c1bbb6bc59898de060dc8e64" id="r_ab0b64738c1bbb6bc59898de060dc8e64"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TTransactionBase.html">TTransactionBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#ab0b64738c1bbb6bc59898de060dc8e64">GetTxPtr</a> () const</td></tr>
+<tr class="memdesc:ab0b64738c1bbb6bc59898de060dc8e64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the transaction supplied through <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a908caaed456be4ad266ef6a87068d16b" title="Associates the write with a transaction.">Tx()</a>, if any.  <br /></td></tr>
 <tr class="separator:ab0b64738c1bbb6bc59898de060dc8e64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60b8d376549063609f84248b349092b8" id="r_a60b8d376549063609f84248b349092b8"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a60b8d376549063609f84248b349092b8">GetKey</a> () const</td></tr>
+<tr class="memdesc:a60b8d376549063609f84248b349092b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the message key used for producer routing, if supplied.  <br /></td></tr>
 <tr class="separator:a60b8d376549063609f84248b349092b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aac17a692864cf223f73071b5bc79c6ec" id="r_aac17a692864cf223f73071b5bc79c6ec"><td class="memItemLeft" align="right" valign="top">const std::optional&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#aac17a692864cf223f73071b5bc79c6ec">GetPartition</a> () const</td></tr>
+<tr class="memdesc:aac17a692864cf223f73071b5bc79c6ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the explicit producer partition, if supplied.  <br /></td></tr>
 <tr class="separator:aac17a692864cf223f73071b5bc79c6ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -267,6 +275,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Constructs a message from a payload view. Keep the payload alive until the write call returns. </p>
+
 </div>
 </div>
 <a id="ae02094c6933ff759b313576da96ebc75" name="ae02094c6933ff759b313576da96ebc75"></a>
@@ -303,6 +313,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Constructs a message with a producer routing key and a borrowed payload. </p>
+
 </div>
 </div>
 <a id="ac880618d019ccc28f51e4cdc5da18d1e" name="ac880618d019ccc28f51e4cdc5da18d1e"></a>
@@ -338,6 +350,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Constructs a message for an explicit producer partition with a borrowed payload. </p>
 
 </div>
 </div>
@@ -419,6 +433,8 @@ template&lt;Serializable T&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Serializes a value using Serialize() and owns the resulting payload. </p>
+
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
@@ -444,6 +460,8 @@ template&lt;Serializable T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns whether the message already carries encoded data and a codec ID. </p>
 
 </div>
 </div>
@@ -555,6 +573,8 @@ template&lt;Serializable T&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the message key used for producer routing, if supplied. </p>
+
 </div>
 </div>
 <a id="aac17a692864cf223f73071b5bc79c6ec" name="aac17a692864cf223f73071b5bc79c6ec"></a>
@@ -580,6 +600,8 @@ template&lt;Serializable T&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the explicit producer partition, if supplied. </p>
+
 </div>
 </div>
 <a id="ab0b64738c1bbb6bc59898de060dc8e64" name="ab0b64738c1bbb6bc59898de060dc8e64"></a>
@@ -604,6 +626,8 @@ template&lt;Serializable T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the transaction supplied through <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#a908caaed456be4ad266ef6a87068d16b" title="Associates the write with a transaction.">Tx()</a>, if any. </p>
 
 </div>
 </div>
@@ -716,7 +740,8 @@ template&lt;Serializable T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Transaction id. </p>
+<p>Associates the write with a transaction. </p>
+<p>The message becomes visible when the transaction commits. When writing through <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html" title="Writes to a topic through per-partition write sessions managed by the SDK.">IProducer</a>, keep the transaction alive and wait for a successful <a class="el" href="classNYdb_1_1NTopic_1_1IProducer.html#a01b09f21456cf65dd7625e901fe53029" title="Returns a future for writes queued before this call to receive server acknowledgements.">IProducer::Flush()</a> before committing. </p>
 
 </div>
 </div>

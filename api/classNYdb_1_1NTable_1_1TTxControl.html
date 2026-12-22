@@ -103,6 +103,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TTxControl.html
 </div><!--header-->
 <div class="contents">
 
+<p>Selects how a data query participates in a transaction.  
+ <a href="classNYdb_1_1NTable_1_1TTxControl.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -113,13 +116,16 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2bb8f5bc799d72d17e80d0a223936a71" id="r_a2bb8f5bc799d72d17e80d0a223936a71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html#a081d357fd7f2d36c3fe1ead2304b7ea4">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html#a2bb8f5bc799d72d17e80d0a223936a71">CommitTx</a> (bool value=true)</td></tr>
+<tr class="memdesc:a2bb8f5bc799d72d17e80d0a223936a71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests a commit after executing the query in the selected or newly started transaction.  <br /></td></tr>
 <tr class="separator:a2bb8f5bc799d72d17e80d0a223936a71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a700b52dce0487916cf1619314b910017" id="r_a700b52dce0487916cf1619314b910017"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html">TTxControl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html#a700b52dce0487916cf1619314b910017">Tx</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html">TTransaction</a> &amp;tx)</td></tr>
+<tr class="memdesc:a700b52dce0487916cf1619314b910017"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes the query in an existing transaction.  <br /></td></tr>
 <tr class="separator:a700b52dce0487916cf1619314b910017"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a543ec77ffe9e343d8616ae8fec069ee8" id="r_a543ec77ffe9e343d8616ae8fec069ee8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html">TTxControl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html#a543ec77ffe9e343d8616ae8fec069ee8">BeginTx</a> (const <a class="el" href="classNYdb_1_1NTable_1_1TTxSettings.html">TTxSettings</a> &amp;settings=<a class="el" href="classNYdb_1_1NTable_1_1TTxSettings.html">TTxSettings</a>())</td></tr>
+<tr class="memdesc:a543ec77ffe9e343d8616ae8fec069ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a transaction with the supplied settings when the query runs.  <br /></td></tr>
 <tr class="separator:a543ec77ffe9e343d8616ae8fec069ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -132,7 +138,9 @@ Friends</h2></td></tr>
 <tr class="memitem:a0e2800957e9f4f5a4e83dbe898a990ce" id="r_a0e2800957e9f4f5a4e83dbe898a990ce"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTxControl.html#a0e2800957e9f4f5a4e83dbe898a990ce">TTableClient</a></td></tr>
 <tr class="separator:a0e2800957e9f4f5a4e83dbe898a990ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Selects how a data query participates in a transaction. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a081d357fd7f2d36c3fe1ead2304b7ea4" name="a081d357fd7f2d36c3fe1ead2304b7ea4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a081d357fd7f2d36c3fe1ead2304b7ea4">&#9670;&#160;</a></span>TSelf</h2>
 
@@ -172,6 +180,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts a transaction with the supplied settings when the query runs. </p>
+
 </div>
 </div>
 <a id="a2bb8f5bc799d72d17e80d0a223936a71" name="a2bb8f5bc799d72d17e80d0a223936a71"></a>
@@ -189,6 +199,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Requests a commit after executing the query in the selected or newly started transaction. </p>
 
 </div>
 </div>
@@ -215,6 +227,8 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Executes the query in an existing transaction. </p>
 
 </div>
 </div>

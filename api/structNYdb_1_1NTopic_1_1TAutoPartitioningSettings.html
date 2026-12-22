@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TAutoPartition
 </div><!--header-->
 <div class="contents">
 
+<p>Automatic split and merge policy based on partition write load.  
+ <a href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -115,10 +118,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae937feec63d468fdcb20b58e4bb03f66" id="r_ae937feec63d468fdcb20b58e4bb03f66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#ad23a8f40519be264f2439b74f9b190df">EAutoPartitioningStrategy</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#ae937feec63d468fdcb20b58e4bb03f66">GetStrategy</a> () const</td></tr>
 <tr class="separator:ae937feec63d468fdcb20b58e4bb03f66"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6219f00e14203aec567c6abbfc43289d" id="r_a6219f00e14203aec567c6abbfc43289d"><td class="memItemLeft" align="right" valign="top">TDuration&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#a6219f00e14203aec567c6abbfc43289d">GetStabilizationWindow</a> () const</td></tr>
+<tr class="memdesc:a6219f00e14203aec567c6abbfc43289d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the rolling window over which average write utilization is measured for automatic scaling.  <br /></td></tr>
 <tr class="separator:a6219f00e14203aec567c6abbfc43289d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac46baa49fc8f26ea11bc101803739173" id="r_ac46baa49fc8f26ea11bc101803739173"><td class="memItemLeft" align="right" valign="top">ui32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#ac46baa49fc8f26ea11bc101803739173">GetDownUtilizationPercent</a> () const</td></tr>
+<tr class="memdesc:ac46baa49fc8f26ea11bc101803739173"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the write utilization threshold for considering a merge.  <br /></td></tr>
 <tr class="separator:ac46baa49fc8f26ea11bc101803739173"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1dcb1eb5a51404168f5648412aaef30d" id="r_a1dcb1eb5a51404168f5648412aaef30d"><td class="memItemLeft" align="right" valign="top">ui32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#a1dcb1eb5a51404168f5648412aaef30d">GetUpUtilizationPercent</a> () const</td></tr>
+<tr class="memdesc:a1dcb1eb5a51404168f5648412aaef30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the write utilization threshold for considering a split.  <br /></td></tr>
 <tr class="separator:a1dcb1eb5a51404168f5648412aaef30d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
@@ -126,7 +132,9 @@ Friends</h2></td></tr>
 <tr class="memitem:a2fd78d724c8d1dd8894db76a15ea3678" id="r_a2fd78d724c8d1dd8894db76a15ea3678"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html#a2fd78d724c8d1dd8894db76a15ea3678">TAutoPartitioningSettingsBuilder</a></td></tr>
 <tr class="separator:a2fd78d724c8d1dd8894db76a15ea3678"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Automatic split and merge policy based on partition write load. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7bd31119a565e06cbc9b2b57cc775eb2" name="a7bd31119a565e06cbc9b2b57cc775eb2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7bd31119a565e06cbc9b2b57cc775eb2">&#9670;&#160;</a></span>TAutoPartitioningSettings() <span class="overload">[1/3]</span></h2>
 
@@ -234,6 +242,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the write utilization threshold for considering a merge. </p>
+
 </div>
 </div>
 <a id="a6219f00e14203aec567c6abbfc43289d" name="a6219f00e14203aec567c6abbfc43289d"></a>
@@ -250,6 +260,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the rolling window over which average write utilization is measured for automatic scaling. </p>
 
 </div>
 </div>
@@ -284,6 +296,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the write utilization threshold for considering a split. </p>
 
 </div>
 </div>

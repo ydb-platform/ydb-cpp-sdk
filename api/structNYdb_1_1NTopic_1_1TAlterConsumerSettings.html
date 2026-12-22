@@ -101,6 +101,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TAlterConsumer
 </div><!--header-->
 <div class="contents">
 
+<p>Configures changes to an existing consumer.  
+ <a href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="control__plane_8h_source.html">ydb-cpp-sdk/client/topic/control_plane.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -119,36 +122,52 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a913762d17240a436326f7197f7503928" id="r_a913762d17240a436326f7197f7503928"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a913762d17240a436326f7197f7503928">SerializeTo</a> (Ydb::Topic::AlterConsumer &amp;proto) const</td></tr>
 <tr class="separator:a913762d17240a436326f7197f7503928"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5d8ceb4a6b58f2a2a2ce2b81193c5ee3" id="r_a5d8ceb4a6b58f2a2a2ce2b81193c5ee3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a5d8ceb4a6b58f2a2a2ce2b81193c5ee3">ConsumerName</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:a5d8ceb4a6b58f2a2a2ce2b81193c5ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the consumer to modify.  <br /></td></tr>
 <tr class="separator:a5d8ceb4a6b58f2a2a2ce2b81193c5ee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2db107fdb113f73f82b1d0ceaa82150" id="r_ae2db107fdb113f73f82b1d0ceaa82150"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#ae2db107fdb113f73f82b1d0ceaa82150">SetImportant</a> (const std::optional&lt; bool &gt; &amp;value)</td></tr>
+<tr class="memdesc:ae2db107fdb113f73f82b1d0ceaa82150"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets or clears the consumer's important flag.  <br /></td></tr>
 <tr class="separator:ae2db107fdb113f73f82b1d0ceaa82150"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea97484d3a80292936a51dacc979f84b" id="r_aea97484d3a80292936a51dacc979f84b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#aea97484d3a80292936a51dacc979f84b">SetAvailabilityPeriod</a> (const std::optional&lt; TDuration &gt; &amp;value)</td></tr>
+<tr class="memdesc:aea97484d3a80292936a51dacc979f84b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the minimum retention period for uncommitted messages.  <br /></td></tr>
 <tr class="separator:aea97484d3a80292936a51dacc979f84b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa86f94cf094172e74aaa4e76418db423" id="r_aa86f94cf094172e74aaa4e76418db423"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#aa86f94cf094172e74aaa4e76418db423">SetReadFrom</a> (const std::optional&lt; TInstant &gt; &amp;value)</td></tr>
+<tr class="memdesc:aa86f94cf094172e74aaa4e76418db423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the minimum server write timestamp for messages this consumer can read, rounded down to whole seconds.  <br /></td></tr>
 <tr class="separator:aa86f94cf094172e74aaa4e76418db423"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa3eab31bd4c34cf8c0cc21edcea9afda" id="r_aa3eab31bd4c34cf8c0cc21edcea9afda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#aa3eab31bd4c34cf8c0cc21edcea9afda">AppendSetSupportedCodecs</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &amp;value)</td></tr>
+<tr class="memdesc:aa3eab31bd4c34cf8c0cc21edcea9afda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends a codec to the replacement list of supported codecs.  <br /></td></tr>
 <tr class="separator:aa3eab31bd4c34cf8c0cc21edcea9afda"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a401de8cd57c1150377c183a222b71509" id="r_a401de8cd57c1150377c183a222b71509"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a401de8cd57c1150377c183a222b71509">AlterAttributes</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#aa36d99a7b5099c0d04fd891e85a508b4">TAlterAttributes</a> &amp;value)</td></tr>
+<tr class="memdesc:a401de8cd57c1150377c183a222b71509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets consumer attribute changes.  <br /></td></tr>
 <tr class="separator:a401de8cd57c1150377c183a222b71509"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad32acee03b11fd060b50895ab9753c0b" id="r_ad32acee03b11fd060b50895ab9753c0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#ad32acee03b11fd060b50895ab9753c0b">DefaultProcessingTimeout</a> (const std::optional&lt; TDuration &gt; &amp;value)</td></tr>
+<tr class="memdesc:ad32acee03b11fd060b50895ab9753c0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the processing timeout for a shared consumer before messages can be redelivered.  <br /></td></tr>
 <tr class="separator:ad32acee03b11fd060b50895ab9753c0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa958c9a8c8125ee906c3ec408bae853c" id="r_aa958c9a8c8125ee906c3ec408bae853c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#aa958c9a8c8125ee906c3ec408bae853c">ReceiveMessageWaitTime</a> (const std::optional&lt; TDuration &gt; &amp;value)</td></tr>
+<tr class="memdesc:aa958c9a8c8125ee906c3ec408bae853c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the default wait time for an empty queue with a shared consumer.  <br /></td></tr>
 <tr class="separator:aa958c9a8c8125ee906c3ec408bae853c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3dce975bbb0025ff2e408ed5dcb660b2" id="r_a3dce975bbb0025ff2e408ed5dcb660b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a3dce975bbb0025ff2e408ed5dcb660b2">ReceiveMessageDelay</a> (const std::optional&lt; TDuration &gt; &amp;value)</td></tr>
+<tr class="memdesc:a3dce975bbb0025ff2e408ed5dcb660b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes how long new messages stay invisible to a shared consumer.  <br /></td></tr>
 <tr class="separator:a3dce975bbb0025ff2e408ed5dcb660b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84e17eed5064985b21d25b29950e46bb" id="r_a84e17eed5064985b21d25b29950e46bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a84e17eed5064985b21d25b29950e46bb">DeadLetterPolicy</a> (const <a class="el" href="structNYdb_1_1NTopic_1_1TAlterDeadLetterPolicySettings.html">TAlterDeadLetterPolicySettings</a> &amp;value)</td></tr>
+<tr class="memdesc:a84e17eed5064985b21d25b29950e46bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the dead-letter policy for a shared consumer.  <br /></td></tr>
 <tr class="separator:a84e17eed5064985b21d25b29950e46bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a908593efb803bd1ae35a8d7b9613b647" id="r_a908593efb803bd1ae35a8d7b9613b647"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTopic.html#a27e880d307fcf6b96fd3df226e19cfbf">TAlterConsumerAttributesBuilder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a908593efb803bd1ae35a8d7b9613b647">BeginAlterAttributes</a> ()</td></tr>
+<tr class="memdesc:a908593efb803bd1ae35a8d7b9613b647"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring consumer attribute changes.  <br /></td></tr>
 <tr class="separator:a908593efb803bd1ae35a8d7b9613b647"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a16d49a5db83304e65c5790ab3e3f6ee3" id="r_a16d49a5db83304e65c5790ab3e3f6ee3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a16d49a5db83304e65c5790ab3e3f6ee3">SetSupportedCodecs</a> (std::vector&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;&amp;codecs)</td></tr>
+<tr class="memdesc:a16d49a5db83304e65c5790ab3e3f6ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the replacement list of supported consumer codecs. An empty list keeps the current list.  <br /></td></tr>
 <tr class="separator:a16d49a5db83304e65c5790ab3e3f6ee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76a7b4752c3224e8a08f7e8992d043f5" id="r_a76a7b4752c3224e8a08f7e8992d043f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a76a7b4752c3224e8a08f7e8992d043f5">SetSupportedCodecs</a> (const std::vector&lt; <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> &gt; &amp;codecs)</td></tr>
+<tr class="memdesc:a76a7b4752c3224e8a08f7e8992d043f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the replacement list of supported consumer codecs. An empty list keeps the current list.  <br /></td></tr>
 <tr class="separator:a76a7b4752c3224e8a08f7e8992d043f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3201a7c2ec080c6226a9b9cf88a89ef" id="r_ad3201a7c2ec080c6226a9b9cf88a89ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html">TAlterConsumerSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#ad3201a7c2ec080c6226a9b9cf88a89ef">SetAvailabilityPeriod</a> (TDuration availabilityPeriod)</td></tr>
+<tr class="memdesc:ad3201a7c2ec080c6226a9b9cf88a89ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the minimum retention period for uncommitted messages.  <br /></td></tr>
 <tr class="separator:ad3201a7c2ec080c6226a9b9cf88a89ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5965c0988d58c62b993438d14ea470bb" id="r_a5965c0988d58c62b993438d14ea470bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterDeadLetterPolicyBuilder.html">TAlterDeadLetterPolicyBuilder</a>&lt; <a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a77eafe4ff9464e5c87ff0caa47716fb5">TSelf</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#a5965c0988d58c62b993438d14ea470bb">BeginAlterDeadLetterPolicy</a> ()</td></tr>
+<tr class="memdesc:a5965c0988d58c62b993438d14ea470bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts configuring changes to the shared consumer dead-letter policy.  <br /></td></tr>
 <tr class="separator:a5965c0988d58c62b993438d14ea470bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3dbe4a088fc2581b586b45714c4d7f7" id="r_ad3dbe4a088fc2581b586b45714c4d7f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterTopicSettings.html">TAlterTopicSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#ad3dbe4a088fc2581b586b45714c4d7f7">EndAlterConsumer</a> ()</td></tr>
+<tr class="memdesc:ad3dbe4a088fc2581b586b45714c4d7f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the enclosing settings for altering the topic.  <br /></td></tr>
 <tr class="separator:ad3dbe4a088fc2581b586b45714c4d7f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -174,7 +193,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ac7c3fbc10df42a42a1ab53d07230a278" id="r_ac7c3fbc10df42a42a1ab53d07230a278"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterDeadLetterPolicySettings.html">TAlterDeadLetterPolicySettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TAlterConsumerSettings.html#ac7c3fbc10df42a42a1ab53d07230a278">DeadLetterPolicy_</a></td></tr>
 <tr class="separator:ac7c3fbc10df42a42a1ab53d07230a278"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Typedef Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configures changes to an existing consumer. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="aa36d99a7b5099c0d04fd891e85a508b4" name="aa36d99a7b5099c0d04fd891e85a508b4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa36d99a7b5099c0d04fd891e85a508b4">&#9670;&#160;</a></span>TAlterAttributes</h2>
 
@@ -283,6 +304,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets consumer attribute changes. </p>
+<p>An empty value removes the corresponding attribute. </p>
+
 </div>
 </div>
 <a id="aa3eab31bd4c34cf8c0cc21edcea9afda" name="aa3eab31bd4c34cf8c0cc21edcea9afda"></a>
@@ -300,6 +324,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Appends a codec to the replacement list of supported codecs. </p>
 
 </div>
 </div>
@@ -326,6 +352,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring consumer attribute changes. </p>
+
 </div>
 </div>
 <a id="a5965c0988d58c62b993438d14ea470bb" name="a5965c0988d58c62b993438d14ea470bb"></a>
@@ -351,6 +379,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Starts configuring changes to the shared consumer dead-letter policy. </p>
+
 </div>
 </div>
 <a id="a5d8ceb4a6b58f2a2a2ce2b81193c5ee3" name="a5d8ceb4a6b58f2a2a2ce2b81193c5ee3"></a>
@@ -368,6 +398,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Identifies the consumer to modify. </p>
 
 </div>
 </div>
@@ -387,6 +419,8 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Changes the dead-letter policy for a shared consumer. </p>
+
 </div>
 </div>
 <a id="ad32acee03b11fd060b50895ab9753c0b" name="ad32acee03b11fd060b50895ab9753c0b"></a>
@@ -404,6 +438,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes the processing timeout for a shared consumer before messages can be redelivered. </p>
 
 </div>
 </div>
@@ -430,6 +466,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the enclosing settings for altering the topic. </p>
+
 </div>
 </div>
 <a id="a3dce975bbb0025ff2e408ed5dcb660b2" name="a3dce975bbb0025ff2e408ed5dcb660b2"></a>
@@ -448,6 +486,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Changes how long new messages stay invisible to a shared consumer. </p>
+<p>Zero enables immediate delivery. </p>
+
 </div>
 </div>
 <a id="aa958c9a8c8125ee906c3ec408bae853c" name="aa958c9a8c8125ee906c3ec408bae853c"></a>
@@ -465,6 +506,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Changes the default wait time for an empty queue with a shared consumer. </p>
 
 </div>
 </div>
@@ -502,6 +545,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets the minimum retention period for uncommitted messages. </p>
+<p>Zero resets the override. For a nonzero period, clear the important flag in the same request if needed. </p>
+
 </div>
 </div>
 <a id="ad3201a7c2ec080c6226a9b9cf88a89ef" name="ad3201a7c2ec080c6226a9b9cf88a89ef"></a>
@@ -528,6 +574,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Changes the minimum retention period for uncommitted messages. </p>
+<p>Zero resets the override. For a nonzero period, clear the important flag in the same request if needed. </p>
+
 </div>
 </div>
 <a id="ae2db107fdb113f73f82b1d0ceaa82150" name="ae2db107fdb113f73f82b1d0ceaa82150"></a>
@@ -546,6 +595,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets or clears the consumer's important flag. </p>
+<p>Clear any availability period when enabling importance. </p>
+
 </div>
 </div>
 <a id="aa86f94cf094172e74aaa4e76418db423" name="aa86f94cf094172e74aaa4e76418db423"></a>
@@ -563,6 +615,8 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sets the minimum server write timestamp for messages this consumer can read, rounded down to whole seconds. </p>
 
 </div>
 </div>
@@ -590,6 +644,8 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Sets the replacement list of supported consumer codecs. An empty list keeps the current list. </p>
+
 </div>
 </div>
 <a id="a16d49a5db83304e65c5790ab3e3f6ee3" name="a16d49a5db83304e65c5790ab3e3f6ee3"></a>
@@ -615,6 +671,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Sets the replacement list of supported consumer codecs. An empty list keeps the current list. </p>
 
 </div>
 </div>

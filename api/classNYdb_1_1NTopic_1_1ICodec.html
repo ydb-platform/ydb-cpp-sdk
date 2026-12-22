@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTopic_1_1ICodec.html',''
 </div><!--header-->
 <div class="contents">
 
+<p>Interface for encoding and decoding topic message payloads.  
+ <a href="classNYdb_1_1NTopic_1_1ICodec.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="codecs_8h_source.html">ydb-cpp-sdk/client/topic/codecs.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::ICodec:</div>
@@ -118,15 +121,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8ae1975900fd6224b05108afa2409032" id="r_a8ae1975900fd6224b05108afa2409032"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a8ae1975900fd6224b05108afa2409032">~ICodec</a> ()=default</td></tr>
 <tr class="separator:a8ae1975900fd6224b05108afa2409032"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab3eedd68c11473b0f146ec145f11ab8d" id="r_ab3eedd68c11473b0f146ec145f11ab8d"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#ab3eedd68c11473b0f146ec145f11ab8d">Decompress</a> (const std::string &amp;data) const =0</td></tr>
+<tr class="memdesc:ab3eedd68c11473b0f146ec145f11ab8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes a payload into one message body.  <br /></td></tr>
 <tr class="separator:ab3eedd68c11473b0f146ec145f11ab8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a520229d2ae9467febc581dbd10d68a7f" id="r_a520229d2ae9467febc581dbd10d68a7f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a520229d2ae9467febc581dbd10d68a7f">DecompressData</a> (const std::string &amp;data) const</td></tr>
+<tr class="memdesc:a520229d2ae9467febc581dbd10d68a7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes a payload into one or more messages with optional per-record metadata.  <br /></td></tr>
 <tr class="separator:a520229d2ae9467febc581dbd10d68a7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc37a4c9631e87144a20e03b946fea37" id="r_adc37a4c9631e87144a20e03b946fea37"><td class="memItemLeft" align="right" valign="top">virtual std::unique_ptr&lt; IOutputStream &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#adc37a4c9631e87144a20e03b946fea37">CreateCoder</a> (TBuffer &amp;result, int quality) const =0</td></tr>
+<tr class="memdesc:adc37a4c9631e87144a20e03b946fea37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a stream that writes encoded bytes into result using the supplied compression quality.  <br /></td></tr>
 <tr class="separator:adc37a4c9631e87144a20e03b946fea37"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6bf01b4236d5d717fef5ec69e204a081" id="r_a6bf01b4236d5d717fef5ec69e204a081"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTopic_1_1ICodec.html#a6bf01b4236d5d717fef5ec69e204a081">CompressWriteBlock</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html">TWriteBlockCompression</a> &amp;ctx) const</td></tr>
+<tr class="memdesc:a6bf01b4236d5d717fef5ec69e204a081"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes a write block and updates its wire codec ID and compression state.  <br /></td></tr>
 <tr class="separator:a6bf01b4236d5d717fef5ec69e204a081"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interface for encoding and decoding topic message payloads. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8ae1975900fd6224b05108afa2409032" name="a8ae1975900fd6224b05108afa2409032"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8ae1975900fd6224b05108afa2409032">&#9670;&#160;</a></span>~ICodec()</h2>
 
@@ -177,6 +186,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Encodes a write block and updates its wire codec ID and compression state. </p>
+
 <p>Reimplemented in <a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html#a4c072831c5cba7e743a94b81ee5169b3">NYdb::NTopic::TKafkaBatchCodec</a>.</p>
 
 </div>
@@ -215,6 +226,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Returns a stream that writes encoded bytes into result using the supplied compression quality. </p>
+
 <p>Implemented in <a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html#aa4decfaa80bd69b51f47c6e9108e693b">NYdb::NTopic::TKafkaBatchCodec</a>.</p>
 
 </div>
@@ -243,6 +256,8 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Decodes a payload into one message body. </p>
+
 <p>Implemented in <a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html#a5dea3d69424675793081915b25a8e6ea">NYdb::NTopic::TKafkaBatchCodec</a>.</p>
 
 </div>
@@ -270,6 +285,8 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Decodes a payload into one or more messages with optional per-record metadata. </p>
 
 <p>Reimplemented in <a class="el" href="classNYdb_1_1NTopic_1_1TKafkaBatchCodec.html#a4a796032733616fa888a66fd533a6738">NYdb::NTopic::TKafkaBatchCodec</a>.</p>
 

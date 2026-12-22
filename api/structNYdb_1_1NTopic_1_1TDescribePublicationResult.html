@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TDescribePubli
 </div><!--header-->
 <div class="contents">
 
+<p>Status and metadata of a described deferred publication.  
+ <a href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="deferred__publications_8h_source.html">ydb-cpp-sdk/client/topic/deferred_publications.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TDescribePublicationResult:</div>
@@ -117,6 +120,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1f04a35b0c1871ee2e5ff9c8013240d7" id="r_a1f04a35b0c1871ee2e5ff9c8013240d7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html#a1f04a35b0c1871ee2e5ff9c8013240d7">TDescribePublicationResult</a> (<a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status, <a class="el" href="structNYdb_1_1NTopic_1_1TPublicationDescription.html">TPublicationDescription</a> &amp;&amp;publication)</td></tr>
 <tr class="separator:a1f04a35b0c1871ee2e5ff9c8013240d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab3b0233faf87102d20956f87f5b6c85" id="r_aab3b0233faf87102d20956f87f5b6c85"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNYdb_1_1NTopic_1_1TPublicationDescription.html">TPublicationDescription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TDescribePublicationResult.html#aab3b0233faf87102d20956f87f5b6c85">GetPublication</a> () const</td></tr>
+<tr class="memdesc:aab3b0233faf87102d20956f87f5b6c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the publication information on success. Throws on an unsuccessful status.  <br /></td></tr>
 <tr class="separator:aab3b0233faf87102d20956f87f5b6c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classNYdb_1_1TStatus"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classNYdb_1_1TStatus')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classNYdb_1_1TStatus.html">NYdb::TStatus</a></td></tr>
 <tr class="memitem:a1cd5fdf340863764047690255fa971f6 inherit pub_methods_classNYdb_1_1TStatus" id="r_a1cd5fdf340863764047690255fa971f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a1cd5fdf340863764047690255fa971f6">TStatus</a> (<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a> statusCode, <a class="el" href="classNYdb_1_1NIssue_1_1TIssues.html">NYdb::NIssue::TIssues</a> &amp;&amp;issues)</td></tr>
@@ -148,7 +152,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus" id="r_a066baa1a10660eae65835b1f2773c51b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a066baa1a10660eae65835b1f2773c51b">RaiseError</a> (const std::string &amp;str) const</td></tr>
 <tr class="separator:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Status and metadata of a described deferred publication. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afaa657f33e2800b12212017b5b92a8ef" name="afaa657f33e2800b12212017b5b92a8ef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afaa657f33e2800b12212017b5b92a8ef">&#9670;&#160;</a></span>TDescribePublicationResult() <span class="overload">[1/2]</span></h2>
 
@@ -218,6 +224,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the publication information on success. Throws on an unsuccessful status. </p>
 
 </div>
 </div>

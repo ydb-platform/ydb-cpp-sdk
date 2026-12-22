@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TBulkUpsertSet
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for writing a batch of rows with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a95a844739eb5d941f5f10334ce635d54" title="Upserts a batch without an explicit session or transaction.">TTableClient::BulkUpsert()</a>.  
+ <a href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TBulkUpsertSettings:</div>
@@ -116,10 +119,13 @@ Inheritance diagram for NYdb::NTable::TBulkUpsertSettings:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:acdfc6fe72874c066bc5ffc4d4bddeca1" id="r_acdfc6fe72874c066bc5ffc4d4bddeca1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#acdfc6fe72874c066bc5ffc4d4bddeca1">FormatSettings</a> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:acdfc6fe72874c066bc5ffc4d4bddeca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets serialized Ydb::Formats::CsvSettings for CSV input.  <br /></td></tr>
 <tr class="separator:acdfc6fe72874c066bc5ffc4d4bddeca1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f8d38d0f1baf94f6beae06a3dea68bc" id="r_a6f8d38d0f1baf94f6beae06a3dea68bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#a6f8d38d0f1baf94f6beae06a3dea68bc">RetrySettings</a> (const std::optional&lt; <a class="el" href="namespaceNYdb_1_1NTable.html#a45bbecabced26f24518376736b33c08d">TRetryOperationSettings</a> &gt; &amp;value)</td></tr>
+<tr class="memdesc:a6f8d38d0f1baf94f6beae06a3dea68bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overrides the client's default retry policy for this request.  <br /></td></tr>
 <tr class="separator:a6f8d38d0f1baf94f6beae06a3dea68bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a6d3d37c2e5d679c98b0efa71b202c3" id="r_a5a6d3d37c2e5d679c98b0efa71b202c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html">TBulkUpsertSettings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#a5a6d3d37c2e5d679c98b0efa71b202c3">Arena</a> (google::protobuf::Arena *arena)</td></tr>
+<tr class="memdesc:a5a6d3d37c2e5d679c98b0efa71b202c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supplies the protobuf arena for the typed-row request.  <br /></td></tr>
 <tr class="separator:a5a6d3d37c2e5d679c98b0efa71b202c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TOperationRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TOperationRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TOperationRequestSettings.html">NYdb::TOperationRequestSettings&lt; TBulkUpsertSettings &gt;</a></td></tr>
 <tr class="memitem:a15a5d0e973ef649830f05eab602bb257 inherit pub_methods_structNYdb_1_1TOperationRequestSettings" id="r_a15a5d0e973ef649830f05eab602bb257"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a734ca3d3d6d15458256bb5b5cb886ce2">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TOperationRequestSettings.html#a15a5d0e973ef649830f05eab602bb257">OperationTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -220,7 +226,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings" id="r_a19f99ea4d137534e3d72f00725a6da8c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#a19f99ea4d137534e3d72f00725a6da8c">THeader</a> = std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</td></tr>
 <tr class="separator:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for writing a batch of rows with <a class="el" href="classNYdb_1_1NTable_1_1TTableClient.html#a95a844739eb5d941f5f10334ce635d54" title="Upserts a batch without an explicit session or transaction.">TTableClient::BulkUpsert()</a>. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a5a6d3d37c2e5d679c98b0efa71b202c3" name="a5a6d3d37c2e5d679c98b0efa71b202c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5a6d3d37c2e5d679c98b0efa71b202c3">&#9670;&#160;</a></span>Arena()</h2>
 
@@ -245,6 +253,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Supplies the protobuf arena for the typed-row request. </p>
+<p>The caller must keep it alive until the request future completes. </p>
+
 </div>
 </div>
 <a id="acdfc6fe72874c066bc5ffc4d4bddeca1" name="acdfc6fe72874c066bc5ffc4d4bddeca1"></a>
@@ -263,6 +274,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Sets serialized Ydb::Formats::CsvSettings for CSV input. </p>
+<p>An empty value uses the format defaults. </p>
+
 </div>
 </div>
 <a id="a6f8d38d0f1baf94f6beae06a3dea68bc" name="a6f8d38d0f1baf94f6beae06a3dea68bc"></a>
@@ -280,6 +294,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Overrides the client's default retry policy for this request. </p>
 
 </div>
 </div>

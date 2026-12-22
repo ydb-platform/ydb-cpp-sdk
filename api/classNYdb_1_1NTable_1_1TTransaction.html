@@ -100,7 +100,7 @@ $(document).ready(function(){initNavTree('classNYdb_1_1NTable_1_1TTransaction.ht
 </div><!--header-->
 <div class="contents">
 
-<p>Represents data transaction.  
+<p>Represents an interactive transaction bound to a Table Service session.  
  <a href="classNYdb_1_1NTable_1_1TTransaction.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
@@ -117,16 +117,22 @@ Inheritance diagram for NYdb::NTable::TTransaction:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad93cbc02b0ff664f5fb3447c3f8a3e4c" id="r_ad93cbc02b0ff664f5fb3447c3f8a3e4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#ad93cbc02b0ff664f5fb3447c3f8a3e4c">IsActive</a> () const</td></tr>
+<tr class="memdesc:ad93cbc02b0ff664f5fb3447c3f8a3e4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this handle has a non-empty server-side transaction ID.  <br /></td></tr>
 <tr class="separator:ad93cbc02b0ff664f5fb3447c3f8a3e4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac67d5522ce3aadaddc806daae3916e0a" id="r_ac67d5522ce3aadaddc806daae3916e0a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb_1_1NTable.html#afdf8227817db3af4f5f9646625a9b513">TAsyncCommitTransactionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#ac67d5522ce3aadaddc806daae3916e0a">Commit</a> (const <a class="el" href="structNYdb_1_1NTable_1_1TCommitTxSettings.html">TCommitTxSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TCommitTxSettings.html">TCommitTxSettings</a>())</td></tr>
+<tr class="memdesc:ac67d5522ce3aadaddc806daae3916e0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs precommit callbacks and asynchronously commits the transaction if they succeed.  <br /></td></tr>
 <tr class="separator:ac67d5522ce3aadaddc806daae3916e0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a455fb2701a525866c2ec8242496e496d" id="r_a455fb2701a525866c2ec8242496e496d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceNYdb.html#a7d2ae8e14e69da6d3d880e5597e75310">TAsyncStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#a455fb2701a525866c2ec8242496e496d">Rollback</a> (const <a class="el" href="structNYdb_1_1NTable_1_1TRollbackTxSettings.html">TRollbackTxSettings</a> &amp;settings=<a class="el" href="structNYdb_1_1NTable_1_1TRollbackTxSettings.html">TRollbackTxSettings</a>())</td></tr>
+<tr class="memdesc:a455fb2701a525866c2ec8242496e496d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asynchronously rolls back the transaction and runs failure callbacks.  <br /></td></tr>
 <tr class="separator:a455fb2701a525866c2ec8242496e496d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4888d4b9a663e3caba0998d8a7e1c85" id="r_ad4888d4b9a663e3caba0998d8a7e1c85"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1NTable_1_1TSession.html">TSession</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#ad4888d4b9a663e3caba0998d8a7e1c85">GetSession</a> () const</td></tr>
+<tr class="memdesc:ad4888d4b9a663e3caba0998d8a7e1c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the session that owns this transaction.  <br /></td></tr>
 <tr class="separator:ad4888d4b9a663e3caba0998d8a7e1c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5be8f511309d818b89288831e56cea77" id="r_a5be8f511309d818b89288831e56cea77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#a5be8f511309d818b89288831e56cea77">AddPrecommitCallback</a> (<a class="el" href="namespaceNYdb.html#abd871f86ce2258ec24a26c888dac4f36">TPrecommitTransactionCallback</a> cb) override</td></tr>
+<tr class="memdesc:a5be8f511309d818b89288831e56cea77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a callback to run before commit.  <br /></td></tr>
 <tr class="separator:a5be8f511309d818b89288831e56cea77"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41bdc5212cc4776887afae46d1302e20" id="r_a41bdc5212cc4776887afae46d1302e20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#a41bdc5212cc4776887afae46d1302e20">AddOnFailureCallback</a> (<a class="el" href="namespaceNYdb.html#aa67773f6faf08262d11d8fdd53a224b4">TOnFailureTransactionCallback</a> cb) override</td></tr>
+<tr class="memdesc:a41bdc5212cc4776887afae46d1302e20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers a callback to run after a failed commit RPC or after rollback.  <br /></td></tr>
 <tr class="separator:a41bdc5212cc4776887afae46d1302e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classNYdb_1_1TTransactionBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classNYdb_1_1TTransactionBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classNYdb_1_1TTransactionBase.html">NYdb::TTransactionBase</a></td></tr>
 <tr class="memitem:a7ddd149148206b89d0b8e1afd96d6a38 inherit pub_methods_classNYdb_1_1TTransactionBase" id="r_a7ddd149148206b89d0b8e1afd96d6a38"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TTransactionBase.html#a7ddd149148206b89d0b8e1afd96d6a38">GetId</a> () const</td></tr>
@@ -153,7 +159,7 @@ Additional Inherited Members</h2></td></tr>
 <tr class="separator:adae65af06fd192287f7abce2bb550003 inherit pro_attribs_classNYdb_1_1TTransactionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents data transaction. </p>
+<div class="textblock"><p>Represents an interactive transaction bound to a Table Service session. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a41bdc5212cc4776887afae46d1302e20" name="a41bdc5212cc4776887afae46d1302e20"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a41bdc5212cc4776887afae46d1302e20">&#9670;&#160;</a></span>AddOnFailureCallback()</h2>
@@ -178,6 +184,9 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Registers a callback to run after a failed commit RPC or after rollback. </p>
+<p>If a precommit callback fails, <a class="el" href="classNYdb_1_1NTable_1_1TTransaction.html#ac67d5522ce3aadaddc806daae3916e0a" title="Runs precommit callbacks and asynchronously commits the transaction if they succeed.">Commit()</a> returns that status directly. Handle cleanup on that path. </p>
 
 <p>Implements <a class="el" href="classNYdb_1_1TTransactionBase.html#aaab15bde972719aade31f0a03327165e">NYdb::TTransactionBase</a>.</p>
 
@@ -207,6 +216,8 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Registers a callback to run before commit. </p>
+
 <p>Implements <a class="el" href="classNYdb_1_1TTransactionBase.html#a17de4576c94e9fb0d7a2b89a98f14e7a">NYdb::TTransactionBase</a>.</p>
 
 </div>
@@ -227,6 +238,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Runs precommit callbacks and asynchronously commits the transaction if they succeed. </p>
+
 </div>
 </div>
 <a id="ad4888d4b9a663e3caba0998d8a7e1c85" name="ad4888d4b9a663e3caba0998d8a7e1c85"></a>
@@ -243,6 +256,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the session that owns this transaction. </p>
 
 </div>
 </div>
@@ -261,6 +276,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns whether this handle has a non-empty server-side transaction ID. </p>
+
 </div>
 </div>
 <a id="a455fb2701a525866c2ec8242496e496d" name="a455fb2701a525866c2ec8242496e496d"></a>
@@ -278,6 +295,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Asynchronously rolls back the transaction and runs failure callbacks. </p>
 
 </div>
 </div>

@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TStreamExecSca
 </div><!--header-->
 <div class="contents">
 
+<p>Settings for streaming a legacy scan query.  
+ <a href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTable::TStreamExecScanQuerySettings:</div>
@@ -114,10 +117,13 @@ Inheritance diagram for NYdb::NTable::TStreamExecScanQuerySettings:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a3398cb043179f9871acba9d0c1c28873" id="r_a3398cb043179f9871acba9d0c1c28873"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html#a3398cb043179f9871acba9d0c1c28873">Explain</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a3398cb043179f9871acba9d0c1c28873"><td class="mdescLeft">&#160;</td><td class="mdescRight">Requests the query plan without executing the query.  <br /></td></tr>
 <tr class="separator:a3398cb043179f9871acba9d0c1c28873"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74f6071b66bfa540ef60c061cbc060f1" id="r_a74f6071b66bfa540ef60c061cbc060f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html#a74f6071b66bfa540ef60c061cbc060f1">CollectQueryStats</a> (const <a class="el" href="namespaceNYdb_1_1NTable.html#a2654c0b934864e089333c341758dec95">ECollectQueryStatsMode</a> &amp;value)</td></tr>
+<tr class="memdesc:a74f6071b66bfa540ef60c061cbc060f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the level of runtime query statistics to collect.  <br /></td></tr>
 <tr class="separator:a74f6071b66bfa540ef60c061cbc060f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3aa6fcaf09fad17c7715047f8073790e" id="r_a3aa6fcaf09fad17c7715047f8073790e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TStreamExecScanQuerySettings.html#a3aa6fcaf09fad17c7715047f8073790e">CollectFullDiagnostics</a> (const bool &amp;value)</td></tr>
+<tr class="memdesc:a3aa6fcaf09fad17c7715047f8073790e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current servers ignore this legacy flag and select diagnostics by execution mode and statistics level.  <br /></td></tr>
 <tr class="separator:a3aa6fcaf09fad17c7715047f8073790e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_structNYdb_1_1TRequestSettings"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_structNYdb_1_1TRequestSettings')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="structNYdb_1_1TRequestSettings.html">NYdb::TRequestSettings&lt; TStreamExecScanQuerySettings &gt;</a></td></tr>
 <tr class="memitem:ac06c73bab0e062dee89800f69fd53ca3 inherit pub_methods_structNYdb_1_1TRequestSettings" id="r_ac06c73bab0e062dee89800f69fd53ca3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNYdb_1_1TRequestSettings.html#a13e6df080a6a3d728cb6d756a579947e">TSelf</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#ac06c73bab0e062dee89800f69fd53ca3">ClientTimeout</a> (const TDuration &amp;value)</td></tr>
@@ -167,7 +173,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings" id="r_a19f99ea4d137534e3d72f00725a6da8c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1TRequestSettings.html#a19f99ea4d137534e3d72f00725a6da8c">THeader</a> = std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</td></tr>
 <tr class="separator:a19f99ea4d137534e3d72f00725a6da8c inherit pub_types_structNYdb_1_1TRequestSettings"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Settings for streaming a legacy scan query. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a3aa6fcaf09fad17c7715047f8073790e" name="a3aa6fcaf09fad17c7715047f8073790e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3aa6fcaf09fad17c7715047f8073790e">&#9670;&#160;</a></span>CollectFullDiagnostics()</h2>
 
@@ -183,6 +191,9 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Current servers ignore this legacy flag and select diagnostics by execution mode and statistics level. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated:</a></b></dt><dd>For query execution, set CollectQueryStats to Full or Profile and read <a class="el" href="classNYdb_1_1NQuery_1_1TExecStats.html#a076a8aa9ff996e593bfa467f322c5cdd" title="Returns additional query compilation metadata when it was collected.">TQueryStats::GetMeta()</a>. </dd></dl>
 
 </div>
 </div>
@@ -202,6 +213,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Selects the level of runtime query statistics to collect. </p>
+
 </div>
 </div>
 <a id="a3398cb043179f9871acba9d0c1c28873" name="a3398cb043179f9871acba9d0c1c28873"></a>
@@ -219,6 +232,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Requests the query plan without executing the query. </p>
 
 </div>
 </div>

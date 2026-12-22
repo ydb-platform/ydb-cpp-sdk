@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTopic_1_1TBeginPublicat
 </div><!--header-->
 <div class="contents">
 
+<p>Outcome of allocating the publication and the resulting write handle.  
+ <a href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="deferred__publications_8h_source.html">ydb-cpp-sdk/client/topic/deferred_publications.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for NYdb::NTopic::TBeginPublicationResult:</div>
@@ -117,8 +120,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a60c7e9c3ba04b027ddba05e36c5e730e" id="r_a60c7e9c3ba04b027ddba05e36c5e730e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html#a60c7e9c3ba04b027ddba05e36c5e730e">TBeginPublicationResult</a> (<a class="el" href="classNYdb_1_1TStatus.html">TStatus</a> &amp;&amp;status, <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &amp;&amp;publication)</td></tr>
 <tr class="separator:a60c7e9c3ba04b027ddba05e36c5e730e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1bc41eeb6f17cdff777eefd4c34d4d12" id="r_a1bc41eeb6f17cdff777eefd4c34d4d12"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNYdb_1_1NTopic_1_1TDeferredPublication.html">TDeferredPublication</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html#a1bc41eeb6f17cdff777eefd4c34d4d12">GetPublication</a> () const</td></tr>
+<tr class="memdesc:a1bc41eeb6f17cdff777eefd4c34d4d12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the publication information on success. Throws on an unsuccessful status.  <br /></td></tr>
 <tr class="separator:a1bc41eeb6f17cdff777eefd4c34d4d12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeb1913b579e42059520d979398846d6e" id="r_aeb1913b579e42059520d979398846d6e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TBeginPublicationResult.html#aeb1913b579e42059520d979398846d6e">GetIntPublicationId</a> () const</td></tr>
+<tr class="memdesc:aeb1913b579e42059520d979398846d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the server-assigned publication identifier. Requires a successful result.  <br /></td></tr>
 <tr class="separator:aeb1913b579e42059520d979398846d6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classNYdb_1_1TStatus"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classNYdb_1_1TStatus')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classNYdb_1_1TStatus.html">NYdb::TStatus</a></td></tr>
 <tr class="memitem:a1cd5fdf340863764047690255fa971f6 inherit pub_methods_classNYdb_1_1TStatus" id="r_a1cd5fdf340863764047690255fa971f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a1cd5fdf340863764047690255fa971f6">TStatus</a> (<a class="el" href="namespaceNYdb.html#a14d1b3f5c2904cb8d8e2355faf49fe2e">EStatus</a> statusCode, <a class="el" href="classNYdb_1_1NIssue_1_1TIssues.html">NYdb::NIssue::TIssues</a> &amp;&amp;issues)</td></tr>
@@ -150,7 +155,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus" id="r_a066baa1a10660eae65835b1f2773c51b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classNYdb_1_1TStatus.html#a066baa1a10660eae65835b1f2773c51b">RaiseError</a> (const std::string &amp;str) const</td></tr>
 <tr class="separator:a066baa1a10660eae65835b1f2773c51b inherit pro_methods_classNYdb_1_1TStatus"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Outcome of allocating the publication and the resulting write handle. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a695218d00a1fa93f05a3125aeafd6eae" name="a695218d00a1fa93f05a3125aeafd6eae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a695218d00a1fa93f05a3125aeafd6eae">&#9670;&#160;</a></span>TBeginPublicationResult() <span class="overload">[1/2]</span></h2>
 
@@ -221,6 +228,8 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Returns the server-assigned publication identifier. Requires a successful result. </p>
+
 </div>
 </div>
 <a id="a1bc41eeb6f17cdff777eefd4c34d4d12" name="a1bc41eeb6f17cdff777eefd4c34d4d12"></a>
@@ -237,6 +246,8 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Returns the publication information on success. Throws on an unsuccessful status. </p>
 
 </div>
 </div>

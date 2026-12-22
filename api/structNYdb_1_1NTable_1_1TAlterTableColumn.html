@@ -100,6 +100,9 @@ $(document).ready(function(){initNavTree('structNYdb_1_1NTable_1_1TAlterTableCol
 </div><!--header-->
 <div class="contents">
 
+<p>Changes to an existing column identified by name.  
+ <a href="structNYdb_1_1NTable_1_1TAlterTableColumn.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="table_8h_source.html">ydb-cpp-sdk/client/table/table.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -116,9 +119,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aef5c87eb77ff401c9903ce34191651cb" id="r_aef5c87eb77ff401c9903ce34191651cb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableColumn.html#aef5c87eb77ff401c9903ce34191651cb">Name</a></td></tr>
 <tr class="separator:aef5c87eb77ff401c9903ce34191651cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5a7994e3c280dcd296370f736db5c02" id="r_ad5a7994e3c280dcd296370f736db5c02"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTable_1_1TAlterTableColumn.html#ad5a7994e3c280dcd296370f736db5c02">Family</a></td></tr>
+<tr class="memdesc:ad5a7994e3c280dcd296370f736db5c02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Column family to move the column to.  <br /></td></tr>
 <tr class="separator:ad5a7994e3c280dcd296370f736db5c02"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Changes to an existing column identified by name. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a609352b7aa4ebefb74ee1ca66cac9727" name="a609352b7aa4ebefb74ee1ca66cac9727"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a609352b7aa4ebefb74ee1ca66cac9727">&#9670;&#160;</a></span>TAlterTableColumn() <span class="overload">[1/3]</span></h2>
 
@@ -218,6 +224,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Column family to move the column to. </p>
+<p>An empty name keeps the current family. Specify "default" to move the column to the default family. </p>
 
 </div>
 </div>
