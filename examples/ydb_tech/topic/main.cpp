@@ -117,7 +117,7 @@ TContinuationToken NextToken(const std::shared_ptr<IWriteSession>& session) {
 }
 
 void WriteAsync(TTopicClient& topicClient, const std::string& path) {
-    // [BEGIN topic_start_writer]
+    // [START topic_start_writer]
     std::string producerAndGroupID = "group-id";
     auto settings = NYdb::NTopic::TWriteSessionSettings()
         .Path(path)
@@ -127,7 +127,7 @@ void WriteAsync(TTopicClient& topicClient, const std::string& path) {
     auto session = topicClient.CreateWriteSession(settings);
     // [END topic_start_writer]
     session = std::make_shared<SingleMessageSession>(session);
-    // [BEGIN topic_write]
+    // [START topic_write]
     // Event loop
     while (true) {
         // Get event
@@ -148,7 +148,7 @@ void WriteAsync(TTopicClient& topicClient, const std::string& path) {
 }
 
 void WriteBlocking(TTopicClient& topicClient, const std::string& path) {
-    // [BEGIN topic_start_writer_blocking]
+    // [START topic_start_writer_blocking]
     std::string producerAndGroupID = "group-id";
     auto settings = NYdb::NTopic::TWriteSessionSettings()
         .Path(path)
@@ -158,14 +158,14 @@ void WriteBlocking(TTopicClient& topicClient, const std::string& path) {
     auto session = topicClient.CreateSimpleBlockingWriteSession(settings);
     // [END topic_start_writer_blocking]
     {
-    // [BEGIN topic_write_blocking]
+    // [START topic_write_blocking]
     auto messageData = std::string("message");
     NYdb::NTopic::TWriteMessage writeMessage(messageData);
     session->Write(std::move(writeMessage));
     // [END topic_write_blocking]
     }
     {
-    // [BEGIN topic_write_metadata_blocking]
+    // [START topic_write_metadata_blocking]
     auto messageData = std::string("message-data");
     NYdb::NTopic::TWriteMessage writeMessage(messageData);
     writeMessage.MessageMeta({
@@ -179,7 +179,7 @@ void WriteBlocking(TTopicClient& topicClient, const std::string& path) {
 }
 
 void WriteMetadata(TTopicClient& topicClient, const std::string& path) {
-    // [BEGIN topic_write_metadata]
+    // [START topic_write_metadata]
     auto settings = NYdb::NTopic::TWriteSessionSettings()
         .Path(path).DeduplicationEnabled(false)
     // set all other settings;
@@ -204,7 +204,7 @@ void WriteMetadata(TTopicClient& topicClient, const std::string& path) {
 void WriteAck(TTopicClient& topicClient, const std::string& path) {
     SeqNumbers ackedSeqNo;
     auto settings = TWriteSessionSettings().Path(path).ProducerId("ack-writer").MessageGroupId("ack-writer");
-    // [BEGIN topic_write_ack]
+    // [START topic_write_ack]
     settings
       // other settings are set here
       .EventHandlers(
@@ -230,7 +230,7 @@ void WriteAck(TTopicClient& topicClient, const std::string& path) {
 
 void WriteNoDedup(TTopicClient& topicClient, const std::string& path) {
     {
-        // [BEGIN topic_no_dedup]
+        // [START topic_no_dedup]
         auto settings = NYdb::NTopic::TWriteSessionSettings()
             .Path(path).DeduplicationEnabled(false);
 
@@ -240,7 +240,7 @@ void WriteNoDedup(TTopicClient& topicClient, const std::string& path) {
         Require(session->Close(TDuration::Seconds(30)), "Writer without deduplication did not close");
     }
     {
-        // [BEGIN topic_no_dedup_blocking]
+        // [START topic_no_dedup_blocking]
         auto settings = NYdb::NTopic::TWriteSessionSettings()
             .Path(path).DeduplicationEnabled(false);
 
@@ -254,7 +254,7 @@ void WriteNoDedup(TTopicClient& topicClient, const std::string& path) {
 void Codecs(TTopicClient& topicClient, const std::string& path) {
     {
         auto settings = TWriteSessionSettings().Path(path).ProducerId("codec-async").MessageGroupId("codec-async");
-        // [BEGIN topic_codec]
+        // [START topic_codec]
         settings
           // other settings are set here
           .Codec(ECodec::RAW);
@@ -266,7 +266,7 @@ void Codecs(TTopicClient& topicClient, const std::string& path) {
     }
     {
         auto settings = TWriteSessionSettings().Path(path).ProducerId("codec-blocking").MessageGroupId("codec-blocking");
-        // [BEGIN topic_codec_blocking]
+        // [START topic_codec_blocking]
         settings
             // other settings are set here
             .Codec(ECodec::RAW);
@@ -282,7 +282,7 @@ void Producer(TTopicClient& ignored, const std::string& path) {
     (void)ignored;
     TTopicClient topicClient(*ProducerDriver, TTopicClientSettings()
         .DefaultHandlersExecutor(NYdb::CreateThreadPoolExecutor(1)));
-    // [BEGIN topic_start_producer]
+    // [START topic_start_producer]
     NYdb::NTopic::TProducerSettings producerSettings;
     producerSettings.Path(path);
     producerSettings.ProducerIdPrefix("my-producer")
@@ -291,7 +291,7 @@ void Producer(TTopicClient& ignored, const std::string& path) {
     auto producer = topicClient.CreateProducer(producerSettings);
     // [END topic_start_producer]
     {
-    // [BEGIN topic_write_producer]
+    // [START topic_write_producer]
     auto messageData = std::string("order-created");
     // First argument is the partitioning key — the SDK chooses a partition by it.
     NYdb::NTopic::TWriteMessage writeMessage("user-42", messageData);
@@ -300,7 +300,7 @@ void Producer(TTopicClient& ignored, const std::string& path) {
     // [END topic_write_producer]
     }
     {
-    // [BEGIN topic_write_metadata_producer]
+    // [START topic_write_metadata_producer]
     auto messageData = std::string("message-data");
     NYdb::NTopic::TWriteMessage writeMessage("user-42", messageData);
     writeMessage.MessageMeta({
@@ -318,7 +318,7 @@ void ProducerAck(TTopicClient& ignored, const std::string& path) {
     (void)ignored;
     TTopicClient topicClient(*ProducerDriver, TTopicClientSettings()
         .DefaultHandlersExecutor(NYdb::CreateThreadPoolExecutor(1)));
-    // [BEGIN topic_producer_ack]
+    // [START topic_producer_ack]
     NYdb::NTopic::TProducerSettings producerSettings;
     producerSettings.Path(path);
     producerSettings.ProducerIdPrefix("my-producer")
@@ -343,7 +343,7 @@ void ProducerCodec(TTopicClient& ignored, const std::string& path) {
     TProducerSettings producerSettings;
     producerSettings.Path(path);
     producerSettings.ProducerIdPrefix("codec-producer");
-    // [BEGIN topic_codec_producer]
+    // [START topic_codec_producer]
     producerSettings
         // other settings are set here
         .Codec(NYdb::NTopic::ECodec::RAW);
@@ -402,7 +402,7 @@ void Read(TTopicClient& client, const std::string& path, const std::string& cons
         return offsets[partition];
     };
     if (withoutConsumer) {
-        // [BEGIN topic_no_consumer]
+        // [START topic_no_consumer]
         auto settings = NYdb::NTopic::TReadSessionSettings()
             .WithoutConsumer()
             .AppendTopics(NYdb::NTopic::TTopicReadSettings(path)
@@ -413,7 +413,7 @@ void Read(TTopicClient& client, const std::string& path, const std::string& cons
         ownOffsets = true;
     } else if (ownOffsets) {
         auto settings = TReadSessionSettings().ConsumerName(consumer).AppendTopics(path);
-        // [BEGIN topic_client_offset]
+        // [START topic_client_offset]
         settings.EventHandlers_.StartPartitionSessionHandler(
             [&](NYdb::NTopic::TReadSessionEvent::TStartPartitionSessionEvent& event) {
                 auto readFromOffset = GetOffsetToReadFrom(event.GetPartitionSession()->GetPartitionId());
@@ -423,7 +423,7 @@ void Read(TTopicClient& client, const std::string& path, const std::string& cons
         // [END topic_client_offset]
         readSession = client.CreateReadSession(settings);
     } else {
-        // [BEGIN topic_start_reader]
+        // [START topic_start_reader]
         auto settings = NYdb::NTopic::TReadSessionSettings()
             .ConsumerName(consumer)
             .AppendTopics(path);
@@ -460,7 +460,7 @@ void ReadCallbacks(TTopicClient& topicClient, const std::string& path, const std
     TReadSessionSettings settings;
     if (commit) {
         settings.ConsumerName(consumer).AppendTopics(path);
-        // [BEGIN topic_read_batch_commit]
+        // [START topic_read_batch_commit]
         settings.EventHandlers_.SimpleDataHandlers(
             [](NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent& event) {
                 std::cout << "Get data event " << NYdb::NTopic::DebugString(event);
@@ -469,7 +469,7 @@ void ReadCallbacks(TTopicClient& topicClient, const std::string& path, const std
         // [END topic_read_batch_commit]
     } else {
         settings.ConsumerName(consumer).AppendTopics(path);
-        // [BEGIN topic_read_batch]
+        // [START topic_read_batch]
         settings.EventHandlers_.SimpleDataHandlers(
             [](NYdb::NTopic::TReadSessionEvent::TDataReceivedEvent& event) {
                 std::cout << "Get data event " << NYdb::NTopic::DebugString(event);
@@ -493,11 +493,11 @@ void ReadCallbacks(TTopicClient& topicClient, const std::string& path, const std
     });
     std::shared_ptr<IReadSession> session;
     if (commit) {
-        // [BEGIN topic_read_batch_commit_session]
+        // [START topic_read_batch_commit_session]
         session = topicClient.CreateReadSession(settings);
         // [END topic_read_batch_commit_session]
     } else {
-        // [BEGIN topic_read_batch_session]
+        // [START topic_read_batch_session]
         session = topicClient.CreateReadSession(settings);
         // [END topic_read_batch_session]
     }
@@ -510,12 +510,12 @@ void ReadCallbacks(TTopicClient& topicClient, const std::string& path, const std
         Require(session->Close(TDuration::Seconds(30)), "Callback session did not close");
     });
     if (commit) {
-        // [BEGIN topic_read_batch_commit_wait]
+        // [START topic_read_batch_commit_wait]
         // Wait SessionClosed event.
         session->GetEvent(/* block = */true);
         // [END topic_read_batch_commit_wait]
     } else {
-        // [BEGIN topic_read_batch_wait]
+        // [START topic_read_batch_wait]
         // Wait SessionClosed event.
         session->GetEvent(/* block = */true);
         // [END topic_read_batch_wait]
@@ -529,7 +529,7 @@ void ReadSelectors(TTopicClient& client, const std::string& path) {
     ThrowOnError(client.CreateTopic(another, TCreateTopicSettings().BeginAddConsumer("selectors")
         .EndAddConsumer()).GetValueSync());
     auto someTimestamp = TInstant::Now() - TDuration::Hours(24);
-    // [BEGIN topic_reader_selectors]
+    // [START topic_reader_selectors]
     auto settings = NYdb::NTopic::TReadSessionSettings()
         .ConsumerName("selectors")
         .AppendTopics(path)
@@ -556,7 +556,7 @@ void ReadSelectors(TTopicClient& client, const std::string& path) {
 
 void AutoFull(TTopicClient& topicClient, const std::string& path) {
     auto settings = TReadSessionSettings().ConsumerName("autoscale").AppendTopics(path);
-    // [BEGIN topic_autoscale_reader_full]
+    // [START topic_autoscale_reader_full]
     settings.AutoPartitioningSupport(true); // full support is enabled
     auto readSession = topicClient.CreateReadSession(settings);
     // [END topic_autoscale_reader_full]
@@ -567,7 +567,7 @@ void AutoFull(TTopicClient& topicClient, const std::string& path) {
 
 void AutoCompat(TTopicClient& topicClient, const std::string& path) {
     auto settings = TReadSessionSettings().ConsumerName("autoscale").AppendTopics(path);
-    // [BEGIN topic_autoscale_reader_compat]
+    // [START topic_autoscale_reader_compat]
     settings.AutoPartitioningSupport(false); // compatibility mode is enabled
     auto readSession = topicClient.CreateReadSession(settings);
     // [END topic_autoscale_reader_compat]
@@ -579,7 +579,7 @@ void AutoCompat(TTopicClient& topicClient, const std::string& path) {
 void ControlEvents(TTopicClient& topicClient, const std::string& path) {
     {
         auto readSession = topicClient.CreateReadSession(TReadSessionSettings().ConsumerName("controls").AppendTopics(path));
-        // [BEGIN topic_soft_stop]
+        // [START topic_soft_stop]
         auto event = readSession->GetEvent(/*block=*/true);
         if (auto* stopPartitionSessionEvent = std::get_if<NYdb::NTopic::TReadSessionEvent::TStopPartitionSessionEvent>(&*event)) {
             stopPartitionSessionEvent->Confirm();
@@ -592,7 +592,7 @@ void ControlEvents(TTopicClient& topicClient, const std::string& path) {
     }
     {
         auto readSession = topicClient.CreateReadSession(TReadSessionSettings().ConsumerName("controls").AppendTopics(path));
-        // [BEGIN topic_hard_stop]
+        // [START topic_hard_stop]
         auto event = readSession->GetEvent(/*block=*/true);
         if (auto* partitionSessionClosedEvent = std::get_if<NYdb::NTopic::TReadSessionEvent::TPartitionSessionClosedEvent>(&*event)) {
             if (partitionSessionClosedEvent->GetReason() == NYdb::NTopic::TReadSessionEvent::TPartitionSessionClosedEvent::EReason::ConnectionLost) {
@@ -608,7 +608,7 @@ void ControlEvents(TTopicClient& topicClient, const std::string& path) {
     {
         TReadSessionSettings settings;
         settings.ConsumerName("auto_end").AppendTopics(path);
-        // [BEGIN topic_autoscale_end]
+        // [START topic_autoscale_end]
         settings.AutoPartitioningSupport(true);
 
         auto readSession = topicClient.CreateReadSession(settings);
@@ -647,7 +647,7 @@ void CommitOutside(TTopicClient& client, const std::string& path) {
             HandleControl(*event);
         }
     }
-    // [BEGIN topic_commit_outside_session]
+    // [START topic_commit_outside_session]
     auto description = client.DescribeConsumer(path, "outside", TDescribeConsumerSettings().IncludeStats(true))
         .GetValueSync();
     ThrowOnError(description);
@@ -664,7 +664,7 @@ void CommitOutside(TTopicClient& client, const std::string& path) {
         TCommitOffsetSettings().ReadSessionId(serverReadSessionId)).GetValueSync());
     // [END topic_commit_outside_session]
     Require(readSession->Close(TDuration::Seconds(30)), "Read session did not close");
-    // [BEGIN topic_commit_outside]
+    // [START topic_commit_outside]
     NYdb::NStatusHelpers::ThrowOnError(client.CommitOffset(
         path, partitionId, "outside", *offset).GetValueSync());
     // [END topic_commit_outside]
@@ -717,7 +717,7 @@ void Transactions(TTopicClient& client, NYdb::NQuery::TQueryClient& queryClient,
     {
         auto topicSession = client.CreateWriteSession(TWriteSessionSettings().Path(path)
             .ProducerId("tx-async").MessageGroupId("tx-async"));
-        // [BEGIN topic_write_tx]
+        // [START topic_write_tx]
         NYdb::NStatusHelpers::ThrowOnError(queryClient.RetryQuerySync([&](NYdb::NQuery::TSession session) -> NYdb::TStatus {
             auto beginTxResult = session.BeginTransaction(NYdb::NQuery::TTxSettings::SerializableRW()).GetValueSync();
             if (!beginTxResult.IsSuccess()) { return beginTxResult; }
@@ -733,7 +733,7 @@ void Transactions(TTopicClient& client, NYdb::NQuery::TQueryClient& queryClient,
     {
         auto topicSession = client.CreateSimpleBlockingWriteSession(TWriteSessionSettings().Path(path)
             .ProducerId("tx-blocking").MessageGroupId("tx-blocking"));
-        // [BEGIN topic_write_tx_blocking]
+        // [START topic_write_tx_blocking]
         NYdb::NStatusHelpers::ThrowOnError(queryClient.RetryQuerySync([&](NYdb::NQuery::TSession session) -> NYdb::TStatus {
             auto beginTxResult = session.BeginTransaction(NYdb::NQuery::TTxSettings::SerializableRW()).GetValueSync();
             if (!beginTxResult.IsSuccess()) { return beginTxResult; }
@@ -752,7 +752,7 @@ void Transactions(TTopicClient& client, NYdb::NQuery::TQueryClient& queryClient,
         auto readSession = std::make_shared<ObservedReadSession>(rawSession, received, expected);
         PrepareRead(readSession);
         while (Total(received) < Total(expected)) {
-            // [BEGIN topic_read_tx]
+            // [START topic_read_tx]
             readSession->WaitEvent().Wait(TDuration::Seconds(1));
 
             NYdb::NStatusHelpers::ThrowOnError(queryClient.RetryQuerySync([&readSession](NYdb::NQuery::TSession session) -> NYdb::TStatus {
@@ -791,7 +791,7 @@ void Transactions(TTopicClient& client, NYdb::NQuery::TQueryClient& queryClient,
                 auto tx = beginTxResult.GetTransaction();
                 auto topicSettings = TReadSessionGetEventSettings().Block(true).Tx(tx);
                 NYdb::NQuery::TCommitTxSettings commitSettings;
-                // [BEGIN topic_read_tx_deferred_stop]
+                // [START topic_read_tx_deferred_stop]
                 std::optional<NYdb::NTopic::TReadSessionEvent::TStopPartitionSessionEvent> stopPartitionSessionEvent;
 
                 auto events = readSession->GetEvents(topicSettings);
@@ -827,7 +827,7 @@ void Run() {
         std::string Endpoint;
         std::string Database;
     } opts{Environment("YDB_ENDPOINT", "localhost:2136"), Environment("YDB_DATABASE", "/local")};
-    // [BEGIN topic_init]
+    // [START topic_init]
     // Create driver instance.
     auto driverConfig = NYdb::TDriverConfig()
         .SetEndpoint(opts.Endpoint)
@@ -836,13 +836,13 @@ void Run() {
 
     NYdb::TDriver driver(driverConfig);
     // [END topic_init]
-    // [BEGIN topic_client]
+    // [START topic_client]
     NYdb::NTopic::TTopicClient topicClient(driver);
     // [END topic_client]
     ProducerDriver = &driver;
     NYdb::NQuery::TQueryClient queryClient(driver);
     const std::string path = "ydb_tech_" + std::to_string(TInstant::Now().MicroSeconds());
-    // [BEGIN topic_create]
+    // [START topic_create]
     auto settings = NYdb::NTopic::TCreateTopicSettings()
         .PartitioningSettings(3, 3)
         .AppendSupportedCodecs(NYdb::NTopic::ECodec::ZSTD);
@@ -865,7 +865,7 @@ void Run() {
         }
         ThrowOnError(topicClient.AlterTopic(path, preparation).GetValueSync());
         {
-            // [BEGIN topic_alter]
+            // [START topic_alter]
             auto alterSettings = NYdb::NTopic::TAlterTopicSettings()
                 .BeginAddConsumer("my-consumer")
                     .SetImportant(true)
@@ -879,7 +879,7 @@ void Run() {
             ThrowOnError(status);
         }
         {
-            // [BEGIN topic_describe]
+            // [START topic_describe]
             auto result = topicClient.DescribeTopic(path).GetValueSync();
             if (result.IsSuccess()) {
                 const auto& description = result.GetTopicDescription();
@@ -915,7 +915,7 @@ void Run() {
     }
     ThrowOnError(topicClient.DropTopic(producerPath).GetValueSync());
     {
-        // [BEGIN topic_drop]
+        // [START topic_drop]
         auto status = topicClient.DropTopic(path).GetValueSync();
         // [END topic_drop]
         ThrowOnError(status);
