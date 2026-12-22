@@ -1,0 +1,7 @@
+if(IS_ABSOLUTE "${CPACK_TEMPORARY_INSTALL_DIRECTORY}")
+  set(curl_config "${CPACK_TEMPORARY_INSTALL_DIRECTORY}/@CMAKE_INSTALL_BINDIR@/curl-config")
+  cmake_path(IS_PREFIX CPACK_TEMPORARY_INSTALL_DIRECTORY "${curl_config}" NORMALIZE in_archive)
+  if(in_archive)
+    file(REMOVE "${curl_config}")
+  endif()
+endif()

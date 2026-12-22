@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>ydb-cpp-sdk</id>
+    <version>0.0.0</version>
+    <title>YDB C++ SDK</title>
+    <authors>YDB Team</authors>
+    <projectUrl>https://github.com/ydb-platform/ydb-cpp-sdk</projectUrl>
+    <licenseUrl>https://github.com/ydb-platform/ydb-cpp-sdk/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>ydb cpp sdk cmake</tags>
+    <description>Prebuilt YDB C++ SDK for Windows x64, built with clang-cl in Release mode with the static MSVC runtime.</description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

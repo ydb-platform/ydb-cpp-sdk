@@ -3,62 +3,73 @@ name: Publish release artifacts
 on:
   release:
     types: [published]
+  pull_request:
+    paths:
+      - .github/workflows/release_publish.yaml
+      - .github/actions/build_windows/**
+      - packaging/chocolatey/**
+      - scripts/package_sdk_windows.ps1
+      - tests/deb_package/test_project/**
+      - cmake/**
+      - '**/CMakeLists.txt'
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to attach assets to (e.g. v1.2.3)"
-        required: true
+        description: Release tag to attach assets to. Leave empty to build and test the selected ref.
         type: string
 
 concurrency:
-  group: release-publish-${{ github.event.release.tag_name || inputs.tag }}
+  group: release-publish-${{ github.event.release.tag_name || inputs.tag || github.ref }}
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-and-upload-debs:
-    name: "Build .deb packages and attach to release (Ubuntu 24.04 / noble)"
+  release:
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.version.outputs.commit }}
+      native_packages: ${{ steps.version.outputs.native_packages }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.event.release.tag_name || inputs.tag) && format('refs/tags/{0}', github.event.release.tag_name || inputs.tag) || github.sha }}
+          persist-credentials: false
+      - name: Resolve SDK version
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          version="$(sed -nE 's/.*YDB_SDK_VERSION = "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' src/version.h)"
+          if [[ -z "$version" || ( -n "$RELEASE_TAG" && "$RELEASE_TAG" != "v$version" ) ]]; then
+            echo "::error::Release tag '$RELEASE_TAG' does not match SDK version '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [[ -f scripts/package_sdk_windows.ps1 ]]; then
+            echo "native_packages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "native_packages=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  linux:
+    name: SDK packages (Ubuntu 24.04 x64)
+    needs: release
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     env:
       CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
       CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
     steps:
-      - name: Resolve release tag
-        id: tag
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
-            echo "ref=${{ inputs.tag }}"  >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
-            echo "ref=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.tag.outputs.ref }}
-
-      - name: Verify release tag matches SDK version
-        env:
-          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
-        shell: bash
-        run: |
-          sdk_version="$(sed -nE 's/.*YDB_SDK_VERSION = "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' src/version.h)"
-          expected_tag="v${sdk_version}"
-
-          if [[ -z "$sdk_version" ]]; then
-            echo "::error::Could not extract YDB_SDK_VERSION from src/version.h"
-            exit 1
-          fi
-
-          if [[ "$RELEASE_TAG" != "$expected_tag" ]]; then
-            echo "::error::Release tag $RELEASE_TAG does not match SDK version $sdk_version (expected $expected_tag)"
-            exit 1
-          fi
-
+          ref: ${{ needs.release.outputs.commit }}
+          persist-credentials: false
       - name: Restore CPM and compiler caches
         uses: actions/cache@v4
         with:
@@ -68,32 +79,155 @@ jobs:
           key: deb-ubuntu-24.04-${{ hashFiles('cmake/CPM.cmake', 'cmake/dependencies.cmake') }}-${{ github.run_id }}
           restore-keys: |
             deb-ubuntu-24.04-${{ hashFiles('cmake/CPM.cmake', 'cmake/dependencies.cmake') }}-
-
-      - name: Build .deb packages with CPack
-        shell: bash
+      - name: Build and test Debian packages
+        env:
+          CC: gcc-13
+          CXX: g++-13
         run: |
           ./scripts/build_cpack_deb_packages.sh artifacts
+          ./scripts/test_deb_packages.sh artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-release-linux-x64
+          path: artifacts/*.deb
+          if-no-files-found: error
 
-      - name: Test .deb packages
-        shell: bash
-        run: ./scripts/test_deb_packages.sh artifacts
+  windows:
+    name: SDK ZIP and Chocolatey package (Windows x64)
+    needs: release
+    if: needs.release.outputs.native_packages == 'true'
+    runs-on: windows-2022
+    env:
+      YDB_PACKAGE_VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.commit }}
+          persist-credentials: false
+      - uses: ./.github/actions/build_windows
+        with:
+          configure-args: |
+            -DYDB_SDK_INSTALL=ON
+            -DYDB_SDK_EXAMPLES=OFF
+            -DYDB_SDK_ENABLE_OTEL_METRICS=ON
+            -DYDB_SDK_ENABLE_OTEL_TRACE=ON
+            -DYDB_SDK_PACKAGE_LIBIDN=ON
+            -DCURL_USE_PKGCONFIG=OFF
+            -DCMAKE_DISABLE_FIND_PACKAGE_nlohmann_json=ON
+          build-targets: all
+          post-build-script: ./scripts/package_sdk_windows.ps1
+      - uses: actions/cache/save@v4
+        if: failure()
+        with:
+          path: |
+            .cache/ccache
+            .cache/vcpkg
+          key: windows-2022-x64-clang-cl-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-release-windows-x64
+          path: |
+            artifacts/*.zip
+            artifacts/*.nupkg
+          if-no-files-found: error
 
-      - name: List built artifacts
-        shell: bash
-        run: ls -la artifacts/
-
-      - name: Upload .deb files to GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+  macos:
+    name: SDK package (macOS arm64)
+    needs: release
+    if: github.event_name != 'pull_request' && needs.release.outputs.native_packages == 'true'
+    runs-on: macos-26
+    env:
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
+      CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      MACOS_DEPLOYMENT_TARGET: '26.0'
+      YDB_PACKAGE_VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            .cache/cpm
+            .cache/ccache
+          key: release-macos-arm64-${{ hashFiles('cmake/CPM.cmake', 'cmake/dependencies.cmake') }}-${{ github.run_id }}
+          restore-keys: |
+            release-macos-arm64-${{ hashFiles('cmake/CPM.cmake', 'cmake/dependencies.cmake') }}-
+      - uses: lukka/get-cmake@v3.27.7
+      - name: Install dependencies
+        run: brew install ccache libidn libidn2 libnghttp2 openssl@3 ragel yasm
+      - name: Build and test package
         shell: bash
         run: |
-          gh release upload "${{ steps.tag.outputs.tag }}" artifacts/*.deb --clobber
-
-      - name: Upload .deb files as workflow artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+          test "$(uname -m)" = arm64
+          dependencies="$(brew --prefix libidn);$(brew --prefix libidn2);$(brew --prefix libnghttp2);$(brew --prefix openssl@3)"
+          cmake --preset release-clang \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
+            -DCMAKE_PREFIX_PATH="$dependencies" \
+            -DCURL_USE_PKGCONFIG=OFF \
+            -DCMAKE_DISABLE_FIND_PACKAGE_nlohmann_json=ON \
+            -DYDB_SDK_INSTALL=ON \
+            -DYDB_SDK_EXAMPLES=OFF \
+            -DYDB_SDK_ENABLE_OTEL_METRICS=ON \
+            -DYDB_SDK_ENABLE_OTEL_TRACE=ON
+          cmake --build --preset default --parallel 3
+          prefix="$RUNNER_TEMP/ydb-cpp-sdk, arm64"
+          package="ydb-cpp-sdk-${YDB_PACKAGE_VERSION}-macos-arm64"
+          cpack --config build/CPackConfig.cmake -B artifacts -D "CPACK_PACKAGE_FILE_NAME=$package"
+          mkdir -p "$prefix"
+          tar -xzf "artifacts/$package.tar.gz" -C "$prefix"
+          for dependency in ydb-cpp-sdk base64 protobuf brotli nayuki-md5; do
+            test -f "$prefix/share/licenses/$dependency/LICENSE"
+          done
+          test -f "$prefix/share/licenses/nlohmann-json/LICENSE.MIT"
+          test ! -e "$prefix/bin/curl-config"
+          xcrun lipo "$prefix/lib/libydb-cpp.a" -verify_arch arm64
+          xcrun lipo "$prefix/bin/protoc" -verify_arch arm64
+          minimum=$(xcrun otool -l "$prefix/bin/protoc" | awk '$1 == "minos" {print $2}')
+          echo "protoc minimum macOS: $minimum"
+          test "$minimum" = "$MACOS_DEPLOYMENT_TARGET"
+          cmake -S tests/deb_package/test_project -B "$RUNNER_TEMP/sdk-consumer" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
+            -DYDB_TEST_BUNDLED_OTEL=ON \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOS_DEPLOYMENT_TARGET" \
+            -DCMAKE_PREFIX_PATH="$prefix;$dependencies"
+          cmake --build "$RUNNER_TEMP/sdk-consumer" --parallel 3
+          "$RUNNER_TEMP/sdk-consumer/test_app"
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.cache.outputs.cache-primary-key != '' }}
         with:
-          name: deb-packages-${{ steps.tag.outputs.tag }}
-          path: artifacts/*.deb
-          if-no-files-found: warn
-          retention-days: 30
+          path: |
+            .cache/cpm
+            .cache/ccache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-release-macos-arm64
+          path: artifacts/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: [release, linux, windows, macos]
+    if: >-
+      ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.tag != '' &&
+          needs.linux.result == 'success' &&
+          ((needs.release.outputs.native_packages == 'false' && needs.windows.result == 'skipped' && needs.macos.result == 'skipped') ||
+           (needs.release.outputs.native_packages == 'true' && needs.windows.result == 'success' && needs.macos.result == 'success')) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: sdk-release-*
+          merge-multiple: true
+      - run: gh release upload "$RELEASE_TAG" artifacts/* --clobber

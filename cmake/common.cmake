@@ -3,6 +3,18 @@
 find_package(Python3 REQUIRED)
 
 function(_ydb_sdk_prepare_imported_libc_compat TargetName)
+  if(WIN32)
+    set(_libc_root "${YDB_SDK_SOURCE_DIR}/contrib/libs/libc_compat")
+    if (TargetName STREQUAL "contrib-libs-libc_compat")
+      set(_windows_sources memrchr.c explicit_bzero.c stpcpy.c strlcat.c strlcpy.c
+        strcasestr.c strsep.c reallocarray/reallocarray.c src/windows/sys/uio.c)
+      list(TRANSFORM _windows_sources PREPEND "${_libc_root}/")
+      set_property(TARGET ${TargetName} PROPERTY SOURCES "${_windows_sources}")
+    endif()
+    target_include_directories(${TargetName} PUBLIC
+      $<BUILD_INTERFACE:${_libc_root}/include/windows>
+      $<BUILD_INTERFACE:${_libc_root}/queue>)
+  endif()
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND
      CMAKE_C_COMPILER_ID STREQUAL "GNU" AND
      CMAKE_C_COMPILER_VERSION VERSION_GREATER_EQUAL 14)
@@ -127,7 +139,10 @@ endfunction()
 
 function(add_global_library_for TgtName MainName)
   add_library(${TgtName} STATIC ${ARGN})
-  if(APPLE)
+  set_property(TARGET ${TgtName} PROPERTY YDB_SDK_WHOLE_ARCHIVE TRUE)
+  if(MSVC)
+    target_link_options(${MainName} INTERFACE "/WHOLEARCHIVE:$<TARGET_FILE:$<INSTALL_INTERFACE:YDB-CPP-SDK::>${TgtName}>")
+  elseif(APPLE)
     target_link_options(${MainName} INTERFACE "SHELL:-Wl,-force_load,$<TARGET_FILE:$<INSTALL_INTERFACE:YDB-CPP-SDK::>${TgtName}>")
   else()
     target_link_options(${MainName} INTERFACE "SHELL:-Wl,--whole-archive $<TARGET_FILE:$<INSTALL_INTERFACE:YDB-CPP-SDK::>${TgtName}> -Wl,--no-whole-archive")
@@ -149,6 +164,7 @@ function(vcs_info Tgt)
     DEPENDS ${YDB_SDK_SOURCE_DIR}/scripts/vcs_info.py ${YDB_SDK_SOURCE_DIR}/scripts/c_templates/svn_interface.c ${CMAKE_CURRENT_BINARY_DIR}/vcs_info.json
   )
   target_sources(${Tgt} PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/__vcs_version__.c)
+  target_include_directories(${Tgt} PRIVATE ${YDB_SDK_SOURCE_DIR})
 endfunction()
 
 function(resources Tgt Output)
@@ -222,7 +238,7 @@ function(_ydb_sdk_add_library Tgt)
     set(libraryMode "INTERFACE")
     set(includeMode "INTERFACE")
   endif()
-  
+
   add_library(${Tgt} ${libraryMode})
   target_include_directories(${Tgt} ${includeMode}
     $<BUILD_INTERFACE:${YDB_SDK_SOURCE_DIR}>
@@ -350,7 +366,10 @@ function(_ydb_sdk_collect_package_target PackageName Tgt)
   set_property(GLOBAL APPEND PROPERTY YDB_CPP_${PackageName}_INTERNAL_DEPS ${Tgt})
 
   get_target_property(tgt_type ${Tgt} TYPE)
-  if (tgt_type STREQUAL "STATIC_LIBRARY" OR tgt_type STREQUAL "OBJECT_LIBRARY")
+  get_target_property(whole_archive ${Tgt} YDB_SDK_WHOLE_ARCHIVE)
+  if (whole_archive)
+    set_property(GLOBAL APPEND PROPERTY YDB_CPP_${PackageName}_GLOBAL_ARCHIVES ${Tgt})
+  elseif (tgt_type STREQUAL "STATIC_LIBRARY" OR tgt_type STREQUAL "OBJECT_LIBRARY")
     get_target_property(tgt_srcs ${Tgt} SOURCES)
     get_target_property(tgt_source_dir ${Tgt} SOURCE_DIR)
     if (tgt_srcs)

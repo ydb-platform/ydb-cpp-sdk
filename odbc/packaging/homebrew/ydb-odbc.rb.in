@@ -1,0 +1,17 @@
+cask "ydb-odbc" do
+  version "@VERSION@"
+  sha256 "@ARCHIVE_SHA256@"
+
+  url "https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v#{version}/ydb-odbc-#{version}-macos-arm64.tar.gz"
+  name "YDB ODBC driver"
+  desc "ODBC driver for YDB"
+  homepage "https://ydb.tech/"
+
+  depends_on arch: :arm64
+  depends_on macos: :tahoe
+  depends_on formula: "libiodbc"
+
+  artifact "ydb-odbc", target: "#{HOMEBREW_PREFIX}/lib/ydb-odbc"
+
+  caveats "Use Driver=#{HOMEBREW_PREFIX}/lib/ydb-odbc/libydb-odbc.dylib in your iODBC connection string."
+end

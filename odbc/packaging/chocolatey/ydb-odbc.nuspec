@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <metadata>
+    <id>ydb-odbc</id>
+    <version>0.0.0</version>
+    <title>YDB ODBC Driver</title>
+    <authors>YDB Team</authors>
+    <projectUrl>https://github.com/ydb-platform/ydb-cpp-sdk</projectUrl>
+    <licenseUrl>https://github.com/ydb-platform/ydb-cpp-sdk/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>ydb odbc database driver</tags>
+    <description>Prebuilt YDB ODBC driver for Windows x64. Registers the YDB driver with the Windows ODBC Driver Manager.</description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

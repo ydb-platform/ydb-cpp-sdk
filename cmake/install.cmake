@@ -1,3 +1,9 @@
+if (YDB_SDK_INSTALL AND (WIN32 OR APPLE))
+  # Record the boundary before the SDK and its dependencies add install rules.
+  install(CODE [[list(LENGTH CMAKE_INSTALL_MANIFEST_FILES _ydb_sdk_install_manifest_start)]]
+    COMPONENT libydb-cpp)
+endif()
+
 function(_ydb_sdk_install_targets)
   if (NOT YDB_SDK_INSTALL)
     return()
@@ -55,6 +61,30 @@ function(_ydb_sdk_install_targets)
       ${CMAKE_INSTALL_INCLUDEDIR}
       ${CMAKE_INSTALL_INCLUDEDIR}/__ydb_sdk_special_headers
   )
+endfunction()
+
+function(_ydb_sdk_install_global_archive MainTarget ArchiveTarget Component)
+  # These archives contain static registrars that ordinary archive loading drops.
+  set(archive_dir "${CMAKE_INSTALL_LIBDIR}/ydb-cpp-sdk")
+  set(archive_name "${CMAKE_STATIC_LIBRARY_PREFIX}${ArchiveTarget}${CMAKE_STATIC_LIBRARY_SUFFIX}")
+  install(FILES "$<TARGET_FILE:${ArchiveTarget}>"
+    DESTINATION "${archive_dir}" RENAME "${archive_name}"
+    CONFIGURATIONS RELEASE COMPONENT ${Component})
+
+  set(archive_path "${archive_dir}/${archive_name}")
+  if (NOT IS_ABSOLUTE "${archive_dir}")
+    set(archive_path "$<INSTALL_PREFIX>/${archive_path}")
+  endif()
+  set(archive_path "$<BUILD_INTERFACE:$<TARGET_FILE:${ArchiveTarget}>>$<INSTALL_INTERFACE:${archive_path}>")
+  if(MSVC)
+    set(archive_option "/WHOLEARCHIVE:${archive_path}")
+  elseif(APPLE)
+    set(archive_option "SHELL:-Xlinker -force_load -Xlinker \"${archive_path}\"")
+  else()
+    set(archive_option "SHELL:-Xlinker --whole-archive -Xlinker \"${archive_path}\" -Xlinker --no-whole-archive")
+  endif()
+  target_link_options(${MainTarget} INTERFACE "${archive_option}")
+  set_property(TARGET ${MainTarget} APPEND PROPERTY INTERFACE_LINK_DEPENDS "${archive_path}")
 endfunction()
 
 function(_ydb_sdk_directory_install)

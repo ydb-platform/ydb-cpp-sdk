@@ -18,7 +18,7 @@ set(YDB_SDK_XXHASH_VERSION 0.8.3)
 set(YDB_SDK_ZSTD_VERSION 1.5.7)
 set(YDB_SDK_BZIP2_VERSION 1.0.8)
 set(YDB_SDK_LZ4_VERSION 1.10.0)
-set(YDB_SDK_SNAPPY_VERSION 1.2.1)
+set(YDB_SDK_SNAPPY_VERSION 1.2.2)
 set(YDB_SDK_DOUBLE_CONVERSION_VERSION 3.3.0)
 set(YDB_SDK_RAPIDJSON_VERSION 1.1.0)
 set(YDB_SDK_CARES_VERSION 1.27.0)
@@ -169,8 +169,9 @@ else()
   )
   if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Keep Abseil's architecture flag pairs intact after CMake de-duplication.
-    foreach(_target IN ITEMS absl_random_internal_randen_hwaes
-        absl_random_internal_randen_hwaes_impl)
+    foreach(_alias IN ITEMS absl::random_internal_randen_hwaes
+        absl::random_internal_randen_hwaes_impl)
+      get_target_property(_target ${_alias} ALIASED_TARGET)
       get_target_property(_copts ${_target} COMPILE_OPTIONS)
       list(REMOVE_ITEM _copts
         -Xarch_x86_64 -maes -msse4.1 -Xarch_arm64 -march=armv8-a+crypto)
@@ -404,13 +405,11 @@ else()
       NAME RapidJSON
       GITHUB_REPOSITORY Tencent/rapidjson
       GIT_TAG v${YDB_SDK_RAPIDJSON_VERSION}
-      EXCLUDE_FROM_ALL YES
-      OPTIONS
-        "RAPIDJSON_BUILD_DOC OFF"
-        "RAPIDJSON_BUILD_EXAMPLES OFF"
-        "RAPIDJSON_BUILD_TESTS OFF"
-        "RAPIDJSON_BUILD_THIRDPARTY_GTEST OFF"
+      DOWNLOAD_ONLY YES
     )
+    # RapidJSON is header-only. Adding its CMake project would globally set
+    # RULE_LAUNCH_COMPILE and RULE_LAUNCH_LINK when ccache is installed,
+    # duplicating our compiler launcher and wrapping non-compiler commands.
     if(NOT TARGET RapidJSON::RapidJSON)
       add_library(RapidJSON::RapidJSON INTERFACE IMPORTED GLOBAL)
       target_include_directories(RapidJSON::RapidJSON INTERFACE
@@ -475,6 +474,9 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
   set(OPENTELEMETRY_INSTALL ${YDB_SDK_INSTALL} CACHE BOOL "" FORCE)
 
   string(REPLACE "." "_" _ydb_sdk_curl_tag "${YDB_SDK_CURL_VERSION}")
+  if(WIN32)
+    set(_ydb_sdk_curl_tls_option "CURL_USE_SCHANNEL ON")
+  endif()
   CPMAddPackage(
     NAME curl
     GITHUB_REPOSITORY curl/curl
@@ -491,6 +493,7 @@ if(YDB_SDK_ENABLE_OTEL_METRICS OR YDB_SDK_ENABLE_OTEL_TRACE OR YDB_SDK_TESTS)
       "CURL_BROTLI OFF"
       "CURL_ZSTD OFF"
       "HTTP_ONLY ON"
+      ${_ydb_sdk_curl_tls_option}
   )
   _ydb_sdk_cpm_package_stub(CURL
     "set(CURL_FOUND TRUE)\nset(CURL_VERSION ${YDB_SDK_CURL_VERSION})\nset(CURL_VERSION_STRING ${YDB_SDK_CURL_VERSION})")

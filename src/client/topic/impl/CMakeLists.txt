@@ -12,6 +12,8 @@ target_link_libraries(client-ydb_topic-impl PUBLIC
   threading-future-subscription
   yt-threading
   impl-internal-make_request
+  impl-observability-error_category
+  impl-observability-metric_exporter
   client-ydb_common_client-impl
   client-ydb_driver
   client-ydb_topic-common
@@ -37,11 +39,15 @@ target_sources(client-ydb_topic-impl
     offsets_collector.cpp
     proto_accessor.cpp
     read_session_event.cpp
+    reader_buffer_metrics.cpp
+    reader_metrics.cpp
     read_session.cpp
     topic_impl.cpp
     producer.cpp
     topic.cpp
+    topic_metrics_source.cpp
     transaction.cpp
+    writer_metrics.cpp
     write_session_impl.cpp
     write_session.cpp
 )

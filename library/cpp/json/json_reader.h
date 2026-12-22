@@ -65,6 +65,7 @@ namespace NJson {
     bool ReadJson(IInputStream* in, bool allowComments, bool allowEscapedApostrophe, TJsonCallbacks* callbacks);
 #endif
     bool ReadJson(IInputStream* in, const TJsonReaderConfig* config, TJsonCallbacks* callbacks);
+    bool ReadJson(TStringBuf in, const TJsonReaderConfig* config, TJsonCallbacks* callbacks);
 
     enum ReaderConfigFlags {
         NANINF = 0b10000,
@@ -87,8 +88,8 @@ namespace NJson {
     }
 
     inline bool ValidateJson(TStringBuf in, const TJsonReaderConfig& config = TJsonReaderConfig(), bool throwOnError = false) {
-        TMemoryInput min(in.data(), in.size());
-        return ValidateJson(&min, &config, throwOnError);
+        TJsonCallbacks c(throwOnError);
+        return ReadJson(in, &config, &c);
     }
 
     /*

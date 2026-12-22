@@ -31,6 +31,10 @@ target_sources(monlib-encode-json
     json/json_decoder.cpp
     json/json_encoder.cpp
 )
+# The helper is introduced by an upstream import.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/json/json_decoder_helpers.cpp")
+  target_sources(monlib-encode-json PRIVATE json/json_decoder_helpers.cpp)
+endif()
 _ydb_sdk_install_targets(TARGETS monlib-encode-json)
 
 
@@ -69,7 +73,6 @@ target_sources(monlib-encode-spack
   PRIVATE
     spack/spack_v1_decoder.cpp
     spack/spack_v1_encoder.cpp
-    spack/varint.cpp
     spack/compression.cpp
 )
 _ydb_sdk_install_targets(TARGETS monlib-encode-spack)
@@ -100,6 +103,7 @@ target_sources(monlib-encode PRIVATE
   encoder.cpp
   encoder_state.cpp
   format.cpp
+  varint.cpp
 )
 generate_enum_serilization(monlib-encode
   ${YDB_SDK_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state_enum.h

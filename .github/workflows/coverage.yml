@@ -23,7 +23,7 @@ jobs:
       id-token: write
     services:
       ydb:
-        image: ydbplatform/local-ydb:24.4
+        image: ydbplatform/local-ydb:trunk
         ports:
           - 2135:2135
           - 2136:2136
@@ -71,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility)\.'
+          IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility|OdbcAuthentication)\.'
           FLAKY_REGEX='(ManyMessages|DiscoveryHang|DescribeHang)'
           EXCLUDE_REGEX="${IAM_REGEX}|${FLAKY_REGEX}"
 

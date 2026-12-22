@@ -1,0 +1,65 @@
+name: SDK source packages
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/sdk-source-packages.yaml
+      - Formula/*.rb
+      - packaging/homebrew/**
+      - odbc/packaging/smoke.cpp
+      - cmake/**
+      - CMakeLists.txt
+      - '**/CMakeLists.txt'
+      - tests/deb_package/test_project/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    name: Homebrew ${{ matrix.package }} (macOS arm64)
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [sdk, odbc]
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/Homebrew/downloads
+          key: sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-${{ hashFiles('Formula/*.rb', 'packaging/homebrew/*.rb') }}
+          restore-keys: |
+            sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-
+      - name: Build and test the formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_MAKE_JOBS: '3'
+        run: |
+          git branch ydb-sdk-ci
+          tap=ydb-platform/ydb-cpp-sdk
+          brew tap "$tap" "$GITHUB_WORKSPACE"
+          helper="$(brew --repository "$tap")/packaging/homebrew/build.rb"
+          sed -i '' "s|^      head .*|      head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$helper"
+          if [[ "${{ matrix.package }}" == odbc ]]; then
+            brew install --HEAD "$tap/ydb-odbc"
+            brew test --HEAD "$tap/ydb-odbc"
+            exit
+          fi
+
+          for package in ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing; do
+            brew install --HEAD "$tap/$package"
+            brew test --HEAD "$tap/$package"
+          done
+          prefix="$(brew --prefix "$tap/ydb-cpp-sdk")"
+          for dep in libidn libidn2 libnghttp2 openssl@3; do
+            prefix="$prefix;$(brew --prefix "$dep")"
+          done
+          cmake -S tests/deb_package/test_project -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$prefix" -DYDB_TEST_BUNDLED_OTEL=ON
+          cmake --build build
+          ./build/test_app

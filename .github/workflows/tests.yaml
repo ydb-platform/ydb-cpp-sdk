@@ -79,6 +79,61 @@ jobs:
           integration-build-${{ matrix.compiler }}.tar.gz
         retention-days: 3
 
+  build-and-unit-macos:
+    name: Build and unit test (macOS ARM64)
+    runs-on: macos-26
+    env:
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CPM_SOURCE_CACHE: ${{ github.workspace }}/.cache/cpm
+      CCACHE_DIR: ${{ github.workspace }}/.cache/ccache
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.head.sha || github.sha }}
+    - name: Restore CPM sources
+      uses: actions/cache@v4
+      with:
+        path: .cache/cpm
+        key: cpm-macos-26-arm64-${{ hashFiles('cmake/CPM.cmake', 'cmake/dependencies.cmake') }}
+    - name: Restore compiler cache
+      id: macos-ccache
+      uses: actions/cache/restore@v4
+      with:
+        path: .cache/ccache
+        key: macos-26-arm64-ccache-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: macos-26-arm64-ccache-
+    - uses: lukka/get-cmake@v3.27.7
+    - name: Install dependencies
+      run: brew install ccache libidn libidn2 libnghttp2 openssl@3 ragel yasm
+    - name: Build
+      run: |
+        cmake --preset release-test-clang \
+          -DCMAKE_PREFIX_PATH="$(brew --prefix libidn);$(brew --prefix libidn2);$(brew --prefix libnghttp2);$(brew --prefix openssl@3)" \
+          -DCURL_USE_PKGCONFIG=OFF -DYDB_SDK_ODBC=OFF
+        cmake --build --preset default --parallel 3
+        ccache --show-stats
+    - name: Save compiler cache
+      if: ${{ !cancelled() && steps.macos-ccache.outputs.cache-primary-key != '' }}
+      uses: actions/cache/save@v4
+      with:
+        path: .cache/ccache
+        key: ${{ steps.macos-ccache.outputs.cache-primary-key }}
+    - name: Test
+      run: ctest --preset unit --no-tests=error --parallel 3
+
+  build-and-unit-windows:
+    name: Build and unit test (Windows clang-cl)
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.pull_request.head.sha || github.sha }}
+    - uses: ./.github/actions/build_windows
+    - name: Test
+      shell: pwsh
+      run: ctest --preset unit --no-tests=error --parallel $env:NUMBER_OF_PROCESSORS
+
   integration:
     needs: build-and-unit
     concurrency:
@@ -88,7 +143,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ydb-version: [24.1, 24.2, 24.3, 24.4, 25.1, trunk]
+        ydb-version: ["25.2", "25.3", "25.4", "26.1", "26.2", "26.3", trunk]
         compiler: [clang, gcc]
     services:
       ydb:
@@ -129,17 +184,19 @@ jobs:
         tar -C build -xzf "integration-build-${{ matrix.compiler }}.tar.gz"
     - name: Test
       shell: bash
+      env:
+        YDB_VERSION: ${{ matrix.ydb-version }}
       run: |
-        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility)\.'
+        IAM_REGEX='^(DriverAuth|TMetadataFixture|TJwtIamFixture|TOAuthIamFixture|OAuth_WithFacility|OdbcAuthentication)\.'
+        ctest -j2 --preset integration \
+          -E "${IAM_REGEX}" --no-tests=error --output-on-failure
 
-        YDB_VERSION=${{ matrix.ydb-version }} ctest -j2 --preset integration \
-          -E "${IAM_REGEX}" --output-on-failure
-
-        case '${{ matrix.ydb-version }}' in
-          25.1|trunk)
-            ./.github/scripts/run_iam_integration_tests.sh
-            ;;
-        esac
+    - name: Test authentication
+      # The older series images lack the IAM fixture's startup settings.
+      if: matrix.ydb-version == '26.3' || matrix.ydb-version == 'trunk'
+      env:
+        IAM_YDB_IMAGE: ydbplatform/local-ydb:${{ matrix.ydb-version }}
+      run: ./.github/scripts/run_iam_integration_tests.sh
 
   test-install:
     name: "Test CMake Install"
@@ -260,7 +317,7 @@ jobs:
     timeout-minutes: 90
     services:
       ydb:
-        image: ydbplatform/local-ydb:25.1
+        image: ydbplatform/local-ydb:26.2
         ports:
           - 2136:2136
         env:

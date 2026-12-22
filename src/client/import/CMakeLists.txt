@@ -5,6 +5,7 @@ target_link_libraries(client-ydb_import PUBLIC
   enum_serialization_runtime
   api-grpc
   api-protos
+  impl-internal-make_request
   client-ydb_common_client-impl
   client-ydb_driver
   client-ydb_proto

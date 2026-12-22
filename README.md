@@ -1,6 +1,23 @@
 # YDB C++ SDK: driver for [YDB](https://github.com/ydb-platform/ydb)
 
 [![Codecov](https://codecov.io/gh/ydb-platform/ydb-cpp-sdk/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ydb-platform/ydb-cpp-sdk)
+[![Documentation](https://img.shields.io/badge/docs-API%20reference-blue)](https://ydb-platform.github.io/ydb-cpp-sdk/api/)
+
+See the [ODBC driver guide](odbc/README.md) for packages, build instructions, and examples.
+
+## API reference
+
+Browse the [C++ API reference](https://ydb-platform.github.io/ydb-cpp-sdk/api/).
+The reference is generated from public headers in `include/ydb-cpp-sdk` on each
+update to `main`. Use `//!` above a declaration for the summary,
+`//! @param name description` for each parameter, and `//! @return description`
+for the return value.
+
+With Doxygen, `awk`, and Python 3 installed, run
+`python3 scripts/build_doxygen.py` from the repository root
+and open `build-doxygen/html/index.html`. The first build downloads and caches
+the [Doxygen Awesome](https://github.com/jothepro/doxygen-awesome-css) stylesheets
+and license. The generated reference works offline.
 
 ## Building YDB C++ SDK from sources
 
@@ -27,21 +44,32 @@ Ubuntu 24.04:
 ```bash
 sudo apt-get -y update
 sudo apt-get -y install build-essential ca-certificates ccache clang cmake git \
-  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel yasm
+  libidn11-dev libssl-dev lld ninja-build pkg-config python3 ragel unixodbc-dev yasm
 ```
 
 Fedora 43:
 
 ```bash
 sudo dnf install -y ccache cmake gcc gcc-c++ git libidn-devel \
-  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel yasm
+  ninja-build openssl-devel openssl-devel-engine pkgconf-pkg-config python3 ragel unixODBC-devel yasm
 ```
 
 macOS 14:
 
 ```bash
 xcode-select --install # if the Command Line Tools are not installed yet
-brew install ccache cmake git libidn ninja openssl@3 python ragel yasm
+brew install ccache cmake git libidn libiodbc ninja openssl@3 python ragel yasm
+```
+
+Windows x64:
+
+Use OpenSSL 3.x, GNU Libidn (the `idna.h` API), and Iconv compatible with the
+MSVC static runtime (`/MT`). Put Python, Ragel, Yasm, Ninja, and any dependency
+DLLs on `PATH`. Run from a Visual Studio 2022 Developer PowerShell:
+
+```powershell
+cmake -S . -B build-clang-cl -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH=C:/deps/msvc
+cmake --build build-clang-cl --parallel
 ```
 
 ### Clone the ydb-cpp-sdk repository
@@ -83,17 +111,21 @@ The SDK can be packaged as Debian development packages with CPack. The complete 
 - `libydb-cpp-otel-metrics-dev` — OpenTelemetry metrics plugin;
 - `libydb-cpp-otel-tracing-dev` — OpenTelemetry tracing plugin (requires `libydb-cpp-otel-metrics-dev` for OTel headers/libs).
 
-The CPack-only packaging flow is intended for Ubuntu 24.04. It builds and
-installs the Google common-protos package before packaging the four SDK
-components, so all five packages use the distro protobuf ABI:
+On Ubuntu 24.04, build the five SDK packages with CPack. The script installs
+Google common-protos first so all packages use the distro protobuf ABI.
 
 ```bash
 ./scripts/build_cpack_deb_packages.sh build-deb/packages
 ```
 
-The generated `.deb` files are placed into `build-deb/packages/` and install
-under `/usr/share/yandex`. The IAM and OTel packages require the matching core
-version; tracing additionally requires the matching metrics package.
+Build the ODBC driver separately with the same script.
+
+```bash
+YDB_DEB_COMPONENTS=ydb-odbc ./scripts/build_cpack_deb_packages.sh build-deb/packages
+```
+
+The SDK packages install under `/usr/share/yandex`. IAM and OTel require the
+matching core version. Tracing also requires the matching metrics package.
 
 To smoke-test generated `.deb` packages with the sample consumer project:
 
@@ -132,8 +164,51 @@ find_package(ydb-cpp-sdk REQUIRED COMPONENTS Driver Table Topic)
 target_link_libraries(myapp PRIVATE YDB-CPP-SDK::Driver YDB-CPP-SDK::Table)
 ```
 
-Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` since the packages install
-under the Yandex prefix.
+Pass `-DCMAKE_PREFIX_PATH=/usr/share/yandex` for the Debian packages.
+
+On Windows x64, extract the SDK ZIP. Use clang-cl with the Visual Studio
+2022 x64 toolchain and `-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded`. Build in
+Release mode with `-DCMAKE_BUILD_TYPE=Release` for single-config generators
+or `cmake --build <build-dir> --config Release` for multi-config generators.
+Pass `-DCMAKE_PREFIX_PATH="<sdk>;<dependency-prefix>"` with compatible
+Windows x64 static Release builds of OpenSSL and GNU libiconv.
+
+On Apple Silicon with macOS 26.0 or later, extract the SDK `.tar.gz` into a
+directory of your choice. Install the Homebrew prerequisites
+`libidn libidn2 libnghttp2 openssl@3` and add the extraction directory and
+the dependency prefixes to `CMAKE_PREFIX_PATH`.
+
+Use the installed CMake package configs for the bundled libraries in the
+Windows and macOS archives. Use the SDK's Abseil targets in the same project.
+
+### Install with package managers
+
+On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
+prefix paths for the SDK and its dependencies.
+
+```bash
+tap=ydb-platform/ydb-cpp-sdk
+brew tap "$tap" https://github.com/ydb-platform/ydb-cpp-sdk.git
+brew install --HEAD "$tap/ydb-cpp-sdk"
+# Optional plugins
+brew install --HEAD "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+# Upgrade the SDK and installed plugins together
+brew upgrade --fetch-HEAD "$tap/ydb-cpp-sdk" "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+```
+
+On Windows x64, download the SDK and any optional plugin `.nupkg` files from the
+same GitHub release into one folder. [ODBC](odbc/README.md) installs independently.
+
+```powershell
+choco install ydb-cpp-sdk --source="$PWD"
+# Optional plugins
+choco install ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
+# Download matching packages and upgrade the installed plugins with the SDK
+choco upgrade ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing --source="$PWD"
+```
+
+Use `$env:ChocolateyInstall/lib/ydb-cpp-sdk/tools/sdk` as the SDK prefix
+in the Windows CMake instructions above.
 
 ### Test
 

@@ -2,6 +2,30 @@ add_subdirectory(federated_topic)
 add_subdirectory(oauth2_token_exchange/helpers)
 add_subdirectory(topic)
 
+add_ydb_test(NAME client-persqueue-replication-attributes_ut
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut/control_plane/replication_attributes_ut.cpp
+  LINK_LIBRARIES cpp-client-ydb_persqueue_public
+  LABELS unit
+)
+
+add_ydb_test(NAME client-persqueue-write-mode_ut
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut/control_plane/write_mode_ut.cpp
+  LINK_LIBRARIES cpp-client-ydb_persqueue_public
+  LABELS unit
+)
+
+add_ydb_test(NAME client-persqueue-federation-endpoint_ut
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/persqueue_public/ut_cds/endpoint_ut.cpp
+  LINK_LIBRARIES cpp-client-ydb_persqueue_public
+  LABELS unit
+)
+
+# src/client/persqueue_public/ut/compress_executor_ut.cpp requires the
+# upstream TPersQueueYdbSdkTestSetup and ydb/core server fixtures, which are
+# absent from the standalone SDK repository.
+
 add_ydb_test(NAME client-embedding_ut GTEST
   SOURCES value/embedding_ut.cpp
   LINK_LIBRARIES YDB-CPP-SDK::Value
@@ -40,6 +64,13 @@ add_ydb_test(NAME client-coordination_ut
     api-grpc
   LABELS
     unit
+)
+
+# The CMS client and its draft gRPC test helpers are excluded from standalone imports.
+add_ydb_test(NAME client-discovery_ut
+  SOURCES discovery/discovery_ut.cpp
+  LINK_LIBRARIES YDB-CPP-SDK::Discovery api-protos
+  LABELS unit
 )
 
 add_ydb_test(NAME client-extensions-discovery_mutator_ut
@@ -98,6 +129,12 @@ add_ydb_test(NAME client-iam_http_ut GTEST
     YDB-CPP-SDK::Iam
   LABELS
     unit
+)
+
+add_ydb_test(NAME client-import_ut
+  SOURCES ${YDB_SDK_SOURCE_DIR}/src/client/import/ut/import_ut.cpp
+  LINK_LIBRARIES YDB-CPP-SDK::Import api-protos
+  LABELS unit
 )
 
 add_ydb_test(NAME client-oauth2_ut
@@ -209,6 +246,17 @@ add_ydb_test(NAME client-query_session_ut
     unit
 )
 
+add_ydb_test(NAME client-exec_query_ut
+  SOURCES
+    query/exec_query_ut.cpp
+  LINK_LIBRARIES
+    api-grpc
+    cpp-testing-common
+    YDB-CPP-SDK::Query
+  LABELS
+    unit
+)
+
 add_ydb_test(NAME client-query_stats_ut
   SOURCES
     query/query_stats_ut.cpp
@@ -273,4 +321,11 @@ add_ydb_test(NAME client-metric_buffer_ut GTEST
     client-metrics
   LABELS
     unit
+)
+
+add_ydb_test(NAME client-metric_exporter_ut GTEST
+  INCLUDE_DIRS ${YDB_SDK_SOURCE_DIR}
+  SOURCES observability/metric_exporter_ut.cpp
+  LINK_LIBRARIES impl-observability-metric_exporter
+  LABELS unit
 )

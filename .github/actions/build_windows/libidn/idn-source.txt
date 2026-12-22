@@ -1,0 +1,11 @@
+This SDK uses GNU Libidn. Its license texts are in share/licenses/libidn.
+The source used to build idn.lib and its CMake recipe are in share/sources/libidn.
+GNU Libidn 1.43's table generators and original inputs are available at
+https://ftp.gnu.org/gnu/libidn/libidn-1.43.tar.gz
+
+From the extracted SDK directory in an x64 Visual Studio Developer Command Prompt with clang-cl and Ninja on PATH:
+
+  cmake -S share/sources/libidn -B libidn-build -G Ninja -DCMAKE_C_COMPILER=clang-cl -DCMAKE_BUILD_TYPE=Release "-DLIBIDN_SOURCE_DIR=%CD%/share/sources/libidn"
+  cmake --build libidn-build
+
+Replace lib/idn.lib with libidn-build/idn.lib and relink your application to use your build.
