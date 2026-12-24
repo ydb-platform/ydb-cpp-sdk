@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [sdk, sdk-head, odbc]
+        package: [sdk, sdk-head, odbc, odbc-head]
     runs-on: macos-26
     timeout-minutes: 120
     steps:
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/Library/Caches/Homebrew/downloads
-          key: sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-${{ hashFiles('Formula/*.rb', 'packaging/homebrew/*.rb') }}
+          key: sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-${{ hashFiles('Formula/*.rb', 'packaging/homebrew/*.rb', 'packaging/homebrew/release.json') }}
           restore-keys: |
             sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-
       - name: Install and test the formula
@@ -46,15 +46,21 @@ jobs:
             brew trust "$tap"
           fi
           options=()
-          if [[ "${{ matrix.package }}" != sdk ]]; then
+          if [[ "${{ matrix.package }}" == *-head ]]; then
             options=(--HEAD)
             git branch ydb-sdk-ci
             helper="$(brew --repository "$tap")/packaging/homebrew/build.rb"
             sed -i '' "s|^      head .*|      head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$helper"
           fi
-          if [[ "${{ matrix.package }}" == odbc ]]; then
-            brew install --HEAD "$tap/ydb-odbc"
-            brew test --HEAD "$tap/ydb-odbc"
+          if [[ "${{ matrix.package }}" == odbc* ]]; then
+            brew install "${options[@]}" "$tap/ydb-odbc"
+            brew test "${options[@]}" "$tap/ydb-odbc"
+            if [[ "${{ matrix.package }}" == odbc ]]; then
+              driver="$(brew --prefix)/lib/ydb-odbc"
+              test -f "$driver/licenses/YDB-LICENSE"
+              test -f "$driver/libydb-odbc.dylib"
+              test ! -e "$(brew --prefix)/opt/ydb-cpp-sdk"
+            fi
             exit
           fi
 

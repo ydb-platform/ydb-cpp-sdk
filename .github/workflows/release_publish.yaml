@@ -237,37 +237,9 @@ jobs:
     if: >-
       ${{ github.repository == 'ydb-platform/ydb-cpp-sdk' && needs.release.outputs.tag != '' &&
           needs.release.outputs.native_packages == 'true' && !github.event.release.prerelease }}
-    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ needs.release.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Propose the latest stable macOS archive for Homebrew
-        run: |
-          python3 packaging/homebrew/update_release.py "$RELEASE_TAG"
-          helper=packaging/homebrew/build.rb
-          if git diff --quiet -- "$helper"; then
-            exit 0
-          fi
-
-          branch="homebrew/$RELEASE_TAG-$(git hash-object "$helper" | cut -c1-12)"
-          if git ls-remote --exit-code origin "refs/heads/$branch"; then
-            if [[ -n "$(gh pr list --base main --head "$branch" --json number --jq '.[].number')" ]]; then
-              exit 0
-            fi
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$helper"
-            git commit -m "Update the Homebrew SDK to $RELEASE_TAG"
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          gh pr create --draft --base main --head "$branch" \
-            --title "Update the Homebrew SDK to $RELEASE_TAG" \
-            --body "Use the macOS arm64 archive and SHA256 from [$RELEASE_TAG](https://github.com/$GITHUB_REPOSITORY/releases/tag/$RELEASE_TAG) for the SDK and its plugins."
+    uses: ./.github/workflows/update-homebrew.yaml
+    with:
+      tag: ${{ needs.release.outputs.tag }}

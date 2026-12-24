@@ -172,3 +172,15 @@ jobs:
             "artifacts/ydb-odbc.${version}.nupkg" \
             "artifacts/ydb-odbc.rb" \
             "artifacts/ydb-odbc-${version}-macos-arm64.tar.gz"
+
+  update-homebrew:
+    needs: publish
+    if: >-
+      ${{ github.repository == 'ydb-platform/ydb-cpp-sdk' && github.event_name == 'release' &&
+          !github.event.release.prerelease }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/update-homebrew.yaml
+    with:
+      tag: ${{ github.event.release.tag_name }}
