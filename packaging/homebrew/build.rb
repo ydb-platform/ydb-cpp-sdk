@@ -1,4 +1,8 @@
+require "json"
+
 module YdbHomebrewBuild
+  SDK_DEPENDENCIES = %w[libidn libidn2 libnghttp2 openssl@3].freeze
+
   def self.included(formula)
     formula.class_eval do
       homepage "https://ydb.tech/"
@@ -6,14 +10,11 @@ module YdbHomebrewBuild
       head "https://github.com/ydb-platform/ydb-cpp-sdk.git", branch: "main"
 
       depends_on arch: :arm64
-      depends_on "libidn"
-      depends_on "libidn2"
-      depends_on "libnghttp2"
-      depends_on "openssl@3"
     end
 
     formula.head do
       depends_on :macos
+      SDK_DEPENDENCIES.each { |dependency| depends_on dependency }
       depends_on "cmake" => [:build, :test]
       depends_on "ninja" => [:build, :test]
       depends_on "python@3.14" => :build
@@ -22,8 +23,23 @@ module YdbHomebrewBuild
     end
   end
 
+  def self.release
+    @release ||= JSON.parse(File.read(File.join(__dir__, "release.json")))
+  end
+
+  def self.use_release(formula, package)
+    metadata = release
+    archive = metadata.fetch(package)
+    formula.stable do
+      url archive.fetch("url")
+      version metadata.fetch("version")
+      sha256 archive.fetch("sha256")
+      depends_on macos: :tahoe
+    end
+  end
+
   def dependency_prefixes
-    %w[libidn libidn2 libnghttp2 openssl@3].map { |dependency| Formula[dependency].opt_prefix }
+    SDK_DEPENDENCIES.map { |dependency| Formula[dependency].opt_prefix }
   end
 
   def configure(*args)
@@ -44,22 +60,16 @@ module YdbHomebrewBuild
 end
 
 module YdbHomebrewSdk
-  # The SDK and all three plugin formulae use the same release archive.
-  RELEASE_VERSION = "3.31.0"
-  RELEASE_SHA256 = "6b361fa6883234a5d9943d06f959fb4dd8680eb9b05868b55da32656b0459f29"
-
   def self.included(formula)
     formula.include YdbHomebrewBuild
+    YdbHomebrewBuild.use_release(formula, "ydb-cpp-sdk")
     formula.stable do
-      url "https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v#{RELEASE_VERSION}/ydb-cpp-sdk-#{RELEASE_VERSION}-macos-arm64.tar.gz"
-      version RELEASE_VERSION
-      sha256 RELEASE_SHA256
-      depends_on macos: :tahoe
+      YdbHomebrewBuild::SDK_DEPENDENCIES.each { |dependency| depends_on dependency }
     end
   end
 
   def sdk_revision
-    build.head? ? version.commit : RELEASE_SHA256
+    build.head? ? version.commit : stable.checksum.to_s
   end
 end
 

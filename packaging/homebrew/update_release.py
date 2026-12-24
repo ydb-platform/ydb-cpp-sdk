@@ -1,4 +1,4 @@
-"""Update the SDK and plugin formulae from the latest published GitHub release."""
+"""Generate Homebrew metadata once both macOS release archives are published."""
 
 import json
 import re
@@ -7,32 +7,52 @@ import sys
 from pathlib import Path
 
 
+MANIFEST = Path(__file__).with_name("release.json")
+
+
+def release_metadata(release):
+    tag = release["tag_name"]
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+        sys.exit(f"Unexpected SDK tag {tag}")
+
+    version = tag[1:]
+    metadata = {"version": version}
+    assets = {asset["name"]: asset for asset in release["assets"]}
+    for package in ("ydb-cpp-sdk", "ydb-odbc"):
+        name = f"{package}-{version}-macos-arm64.tar.gz"
+        asset = assets.get(name)
+        if not asset or asset["state"] != "uploaded":
+            # The SDK and ODBC workflows each call this script after uploading.
+            print(f"Waiting for {name}. Keeping the previous Homebrew release.")
+            return None
+
+        digest = asset.get("digest") or ""
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            sys.exit(f"Invalid SHA256 for {name}")
+        metadata[package] = {
+            "url": asset["browser_download_url"],
+            "sha256": digest.removeprefix("sha256:"),
+        }
+    return metadata
+
+
 def main():
     release = json.loads(subprocess.check_output([
         "gh", "api", "repos/ydb-platform/ydb-cpp-sdk/releases/latest",
     ]))
-    tag = release["tag_name"]
-    if len(sys.argv) > 1 and tag != sys.argv[1]:
-        print(f"Skipping {sys.argv[1]}. The latest stable release is {tag}.")
+    if len(sys.argv) > 1 and release["tag_name"] != sys.argv[1]:
+        print(f"Skipping {sys.argv[1]}. The latest stable release is {release['tag_name']}.")
         return
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
-        sys.exit(f"Unexpected SDK tag {tag}")
 
-    version = tag[1:]
-    name = f"ydb-cpp-sdk-{version}-macos-arm64.tar.gz"
-    asset = next((a for a in release["assets"] if a["name"] == name), None)
-    if not asset or not re.fullmatch(r"sha256:[0-9a-f]{64}", asset.get("digest") or ""):
-        sys.exit(f"Missing release archive or SHA256 for {name}")
+    metadata = release_metadata(release)
+    if not metadata:
+        return
+    if MANIFEST.exists():
+        current = json.loads(MANIFEST.read_text())["version"]
+        if tuple(map(int, metadata["version"].split("."))) < tuple(map(int, current.split("."))):
+            sys.exit(f"Refusing to downgrade the Homebrew packages from {current}")
 
-    helper = Path(__file__).with_name("build.rb")
-    source = helper.read_text()
-    pattern = r'^  RELEASE_VERSION = "(\d+\.\d+\.\d+)"\n  RELEASE_SHA256 = "[0-9a-f]{64}"$'
-    current, = re.findall(pattern, source, re.MULTILINE)
-    if tuple(map(int, version.split("."))) < tuple(map(int, current.split("."))):
-        sys.exit(f"Refusing to downgrade the Homebrew SDK from {current} to {version}")
-    sha256 = asset["digest"].split(":")[1]
-    pin = f'  RELEASE_VERSION = "{version}"\n  RELEASE_SHA256 = "{sha256}"'
-    helper.write_text(re.sub(pattern, pin, source, flags=re.MULTILINE))
+    MANIFEST.write_text(json.dumps(metadata, indent=2) + "\n")
 
 
 if __name__ == "__main__":

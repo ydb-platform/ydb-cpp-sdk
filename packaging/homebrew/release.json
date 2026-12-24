@@ -1,0 +1,11 @@
+{
+  "version": "3.31.0",
+  "ydb-cpp-sdk": {
+    "url": "https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v3.31.0/ydb-cpp-sdk-3.31.0-macos-arm64.tar.gz",
+    "sha256": "6b361fa6883234a5d9943d06f959fb4dd8680eb9b05868b55da32656b0459f29"
+  },
+  "ydb-odbc": {
+    "url": "https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v3.31.0/ydb-odbc-3.31.0-macos-arm64.tar.gz",
+    "sha256": "f55845fa7e49f51bab4f8bd8edab42459508219823f8b94c1fcf132ad866a587"
+  }
+}

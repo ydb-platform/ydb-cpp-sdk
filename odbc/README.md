@@ -27,15 +27,19 @@ To create a Windows user DSN, run this in x64 PowerShell after installation.
 & "$env:ChocolateyInstall\lib\ydb-odbc\tools\driver\add-dsn.ps1" -Name YDB -Endpoint grpc://localhost:2136 -Database /local
 ```
 
-On Apple Silicon, install the driver from `main` without installing the SDK.
+On Apple Silicon with macOS 26 or later, Homebrew downloads the prebuilt
+driver and installs iODBC. The driver works without the C++ SDK.
 
 ```sh
-brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git
-brew install --HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
-brew upgrade --fetch-HEAD ydb-platform/ydb-cpp-sdk/ydb-odbc
+brew tap ydb-platform/ydb-cpp-sdk https://github.com/ydb-platform/ydb-cpp-sdk.git && brew install ydb-platform/ydb-cpp-sdk/ydb-odbc
 ```
 
-For the prebuilt release instead, download `ydb-odbc.rb` from GitHub Releases.
+Use `brew upgrade ydb-platform/ydb-cpp-sdk/ydb-odbc` for updates.
+To build from `main`, add `--HEAD` to `brew install` and use `brew upgrade --fetch-HEAD`.
+
+The standalone cask is also available for users managing a local tap. It uses
+the same driver path, so install only one of the two packages. To use the cask,
+download `ydb-odbc.rb` from GitHub Releases.
 
 ```sh
 brew tap-new --no-git ydb-platform/odbc
