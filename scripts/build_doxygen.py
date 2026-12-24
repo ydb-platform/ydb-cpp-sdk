@@ -1,8 +1,9 @@
-"""Generate the SDK reference and repair Doxygen 1.9 file navigation."""
+"""Generate and validate the SDK reference."""
 
 import hashlib
 import re
 import subprocess
+from html import unescape
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -42,17 +43,43 @@ def fix_file_links(html):
         tree.write_text(data, encoding="utf-8")
 
 
-def fix_and_check_navigation(html):
+def format_source_comments(source):
+    # Doxygen renders Markdown in API descriptions, but copies ordinary
+    # comments verbatim into source views. Keep the escaped C++ text intact.
+    def inline_code(comment):
+        return re.sub(r"`([^`<>\n]+)`", r"<code>\1</code>", comment[0])
+
+    return re.sub(r'<span class="comment">[^<]*</span>', inline_code, source)
+
+
+def check_markup(page, source):
+    # Check prose and source comments, leaving code samples and signatures alone.
+    blocks = re.finditer(
+        r'<(p|li|dd|td|th|span)(?: class="(?:mdescRight|markdownTable\w+|comment|fielddoc)")?>(.*?)</\1>',
+        source, re.DOTALL,
+    )
+    for block in blocks:
+        tag, body = block.groups()
+        text = unescape(re.sub(r"<code>.*?</code>|<[^>]+>", "", body, flags=re.DOTALL)).strip()
+        if (re.search(r"`|\*\*\S.*?\*\*|\[[^]]+\]\([^)]+\)", text)
+                or (tag == "li" and text.endswith(";"))):
+            raise ValueError(f"Unrendered markup in {page.name}: {text[:160]}")
+
+
+def fix_and_check_pages(html):
     anchors = {}
     for page in html.glob("*.html"):
-        source = page.read_text(encoding="utf-8")
+        original = page.read_text(encoding="utf-8")
+        source = format_source_comments(original) if page.name.endswith("_source.html") else original
+        check_markup(page, source)
         anchors[page.name] = set(re.findall(r'(?:id|name)="([^"]+)"', source))
         if 'href="#nested-classes"' in source and "nested-classes" not in anchors[page.name]:
             # Doxygen lists a Classes section even if all nested types are private.
             source = re.sub(r'<a href="#nested-classes">Classes</a>(?: &#124;)?', "", source)
-            page.write_text(source, encoding="utf-8")
             if 'href="#nested-classes"' in source:
                 raise ValueError(f"Broken Classes link in {page.name}")
+        if source != original:
+            page.write_text(source, encoding="utf-8")
 
     for tree in html.glob("*_8h.js"):
         for page, anchor in re.findall(r'"(\w+\.html)#(\w+)"', tree.read_text(encoding="utf-8")):
@@ -60,10 +87,20 @@ def fix_and_check_navigation(html):
                 raise ValueError(f"Broken link in {tree.name}: {page}#{anchor}")
 
 
-def redirect_old_namespaces(html):
-    # Existing bookmarks used V3 for two unrelated extension namespaces.
-    redirects = {"namespaceV3.html": "namespaces.html",
-                 "namespaceNKikimr_1_1V3.html": "namespaceNKikimr.html"}
+def write_redirects(html):
+    # Keep the original Metrics page ID and send Markdown file search results
+    # to the guides instead of Doxygen's empty file references.
+    metrics = "md_ydb-cpp-sdk_2client_2extensions_2solomon__stats_2README.html"
+    if not (html / metrics).is_file():
+        raise ValueError(f"Missing Metrics page: {metrics}")
+    redirects = {
+        "README_8md.html": metrics,
+        "metrics_8md.html": metrics,
+        "api_8md.html": "index.html",
+        # Existing bookmarks used V3 for two unrelated extension namespaces.
+        "namespaceV3.html": "namespaces.html",
+        "namespaceNKikimr_1_1V3.html": "namespaceNKikimr.html",
+    }
     for page in html.glob("*.html"):
         name = page.name
         if name.startswith(("classNDiscoveryMutator_", "classNSolomonStatExtension_")):
@@ -83,5 +120,5 @@ if __name__ == "__main__":
     subprocess.run(["doxygen", "Doxyfile"], check=True)
     output = Path("build-doxygen/html")
     fix_file_links(output)
-    fix_and_check_navigation(output)
-    redirect_old_namespaces(output)
+    fix_and_check_pages(output)
+    write_redirects(output)
