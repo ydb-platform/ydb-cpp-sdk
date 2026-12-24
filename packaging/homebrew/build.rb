@@ -5,17 +5,20 @@ module YdbHomebrewBuild
       license "Apache-2.0"
       head "https://github.com/ydb-platform/ydb-cpp-sdk.git", branch: "main"
 
+      depends_on arch: :arm64
+      depends_on "libidn"
+      depends_on "libidn2"
+      depends_on "libnghttp2"
+      depends_on "openssl@3"
+    end
+
+    formula.head do
+      depends_on :macos
       depends_on "cmake" => [:build, :test]
       depends_on "ninja" => [:build, :test]
       depends_on "python@3.14" => :build
       depends_on "ragel" => :build
       depends_on "yasm" => :build
-      depends_on arch: :arm64
-      depends_on "libidn"
-      depends_on "libidn2"
-      depends_on "libnghttp2"
-      depends_on :macos
-      depends_on "openssl@3"
     end
   end
 
@@ -40,9 +43,29 @@ module YdbHomebrewBuild
   end
 end
 
-module YdbHomebrewPlugin
+module YdbHomebrewSdk
+  # The SDK and all three plugin formulae use the same release archive.
+  RELEASE_VERSION = "3.31.0"
+  RELEASE_SHA256 = "6b361fa6883234a5d9943d06f959fb4dd8680eb9b05868b55da32656b0459f29"
+
   def self.included(formula)
     formula.include YdbHomebrewBuild
+    formula.stable do
+      url "https://github.com/ydb-platform/ydb-cpp-sdk/releases/download/v#{RELEASE_VERSION}/ydb-cpp-sdk-#{RELEASE_VERSION}-macos-arm64.tar.gz"
+      version RELEASE_VERSION
+      sha256 RELEASE_SHA256
+      depends_on macos: :tahoe
+    end
+  end
+
+  def sdk_revision
+    build.head? ? version.commit : RELEASE_SHA256
+  end
+end
+
+module YdbHomebrewPlugin
+  def self.included(formula)
+    formula.include YdbHomebrewSdk
     formula.depends_on "ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk"
     formula.keg_only "loaded by the SDK's CMake package"
   end
@@ -50,11 +73,16 @@ module YdbHomebrewPlugin
   def install
     sdk = Formula["ydb-platform/ydb-cpp-sdk/ydb-cpp-sdk"]
     revision = sdk.opt_pkgshare/"revision"
-    unless revision.file? && revision.read.strip == version.commit
-      odie "Upgrade ydb-cpp-sdk with --fetch-HEAD first"
+    unless revision.file? && revision.read.strip == sdk_revision
+      odie "Install the matching ydb-cpp-sdk#{build.head? ? " --HEAD" : ""} first"
     end
 
     archive = "lib#{name}.a"
+    unless build.head?
+      (lib/sdk_revision).install "lib/#{archive}"
+      return
+    end
+
     cached = plugin_cache/archive
     if cached.file? && cached.sha256 == (sdk.opt_pkgshare/"#{archive}.sha256").read.strip
       (lib/version.commit).install cached
