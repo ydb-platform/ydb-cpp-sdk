@@ -1,27 +1,41 @@
 require "#{Tap.fetch("ydb-platform/ydb-cpp-sdk").path}/packaging/homebrew/build"
 
 class YdbCppSdk < Formula
-  include YdbHomebrewBuild
+  include YdbHomebrewSdk
 
   desc "C++ SDK for YDB"
   keg_only "bundles pinned dependencies used by its CMake package"
 
+  stable do
+    depends_on "cmake" => :test
+    depends_on "ninja" => :test
+  end
+
   def install
-    configure "-DYDB_SDK_INSTALL=ON", "-DYDB_SDK_ENABLE_OTEL_METRICS=ON", "-DYDB_SDK_ENABLE_OTEL_TRACE=ON"
-    build_target "all"
-    system "cmake", "--install", "build"
+    if build.head?
+      configure "-DYDB_SDK_INSTALL=ON", "-DYDB_SDK_ENABLE_OTEL_METRICS=ON", "-DYDB_SDK_ENABLE_OTEL_TRACE=ON"
+      build_target "all"
+      system "cmake", "--install", "build"
+    else
+      prefix.install "bin", "cmake", "include", "lib", "share"
+    end
+
     pkgshare.mkpath
-    (pkgshare/"revision").write version.commit
+    (pkgshare/"revision").write sdk_revision
 
     # Keep CMake exports in the SDK, but require a matching plugin keg for each archive.
     %w[iam otel-metrics otel-tracing].each do |component|
       plugin = "ydb-cpp-#{component}"
       archive = "lib#{plugin}.a"
-      # Reuse the archives built with the SDK until Homebrew clears its cache.
-      (pkgshare/"#{archive}.sha256").write (lib/archive).sha256
-      plugin_cache.install lib/archive
+      if build.head?
+        # Reuse the archives built with the SDK until Homebrew clears its cache.
+        (pkgshare/"#{archive}.sha256").write (lib/archive).sha256
+        plugin_cache.install lib/archive
+      else
+        (lib/archive).unlink
+      end
       inreplace lib/"cmake/ydb-cpp-sdk/release/ydb-cpp-sdk-#{component}-targets-release.cmake",
-                "${_IMPORT_PREFIX}/lib/#{archive}", "#{HOMEBREW_PREFIX}/opt/#{plugin}/lib/#{version.commit}/#{archive}"
+                "${_IMPORT_PREFIX}/lib/#{archive}", "#{HOMEBREW_PREFIX}/opt/#{plugin}/lib/#{sdk_revision}/#{archive}"
     end
   end
 

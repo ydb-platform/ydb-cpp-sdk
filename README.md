@@ -183,18 +183,23 @@ Windows and macOS archives. Use the SDK's Abseil targets in the same project.
 
 ### Install with package managers
 
-On Apple Silicon, Homebrew builds the SDK from `main` and prints the CMake
-prefix paths for the SDK and its dependencies.
+On Apple Silicon with macOS 26 or later, Homebrew downloads the prebuilt
+SDK and prints the CMake prefix paths for the SDK and its dependencies.
 
 ```bash
 tap=ydb-platform/ydb-cpp-sdk
 brew tap "$tap" https://github.com/ydb-platform/ydb-cpp-sdk.git
-brew install --HEAD "$tap/ydb-cpp-sdk"
+brew install "$tap/ydb-cpp-sdk"
 # Optional plugins
-brew install --HEAD "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+brew install "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
 # Upgrade the SDK and installed plugins together
-brew upgrade --fetch-HEAD "$tap/ydb-cpp-sdk" "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
+brew upgrade "$tap/ydb-cpp-sdk" "$tap/ydb-cpp-iam" "$tap/ydb-cpp-otel-metrics" "$tap/ydb-cpp-otel-tracing"
 ```
+
+To build from `main`, including on older macOS releases, install the SDK
+first with `brew install --HEAD "$tap/ydb-cpp-sdk"`. Use `--HEAD` for each
+plugin too and `brew upgrade --fetch-HEAD` for updates. The SDK and plugins
+must come from the same release archive or the same Git commit.
 
 On Windows x64, download the SDK and any optional plugin `.nupkg` files from the
 same GitHub release into one folder. [ODBC](odbc/README.md) installs independently.
