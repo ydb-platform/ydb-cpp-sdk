@@ -2,3 +2,31 @@
 html {
     --side-nav-arrow-opacity: 0.6;
 }
+
+/* Long qualified C++ names can exceed the width of the page. */
+.textblock {
+    overflow-wrap: anywhere;
+    container-type: inline-size;
+}
+
+/* Account for the sidebar when stacking names and descriptions. */
+@container (max-width: 600px) {
+    table.markdownTable tr {
+        display: block;
+    }
+
+    table.markdownTable tr.markdownTableHead {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    table.markdownTable td {
+        display: block;
+        border: 0;
+    }
+
+    table.markdownTable td:first-child {
+        padding-bottom: 0;
+        font-weight: 600;
+    }
+}
