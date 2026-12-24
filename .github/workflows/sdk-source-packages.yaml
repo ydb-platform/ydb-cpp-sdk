@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [sdk, odbc]
+        package: [sdk, sdk-head, odbc]
     runs-on: macos-26
     timeout-minutes: 120
     steps:
@@ -35,16 +35,23 @@ jobs:
           key: sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-${{ hashFiles('Formula/*.rb', 'packaging/homebrew/*.rb') }}
           restore-keys: |
             sdk-homebrew-downloads-${{ matrix.package }}-${{ runner.arch }}-
-      - name: Build and test the formula
+      - name: Install and test the formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_MAKE_JOBS: '3'
         run: |
-          git branch ydb-sdk-ci
           tap=ydb-platform/ydb-cpp-sdk
           brew tap "$tap" "$GITHUB_WORKSPACE"
-          helper="$(brew --repository "$tap")/packaging/homebrew/build.rb"
-          sed -i '' "s|^      head .*|      head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$helper"
+          if brew command trust >/dev/null 2>&1; then
+            brew trust "$tap"
+          fi
+          options=()
+          if [[ "${{ matrix.package }}" != sdk ]]; then
+            options=(--HEAD)
+            git branch ydb-sdk-ci
+            helper="$(brew --repository "$tap")/packaging/homebrew/build.rb"
+            sed -i '' "s|^      head .*|      head \"file://$GITHUB_WORKSPACE\", using: :git, branch: \"ydb-sdk-ci\"|" "$helper"
+          fi
           if [[ "${{ matrix.package }}" == odbc ]]; then
             brew install --HEAD "$tap/ydb-odbc"
             brew test --HEAD "$tap/ydb-odbc"
@@ -52,8 +59,8 @@ jobs:
           fi
 
           for package in ydb-cpp-sdk ydb-cpp-iam ydb-cpp-otel-metrics ydb-cpp-otel-tracing; do
-            brew install --HEAD "$tap/$package"
-            brew test --HEAD "$tap/$package"
+            brew install --include-test "${options[@]}" "$tap/$package"
+            brew test "${options[@]}" "$tap/$package"
           done
           prefix="$(brew --prefix "$tap/ydb-cpp-sdk")"
           for dep in libidn libidn2 libnghttp2 openssl@3; do
