@@ -1,4 +1,3 @@
-add_subdirectory(arrow)
 add_subdirectory(common_client)
 add_subdirectory(coordination)
 add_subdirectory(datastreams)
