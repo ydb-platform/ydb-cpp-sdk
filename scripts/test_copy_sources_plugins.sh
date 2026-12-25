@@ -39,6 +39,8 @@ mkdir -p "$MONOREPO/tools/enum_parser"
 
 echo "MONOREPO_TRACE" > "$MONOREPO/ydb/public/sdk/cpp/plugins/trace/otel/trace.cpp"
 echo "MONOREPO_METRICS" > "$MONOREPO/ydb/public/sdk/cpp/plugins/metrics/otel/metrics.cpp"
+echo '#include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/arrow/accessor.h>' > "$MONOREPO/ydb/public/sdk/cpp/src/client/arrow/accessor.cpp"
+echo '#include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/result/result.h>' > "$MONOREPO/ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/arrow/accessor.h"
 printf 'namespace NYdb::inline Dev { struct TProbe {}; }\nusing TImportedProbe = NYdb::Dev::TProbe;\n' > "$MONOREPO/ydb/public/sdk/cpp/src/client/qualified_namespace.cpp"
 echo "MONOREPO_AGENTS" > "$MONOREPO/ydb/public/sdk/cpp/AGENTS.md"
 echo "# MONOREPO_PLUGINS_CMAKE" > "$MONOREPO/ydb/public/sdk/cpp/plugins/CMakeLists.txt"
@@ -161,6 +163,8 @@ assert_contains() {
 
 assert_contains "$OSS/plugins/trace/otel/trace.cpp" "MONOREPO_TRACE" "OSS_TRACE"
 assert_contains "$OSS/plugins/metrics/otel/metrics.cpp" "MONOREPO_METRICS" "OSS_METRICS"
+assert_contains "$OSS/src/client/arrow/accessor.cpp" '#include <ydb-cpp-sdk/client/arrow/accessor.h>' 'ydb/public/sdk/cpp/'
+assert_contains "$OSS/include/ydb-cpp-sdk/client/arrow/accessor.h" '#include <ydb-cpp-sdk/client/result/result.h>' 'ydb/public/sdk/cpp/'
 assert_contains "$OSS/src/client/qualified_namespace.cpp" "inline V3" "inline Dev"
 assert_contains "$OSS/src/client/qualified_namespace.cpp" "NYdb::V3::TProbe" "NYdb::Dev::"
 assert_contains "$OSS/.github/scripts/namespace.sh" "NYdb::Dev::TProbe" "NYdb::V3::"
