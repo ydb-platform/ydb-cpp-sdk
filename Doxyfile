@@ -1,6 +1,8 @@
 PROJECT_NAME           = "YDB C++ SDK"
 OUTPUT_DIRECTORY       = build-doxygen
-INPUT                  = include/ydb-cpp-sdk docs/api.md
+INPUT                  = include/ydb-cpp-sdk docs/metrics.md docs/api.md
+# Use the standalone guide in place of the README imported with the headers.
+EXCLUDE                = include/ydb-cpp-sdk/client/extensions/solomon_stats/README.md
 USE_MDFILE_AS_MAINPAGE = docs/api.md
 FILE_PATTERNS          = *.h *.md
 RECURSIVE              = YES
