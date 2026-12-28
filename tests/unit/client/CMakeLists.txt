@@ -249,9 +249,11 @@ add_ydb_test(NAME client-query_session_ut
 add_ydb_test(NAME client-exec_query_ut
   SOURCES
     query/exec_query_ut.cpp
+    query/exec_query_arrow_ut.cpp
   LINK_LIBRARIES
     api-grpc
     cpp-testing-common
+    YDB-CPP-SDK::Arrow
     YDB-CPP-SDK::Query
   LABELS
     unit
