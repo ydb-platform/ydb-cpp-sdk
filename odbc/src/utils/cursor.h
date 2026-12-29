@@ -66,7 +66,7 @@ private:
     TCursorWindow Window_;
 };
 
-std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters, std::string_view ansiQuery = {});
+std::vector<TColumnMeta> MakeColumnMeta(std::span<const TColumn> schema, bool parameters, std::string_view ansiQuery = {});
 
 std::unique_ptr<ICursor> CreateExecCursor(const TResultSet& resultSet, std::string_view ansiQuery);
 

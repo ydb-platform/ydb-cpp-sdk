@@ -419,6 +419,39 @@ void TStatement::DescribeTable(const std::string& path, Visitor&& visitor, bool 
     });
 }
 
+std::vector<TColumnMeta> TStatement::ReadParamMetadata(const TParamMetadataQuery& query) {
+    if (!query.Table.empty()) {
+        // Even SELECT ... WHERE FALSE can require SELECT ROW on a write-only table.
+        std::string path = query.Table;
+        if (!path.starts_with('/')) {
+            const auto catalog = GetConnection().GetCatalogBinding().Catalog;
+            path.insert(0, catalog.empty() || catalog == "/" ? "/" : catalog + "/");
+        }
+        std::vector<TColumn> params;
+        try {
+            DescribeTable(path, [&](const auto& description) {
+                const auto columns = description.GetTableColumns();
+                for (const auto& name : query.Columns) {
+                    const auto column = std::ranges::find(columns, name, &NTable::TTableColumn::Name);
+                    if (column == columns.end()) return;
+                    params.emplace_back(name, column->Type);
+                }
+            });
+            if (params.size() == query.Columns.size()) {
+                return MakeColumnMeta(params, true);
+            }
+        } catch (const NStatusHelpers::TYdbErrorException& error) {
+            // Views and targets without DESCRIBE SCHEMA may still support a metadata query.
+            const auto status = error.GetStatus().GetStatus();
+            if (status != EStatus::UNAUTHORIZED && status != EStatus::SCHEME_ERROR
+                && status != EStatus::NOT_FOUND) {
+                throw;
+            }
+        }
+    }
+    return MakeColumnMeta(ReadQuerySchema(query.Sql).GetColumnsMeta(), true);
+}
+
 SQLRETURN TStatement::Columns(const TMetadataArgument& catalogName,
                               const TMetadataArgument& schemaName,
                               const TMetadataArgument& tableName,

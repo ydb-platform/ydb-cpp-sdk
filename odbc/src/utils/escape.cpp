@@ -863,7 +863,7 @@ bool StartsWithSqlStatement(
     });
 }
 
-std::optional<std::string> BuildParamMetadataQuery(
+std::optional<TParamMetadataQuery> BuildParamMetadataQuery(
     std::string_view input, bool rewriteEscapes, SQLUSMALLINT paramNumber, SQLSMALLINT paramCount) {
     const std::string sql = rewriteEscapes ? RewriteOdbcEscapes(std::string(input)) : std::string(input);
     if (HasMultipleSqlStatements(sql)) {
@@ -996,7 +996,8 @@ std::optional<std::string> BuildParamMetadataQuery(
         }
     }
     if (depth != 0) return std::nullopt;
-    if ((is(body, "INSERT") || is(body, "UPSERT") || is(body, "REPLACE")) && is(tableEnd, "(")) {
+    const bool insert = is(body, "INSERT") || is(body, "UPSERT") || is(body, "REPLACE");
+    if (insert && is(tableEnd, "(")) {
         std::vector<std::string> columns;
         size_t pos = tableEnd + 1;
         while (identifier(pos)) {
@@ -1066,13 +1067,32 @@ std::optional<std::string> BuildParamMetadataQuery(
     if (sources[paramNumber - 1].empty() || sources[paramNumber - 1] == "NULL") {
         return std::nullopt;
     }
+    TParamMetadataQuery result;
     std::string query = "SELECT ";
     for (size_t i = 0; i < sources.size(); ++i) {
         if (i) query += ", ";
         query += (sources[i].empty() ? "NULL" : sources[i]) + " AS __p" + std::to_string(i + 1);
     }
-    return (scanner.AnsiQuotes_ || trivia < bodyOffset ? sql.substr(0, bodyOffset) : std::string{})
+    result.Sql = (scanner.AnsiQuotes_ || trivia < bodyOffset ? sql.substr(0, bodyOffset) : std::string{})
         + query + (table.empty() ? "" : " FROM " + table + " WHERE FALSE");
+
+    // Leave expressions, qualified names and escaped identifiers to the SQL parser.
+    const auto simpleName = [&](std::string& name) {
+        if (name.empty() || name == "NULL") return false;
+        if (name.front() == '`' || (scanner.AnsiQuotes_ && name.front() == '"')) {
+            if (name.size() <= 2 || name.back() != name.front()) return false;
+            name = name.substr(1, name.size() - 2);
+            return name.find_first_of("`\"\\") == std::string::npos;
+        }
+        return std::ranges::all_of(name, [](unsigned char ch) { return std::isalnum(ch) || ch == '_'; });
+    };
+    if (!insert || !simpleName(table)) return result;
+    for (auto& source : sources) {
+        if (!simpleName(source)) return result;
+    }
+    result.Table = std::move(table);
+    result.Columns = std::move(sources);
+    return result;
 }
 
 } // namespace NYdb::NOdbc

@@ -13,10 +13,10 @@
 
 namespace NYdb::NOdbc {
 
-std::vector<TColumnMeta> MakeColumnMeta(const TResultSet& resultSet, bool parameters, std::string_view ansiQuery) {
+std::vector<TColumnMeta> MakeColumnMeta(std::span<const TColumn> schema, bool parameters, std::string_view ansiQuery) {
     std::vector<TColumnMeta> columns;
-    columns.reserve(resultSet.GetColumnsMeta().size());
-    for (const auto& column : resultSet.GetColumnsMeta()) {
+    columns.reserve(schema.size());
+    for (const auto& column : schema) {
         const TYdbTypeInfo type = DescribeYdbType(column.Type);
         SQLSMALLINT sqlType = type.SqlType;
         const EWideTemporal wide = type.TypeName == "Date32" ? EWideTemporal::Date32
@@ -63,7 +63,7 @@ uintmax_t NegativeMagnitude(SQLLEN value) {
 class TResultCursor final : public ICursor {
 public:
     TResultCursor(const TResultSet& resultSet, std::string_view ansiQuery)
-        : ICursor(MakeColumnMeta(resultSet, false, ansiQuery), resultSet.RowsCount())
+        : ICursor(MakeColumnMeta(resultSet.GetColumnsMeta(), false, ansiQuery), resultSet.RowsCount())
         , Result_(resultSet)
     {}
 

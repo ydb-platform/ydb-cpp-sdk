@@ -46,7 +46,14 @@ inline TParamRewriteResult RewriteOdbcSql(std::string_view sql, const std::vecto
     return RewriteOdbcSql(sql, boundParams, rewriteEscapes, TParamDeclarations(sql));
 }
 
-std::optional<std::string> BuildParamMetadataQuery(
+struct TParamMetadataQuery {
+    std::string Sql;
+    // Direct VALUES bindings can use table metadata without reading any rows.
+    std::string Table;
+    std::vector<std::string> Columns;
+};
+
+std::optional<TParamMetadataQuery> BuildParamMetadataQuery(
     std::string_view sql, bool rewriteEscapes, SQLUSMALLINT paramNumber, SQLSMALLINT paramCount);
 
 std::string_view TrimTrailingSqlTrivia(std::string_view sql);

@@ -941,7 +941,7 @@ SQLRETURN TStatement::DescribeParam(SQLUSMALLINT paramNumber, SQLSMALLINT* dataT
             });
         } else if (const auto query = BuildParamMetadataQuery(
                 PreparedQuery_, Attributes_.GetNoScanMode() != SQL_NOSCAN_ON, paramNumber, ParamCount_)) {
-            auto columns = MakeColumnMeta(ReadQuerySchema(*query), true);
+            auto columns = ReadParamMetadata(*query);
             // Column nullability constrains insert targets, not predicate parameters.
             if (!StartsWithSqlStatement(PreparedQuery_, {"INSERT", "UPSERT", "REPLACE"})) {
                 for (auto& column : columns) {
@@ -1308,7 +1308,7 @@ void TStatement::EnsurePreparedColumnMeta() {
         throw TOdbcException(rewritten.SqlState, 0, rewritten.Message);
     }
     const auto params = builder.Build();
-    PreparedColumnMeta_ = MakeColumnMeta(ReadQuerySchema(rewritten.Sql, &params), false, AnsiQuery());
+    PreparedColumnMeta_ = MakeColumnMeta(ReadQuerySchema(rewritten.Sql, &params).GetColumnsMeta(), false, AnsiQuery());
     SetImpRowDesc(*PreparedColumnMeta_);
 }
 

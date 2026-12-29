@@ -182,6 +182,7 @@ private:
     void EnsurePreparedColumnMeta();
     std::string_view AnsiQuery() const;
     TResultSet ReadQuerySchema(const std::string& sql, const NYdb::TParams* suppliedParams = nullptr);
+    std::vector<TColumnMeta> ReadParamMetadata(const TParamMetadataQuery& query);
     void InvalidateInferredParamMetadata();
     void InvalidatePreparedColumnMeta();
     void SetImpRowDesc(const std::vector<TColumnMeta>& columns);
