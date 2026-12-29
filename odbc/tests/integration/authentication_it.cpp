@@ -203,6 +203,15 @@ TEST_F(OdbcAuthentication, TemporalBindingsWithWriteOnlyPermissions) {
     const std::string error = GetOdbcError(statement, SQL_HANDLE_STMT);
     EXPECT_TRUE(SqlStatePrefix(error, "28000") || error.find("AccessDenied") != std::string::npos) << error;
 
+    SQLCHAR describe[] = "UPSERT INTO `odbc_temporal_write_only` (`wts`, id, `wd`) VALUES (?, 4, ?)";
+    CHECK_ODBC_OK(SQLPrepare(statement, describe, SQL_NTS), statement, SQL_HANDLE_STMT);
+    SQLSMALLINT type = SQL_UNKNOWN_TYPE, scale = -1;
+    CHECK_ODBC_OK(SQLDescribeParam(statement, 1, &type, nullptr, &scale, nullptr), statement, SQL_HANDLE_STMT);
+    EXPECT_EQ(type, SQL_TYPE_TIMESTAMP);
+    EXPECT_EQ(scale, 6);
+    CHECK_ODBC_OK(SQLDescribeParam(statement, 2, &type, nullptr, nullptr, nullptr), statement, SQL_HANDLE_STMT);
+    EXPECT_EQ(type, SQL_TYPE_DATE);
+
     SQLCHAR insert[] = "INSERT INTO odbc_temporal_write_only (id, d, ts) VALUES (2, ?, ?)";
     CHECK_ODBC_OK(SQLPrepare(statement, insert, SQL_NTS), statement, SQL_HANDLE_STMT);
     SQL_DATE_STRUCT date{2024, 6, 15};

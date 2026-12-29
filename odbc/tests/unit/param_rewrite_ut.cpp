@@ -81,6 +81,23 @@ TEST(OdbcParamRewrite, SkipsMultilineStringsAndAnsiNestedComments) {
     EXPECT_EQ(RewriteParams(nested, {}).Sql, nested);
 }
 
+TEST(OdbcParamRewrite, DirectWriteParameterColumns) {
+    const auto direct = BuildParamMetadataQuery(
+        "--!ansi_lexer\nREPLACE INTO \"dir/t\" (\"ts\", id, d) VALUES (?, 1, ?), (?, 2, ?)", true, 1, 4);
+    ASSERT_TRUE(direct);
+    EXPECT_EQ(direct->Table, "dir/t");
+    EXPECT_EQ(direct->Columns, (std::vector<std::string>{"ts", "d", "ts", "d"}));
+
+    for (const char* sql : {"SELECT * FROM t WHERE id = ?", "INSERT INTO t (d) VALUES (CAST(? AS Date32))",
+                            "INSERT INTO db.t (d) VALUES (?)", "INSERT INTO `a``b` (d) VALUES (?)"}) {
+        SCOPED_TRACE(sql);
+        const auto query = BuildParamMetadataQuery(sql, true, 1, 1);
+        ASSERT_TRUE(query);
+        EXPECT_TRUE(query->Table.empty());
+        EXPECT_TRUE(query->Columns.empty());
+    }
+}
+
 TEST(OdbcParamRewrite, ParameterMetadataProbes) {
     const std::pair<const char*, const char*> cases[] = {
         {"/* ? */ INSERT INTO `test` (`id`, str) VALUES (?, ?)",
@@ -103,7 +120,9 @@ TEST(OdbcParamRewrite, ParameterMetadataProbes) {
     };
     for (const auto& [sql, expected] : cases) {
         SCOPED_TRACE(sql);
-        EXPECT_EQ(BuildParamMetadataQuery(sql, true, 1, CountOdbcParams(sql)), expected);
+        const auto query = BuildParamMetadataQuery(sql, true, 1, CountOdbcParams(sql));
+        ASSERT_TRUE(query);
+        EXPECT_EQ(query->Sql, expected);
     }
     for (const char* sql : {"SELECT ?", "SELECT (? = DangerousFunction())",
             "SELECT * FROM t WHERE ? = DangerousFunction()",
@@ -155,8 +174,9 @@ TEST(OdbcParamRewrite, SkipsParametersInUntranslatedEscapes) {
     ASSERT_TRUE(result.Success);
     EXPECT_EQ(result.Sql,
         "DECLARE $p1 AS Int32;\nSELECT {fn CONVERT(?, SQL_INTEGER)} FROM t WHERE id = $p1");
-    EXPECT_EQ(BuildParamMetadataQuery(sql, false, 1, 1),
-              "SELECT id AS __p1 FROM t WHERE FALSE");
+    const auto query = BuildParamMetadataQuery(sql, false, 1, 1);
+    ASSERT_TRUE(query);
+    EXPECT_EQ(query->Sql, "SELECT id AS __p1 FROM t WHERE FALSE");
 }
 
 TEST(OdbcParamRewrite, UsesBoundCTypeForYdbDeclaration) {
