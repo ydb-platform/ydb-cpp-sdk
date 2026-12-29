@@ -504,6 +504,7 @@ var annotated_dup =
       [ "IExtension", "classNYdb_1_1IExtension.html", "classNYdb_1_1IExtension" ],
       [ "IExtensionApi", "classNYdb_1_1IExtensionApi.html", "classNYdb_1_1IExtensionApi" ],
       [ "ITokenSource", "classNYdb_1_1ITokenSource.html", "classNYdb_1_1ITokenSource" ],
+      [ "TArrowAccessor", "classNYdb_1_1TArrowAccessor.html", null ],
       [ "TAuthenticationError", "classNYdb_1_1TAuthenticationError.html", "classNYdb_1_1TAuthenticationError" ],
       [ "TBalancingPolicy", "classNYdb_1_1TBalancingPolicy.html", "classNYdb_1_1TBalancingPolicy" ],
       [ "TColumn", "structNYdb_1_1TColumn.html", "structNYdb_1_1TColumn" ],

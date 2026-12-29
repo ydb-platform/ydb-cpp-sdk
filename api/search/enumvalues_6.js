@@ -13,5 +13,5 @@ var searchData=
   ['grant_10',['Grant',['../namespaceNYdb_1_1NScheme.html#abc85853bc4a3ecaaa350dbea61af4402ae6bec5bc048c16f28ba341f878ce654e',1,'NYdb::NScheme']]],
   ['green_11',['GREEN',['../namespaceNYdb_1_1NMonitoring.html#acf91947fe459b2d50d6d5b27c896f770a9de0e5dd94e861317e74964bed179fa0',1,'NYdb::NMonitoring']]],
   ['grey_12',['GREY',['../namespaceNYdb_1_1NMonitoring.html#acf91947fe459b2d50d6d5b27c896f770a3c551f0d1a06b4f852d1832daed357bf',1,'NYdb::NMonitoring']]],
-  ['gzip_13',['gzip',['../namespaceNYdb.html#a0a186ece4298bdbb2c1eb93cdb7851c2a2548e50da66f41afea53de1cbbf3b30c',1,'NYdb::Gzip'],['../namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6af1cd28417b03cfab3a8e16d66e34e18a',1,'NYdb::NTopic::GZIP']]]
+  ['gzip_13',['gzip',['../namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6af1cd28417b03cfab3a8e16d66e34e18a',1,'NYdb::NTopic::GZIP'],['../namespaceNYdb.html#a0a186ece4298bdbb2c1eb93cdb7851c2a2548e50da66f41afea53de1cbbf3b30c',1,'NYdb::Gzip']]]
 ];

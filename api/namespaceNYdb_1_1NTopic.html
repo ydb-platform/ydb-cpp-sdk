@@ -422,7 +422,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a362fbd8c68a08f37cce6058b40d774ba">LZOP</a> = 3
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a8406cc2302e19183037b61249546b234">ZSTD</a> = 4
 , <br />
-&#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a49fcb237f4f900b0ccf368807f642c66">KAFKA_BATCH</a> = 5
+&#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a49fcb237f4f900b0ccf368807f642c66">KAFKA_BATCH</a> = 20000
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a72baef04098f035e8a320b03ad197818">CUSTOM</a> = 10000
 <br />
  }</td></tr>
@@ -479,6 +479,8 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ac186765b3b7d094f17b6f2aa54e16e73" id="r_ac186765b3b7d094f17b6f2aa54e16e73"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ac186765b3b7d094f17b6f2aa54e16e73">IsBatchCodec</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
+<tr class="separator:ac186765b3b7d094f17b6f2aa54e16e73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2f808b3b7d6b14fcd5d16e1bca6570f7" id="r_a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2f808b3b7d6b14fcd5d16e1bca6570f7">GetCodecId</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
 <tr class="memdesc:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy one-byte ID for RAW, GZIP, LZOP, or ZSTD.  <br /></td></tr>
 <tr class="separator:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -509,6 +511,10 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:adf9230189dd4cb0922956015d728c05c" id="r_adf9230189dd4cb0922956015d728c05c"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#adf9230189dd4cb0922956015d728c05c">MinBatchCodecId</a> = 20000</td></tr>
+<tr class="separator:adf9230189dd4cb0922956015d728c05c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f418843d2276ec8ae1b94fe1703408b" id="r_a7f418843d2276ec8ae1b94fe1703408b"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a7f418843d2276ec8ae1b94fe1703408b">MaxBatchCodecId</a> = 29999</td></tr>
+<tr class="separator:a7f418843d2276ec8ae1b94fe1703408b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a59a8101be8da77610d084e3aa1660177" id="r_a59a8101be8da77610d084e3aa1660177"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a59a8101be8da77610d084e3aa1660177">MaxDeferredPublishExtIdLength</a> = 2048</td></tr>
 <tr class="memdesc:a59a8101be8da77610d084e3aa1660177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum external publication identifier size in bytes.  <br /></td></tr>
 <tr class="separator:a59a8101be8da77610d084e3aa1660177"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1103,6 +1109,32 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ac186765b3b7d094f17b6f2aa54e16e73" name="ac186765b3b7d094f17b6f2aa54e16e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac186765b3b7d094f17b6f2aa54e16e73">&#9670;&#160;</a></span>IsBatchCodec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool NYdb::NTopic::IsBatchCodec </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a>&#160;</td>
+          <td class="paramname"><em>codec</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ae1e592a3dfd8f5003ebf24089b9888a1" name="ae1e592a3dfd8f5003ebf24089b9888a1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae1e592a3dfd8f5003ebf24089b9888a1">&#9670;&#160;</a></span>MakeCountersNotNull()</h2>
 
@@ -1160,6 +1192,28 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="a7f418843d2276ec8ae1b94fe1703408b" name="a7f418843d2276ec8ae1b94fe1703408b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f418843d2276ec8ae1b94fe1703408b">&#9670;&#160;</a></span>MaxBatchCodecId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr uint32_t NYdb::NTopic::MaxBatchCodecId = 29999</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a59a8101be8da77610d084e3aa1660177" name="a59a8101be8da77610d084e3aa1660177"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a59a8101be8da77610d084e3aa1660177">&#9670;&#160;</a></span>MaxDeferredPublishExtIdLength</h2>
 
@@ -1200,6 +1254,28 @@ Variables</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf9230189dd4cb0922956015d728c05c" name="adf9230189dd4cb0922956015d728c05c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf9230189dd4cb0922956015d728c05c">&#9670;&#160;</a></span>MinBatchCodecId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr uint32_t NYdb::NTopic::MinBatchCodecId = 20000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

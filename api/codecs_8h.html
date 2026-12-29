@@ -96,7 +96,8 @@ $(document).ready(function(){initNavTree('codecs_8h.html',''); initResizable(); 
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">codecs.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -109,8 +110,10 @@ $(document).ready(function(){initNavTree('codecs_8h.html',''); initResizable(); 
 <code>#include &lt;util/datetime/base.h&gt;</code><br />
 <code>#include &lt;util/system/types.h&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
@@ -161,7 +164,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a362fbd8c68a08f37cce6058b40d774ba">NYdb::NTopic::LZOP</a> = 3
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a8406cc2302e19183037b61249546b234">NYdb::NTopic::ZSTD</a> = 4
 , <br />
-&#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a49fcb237f4f900b0ccf368807f642c66">NYdb::NTopic::KAFKA_BATCH</a> = 5
+&#160;&#160;<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a49fcb237f4f900b0ccf368807f642c66">NYdb::NTopic::KAFKA_BATCH</a> = 20000
 , <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a72baef04098f035e8a320b03ad197818">NYdb::NTopic::CUSTOM</a> = 10000
 <br />
  }</td></tr>
@@ -170,12 +173,21 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ac186765b3b7d094f17b6f2aa54e16e73" id="r_ac186765b3b7d094f17b6f2aa54e16e73"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#ac186765b3b7d094f17b6f2aa54e16e73">NYdb::NTopic::IsBatchCodec</a> (<a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
+<tr class="separator:ac186765b3b7d094f17b6f2aa54e16e73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2f808b3b7d6b14fcd5d16e1bca6570f7" id="r_a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a2f808b3b7d6b14fcd5d16e1bca6570f7">NYdb::NTopic::GetCodecId</a> (const <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec)</td></tr>
 <tr class="memdesc:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the legacy one-byte ID for RAW, GZIP, LZOP, or ZSTD.  <br /></td></tr>
 <tr class="separator:a2f808b3b7d6b14fcd5d16e1bca6570f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af87397533749f5dbc323fd3217827f5c" id="r_af87397533749f5dbc323fd3217827f5c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c">NYdb::NTopic::TakeFirstDecompressedMessage</a> (<a class="el" href="structNYdb_1_1NTopic_1_1TDecompressionResult.html">TDecompressionResult</a> &amp;&amp;result)</td></tr>
 <tr class="memdesc:af87397533749f5dbc323fd3217827f5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves out the first decoded payload. Throws if there are no decoded messages.  <br /></td></tr>
 <tr class="separator:af87397533749f5dbc323fd3217827f5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:adf9230189dd4cb0922956015d728c05c" id="r_adf9230189dd4cb0922956015d728c05c"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#adf9230189dd4cb0922956015d728c05c">NYdb::NTopic::MinBatchCodecId</a> = 20000</td></tr>
+<tr class="separator:adf9230189dd4cb0922956015d728c05c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f418843d2276ec8ae1b94fe1703408b" id="r_a7f418843d2276ec8ae1b94fe1703408b"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NTopic.html#a7f418843d2276ec8ae1b94fe1703408b">NYdb::NTopic::MaxBatchCodecId</a> = 29999</td></tr>
+<tr class="separator:a7f418843d2276ec8ae1b94fe1703408b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

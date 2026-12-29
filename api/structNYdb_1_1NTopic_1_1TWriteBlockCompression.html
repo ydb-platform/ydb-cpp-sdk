@@ -126,6 +126,12 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a89fe7ab8bee58d3505a2aa56ee5598d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64d2e5e750f797f00578b7adca7184ad" id="r_a64d2e5e750f797f00578b7adca7184ad"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a64d2e5e750f797f00578b7adca7184ad">CompressionLevel</a> = 0</td></tr>
 <tr class="separator:a64d2e5e750f797f00578b7adca7184ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3e7a4726ba17d1f885df83554d5c1d3" id="r_ab3e7a4726ba17d1f885df83554d5c1d3"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#ab3e7a4726ba17d1f885df83554d5c1d3">MessageMetadata</a> = {}</td></tr>
+<tr class="memdesc:ab3e7a4726ba17d1f885df83554d5c1d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application metadata for each payload, in payload order.  <br /></td></tr>
+<tr class="separator:ab3e7a4726ba17d1f885df83554d5c1d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c37047882803ba3997d6553b53ef013" id="r_a1c37047882803ba3997d6553b53ef013"><td class="memItemLeft" align="right" valign="top">std::span&lt; const uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a1c37047882803ba3997d6553b53ef013">MessageSeqNos</a> = {}</td></tr>
+<tr class="memdesc:a1c37047882803ba3997d6553b53ef013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original Topic sequence numbers, in payload order.  <br /></td></tr>
+<tr class="separator:a1c37047882803ba3997d6553b53ef013"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Inputs and output buffers for encoding a write block. </p>
@@ -253,6 +259,38 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab3e7a4726ba17d1f885df83554d5c1d3" name="ab3e7a4726ba17d1f885df83554d5c1d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3e7a4726ba17d1f885df83554d5c1d3">&#9670;&#160;</a></span>MessageMetadata</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt;const std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; &gt; NYdb::NTopic::TWriteBlockCompression::MessageMetadata = {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Application metadata for each payload, in payload order. </p>
+
+</div>
+</div>
+<a id="a1c37047882803ba3997d6553b53ef013" name="a1c37047882803ba3997d6553b53ef013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c37047882803ba3997d6553b53ef013">&#9670;&#160;</a></span>MessageSeqNos</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt;const uint64_t&gt; NYdb::NTopic::TWriteBlockCompression::MessageSeqNos = {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Original Topic sequence numbers, in payload order. </p>
 
 </div>
 </div>

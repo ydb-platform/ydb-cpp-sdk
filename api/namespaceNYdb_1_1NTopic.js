@@ -162,8 +162,11 @@ var namespaceNYdb_1_1NTopic =
     [ "GetRetryErrorClass", "namespaceNYdb_1_1NTopic.html#a6cad10920abfcd48396ae51f875b462b", null ],
     [ "GetRetryErrorClassV2", "namespaceNYdb_1_1NTopic.html#a82dc9fea4361e1a9db1fd226a5710710", null ],
     [ "HasNullCounters", "namespaceNYdb_1_1NTopic.html#a34ed057bbd947b82809f05c09954fbc5", null ],
+    [ "IsBatchCodec", "namespaceNYdb_1_1NTopic.html#ac186765b3b7d094f17b6f2aa54e16e73", null ],
     [ "MakeCountersNotNull", "namespaceNYdb_1_1NTopic.html#ae1e592a3dfd8f5003ebf24089b9888a1", null ],
     [ "TakeFirstDecompressedMessage", "namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c", null ],
+    [ "MaxBatchCodecId", "namespaceNYdb_1_1NTopic.html#a7f418843d2276ec8ae1b94fe1703408b", null ],
     [ "MaxDeferredPublishExtIdLength", "namespaceNYdb_1_1NTopic.html#a59a8101be8da77610d084e3aa1660177", null ],
-    [ "MaxExtPublicationIdLength", "namespaceNYdb_1_1NTopic.html#a68b19b1c03e77ac46432466a7b3701f2", null ]
+    [ "MaxExtPublicationIdLength", "namespaceNYdb_1_1NTopic.html#a68b19b1c03e77ac46432466a7b3701f2", null ],
+    [ "MinBatchCodecId", "namespaceNYdb_1_1NTopic.html#adf9230189dd4cb0922956015d728c05c", null ]
 ];

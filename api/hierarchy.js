@@ -84,6 +84,7 @@ var hierarchy =
     [ "NYdb::NTable::TAlterTtlSettings", "classNYdb_1_1NTable_1_1TAlterTtlSettings.html", null ],
     [ "NYdb::NTable::TAlterTtlSettingsBuilder", "classNYdb_1_1NTable_1_1TAlterTtlSettingsBuilder.html", null ],
     [ "NYdb::NTable::TFulltextIndexSettings::TAnalyzers", "structNYdb_1_1NTable_1_1TFulltextIndexSettings_1_1TAnalyzers.html", null ],
+    [ "NYdb::TArrowAccessor", "classNYdb_1_1TArrowAccessor.html", null ],
     [ "NYdb::NQuery::TArrowFormatSettings", "structNYdb_1_1NQuery_1_1TArrowFormatSettings.html", null ],
     [ "NYdb::NDataStreams::V1::TAutoPartitioningSettings", "structNYdb_1_1NDataStreams_1_1V1_1_1TAutoPartitioningSettings.html", null ],
     [ "NYdb::NTopic::TAutoPartitioningSettings", "structNYdb_1_1NTopic_1_1TAutoPartitioningSettings.html", null ],

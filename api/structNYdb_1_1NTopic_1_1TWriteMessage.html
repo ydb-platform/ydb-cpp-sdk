@@ -170,7 +170,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:abbda1ab22fe976fe54cce11f803044db" id="r_abbda1ab22fe976fe54cce11f803044db"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html">TWriteMessage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#abbda1ab22fe976fe54cce11f803044db">CompressedMessage</a> (const std::string_view &amp;data, <a class="el" href="namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6">ECodec</a> codec, uint32_t originalSize)</td></tr>
-<tr class="memdesc:abbda1ab22fe976fe54cce11f803044db"><td class="mdescLeft">&#160;</td><td class="mdescRight">A message that is already compressed by codec.  <br /></td></tr>
+<tr class="memdesc:abbda1ab22fe976fe54cce11f803044db"><td class="mdescLeft">&#160;</td><td class="mdescRight">A message that is already compressed by a single-message codec.  <br /></td></tr>
 <tr class="separator:abbda1ab22fe976fe54cce11f803044db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -505,7 +505,7 @@ template&lt;Serializable T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>A message that is already compressed by codec. </p>
+<p>A message that is already compressed by a single-message codec. </p>
 <p>Codec from WriteSessionSettings does not apply to this message. Compression will not be performed in SDK for such messages. </p>
 
 </div>
@@ -759,7 +759,7 @@ template&lt;Serializable T&gt; </div>
 </div><div class="memdoc">
 
 <p>Codec and original size for compressed message. </p>
-<p>Do not specify or change these options directly, use <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#abbda1ab22fe976fe54cce11f803044db" title="A message that is already compressed by codec.">CompressedMessage()</a> method to create an object for compressed message. </p>
+<p>Do not specify or change these options directly, use <a class="el" href="structNYdb_1_1NTopic_1_1TWriteMessage.html#abbda1ab22fe976fe54cce11f803044db" title="A message that is already compressed by a single-message codec.">CompressedMessage()</a> method to create an object for compressed message. </p>
 
 </div>
 </div>

@@ -9,5 +9,7 @@ var structNYdb_1_1NTopic_1_1TWriteBlockCompression =
     [ "CreatedAt", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a83482b6f7964e303e230661e1ce8dcf6", null ],
     [ "Data", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a4a77b8722b9781f737f271f28dff3178", null ],
     [ "MessageKeys", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#afff58a1a22b0a61779836a01524098d5", null ],
+    [ "MessageMetadata", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#ab3e7a4726ba17d1f885df83554d5c1d3", null ],
+    [ "MessageSeqNos", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a1c37047882803ba3997d6553b53ef013", null ],
     [ "Payloads", "structNYdb_1_1NTopic_1_1TWriteBlockCompression.html#a787154209f4de41c03edcf4040b46de0", null ]
 ];

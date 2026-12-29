@@ -19,5 +19,8 @@ var codecs_8h =
       [ "CUSTOM", "namespaceNYdb_1_1NTopic.html#a412bfdff039464f1fef7e64e4352dac6a72baef04098f035e8a320b03ad197818", null ]
     ] ],
     [ "GetCodecId", "namespaceNYdb_1_1NTopic.html#a2f808b3b7d6b14fcd5d16e1bca6570f7", null ],
-    [ "TakeFirstDecompressedMessage", "namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c", null ]
+    [ "IsBatchCodec", "namespaceNYdb_1_1NTopic.html#ac186765b3b7d094f17b6f2aa54e16e73", null ],
+    [ "TakeFirstDecompressedMessage", "namespaceNYdb_1_1NTopic.html#af87397533749f5dbc323fd3217827f5c", null ],
+    [ "MaxBatchCodecId", "namespaceNYdb_1_1NTopic.html#a7f418843d2276ec8ae1b94fe1703408b", null ],
+    [ "MinBatchCodecId", "namespaceNYdb_1_1NTopic.html#adf9230189dd4cb0922956015d728c05c", null ]
 ];

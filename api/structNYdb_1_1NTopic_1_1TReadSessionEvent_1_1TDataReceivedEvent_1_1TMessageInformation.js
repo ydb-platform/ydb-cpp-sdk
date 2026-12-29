@@ -1,6 +1,7 @@
 var structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation =
 [
     [ "TMessageInformation", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a3554d1c79c1a0819c342d9bad33f22b4", null ],
+    [ "CommitOffset", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#ae52f81524df7150b05580e905e3413ee", null ],
     [ "CreateTime", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a99739a549fea608609599a87a18231b6", null ],
     [ "LogicalMessageCount", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a436553e7fcbd4b9e763b60ea855fe660", null ],
     [ "MessageGroupId", "structNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageInformation.html#a20ee22445979f581524c2f09f0b91e6f", null ],

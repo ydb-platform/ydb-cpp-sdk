@@ -106,21 +106,27 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a150f72e13f204bb11632aedcb55063b2" id="r_a150f72e13f204bb11632aedcb55063b2"><td class="memTemplParams" colspan="2">template&lt;typename TRange &gt; <br />
-requires std::ranges::sized_range&lt;const TRange&amp;&gt; &amp;&amp; NPrivate::TEmbeddingNumber&lt;std::ranges::range_value_t&lt;TRange&gt;&gt;</td></tr>
-<tr class="memitem:a150f72e13f204bb11632aedcb55063b2"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TValue.html">TValue</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NValueHelpers.html#a150f72e13f204bb11632aedcb55063b2">Embedding</a> (const TRange &amp;values)</td></tr>
-<tr class="memdesc:a150f72e13f204bb11632aedcb55063b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a Bytes value in YDB FloatVector format.  <br /></td></tr>
-<tr class="separator:a150f72e13f204bb11632aedcb55063b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af97db2199616ba1f79da29dcbc4eb7e5" id="r_af97db2199616ba1f79da29dcbc4eb7e5"><td class="memTemplParams" colspan="2">template&lt;NPrivate::TEmbeddingRange TRange&gt; </td></tr>
+<tr class="memitem:af97db2199616ba1f79da29dcbc4eb7e5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TValue.html">TValue</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NValueHelpers.html#af97db2199616ba1f79da29dcbc4eb7e5">Embedding</a> (const TRange &amp;values)</td></tr>
+<tr class="memdesc:af97db2199616ba1f79da29dcbc4eb7e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a Bytes value in YDB FloatVector format.  <br /></td></tr>
+<tr class="separator:af97db2199616ba1f79da29dcbc4eb7e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9f23d8fe9592e1b93c5cca8611649cf" id="r_ac9f23d8fe9592e1b93c5cca8611649cf"><td class="memTemplParams" colspan="2">template&lt;NPrivate::TEmbeddingRange TRange&gt; </td></tr>
+<tr class="memitem:ac9f23d8fe9592e1b93c5cca8611649cf"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TValue.html">TValue</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NValueHelpers.html#ac9f23d8fe9592e1b93c5cca8611649cf">EmbeddingFloat8E4M3</a> (const TRange &amp;values)</td></tr>
+<tr class="memdesc:ac9f23d8fe9592e1b93c5cca8611649cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a Bytes value in YDB Float8E4M3Vector (E4M3FN) format.  <br /></td></tr>
+<tr class="separator:ac9f23d8fe9592e1b93c5cca8611649cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09aaf9b0929d9a03b013fe455317598c" id="r_a09aaf9b0929d9a03b013fe455317598c"><td class="memTemplParams" colspan="2">template&lt;NPrivate::TEmbeddingRange TRange&gt; </td></tr>
+<tr class="memitem:a09aaf9b0929d9a03b013fe455317598c"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classNYdb_1_1TValue.html">TValue</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceNYdb_1_1NValueHelpers.html#a09aaf9b0929d9a03b013fe455317598c">EmbeddingFloat8E5M2</a> (const TRange &amp;values)</td></tr>
+<tr class="memdesc:a09aaf9b0929d9a03b013fe455317598c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a Bytes value in YDB Float8E5M2Vector format.  <br /></td></tr>
+<tr class="separator:a09aaf9b0929d9a03b013fe455317598c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a150f72e13f204bb11632aedcb55063b2" name="a150f72e13f204bb11632aedcb55063b2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a150f72e13f204bb11632aedcb55063b2">&#9670;&#160;</a></span>Embedding()</h2>
+<a id="af97db2199616ba1f79da29dcbc4eb7e5" name="af97db2199616ba1f79da29dcbc4eb7e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af97db2199616ba1f79da29dcbc4eb7e5">&#9670;&#160;</a></span>Embedding()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename TRange &gt; <br />
-requires std::ranges::sized_range&lt;const TRange&amp;&gt; &amp;&amp; NPrivate::TEmbeddingNumber&lt;std::ranges::range_value_t&lt;TRange&gt;&gt;</div>
+template&lt;NPrivate::TEmbeddingRange TRange&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classNYdb_1_1TValue.html">TValue</a> NYdb::NValueHelpers::Embedding </td>
@@ -134,6 +140,52 @@ requires std::ranges::sized_range&lt;const TRange&amp;&gt; &amp;&amp; NPrivate::
 
 <p>Builds a Bytes value in YDB FloatVector format. </p>
 <p>Elements are converted to Float32. An empty range produces a single format byte. Declare the query parameter as Bytes. </p>
+
+</div>
+</div>
+<a id="ac9f23d8fe9592e1b93c5cca8611649cf" name="ac9f23d8fe9592e1b93c5cca8611649cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9f23d8fe9592e1b93c5cca8611649cf">&#9670;&#160;</a></span>EmbeddingFloat8E4M3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;NPrivate::TEmbeddingRange TRange&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classNYdb_1_1TValue.html">TValue</a> NYdb::NValueHelpers::EmbeddingFloat8E4M3 </td>
+          <td>(</td>
+          <td class="paramtype">const TRange &amp;&#160;</td>
+          <td class="paramname"><em>values</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Builds a Bytes value in YDB Float8E4M3Vector (E4M3FN) format. </p>
+<p>Converts through Float32, rounds to nearest with ties to even, and saturates overflow and infinities. An empty range produces a single format byte. Declare the query parameter as Bytes. </p>
+
+</div>
+</div>
+<a id="a09aaf9b0929d9a03b013fe455317598c" name="a09aaf9b0929d9a03b013fe455317598c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09aaf9b0929d9a03b013fe455317598c">&#9670;&#160;</a></span>EmbeddingFloat8E5M2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;NPrivate::TEmbeddingRange TRange&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classNYdb_1_1TValue.html">TValue</a> NYdb::NValueHelpers::EmbeddingFloat8E5M2 </td>
+          <td>(</td>
+          <td class="paramtype">const TRange &amp;&#160;</td>
+          <td class="paramname"><em>values</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Builds a Bytes value in YDB Float8E5M2Vector format. </p>
+<p>Converts through Float32, rounds to nearest with ties to even, and saturates overflow and infinities. An empty range produces a single format byte. Declare the query parameter as Bytes. </p>
 
 </div>
 </div>

@@ -4,6 +4,7 @@ var classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBa
     [ "~TMessageBase", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#a7513d532de940efd1817a8ae4d9534f3", null ],
     [ "Commit", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#af5d36b7a80283d4a73f0300eedb04f20", null ],
     [ "GetBrokenData", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#a7d5ee617a8d3b95aa24b36830daa74e5", null ],
+    [ "GetCommitOffset", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#a37fafbbd10a7d54fb78dca9882e213dd", null ],
     [ "GetCreateTime", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#a0c656fe6d33681c4d1e80a0677bdd0a4", null ],
     [ "GetData", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#a75eddf2757b27af45f35dd1a3eb5a41f", null ],
     [ "GetLogicalMessageCount", "classNYdb_1_1NTopic_1_1TReadSessionEvent_1_1TDataReceivedEvent_1_1TMessageBase.html#ac50ca5273bf5e472962ef6cbc3930d59", null ],

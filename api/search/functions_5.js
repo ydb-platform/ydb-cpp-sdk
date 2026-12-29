@@ -12,7 +12,7 @@ var searchData=
   ['flushbufferedmetricregistry_9',['FlushBufferedMetricRegistry',['../namespaceNYdb_1_1NObservability.html#a43b9c34956c8a944ef31c2b8ebc119de',1,'NYdb::NObservability']]],
   ['forget_10',['Forget',['../classNYdb_1_1NOperation_1_1TOperationClient.html#aea0f7b1c41d399a11a5476c932a595be',1,'NYdb::NOperation::TOperationClient']]],
   ['forgetafter_11',['ForgetAfter',['../structNYdb_1_1TOperationRequestSettings.html#acd67575422950d42bcc0415ce8416f44',1,'NYdb::TOperationRequestSettings']]],
-  ['format_12',['format',['../structNYdb_1_1NExport_1_1TExportToS3Settings.html#a1402d83f6048c09770b8bef659687996',1,'NYdb::NExport::TExportToS3Settings::Format()'],['../structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a1222deab8d62f39a15fc9ff85c8eec21',1,'NYdb::NQuery::TExecuteQuerySettings::Format()']]],
+  ['format_12',['format',['../classNYdb_1_1TArrowAccessor.html#a53fc8b1da331a4511e47f558ef5c9ddd',1,'NYdb::TArrowAccessor::Format()'],['../structNYdb_1_1NExport_1_1TExportToS3Settings.html#a1402d83f6048c09770b8bef659687996',1,'NYdb::NExport::TExportToS3Settings::Format()'],['../structNYdb_1_1NQuery_1_1TExecuteQuerySettings.html#a1222deab8d62f39a15fc9ff85c8eec21',1,'NYdb::NQuery::TExecuteQuerySettings::Format()']]],
   ['formatpreparedqueryidcompat_13',['FormatPreparedQueryIdCompat',['../namespaceNKikimr_1_1NOperationId.html#a7ea54ce0efcf4dbf7e45a8fe47e27f90',1,'NKikimr::NOperationId']]],
   ['formatsettings_14',['FormatSettings',['../structNYdb_1_1NTable_1_1TBulkUpsertSettings.html#acdfc6fe72874c066bc5ffc4d4bddeca1',1,'NYdb::NTable::TBulkUpsertSettings']]],
   ['formattype_15',['FormatType',['../namespaceNYdb.html#ae798a45af59748dd3f2d48af08a56b9a',1,'NYdb']]],
